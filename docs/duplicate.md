@@ -30,15 +30,11 @@ FBX export writes one shared mesh per instance source, and FBX and Maya imports 
 
 ## Arrays
 
-**Edit > Array**: drag a direction for a row, or click a centre for a ring.
+**Edit > Array** (also in the Modeling Toolkit) makes a live row of five copies at once. Undo removes it.
 
-| Key | In the Array tool |
-| --- | --- |
-| **1** / **2** / **3** | Linear / radial / grid |
-| **+** / **-** | Count |
-| Drag a handle | Spacing, count, angle, rise |
-| **Enter** | Make the array |
-| **Esc** | Cancel |
+- Pick **Row**, **Ring** or **Grid** and the copies in the popup. For a ring, **Center** picks where it turns: **Original** puts the center where the objects were and moves them out by **Radius**; **Beside** leaves them in place with the center **Radius** away.
+- While the array is selected, drag its handles for spacing, count, angle and rise. Its settings are also in the Attribute Editor.
+- Moving the array keeps the popup open. To move a ring's center afterwards, move the array's pivot.
 
 - The objects become the array's children and stay editable; every copy follows.
 - Copies aren't objects. Clicking one selects the array; clicking the original selects it.

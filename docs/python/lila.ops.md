@@ -537,6 +537,8 @@ Settings left out keep the array's current values (a new array's defaults: linea
 | `countY` | `cy` | int |  | Grid: copies along y. |
 | `countZ` | `cz` | int |  | Grid: copies along z. |
 | `spacing` | `sp` | tuple[float, float, float] |  | Grid: distance between copies along each axis, cm. |
+| `radius` | `rad` | float |  | Radial, new array: distance from the objects to the centre, cm, across the axis. Ignored when center is given. |
+| `centerAt` | `cat` | str |  | Radial, new array with a radius: original puts the centre where the objects are and moves them out onto the ring; side (the default) leaves them where they are with the centre a radius away. |
 | `center` | `ce` | tuple[float, float, float] |  | World point the copies turn and scale about (the array's pivot). A new array defaults to the objects' pivot. |
 | `edit` | `e` | bool |  | With one array given: edit it (the default), or with False, make an array of it. |
 | `name` | `n` | str |  | Name of a new array. |
@@ -12014,6 +12016,7 @@ Create a locator. Returns its path.
 | --- | --- | --- | --- | --- |
 | `name` | `n` | str |  | Name; made unique among its siblings. |
 | `position` | `p` | tuple[float, float, float] |  | World position. |
+| `normal` | `nr` | tuple[float, float, float] |  | Turns the locator's up axis to this direction. |
 | `skipSelect` | `ss` | bool | `False` | Don't select the new locator. |
 
 ### splineChain
@@ -23817,7 +23820,7 @@ projection utm (default) or enu reprojects to metres; local flattens degrees. Co
 | `bareEarthHeight` | `beh` | float | `4000.0` | Tallest object removed, cm. |
 | `bareEarthMask` | `bem` | str |  | Only where this mask is. |
 | `amplify` | `am` | int | `1` | Refine with erosion: 2, 4 or 8 samples per data sample; 1 is off. |
-| `amplifyDetail` | `ad` | float | `0.5` | Strength of the added detail. |
+| `amplifyDetail` | `ad` | float | `0.35` | Strength of the added detail. |
 | `cache` | `ca` | str |  | Tile cache folder; default the workspace's terrain/dem_cache. |
 | `offline` | `off` | bool | `False` | Use cached tiles only. |
 | `name` | `n` | str | `'Terrain'` | Name of the mesh. |
