@@ -220,7 +220,7 @@ Kinds:
 - curveDeform: Bends the mesh along a curve, its forward axis running along it (Curve Warp, Path Deform): offset, stretch to fit, roll, twist and scale ramps, the curve's tilt and radius. Editing or moving the curve updates it.
 - decimate: Reduces the triangle count while keeping the shape, silhouette, UVs and normals. Use it for LODs or to lighten scans and sculpts.
 - extrude: Extrudes faces, or grows strips off edges, kept live: the faces or edges selected when it was added follow later edits under it, and its thickness and offset stay adjustable. Without a selection it extrudes every face.
-- mirror: Adds a mirrored copy across a plane through the object's origin and welds the seam. Model one half of a symmetrical object and let this build the other.
+- mirror: Adds a mirrored copy across a plane and welds the seam. Model one half of a symmetrical object and let this build the other.
 - panelLayout: Panel Layout: lines drawn on the mesh's surface with the Layout Pencil. Line sets render as grooves cut into the mesh (Geometry), grooves displaced into a dense mesh (Sculpt), or only feed other systems (Texture, Decal, None). Closed loops of lines bound panels that plates, texture masks and nodes read.
 - solidify: Gives a surface thickness: an inner shell offset along the normals, joined to the outer one at open borders. Use it to turn planes and open shells into solid panels.
 - splitRings: Subdivides one way, kept live: loops across the rings of the edges or faces selected when it was added, curved to the surface. Without a selection it splits the whole mesh.
@@ -8485,7 +8485,7 @@ Weld the selected vertices into one at their centre.
 
 ### polyMirror
 
-Mirror whole meshes across the plane through the object's or the world's origin facing an axis, welding along the seam. direction positive keeps the + side and rebuilds the - side from it, cutting faces that cross the plane; negative does the reverse; both adds a mirrored copy of the whole mesh. flip=True reflects the mesh across the plane instead, keeping nothing of the original.
+Mirror whole meshes across a plane facing an axis, welding along the seam. The plane passes through the object's pivot, the centre of its bounding box or the world origin. direction positive keeps the + side and rebuilds the - side from it, cutting faces that cross the plane; negative does the reverse; both adds a mirrored copy of the whole mesh. flip=True reflects the mesh across the plane instead, keeping nothing of the original.
 
 **Objects:** objects
 
@@ -8493,7 +8493,7 @@ Mirror whole meshes across the plane through the object's or the world's origin 
 | --- | --- | --- | --- | --- |
 | `axis` |  | str | `'x'` | x, y or z. |
 | `direction` |  | str | `'positive'` | positive (+ to -), negative (- to +) or both. |
-| `space` |  | str | `'object'` | object or world: whose origin and axes the plane uses. |
+| `space` |  | str | `'object'` | Where the plane sits: object (through the pivot, object axes), boundingBox (through the mesh's bounding box centre, object axes) or world (through the world origin, world axes). |
 | `weld` |  | bool | `True` | Weld points on the plane. |
 | `tolerance` |  | float | `0.001` | Points this close to the plane are cut onto it and welded, cm. |
 | `flip` |  | bool | `False` | Reflect the mesh across the plane rather than adding a mirrored copy: the original is not kept. |
