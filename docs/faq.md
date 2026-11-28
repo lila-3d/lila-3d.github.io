@@ -9,11 +9,11 @@
 - **Linux** is planned. Linux GPU drivers support everything Lila uses, including hardware ray tracing.
 - **macOS** has no native Vulkan, so Lila would run on Metal through MoltenVK, which has no hardware ray tracing: bakes would run on Lila's GPU software tracer, slower than on a ray-tracing card.
 
-The source opens at release, so macOS and Linux users can build it themselves.
+The [source](https://github.com/lila-3d/Lila) is public, so macOS and Linux users can build it themselves.
 
 ### Can I try it?
 
-Not yet. Follow [@Vaei00 on X](https://x.com/Vaei00) for the first release.
+Yes. [Download it](https://lila-3d.github.io ':ignore') and follow [Install](install.md). It's an early build: the [roadmap](https://lila-3d.github.io/roadmap.html ':ignore') shows what's ready.
 
 ### Why won't Windows run the installer?
 
