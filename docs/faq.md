@@ -15,6 +15,10 @@ The source opens at release, so macOS and Linux users can build it themselves.
 
 Not yet. Follow [@Vaei00 on X](https://x.com/Vaei00) for the first release.
 
+### Why won't Windows run the installer?
+
+The installer isn't code-signed, so Windows shows **Windows protected your PC**. Click **More info**, then **Run anyway**. See [Install](install.md).
+
 ### What does Lila cost?
 
 Nothing. To support development, use [GitHub Sponsors](https://github.com/sponsors/Vaei) or [Ko-fi](https://ko-fi.com/jaredtaylor).
