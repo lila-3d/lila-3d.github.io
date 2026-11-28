@@ -1693,6 +1693,13 @@ cmds.<span class="f">parent</span>(<span class="s">"arm_l"</span>, <span class="
         getbox.showModal();
       });
     });
+    // lila-3d.github.io/#download (linked from the repo README) starts the download as if the button was clicked.
+    if (location.hash === "#download") {
+      history.replaceState(null, "", location.pathname + location.search);
+      show(own ? mine : "");
+      getbox.showModal();
+      if (own) location.href = own.installer;
+    }
     var meta = ["Version " + d.version, listed.requires, listed.size ? Math.round(listed.size / 1048576) + " MB" : ""].filter(Boolean).join(" \u00b7 ") + ".";
     document.querySelectorAll("[data-download-meta]").forEach(function (el) { el.textContent = meta; });
   }).catch(function () {});
