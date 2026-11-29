@@ -3545,6 +3545,37 @@ Turns a vector around an axis through Center by Angle: UV and Projection coordin
 | `centerY` |  | `0.5` | The point it turns around. |
 | `centerZ` |  | `0` | The point it turns around. |
 
+### Wrangle
+
+Type `wrangle`.
+
+Runs Slang code per texel over several inputs and writes several outputs. Colour inputs a to d and gray inputs e to h are sampled at any uv with a.sample(uv); the values x, y, z and w are p.x to p.w; texel() is one texel in uv. Assign the outputs color, color2, gray and gray2 (they start black); don't return. Editing the code recompiles; the values don't.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `a` | color | input | `[0.5, 0.5, 0.5, 1]` |  |
+| `b` | color | input | `[0.5, 0.5, 0.5, 1]` |  |
+| `c` | color | input | `[0.5, 0.5, 0.5, 1]` |  |
+| `d` | color | input | `[0.5, 0.5, 0.5, 1]` |  |
+| `e` | gray | input | `0.5` |  |
+| `f` | gray | input | `0.5` |  |
+| `g` | gray | input | `0.5` |  |
+| `h` | gray | input | `0.5` |  |
+| `color` | color | output |  |  |
+| `color2` | color | output |  |  |
+| `gray` | gray | output |  |  |
+| `gray2` | gray | output |  |  |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `code` |  | `float4 col = a.sample(uv);
+color = float4(col.rgb * p.x, col.a);
+gray = dot(col.rgb, float3(0.2126, 0.7152, 0.0722));` | Slang statements that assign color, color2, gray and gray2. |
+| `x` |  | `1` |  |
+| `y` |  | `0` |  |
+| `z` |  | `0` |  |
+| `w` |  | `0` |  |
+
 ## TrimSheets extension
 
 Available when the TrimSheets extension is loaded.
