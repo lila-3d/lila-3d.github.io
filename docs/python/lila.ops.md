@@ -9108,6 +9108,12 @@ relocateScene("Ground", from="bottom")
 relocateScene("Hero", from="Hero", rotation="yaw", nodes=["Hero"])
 ```
 
+### removeAllModifiers
+
+Delete every modifier of a mesh, keeping its source (generator or base mesh) as it is.
+
+**Objects:** meshes
+
 ### removeAnimLayerMembers
 
 Take objects or plugs off a layer, deleting what the layer keyed on them. Returns how many went.
