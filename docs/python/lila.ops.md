@@ -3056,7 +3056,7 @@ Not undoable.
 
 ### deleteComponents
 
-Delete the selected vertices or faces (with whatever depends on them), or the selected edges, joining their faces and keeping every vertex.
+Delete the selected faces, or the selected vertices or edges, joining the faces around them into one.
 
 ### deleteCurvePoints
 
