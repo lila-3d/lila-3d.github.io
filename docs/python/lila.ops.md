@@ -8419,13 +8419,18 @@ Create a IcoSphere mesh. Returns [mesh, generator] (generator is None with gener
 
 ### polyInsertLoop
 
-Insert edge loops across the ring of the first selected edge. Several loops are centred on fraction, spacing apart.
+Insert edge loops across the ring of the first selected edge. Several loops are centred on fraction, spacing apart. From the menu, the relative and equalDistance modes start a tool instead: drag along any edge to place one loop.
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
+| `mesh` |  | str |  | With edge: the mesh it is on. Default: the selected or hilited mesh. |
+| `edge` |  | int | `-1` | Use this edge's ring instead of the first selected edge. |
+| `mode` |  | str | `'selected'` | selected: count loops on the selected edge's ring. relative: one loop at the same fraction of every ring edge. equalDistance: one loop the same distance from one side on every ring edge. |
 | `fraction` |  | float | `0.5` | Where along the ring, 0 to 1; with several loops, where their middle goes. |
 | `count` |  | int | `1` | Number of loops. |
 | `spacing` |  | float | `1.0` | Several loops: gap between neighbours, 1 even spacing across the edge, smaller packs them together. |
+| `distance` |  | float | `1.0` | equalDistance: how far from the edge's first point, in object units. |
+| `fromEnd` |  | bool | `False` | equalDistance: measure from the edge's second point instead. |
 
 ### polyInset
 
@@ -8462,6 +8467,8 @@ Knife / multi-cut: cut a mesh along a path of points, splitting the faces betwee
 | `direction` |  | tuple[float, float, float] |  | World view direction of an orthographic view. |
 | `loopEdge` |  | int | `-1` | Insert an edge loop across this edge's ring instead of cutting a path. |
 | `fraction` |  | float | `0.5` | Where along loopEdge the loop crosses it, from its first point. |
+| `distance` |  | float | `-1.0` | With loopEdge: put the loop this far (object units) from the ring's start side on every ring edge instead of at fraction, clamped to each edge. -1 uses fraction. |
+| `fromEnd` |  | bool | `False` | With distance: measure from loopEdge's second point instead of its first. |
 | `deleteEdge` |  | int | `-1` | Dissolve this edge, joining its two faces, instead of cutting. |
 | `deleteLoop` |  | bool | `False` | With deleteEdge, dissolve the whole edge loop through it. |
 | `select` |  | bool | `True` | Select the new edges. |
@@ -23826,7 +23833,7 @@ projection utm (default) or enu reprojects to metres; local flattens degrees. Co
 | `bareEarthHeight` | `beh` | float | `4000.0` | Tallest object removed, cm. |
 | `bareEarthMask` | `bem` | str |  | Only where this mask is. |
 | `amplify` | `am` | int | `1` | Refine with erosion: 2, 4 or 8 samples per data sample; 1 is off. |
-| `amplifyDetail` | `ad` | float | `0.5` | Strength of the added detail. |
+| `amplifyDetail` | `ad` | float | `0.35` | Strength of the added detail. |
 | `cache` | `ca` | str |  | Tile cache folder; default the workspace's terrain/dem_cache. |
 | `offline` | `off` | bool | `False` | Use cached tiles only. |
 | `name` | `n` | str | `'Terrain'` | Name of the mesh. |
