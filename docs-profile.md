@@ -3,9 +3,18 @@
 docs_root: docs
 nav: docs/_sidebar.md
 template: docs/template.md
+prose:
+  - index.html
+  - roadmap.html
+  - roadmap.json
+  - news.json
+  - docs/*.md
+handwritten:
+  - docs/ai.md
 generated:
   - docs/python/*
   - docs/nodes/*
+  - docs/performance*.md
 checks:
   - python .githooks/check_sidebar_icons.py
 verify: python .docs/verify.py
@@ -20,6 +29,8 @@ Game artists and technical artists, most coming from Maya, some from Blender. Th
 ## Voice
 
 - Document only what Lila's UI doesn't already show. A tooltip, option box label or Attribute Editor field already explains itself; the page covers what to do with it and what goes wrong.
+- The voice is Jared's: plain, direct and first person where a person is speaking ("I", never "we"). `docs/ai.md` is hand-written and shows it. Never rewrite that page. The doc skill's voice.md applies to the landing page, roadmap and news as well as the docs.
+- Roadmap cards say what you can do, in two or three ordinary sentences. Leave features out to stay short. Don't pack them in.
 - Planned features are described as done. Never mark a page as ahead of the build.
 - Experimental features open with the experimental warning: subject to change, may lose data, feedback wanted.
 - Menu paths in bold with ` > `: **Mesh > Clay > Create Clay**. Preferences the same way: **Preferences > General > Telemetry**.

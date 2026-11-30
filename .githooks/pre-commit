@@ -1,3 +1,11 @@
 #!/bin/sh
 # Every page in docs/_sidebar.md needs an icon in docs/theme.css.
-exec python "$(git rev-parse --show-toplevel)/.githooks/check_sidebar_icons.py"
+python "$(git rev-parse --show-toplevel)/.githooks/check_sidebar_icons.py" || exit 1
+
+# Public text has to pass the prose check (docs-profile.md lists the files). Set its path with: git config lila.prose <prose.py>
+prose="$(git config lila.prose)"
+if [ -n "$prose" ] && [ -f "$prose" ]; then
+  python "$prose" --staged || exit 1
+else
+  echo "prose check skipped: git config lila.prose is not set"
+fi

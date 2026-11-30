@@ -1,0 +1,4 @@
+# Exact phrases prose.py skips: UI labels, quotes and the author's own lines.
+There's no Run anyway button.
+Skinned Mesh, No Cloth
+Please don't try it yet, not even to experiment.
