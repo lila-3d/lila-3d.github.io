@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lila: the 3D app for games and film</title>
-<meta name="description" content="One 3D app for games and film: model, retopo, texture, rig, animate and build worlds, with a Maya-style workflow and a live link to Unreal. Works with any engine. Free for Windows.">
+<meta name="description" content="Lila takes your assets from modeling to animation and links live to Unreal. It works like Maya, supports any engine, and is free for Windows.">
 <meta property="og:title" content="Lila: the 3D app for games and film">
-<meta property="og:description" content="One 3D app for games and film, from first polygon to animation. Maya-style workflow, any engine, live link to Unreal.">
+<meta property="og:description" content="Lila takes your assets from modeling to animation and links live to Unreal. It works like Maya and supports any engine.">
 <meta property="og:image" content="https://lila-3d.github.io/assets/icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lila-3d.github.io/assets/screenshot.webp">
@@ -1067,13 +1067,13 @@ footer p { margin: 0 0 6px; }
       <li><a href="#worlds">Build worlds</a></li>
       <li class="end"><a href="#pipeline">Your engine</a></li>
     </ol>
-    <p class="tagline">Maya-style workflow. Works with any engine, with a live link to Unreal.</p>
+    <p class="tagline">Maya's workflow, for any engine. Links live to Unreal.</p>
     <div class="actions">
       <a class="button" href="https://github.com/lila-3d/Lila/releases/latest" data-download>Download Lila</a>
       <a class="button quiet" href="roadmap.html">See the roadmap</a>
       <a class="button quiet" href="docs/">Read the docs</a>
     </div>
-    <p class="status"><span data-download-meta>Windows 10 or 11, 64-bit.</span> Free. An early build: see what's ready on the <a href="roadmap.html">roadmap</a>.</p>
+    <p class="status"><span data-download-meta>Windows 10 or 11, 64-bit.</span> Free. This is an early build, so check what's ready on the <a href="roadmap.html">roadmap</a>.</p>
   </div>
 </header>
 
@@ -1083,14 +1083,14 @@ footer p { margin: 0 0 6px; }
   </figure>
 
   <section class="intro wrap">
-    <p>Lila takes its UX and workflow from Maya, then rebuilds everything else for game developers: a modern stack, real multithreading, and high-end tools across the board.</p>
-    <p class="scale">Model, retopologise, unwrap, bake, paint, rig, animate and build whole worlds in one app, then send it all to your engine. It fits a solo indie as well as a AAA studio's full production pipeline, and every part of it is built to be extended.</p>
+    <p>Lila works like Maya, but it was written from scratch for game developers. It's modern and heavily multithreaded, and has high-end tools.</p>
+    <p class="scale">You can take an asset from modeling to animation without switching apps, build worlds with it, and send it all to your engine. It's for solo indies and for AAA studios, and it can be extended to fit your pipeline.</p>
   </section>
 
   <section class="area wrap" aria-labelledby="speed">
     <div>
       <h2 id="speed">Faster than Maya</h2>
-      <p class="more">Timed against Maya 2026.3 on the same machine and files. Maya still wins some rows, and every result is published.</p>
+      <p class="more">Timed against Maya 2026.3 on the same machine and files. Maya is still faster at some things, and those results are published too.</p>
       <p class="more"><a href="docs/#/performance">Full results and method</a></p>
       <figure class="bench frame" data-slot="clip-benchmark">
         <video src="assets/clips/lila-vs-maya-obj-import.mp4" poster="assets/clips/lila-vs-maya-obj-import.webp" autoplay muted loop playsinline aria-label="Lila and Maya 2026.3 importing the same 13.5-million-triangle OBJ side by side: Lila is on screen in 6.8 seconds, Maya in 55.3"></video>
@@ -1100,17 +1100,17 @@ footer p { margin: 0 0 6px; }
       <li>
         <span class="big">8.4x</span>
         <h3>Imports a 13.5-million-triangle scene</h3>
-        <p>OBJ: 6.6 s in Lila, 55.3 s in Maya. FBX: 5.4 s in Lila, 48.7 s in Maya. Both until it's on screen.</p>
+        <p>OBJ took 6.6 s in Lila and 55.3 s in Maya. FBX took 5.4 s in Lila and 48.7 s in Maya. Both were timed until the scene was on screen.</p>
       </li>
       <li>
         <span class="big">3.5x</span>
         <h3>Saves text scenes for source control</h3>
-        <p>The same scene as a text file: 5.5 s in Lila, 19.5 s in Maya as .ma. Opening it is 4.1x faster too.</p>
+        <p>Saving the same scene as text took 5.5 s in Lila and 19.5 s in Maya (as .ma). Opening it is 4.1x faster too.</p>
       </li>
       <li>
         <span class="big">990x</span>
         <h3>Gets 6.75 million points into numpy</h3>
-        <p>Against Maya's fastest route. Its usual API takes 13.7 s.</p>
+        <p>That's against Maya's fastest method. Its usual API takes 13.7 s.</p>
       </li>
       <li>
         <span class="big">0</span>
@@ -1127,27 +1127,27 @@ footer p { margin: 0 0 6px; }
     <ul>
       <li>
         <h3>Muscle memory transfers</h3>
-        <p>Hotkeys, selection modes, marking menus, the Outliner, Channel Box, Attribute Editor and shelves behave the way a Maya artist's hands expect. Technical artists keep their command-and-flag habits in Python.</p>
+        <p>The hotkeys, selection modes, marking menus and editors work like they do in Maya. Python commands and flags will be familiar to technical artists.</p>
       </li>
       <li>
         <h3>Brings its scenes along</h3>
-        <p>Open <code>.mb</code> and <code>.ma</code> files and convert them to Lila scenes, so there's no restarting from scratch.</p>
+        <p>You can open <code>.mb</code> and <code>.ma</code> files and convert them to Lila scenes.</p>
       </li>
       <li>
-        <h3>Free, with no revenue cap</h3>
-        <p>Use it commercially at any size, and what you make with it is yours. The Steam edition, US$24.99, is the same app for those who want Steam's convenience and to support development.</p>
+        <h3>Free for commercial use</h3>
+        <p>You can use it at any revenue, and you own what you make with it. The Steam edition, US$24.99, is the same app for those who want Steam's convenience and to support development.</p>
       </li>
       <li>
-        <h3>Yours to keep</h3>
-        <p>The license is perpetual and binds any future owner of Lila, so an acquisition can't take it away. If Lila ever goes 24 months without a release, its source becomes Apache 2.0.</p>
+        <h3>Perpetual license</h3>
+        <p>The license also binds any future owner of Lila, so an acquisition can't take it away from you. If Lila ever goes 24 months without a release, its source becomes Apache 2.0.</p>
       </li>
       <li>
         <h3>Perforce built in</h3>
-        <p>Check out, add, revert, submit and sync without leaving Lila, with automatic checkout on save. Git works too.</p>
+        <p>You can check out and submit files from inside Lila, and it checks files out for you when you save. Git works too.</p>
       </li>
       <li>
         <h3>One setup for the whole studio</h3>
-        <p>Point every workstation at a shared folder of prefs, shelves, hotkeys and marking menus, and lock what artists shouldn't change. Edits reach every running Lila within seconds, and locks hold even when the network is down.</p>
+        <p>Put your prefs, shelves, hotkeys and marking menus in a shared folder, and lock the ones that artists shouldn't change. Anyone running Lila gets your edits within seconds. Locks still apply if the network goes down.</p>
       </li>
     </ul>
   </section>
@@ -1155,36 +1155,36 @@ footer p { margin: 0 0 6px; }
   <section class="pillar wrap" aria-labelledby="modeling">
     <div class="head">
       <h2 id="modeling">Modeling and sculpting</h2>
-      <p class="lede">Every tool is designed to save steps: snap a primitive onto a surface, join shapes with a boolean, remesh the result, and let auto-bevel pick the edges.</p>
+      <p class="lede">The modeling tools are designed to save you steps. You can snap a primitive onto a surface, boolean it, remesh the result, then let auto-bevel pick the edges.</p>
     </div>
     <figure class="media frame" data-slot="clip-modeling">
       <video src="assets/clips/lila-modeling.mp4" poster="assets/clips/lila-modeling.webp" autoplay muted loop playsinline aria-label="Mirrored edits while sculpting and modeling, auto-bevel picking edges, a boolean, then auto-bridge rebuilding a ship's hull"></video>
     </figure>
     <ul>
       <li>
-        <h3>Symmetry that stays exact</h3>
-        <p>Across modeling, UVs, weights and joints. Precision never drifts one side away from the other.</p>
+        <h3>Accurate symmetry</h3>
+        <p>It works for modeling and UVs, and for weights and joints. The two sides don't drift apart.</p>
       </li>
       <li>
         <h3>Auto-bevel</h3>
-        <p>Lila can pick the edges you'd bevel, so you don't have to select them by hand.</p>
+        <p>Lila can pick which edges to bevel, so you don't have to select them by hand.</p>
       </li>
       <li>
         <h3>Auto bridge</h3>
-        <p>Bridges follow the surface around them, even between borders with different edge counts. Delete a strip from a cylinder and it comes back where it was, vertices already merged.</p>
+        <p>Bridges follow the surface around them, even when the borders have different edge counts. If you delete a strip from a cylinder and bridge it, you get the strip back with its vertices merged.</p>
       </li>
       <li>
         <h3>Smart booleans</h3>
-        <p>Booleans that leave clean, workable topology behind instead of a mess to fix by hand.</p>
+        <p>Booleans leave clean topology that you can keep working on.</p>
       </li>
     </ul>
-    <p class="also">Also: sculpting, curves and text meshes, procedural modeling in geometry nodes, and 3D printing prep. <a href="docs/#/geometry-nodes">Geometry nodes docs</a></p>
+    <p class="also">There's also sculpting, curves, text meshes, geometry nodes and 3D printing. <a href="docs/#/geometry-nodes">Geometry nodes docs</a></p>
   </section>
 
   <section class="pillar flip wrap" aria-labelledby="retopo">
     <div class="head">
       <h2 id="retopo">Retopology, by hand and automatic</h2>
-      <p class="lede">Hand tools and auto retopo work on the same mesh and hand off to each other. Draw the topology that matters, let Lila fill the rest.</p>
+      <p class="lede">You can mix hand retopo and auto retopo on the same mesh. Draw the parts you care about and Lila can fill in the rest.</p>
     </div>
     <figure class="media frame" data-slot="clip-retopo">
       <video src="assets/clips/lila-retopo.mp4" poster="assets/clips/lila-retopo.webp" autoplay muted loop playsinline aria-label="Pencil, Strip, Cylinder and Cap, and Patch retopology on a character, then auto retopology turning clay into quads"></video>
@@ -1192,24 +1192,24 @@ footer p { margin: 0 0 6px; }
     <ul>
       <li>
         <h3>Patch</h3>
-        <p>Draw a closed shape and it fills with clean quads. Set the edge count per side with the wheel; Lila keeps the parity so it's always all quads.</p>
+        <p>Draw a closed shape and Lila fills it with quads. Use the wheel to set the edge count on each side, and Lila keeps the counts even so that it's all quads.</p>
       </li>
       <li>
         <h3>Auto region</h3>
-        <p>Mark an area and Lila quad-remeshes just that part, stitched to your hand-made topology at matching density.</p>
+        <p>Mark an area and Lila will quad remesh it. It joins onto the topology you made by hand and matches its density.</p>
       </li>
       <li>
         <h3>Guides and live relax</h3>
-        <p>Pencil in flow guides that auto retopo follows, and keep everything relaxing on the surface while you work.</p>
+        <p>Draw guides for auto retopo to follow. The topology can relax on the surface as you work.</p>
       </li>
     </ul>
-    <p class="also">Also: strips with mitred corners, stroke and bridge, and cylinder loops for limbs and fingers. <a href="docs/#/topology">Topology docs</a></p>
+    <p class="also">You can also draw strips with mitred corners, bridge between strokes, and add cylinder loops for limbs and fingers. <a href="docs/#/topology">Topology docs</a></p>
   </section>
 
   <section class="pillar wrap" aria-labelledby="uvs">
     <div class="head">
       <h2 id="uvs">UVs that unwrap well</h2>
-      <p class="lede">Auto-unwrap that gives good results, then physics-based tools for the rest.</p>
+      <p class="lede">Auto unwrap gives you a good start, and there are physics-based tools for the rest.</p>
     </div>
     <figure class="media frame" data-slot="clip-uvs">
       <video src="assets/clips/lila-uvs.mp4" poster="assets/clips/lila-uvs.webp" autoplay muted loop playsinline aria-label="Auto-unwrap and pack on a cockpit panel, Hose UVs on a cable, then Pack Preview"></video>
@@ -1217,15 +1217,15 @@ footer p { margin: 0 0 6px; }
     <ul>
       <li>
         <h3>Live relax, flatten and settle</h3>
-        <p>Physics-based tools that move islands while you watch, instead of running and hoping.</p>
+        <p>These run live, and you can see the islands move as they settle.</p>
       </li>
       <li>
         <h3>Paintable modifiers</h3>
-        <p>Paint relax, flatten, smooth boundary and pin exactly where you want them.</p>
+        <p>Paint where you want to relax, flatten or pin your UVs, or smooth their boundary.</p>
       </li>
       <li>
         <h3>GPU packing</h3>
-        <p>Rotation, nesting, stacked identical islands, texel density locks and UDIMs.</p>
+        <p>Packing can rotate and nest islands, and stacks identical ones. It supports UDIMs, and you can lock texel density.</p>
       </li>
     </ul>
   </section>
@@ -1233,7 +1233,7 @@ footer p { margin: 0 0 6px; }
   <section class="pillar flip wrap" aria-labelledby="texturing">
     <div class="head">
       <h2 id="texturing">Baking, texturing and looks</h2>
-      <p class="lede">No separate baker, painter or material generator. Bake on the GPU, paint materials onto the mesh, and render it the way it'll look in game, or better.</p>
+      <p class="lede">You can bake your maps, paint your materials and render the result in Lila.</p>
     </div>
     <!-- TODO media [clip-texturing] Clip: texturing: Bake, then paint rust and watch every channel fill -->
     <figure class="media" data-slot="clip-texturing">
@@ -1242,18 +1242,18 @@ footer p { margin: 0 0 6px; }
     <ul>
       <li>
         <h3>GPU texture baking</h3>
-        <p>Bake every mesh map you need on the GPU in moments, with channel packing and UDIMs.</p>
+        <p>Mesh maps bake on the GPU in moments. Channel packing and UDIMs are supported.</p>
       </li>
       <li>
         <h3>3D painting</h3>
-        <p>Paint layers directly on the mesh with materials, not just colours: paint rust and the rust material fills every channel.</p>
+        <p>Paint materials directly on the mesh, in layers. If you paint rust, all of the rust material's channels are painted at once.</p>
       </li>
       <li>
         <h3>Material nodes</h3>
-        <p>Build procedural materials in a node graph, with every baked mesh map available as an input.</p>
+        <p>Build procedural materials in a node graph. Your baked mesh maps are available as inputs.</p>
       </li>
     </ul>
-    <p class="also">Also: hardware ray-traced rendering for portfolio shots, toon shading with normal editing, and painterly looks. <a href="docs/#/rendering">Rendering docs</a></p>
+    <p class="also">For portfolio shots there's hardware ray tracing. You can also do toon shading with normal editing, or a painterly look. <a href="docs/#/rendering">Rendering docs</a></p>
     <div class="stills">
       <!-- TODO media [still-cinematic] Still: cinematic render: Ray-traced portfolio shot -->
       <figure class="media" data-slot="still-cinematic">
@@ -1273,7 +1273,7 @@ footer p { margin: 0 0 6px; }
   <section class="pillar wrap" aria-labelledby="rigging">
     <div class="head">
       <h2 id="rigging">Rigging</h2>
-      <p class="lede">Automated rigs when you want speed, film-grade control when you don't. Bipeds, quadrupeds, insects and faces.</p>
+      <p class="lede">Use an automated rig, or build your own with film-grade control. There are rigs for bipeds, quadrupeds, insects and faces.</p>
     </div>
     <!-- TODO media [clip-rigging] Clip: rigging: Template placed on a quadruped, joints built, skinned -->
     <figure class="media" data-slot="clip-rigging">
@@ -1282,24 +1282,24 @@ footer p { margin: 0 0 6px; }
     <ul>
       <li>
         <h3>Rig templates</h3>
-        <p>Place a template's markers on a mesh and build joints with its names and orientations. Ships with UE5 Manny.</p>
+        <p>Place a template's markers on your mesh, and Lila builds joints using its names and orientations. A template for UE5 Manny is included.</p>
       </li>
       <li>
         <h3>Quadrupeds</h3>
-        <p>Quadruped templates and rig parts for legs, spines and tails, built for animals rather than adapted from humans.</p>
+        <p>The quadruped templates, and the rig parts for legs, spines and tails, were made specifically for animals.</p>
       </li>
       <li>
         <h3>Deformers for Unreal</h3>
-        <p>A modern set of deformers, converted to bones or morph targets so what you see in Lila plays in Unreal.</p>
+        <p>Lila converts its deformers to bones or morph targets, so they play in Unreal and look the same as they do in Lila.</p>
       </li>
     </ul>
-    <p class="also">Also: spline IK for tails and tentacles, facial rigs with a control board, and Euler or quaternion rotation per joint. <a href="docs/#/animation">Animation docs</a></p>
+    <p class="also">There's also spline IK for tails and tentacles, and facial rigs with a control board. Each joint can use Euler or quaternion rotation. <a href="docs/#/animation">Animation docs</a></p>
   </section>
 
   <section class="pillar flip wrap" aria-labelledby="animation">
     <div class="head">
-      <h2 id="animation">Animation, taken further</h2>
-      <p class="lede">Animate on the joints themselves. Grab whatever control is closest to what you mean and it just works.</p>
+      <h2 id="animation">Animation</h2>
+      <p class="lede">You animate directly on the joints, using whichever control suits what you're doing.</p>
     </div>
     <!-- TODO media [clip-animation] Clip: animation: Grabbing FK, then IK, on the same arm with no switch; auto-pose from a few pins -->
     <figure class="media" data-slot="clip-animation">
@@ -1308,24 +1308,24 @@ footer p { margin: 0 0 6px; }
     <ul>
       <li>
         <h3>IK and FK at once</h3>
-        <p>Rotate a joint for FK or grab the hand for IK, on the same chain at any moment. There's no switch, no blend channel and nothing to match.</p>
+        <p>Rotate a joint for FK, or grab the hand for IK. Both work on the same chain at the same time, so you don't have to switch or match them.</p>
       </li>
       <li>
         <h3>Auto-posing</h3>
-        <p>Move a few points and a learned model fills in a believable pose for the rest of the body.</p>
+        <p>Move a few points, and a trained model poses the rest of the body to suit.</p>
       </li>
       <li>
         <h3>MotionBricks</h3>
-        <p>NVIDIA's real-time generative motion, built in: fill between your keys, walk a character along a path, drive it live, and run crowds of hundreds, all as keys you can keep editing.</p>
+        <p>NVIDIA's real-time generative motion is built into Lila. Use it to fill in between your keys, walk a character along a path, or run a crowd of hundreds. The result is keys that you can edit.</p>
       </li>
     </ul>
-    <p class="also">Also: full-body IK, Jolt physics posing and ragdolls, secondary motion, facial animation, space switching, contextual posing modes and the Spinner, range edits with falloff, one-click hand poses, grappling between characters, props and weapons in one or both hands, per-control tracks, and sound and reference video in the time slider. <a href="docs/#/animation">Animation docs</a></p>
+    <p class="also">Lila also has full-body IK, space switching and facial animation. You can pose with Jolt physics and ragdolls, pose hands in one click, and animate characters grappling or using props. Sound and reference video play in the time slider. <a href="docs/#/animation">Animation docs</a></p>
   </section>
 
   <section class="pillar wrap" aria-labelledby="worlds">
     <div class="head">
-      <h2 id="worlds">Build whole worlds</h2>
-      <p class="lede">Terrain, towns, walls, plants and dressed sets, generated, placed with physics and sent to your engine as instances it can stream.</p>
+      <h2 id="worlds">World building</h2>
+      <p class="lede">Generate terrain, towns and plants, and dress your sets with physics. Your engine gets them as instances that it can stream.</p>
     </div>
     <!-- TODO media [clip-worlds] Clip: world building: Terrain erodes, a town grows over it, walls go up, a room is dressed with physics -->
     <figure class="media" data-slot="clip-worlds">
@@ -1334,18 +1334,18 @@ footer p { margin: 0 0 6px; }
     <ul>
       <li>
         <h3>Terrain</h3>
-        <p>Heightfields from noise, images or meshes in geometry nodes, with erosion, sampled and baked for any engine.</p>
+        <p>Make heightfields from noise, images or meshes using geometry nodes. You can erode them and bake them for any engine.</p>
       </li>
       <li>
         <h3>Settlements</h3>
-        <p>Villages, towns and cities on flat ground or any mesh, with roads routed over the terrain and streets grown in a style.</p>
+        <p>Generate villages, towns and cities on flat ground or on any mesh. The roads follow the terrain, and you choose a style for the streets.</p>
       </li>
       <li>
         <h3>Set dressing with physics</h3>
-        <p>Settle, push, drop and shake props into place, then check for anything floating, overlapping or about to fall.</p>
+        <p>Drop your props into place, push them around, or shake them until they settle. Lila can check for props that are floating, overlapping or about to fall.</p>
       </li>
     </ul>
-    <p class="also">Also: masonry walls laid course by course, trees and shrubs, and seamlessly tiling ground. <a href="docs/#/settlement">Settlement docs</a></p>
+    <p class="also">You can also build masonry walls, trees and shrubs, and tiling ground. <a href="docs/#/settlement">Settlement docs</a></p>
     <div class="stills">
       <!-- TODO media [still-settlement] Still: settlement: A town grown over terrain -->
       <figure class="media" data-slot="still-settlement">
@@ -1365,7 +1365,7 @@ footer p { margin: 0 0 6px; }
   <section class="pillar flip wrap" aria-labelledby="sim">
     <div class="head">
       <h2 id="sim">Destruction and crowds</h2>
-      <p class="lede">Deterministic simulations you can art-direct, baked and sent to your engine.</p>
+      <p class="lede">Simulations are deterministic, and you can art-direct them. Bake them when you're done and send them to your engine.</p>
     </div>
     <!-- TODO media [clip-sim] Clip: destruction and crowds: A wall fracturing and falling, then a baked crowd -->
     <figure class="media" data-slot="clip-sim">
@@ -1374,11 +1374,11 @@ footer p { margin: 0 0 6px; }
     <ul>
       <li>
         <h3>Destruction</h3>
-        <p>Fracture anything and let it fall: pieces held by breakable links, simulated with Jolt, baked to vertex animation textures, Alembic or FBX.</p>
+        <p>Fracture a mesh into pieces connected by breakable links and simulate it with Jolt. You can bake the result to vertex animation textures, Alembic or FBX.</p>
       </li>
       <li>
         <h3>Crowds</h3>
-        <p>Simulate crowds with MotionBricks moving every agent, bake them, and send them to Unreal.</p>
+        <p>Simulate crowds that are animated by MotionBricks, bake them, and send them to Unreal.</p>
       </li>
       <li>
         <h3>VFX meshes</h3>
@@ -1391,7 +1391,7 @@ footer p { margin: 0 0 6px; }
   <section class="pillar wrap" aria-labelledby="geo">
     <div class="head">
       <h2 id="geo">Digital twins and big worlds</h2>
-      <p class="lede">Unreal's Large World Coordinates and Cesium are both double precision, but the 3D app between them and the source data usually isn't. Lila is, end to end.</p>
+      <p class="lede">Unreal's Large World Coordinates and Cesium both use double precision, but most 3D apps don't. Lila does.</p>
     </div>
     <!-- TODO media [still-geo] Still: geospatial: A drone photogrammetry site and LiDAR point cloud, georeferenced, kilometres from the origin -->
     <figure class="media" data-slot="still-geo">
@@ -1399,25 +1399,25 @@ footer p { margin: 0 0 6px; }
     </figure>
     <ul>
       <li>
-        <h3>No lost digits</h3>
-        <p>Vertices are stored in double precision, so CAD meshes and huge worlds go in and out exactly as they were. Maya rounds them to 32-bit floats on import.</p>
+        <h3>Double precision meshes</h3>
+        <p>Vertices are stored in double precision, so CAD meshes and huge worlds don't change when you import and export them. Maya rounds them to 32-bit floats on import.</p>
       </li>
       <li>
         <h3>Camera-relative rendering</h3>
-        <p>The viewport draws relative to the camera, so geometry thousands of kilometres out doesn't jitter or tear.</p>
+        <p>The viewport draws relative to the camera, and geometry thousands of kilometres from the origin doesn't jitter or tear.</p>
       </li>
       <li>
         <h3>Point clouds</h3>
         <p>Import E57 and LAS/LAZ scans from terrestrial and airborne LiDAR.</p>
       </li>
     </ul>
-    <p class="also">Also: georeferenced scenes that round-trip with the source data, photogrammetry OBJ with its offset file, IFC, and your own processing on the Python API and C++ SDK. <a href="docs/#/scene-origin">Scene origin docs</a></p>
+    <p class="also">Georeferenced scenes export back to the coordinates they came from. Lila also reads IFC, and photogrammetry OBJ with its offset file. You can write your own processing with the Python API or the C++ SDK. <a href="docs/#/scene-origin">Scene origin docs</a></p>
   </section>
 
   <section class="pillar flip wrap" aria-labelledby="pipeline">
     <div class="head">
       <h2 id="pipeline">Into your engine</h2>
-      <p class="lede">FBX, glTF and USD go to Unity, Godot or your own engine. With Unreal it's live: send a mesh once and every save reimports it, with no export and import dance.</p>
+      <p class="lede">Use FBX, glTF or USD for Unity, Godot or your own engine. For Unreal there's a live link. Send a mesh once, and Unreal reimports it whenever you save.</p>
     </div>
     <!-- TODO media [clip-unreal] Clip: live Unreal sync: Split screen: save in Lila, the asset updates in Unreal -->
     <figure class="media" data-slot="clip-unreal">
@@ -1425,19 +1425,19 @@ footer p { margin: 0 0 6px; }
     </figure>
     <ul>
       <li>
-        <h3>Instances that stay instances</h3>
-        <p>Each shared mesh becomes one static mesh asset, placed as actors, or as a single instanced component once a group gets large.</p>
+        <h3>Instances</h3>
+        <p>Each shared mesh becomes one static mesh asset. Its instances are placed as actors, or as one instanced component if there are a lot of them.</p>
       </li>
       <li>
-        <h3>Textures and materials too</h3>
-        <p>Baked and painted texture sets arrive as material instances, and only changed tiles are re-sent.</p>
+        <h3>Textures and materials</h3>
+        <p>Your baked and painted texture sets become material instances. When you change them, only the tiles that changed are sent again.</p>
       </li>
       <li>
         <h3>Skeletal meshes and animation</h3>
-        <p>Rigs, skins, morph targets and takes go over as skeletal meshes and animation sequences.</p>
+        <p>Rigs, skins and morph targets become skeletal meshes, and takes become animation sequences.</p>
       </li>
     </ul>
-    <p class="also">Also: generated collision meshes, and <code>lila.math</code> types that behave like Unreal's <code>Vector</code>, <code>Rotator</code> and <code>Transform</code>. <a href="docs/#/formats">File formats docs</a></p>
+    <p class="also">Lila can generate collision meshes for you. If you write Python, the <code>lila.math</code> types work like Unreal's <code>Vector</code>, <code>Rotator</code> and <code>Transform</code>. <a href="docs/#/formats">File formats docs</a></p>
     <ul class="formats" aria-label="File formats">
       <li>FBX</li>
       <li>OBJ</li>
@@ -1459,11 +1459,11 @@ footer p { margin: 0 0 6px; }
     <ul>
       <li>
         <h3>Modern viewport</h3>
-        <p>A Vulkan renderer built for realtime: image-based lighting, clean anti-aliasing, a neutral backdrop that doesn't skew your colours.</p>
+        <p>The viewport is a realtime Vulkan renderer. It has image-based lighting and good anti-aliasing, and its neutral backdrop doesn't skew your colours.</p>
       </li>
       <li>
         <h3>Find any tool</h3>
-        <p>Press Ctrl+T and type. Or call your shelf up at the cursor, so your tools are right where you're working.</p>
+        <p>Press Ctrl+T and type the name of a tool. You can also open your shelf at the cursor.</p>
       </li>
       <li>
         <h3>Shareable parameter windows</h3>
@@ -1471,7 +1471,7 @@ footer p { margin: 0 0 6px; }
       </li>
       <li>
         <h3>Agentic workflows</h3>
-        <p>A built-in MCP server, the standard way AI agents call tools, lets agents drive the same commands you do. Describe an effect and an agent builds the geometry node graph for it.</p>
+        <p>Lila has an MCP server, which lets an AI agent run the same commands that you do. For example, you can describe an effect and have the agent build a geometry node graph for it.</p>
       </li>
     </ul>
   </section>
@@ -1480,28 +1480,28 @@ footer p { margin: 0 0 6px; }
     <h2 id="scripting">Scripting and extensions</h2>
     <ul>
       <li>
-        <h3>Python without the ceremony</h3>
-        <p>No imports or namespaces, just the command.</p>
+        <h3>Simpler Python</h3>
+        <p>You type the command, without imports or namespaces.</p>
       </li>
       <li>
-        <h3>A real script editor</h3>
-        <p>Completion, auto-format, inline docs and relative line numbers. You won't miss an external IDE.</p>
+        <h3>Script editor</h3>
+        <p>It has completion and inline docs, formats your code, and supports relative line numbers.</p>
       </li>
       <li>
-        <h3>Batch over whole directories</h3>
-        <p>Need to change, or gather data from, 100 scenes? Script it once, then run it over a directory with powerful file filtering.</p>
+        <h3>Batch processing</h3>
+        <p>If you need to change 100 scenes, or gather data from them, write one script and run it on the folder. You can filter which files it runs on.</p>
       </li>
       <li>
         <h3>Change stream</h3>
-        <p>Other apps and services subscribe to scene changes as they happen, for live links and pipeline tools.</p>
+        <p>Other apps can subscribe to changes in your scene as they happen. Use it to make live links and pipeline tools.</p>
       </li>
       <li>
         <h3>Declarative UI</h3>
-        <p>Build tool windows from Python without wrestling a layout system.</p>
+        <p>You can build tool windows in Python by describing what's in them, and Lila handles the layout.</p>
       </li>
       <li>
         <h3>C++ extensions</h3>
-        <p>Write extensions against a published SDK. Terrain, Settlement, Masonry, Destruction and Puppeteer are all built on it.</p>
+        <p>Write your own extensions with the C++ SDK. Many of Lila's own toolsets were made with it, including Terrain and Destruction.</p>
       </li>
     </ul>
     <div class="compare">
@@ -1524,8 +1524,8 @@ cmds.<span class="f">parent</span>(<span class="s">"arm_l"</span>, <span class="
     </div>
     <figure class="mission">
       <blockquote>
-        <p>I adopted Maya's workflow because it's the best in the industry. Maya's technology is another story: the core and the modeling, UV, rigging and animation tools all date from another era. So Lila keeps the workflow and rebuilds the rest, pushing the technology forward in every one of those areas.</p>
-        <p>Other tools either boxed me in or treated speed as an afterthought. I built Lila so I could create content rapidly, and every tool is designed to save steps. Some are tools I wanted for years, but Maya's plugin framework held them back. Lila owns its core, so I could finally build them.</p>
+        <p>I adopted Maya's workflow because it's the best in the industry. Its technology isn't. The core is from another era, and so are the modeling, UV, rigging and animation tools. Lila uses the same workflow with new technology under it.</p>
+        <p>Other software either boxed me in or treated speed as an afterthought. I built Lila so I could create content rapidly, and I design its tools to save steps. I've wanted some of them for years, but Maya's plugin framework got in the way.</p>
       </blockquote>
       <figcaption>Jared Taylor, creator of Lila</figcaption>
     </figure>
@@ -1534,7 +1534,7 @@ cmds.<span class="f">parent</span>(<span class="s">"arm_l"</span>, <span class="
   <section class="area wrap" aria-labelledby="author">
     <h2 id="author">Who's building it</h2>
     <div class="author">
-      <p>Lila is designed and built by Jared Taylor, who architected it around what real production pipelines need.</p>
+      <p>Lila is designed and built by Jared Taylor, and is based on what real production pipelines need.</p>
       <dl>
         <div><dt>14+ years</dt><dd>in Maya</dd></div>
         <div><dt>12+ years</dt><dd>in Unreal Engine</dd></div>
@@ -1546,7 +1546,7 @@ cmds.<span class="f">parent</span>(<span class="s">"arm_l"</span>, <span class="
 
   <section class="closing wrap" aria-labelledby="follow">
     <h2 id="follow">Get Lila</h2>
-    <p>Free, and an early build: new tools arrive in updates that install themselves. Tools and clips go out on X first.</p>
+    <p>Lila is free. This is an early build, and it updates itself when new tools are added. I post new tools and clips on X first.</p>
     <div class="actions">
       <a class="button" href="https://github.com/lila-3d/Lila/releases/latest" data-download>Download Lila</a>
       <a class="button quiet" href="https://x.com/Vaei00">Follow @Vaei00 on X</a>
