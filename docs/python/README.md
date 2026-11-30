@@ -2,7 +2,7 @@
 
 # Python API
 
-Every command is a Python function. In the script editor and the command palette (**Ctrl+\`**) commands are available by bare name; in a module, `import lila` and call `lila.ops.<command>`.
+Every command is a Python function. In the script editor and the command palette (**Ctrl+\`**) commands are available by bare name. In a module, `import lila` and call `lila.ops.<command>`.
 
 ```python
 polyCube(name="crate", width=2)               # script editor, command palette, MCP
@@ -15,11 +15,11 @@ Commands that take objects use the selection when none are passed.
 | --- | --- |
 | [lila.ops](python/lila.ops.md) | All 1689 commands and their flags. |
 | [lila](python/lila.md) | Lila scripting API. |
-| [lila.nodes](python/lila.nodes.md) | Object API over the scene: handles that survive renames, attributes as properties. |
+| [lila.nodes](python/lila.nodes.md) | Object API over the scene: handles that still work after renames, attributes as properties. |
 | [lila.math](python/lila.math.md) | Unreal-flavoured vector math. |
 | [lila.debug_draw](python/lila.debug_draw.md) | Debug drawing in the viewports, after Unreal's DrawDebugHelpers (the Kismet argument order, in snake_case). |
 | [lila.ui](python/lila.ui.md) | UI from Python: run actions, switch tools, and build tool panels. |
-| [lila.prefs](python/lila.prefs.md) | Read and write prefs. Changes hit disk immediately; no save step. |
+| [lila.prefs](python/lila.prefs.md) | Read and write prefs. Changes are written to disk immediately. |
 | [lila.extension](python/lila.extension.md) | Python extensions and the commands they register. |
 | [lila.events](python/lila.events.md) | Lila's event bus: call a function when the scene is saved, the selection or time changes, a mode switches, ... |
 | [lila.stream](python/lila.stream.md) | Scene changes as deltas: one message per command or undo step, the same messages the change stream server sends. |

@@ -31,14 +31,14 @@ Statistics of a field over the selected elements of a domain.
 
 ### Attribute Transfer
 
-Copies named attributes from the source onto the geometry by distance, on points or faces. Each element blends its Count nearest source elements (inverse distance squared) and mixes the result with its own value by Blend. Within Max Distance less Falloff the transfer is full; it fades to none at Max Distance (0 reaches everywhere). Integer and boolean attributes take the nearest value.
+Copies named attributes from the source onto the geometry by distance, on points or faces. Each element blends its Count nearest source elements (inverse distance squared) and mixes the result with its own value by Blend. Within Max Distance less Falloff the transfer is full, and it fades to none at Max Distance (0 reaches everywhere). Integer and boolean attributes take the nearest value.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `geometry` | geometry | input |  |  |
 | `source` | geometry | input |  |  |
 | `attributes` | string | input | `color` | Names, separated by commas or spaces. |
-| `maxDistance` | float | input | `0` | cm; 0 is unlimited. At least 0. |
+| `maxDistance` | float | input | `0` | cm. 0 is unlimited. At least 0. |
 | `falloff` | float | input | `0` | cm. At least 0. |
 | `count` | int | input | `4` | Range 1 to 64. |
 | `blend` | float | input | `1` | Range 0 to 1. |
@@ -101,7 +101,7 @@ Element counts of a component.
 
 ### Flowmap
 
-Writes a flow direction over the mesh for flowmap shaders (water, lava, moss growth), laid in the surface: from the Direction field, downhill (slope), or along the nearest guide curve within Radius (blending into Direction beyond). It is stored per corner as a 2D vector in the UV map's space under Name, and with Color also as vertex colour (0.5 is still, red along U, green along V), as Unreal flowmap materials read it. Flip V suits textures that count V down.
+Writes a flow direction over the mesh for flowmap shaders (water, lava, moss growth). It follows the surface, from the Direction field, downhill (slope), or along the nearest guide curve within Radius (blending into Direction beyond). It is stored per corner as a 2D vector in the UV map's space under Name, and with Color also as vertex colour (0.5 is still, red along U, green along V), as Unreal flowmap materials read it. Flip V suits textures that count V down.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ Deletes attributes by name from every component and domain. With pattern set to 
 
 ### Store Named Attribute
 
-Writes a field into a named attribute on a domain. Vector values written to an existing uv or colour layer keep its layout. Colors (and vectors named Col, Cd or color:<set>) become a vertex colour set on the corners, which FBX exports; point and face values spread to the corners.
+Writes a field into a named attribute on a domain. Vector values written to an existing uv or colour layer keep its layout. Colors (and vectors named Col, Cd or color:<set>) become a vertex colour set on the corners, which FBX exports. Point and face values spread to the corners.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -269,7 +269,7 @@ Total length of all curves.
 
 ### Curve Normal
 
-Normal of the curve at each point, tilt included. minimumTwist turns as little as it can along the curve; yUp stays square to the up axis.
+Normal of the curve at each point, tilt included. minimumTwist turns as little as it can along the curve. yUp is square to the up axis.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -328,7 +328,7 @@ Sweeps the profile curve along each curve (scaled by the "radius" attribute). Wi
 
 Type `CurveToPoints`.
 
-Points along curves: evenly spaced by count or by length, or at every evaluated point. Point and curve attributes carry over. Rotation turns X along the tangent and Y onto the normal, for instancing.
+Points along curves: evenly spaced by count or by length, or at every evaluated point. Point and curve attributes are copied. Rotation turns X along the tangent and Y onto the normal, for instancing.
 
 ![Curve to Points](../images/nodes/CurveToPoints.webp)
 
@@ -348,7 +348,7 @@ Points along curves: evenly spaced by count or by length, or at every evaluated 
 
 ### Deform Along Curve
 
-Bends the mesh along the first curve: its forward axis runs along the curve from the start, the cross-section rides the curve's frame (tilt and radius included). Stretch fits the mesh to the curve's length.
+Bends the mesh along the first curve. Its forward axis runs along the curve from the start and its cross-section follows the curve's frame (tilt and radius included). Stretch fits the mesh to the curve's length.
 
 ![Deform Along Curve](../images/nodes/DeformAlongCurve.webp)
 
@@ -371,7 +371,7 @@ Bends the mesh along the first curve: its forward axis runs along the curve from
 
 Type `DeformCurvesOnSurface`.
 
-Moves each curve with the surface under its first point, as hair follows a deforming head. Where the root sits is found on the rest surface (the rest input, or the surface's "rest_position" point attribute when unlinked); the curve then turns and moves with that triangle on the surface. Rest and surface must share their topology.
+Moves each curve with the surface under its first point, as hair follows a deforming head. The root's position is found on the rest surface (the rest input, or the surface's "rest_position" point attribute when unlinked). The curve then turns and moves with that triangle on the surface. Rest and surface must share their topology.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -407,7 +407,7 @@ Fills each curve with a face (open curves are closed first).
 
 ### Fillet Curve
 
-Rounds (arc), cuts (chamfer) or blends (g2) curve corners by radius; a point's cornerRadius attribute wins where set.
+Rounds (arc), cuts (chamfer) or blends (g2) curve corners by radius. A point's cornerRadius attribute wins where set.
 
 ![Fillet Curve](../images/nodes/FilletCurve.webp)
 
@@ -453,7 +453,7 @@ Whether the curve each element belongs to is closed.
 
 ### Loft
 
-A quad surface through the curves in their order, with UVs: U across each curve, V from first to last. Curves are resampled to match; closed curves are turned to line up. Closed joins the last curve back to the first.
+A quad surface through the curves in their order, with UVs: U across each curve, V from first to last. Curves are resampled to match, and closed curves are turned to line up. Closed joins the last curve back to the first.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -490,7 +490,7 @@ Offsets each curve within its plane by a distance: outward for closed curves, to
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `curve` | geometry | input |  |  |
-| `distance` | float | input | `10` | cm; negative goes the other way. |
+| `distance` | float | input | `10` | cm. Negative goes the other way. |
 | `curve` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
@@ -528,7 +528,7 @@ A point of a curve, picked by its place when the curve's points are sorted by we
 
 Type `PointsToCurves`.
 
-One poly curve per curve group id, through its points in order of weight (ties by index), groups in order of id. Point attributes carry over. Takes the point cloud, or the mesh's points when there is none.
+One poly curve per curve group id, through its points in order of weight (ties by index), groups in order of id. Point attributes are kept. Takes the point cloud, or the mesh's points when there is none.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -541,7 +541,7 @@ One poly curve per curve group id, through its points in order of weight (ties b
 
 Type `PolygonOffset`.
 
-Grows or shrinks the region closed planar curves enclose (holes by containment) within their plane. Loops that run into each other merge, parts that pinch apart split and parts that vanish are dropped. Straight runs stay straight; corners follow the join.
+Grows or shrinks the region closed planar curves enclose (holes by containment) within their plane. Loops that run into each other merge, parts that pinch apart split and parts that vanish are dropped. Straight runs stay straight, and corners follow the join.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -600,7 +600,7 @@ Spins each profile curve around an axis into a quad surface with UVs: U around, 
 
 ### Sample Curve
 
-Reads position, tangent, normal and a value field at a point along a curve, by factor of its length or by length. With All Curves the curves count as one, end to end.
+Reads position, tangent, normal and a value field at a point along a curve, by factor of its length or by length. With All Curves the curves count as one, each after the last.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -621,7 +621,7 @@ Reads position, tangent, normal and a value field at a point along a curve, by f
 
 ### Set Curve Normal
 
-Sets how curve normals point by writing tilt: minimumTwist clears it, so normals turn as little as they can; yUp keeps them square to the up axis; free turns each one toward the normal input, projected square to the curve.
+Sets how curve normals point by writing tilt. minimumTwist clears it, so normals turn as little as they can. yUp keeps them square to the up axis. free turns each one toward the normal input, projected square to the curve.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -646,7 +646,7 @@ Sets the tilt of curve points (radians around the tangent), which turns the norm
 
 ### Set Handle Positions
 
-Moves the left or right handles of Bezier points: to position when linked, then by offset. Auto and vector handles become free; an aligned handle opposite keeps its length and turns to stay in line.
+Moves the left or right handles of Bezier points: to position when linked, then by offset. Auto and vector handles become free. An aligned handle opposite keeps its length and turns to stay in line.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -686,7 +686,7 @@ Opens or closes curves. A NURBS curve whose cyclic state changes gets uniform kn
 
 ### Set Spline Resolution
 
-Segments per span when Bezier and NURBS curves are turned into points; 0 lets each span pick its own from how much it bends.
+Segments per span when Bezier and NURBS curves are turned into points. 0 lets each span pick its own from how much it bends.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -719,7 +719,7 @@ Length and point count of the curve each element belongs to.
 
 ### Spline Resolution
 
-Segments per span of the curve each element belongs to; 0 when its spans pick their own.
+Segments per span of the curve each element belongs to. 0 when its spans pick their own.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -734,7 +734,7 @@ The straight skeleton of the region closed planar curves enclose (inner loops ar
 | `curve` | geometry | input |  |  |
 | `pitch` | float | input | `30` | Roof slope, degrees. Range 0 to 89. |
 | `overhang` | float | input | `0` | How far the eaves reach past the outline, cm. At least 0. |
-| `thickness` | float | input | `0` | Roof slab thickness, cm; 0 is a single surface. At least 0. |
+| `thickness` | float | input | `0` | Roof slab thickness, cm. 0 is a single surface. At least 0. |
 | `uvScale` | float | input | `100` | cm per UV unit. At least 0.001. |
 | `lift` | bool | input | `false` |  |
 | `skeleton` | geometry | output |  |  |
@@ -759,13 +759,13 @@ Text as closed Bezier outlines in the XY plane, the first baseline on y = 0. Fil
 | `letterSpacing` | float | input | `0` | cm. |
 | `wordSpacing` | float | input | `0` | cm. |
 | `lineSpacing` | float | input | `1` | At least 0. |
-| `wrapWidth` | float | input | `0` | cm; 0 breaks only at new lines. At least 0. |
+| `wrapWidth` | float | input | `0` | cm. 0 breaks only at new lines. At least 0. |
 | `curves` | geometry | output |  |  |
 | `character` | int | output, field |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `font` |  |  | A font file, or a family and style such as "Inter Bold"; empty for the default. |
+| `font` |  |  | A font file, or a family and style such as "Inter Bold". Leave empty for the default. |
 | `align` | `left`, `center`, `right`, `justify` | `left` |  |
 | `anchor` | `baseline`, `top`, `middle`, `bottom` | `baseline` |  |
 
@@ -919,7 +919,7 @@ A closed star in the ground plane, alternating outer and inner points. Outer Poi
 
 ### Bend
 
-Bends geometry round an arc across a range of the axis; past the range it carries on straight.
+Bends geometry round an arc across a range of the axis. Past the range it carries on straight.
 
 ![Bend](../images/nodes/Bend.webp)
 
@@ -960,7 +960,7 @@ Deforms geometry with a lattice cage. The rest lattice spans the geometry's boun
 
 ### Point Deform
 
-Makes geometry follow a proxy: each point captures the proxy's rest points within the capture radius (up to Max Points, weighted by distance) and moves as they move in the deformed proxy. Rigid also turns it with its neighbourhood. Rest and Deformed need the same points in the same order; points with no rest point in reach stay put.
+Makes geometry follow a proxy. Each point captures the proxy's rest points within the capture radius (up to Max Points, weighted by distance) and moves as they move in the deformed proxy. Rigid also turns it with its neighbourhood. Rest and Deformed need the same points in the same order. Points with no rest point in reach don't move.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1037,13 +1037,13 @@ Ties the pieces resting on the ground to the world, so a wall stands until somet
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `type` | `glue`, `spring`, `hard` | `glue` | glue breaks free under force; hard never lets go. |
+| `type` | `glue`, `spring`, `hard` | `glue` | glue breaks free under force, hard never does. |
 
 ### Collapse
 
 Type `CollapsePieces`.
 
-Gives way from one side to the other, like ground or a floor failing under structural damage. Pieces hold still until the failure reaches them, rumble harder as it nears, then come loose and fall: their links are cut and they start simulating. Connect Scene Time's frame to Frame.
+Breaks pieces loose from one side to the other, like ground or a floor failing under structural damage. Pieces don't move until the failure gets near, rumble harder as it approaches, then come loose and fall. Their links are cut and they start simulating. Connect Scene Time's frame to Frame.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1055,30 +1055,30 @@ Gives way from one side to the other, like ground or a floor failing under struc
 | `direction` | vector | input | `[1, 0, 0]` | Which way the failure travels. |
 | `rumble` | float | input | `2` | How far pieces shake just before they fall, cm. At least 0. |
 | `lead` | float | input | `30` | Frames of rumbling before a piece falls. At least 1e-06. |
-| `raggedness` | float | input | `0.25` | 0 is a straight front; 1 drops pieces in any order. Range 0 to 1. |
+| `raggedness` | float | input | `0.25` | 0 is a straight front. 1 drops pieces in any order. Range 0 to 1. |
 | `seed` | int | input | `0` | Another seed gives another ragged front. |
 | `pieces` | geometry | output |  |  |
 | `links` | geometry | output |  |  |
 
 ### Connect Pieces
 
-Links every pair of pieces that touch (within Distance), for the Rigid Body Solver to hold together until they break. A link's strength is Strength times the area the two pieces share. Fracture makes these links itself; this is for pieces from anywhere else.
+Links every pair of pieces that touch (within Distance), for the Rigid Body Solver to hold together until they break. A link's strength is Strength times the area the two pieces share. Fracture makes these links itself, so this is for pieces from anywhere else.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `pieces` | geometry | input |  | Pieces, as instances. |
 | `distance` | float | input | `0.5` | Gap still counted as touching, cm. At least 0. |
 | `strength` | float | input | `20` | N per cm2 of shared area. At least 0. |
-| `maxLinks` | int | input | `12` | Most links per piece; the largest contacts are kept. At least 1. |
+| `maxLinks` | int | input | `12` | Most links per piece. The largest contacts are kept. At least 1. |
 | `links` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `type` | `glue`, `spring`, `hard` | `glue` | glue holds rigidly until it breaks; spring bends first; hard never breaks. |
+| `type` | `glue`, `spring`, `hard` | `glue` | glue holds rigidly until it breaks, spring bends first, hard never breaks. |
 
 ### Explosion
 
-One explosion for the Rigid Body Solver's blasts: on its frame, pieces within Radius are thrown outward, hardest at the centre. Join several with Join Geometry. Invisible: add your own flash or smoke.
+One explosion for the Rigid Body Solver's blasts. On its frame, pieces within Radius are thrown outward, hardest at the centre. Join several with Join Geometry. It is invisible, so add your own flash or smoke.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1100,14 +1100,14 @@ Breaks a closed mesh into pieces the way a material cracks, and links the pieces
 | `pieces` | int | input | `30` | Roughly how many pieces. Range 1 to 20000. |
 | `seed` | int | input | `1` | Another seed gives another pattern. |
 | `impact` | vector | input | `[0, 0, 0]` | Where it's hit, in the mesh's space, cm. Pieces are smaller near it. |
-| `impactFocus` | float | input | `0` | 0 spreads pieces evenly; toward 1 packs small pieces around the impact. Range 0 to 1. |
+| `impactFocus` | float | input | `0` | 0 spreads pieces evenly. Toward 1 it packs small pieces around the impact. Range 0 to 1. |
 | `impactRadius` | float | input | `50` | How far the small pieces reach from the impact, cm. At least 0.001. |
 | `roughness` | float | input | `1` | How jagged the cracks are, cm. Glass ignores it. At least 0. |
 | `roughnessSize` | float | input | `10` | Size of the bumps along a crack, cm. At least 0.1. |
 | `crackDetail` | float | input | `0` | Edge length of the faces along a rough crack, cm: smaller is smoother and heavier. 0 picks half the bump size. At least 0. |
 | `maxCrackFaces` | int | input | `400` | Most faces on one piece's cracks, keeping the result light for games. Range 16 to 100000. |
 | `chunks` | float | input | `1` | Pieces glued into each chunk that never breaks apart; 1 keeps every piece separate. At least 1. |
-| `interiorMaterial` | string | input |  | Material for the inside faces; empty names it after the mesh's material. |
+| `interiorMaterial` | string | input |  | Material for the inside faces. Leave empty to name it after the mesh's material. |
 | `interiorUvScale` | float | input | `100` | cm per UV tile on the inside faces. At least 0.001. |
 | `linkStrength` | float | input | `20` | Strength of the links, N per cm2 of the area two pieces share. At least 0. |
 | `pieces` | geometry | output |  | The pieces, as instances with their origins at their centres of mass. |
@@ -1116,7 +1116,7 @@ Breaks a closed mesh into pieces the way a material cracks, and links the pieces
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `material` | `concrete`, `glass`, `wood` | `concrete` | How it cracks. |
-| `grain` | `auto`, `x`, `y`, `z` | `auto` | Wood: the axis the grain runs along; auto takes the longest. |
+| `grain` | `auto`, `x`, `y`, `z` | `auto` | Wood: the axis the grain runs along. Auto takes the longest. |
 | `linkType` | `glue`, `spring`, `hard` | `glue` | Links between touching pieces: glue holds until it breaks, spring bends first, hard never breaks. |
 
 ### Join Pieces
@@ -1146,13 +1146,13 @@ Turns a mesh into pieces the Rigid Body Solver can move: one per separate part, 
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `by` | `parts`, `attribute` | `parts` | parts: each connected part; attribute: faces sharing a value. |
+| `by` | `parts`, `attribute` | `parts` | parts: each connected part. attribute: faces sharing a value. |
 
 ## Game
 
 ### Collision
 
-Simple collision for Unreal, per island or for the whole mesh: a convex hull, an approximate convex decomposition, or a fitted box, sphere or capsule. Gives the pieces as one mesh with face attributes "collision" (piece) and "collisionShape" (0 UCX_ hull, 1 UBX_ box, 2 USP_ sphere, 3 UCP_ capsule), the prefix each piece exports with.
+Simple collision for Unreal, per island or for the whole mesh. It can be a convex hull, an approximate convex decomposition, or a fitted box, sphere or capsule. Gives the pieces as one mesh with face attributes "collision" (piece) and "collisionShape" (0 UCX_ hull, 1 UBX_ box, 2 USP_ sphere, 3 UCP_ capsule). Each piece exports with that prefix.
 
 ![Collision](../images/nodes/Collision.webp)
 
@@ -1160,7 +1160,7 @@ Simple collision for Unreal, per island or for the whole mesh: a convex hull, an
 | --- | --- | --- | --- | --- |
 | `mesh` | geometry | input |  |  |
 | `maxHulls` | int | input | `8` | Decompose: most pieces per island. Range 1 to 64. |
-| `minFill` | float | input | `0.85` | Decompose: how full a piece must be before it stops splitting; higher follows concave shapes closer. Range 0.05 to 1. |
+| `minFill` | float | input | `0.85` | Decompose: how full a piece must be before it stops splitting. Higher follows concave shapes closer. Range 0.05 to 1. |
 | `resolution` | int | input | `48` | Decompose: voxels along the longest side. Range 8 to 256. |
 | `maxHullPoints` | int | input | `32` | Points per hull; Unreal keeps hulls light. Range 4 to 255. |
 | `offset` | float | input | `0` | Pushed out on every side. |
@@ -1174,7 +1174,7 @@ Simple collision for Unreal, per island or for the whole mesh: a convex hull, an
 
 ### Imposter
 
-Bakes what reaches it into an octahedral imposter for Unreal: Bake in the side panel views it from Frames x Frames directions and writes a base colour atlas (alpha is coverage), a normal atlas (alpha is depth), a card mesh FBX and a JSON of the material inputs into imposters/ next to the scene; Send to Unreal bakes and imports it through LilaLink with a material that blends the three nearest views. Base colour comes from the mesh's current colour set, else light grey. Geometry passes through; Card is the square the imposter draws on.
+Bakes what reaches it into an octahedral imposter for Unreal. Bake in the side panel views it from Frames x Frames directions and writes a base colour atlas (alpha is coverage) and a normal atlas (alpha is depth). It also writes a card mesh FBX and a JSON of the material inputs into imposters/ next to the scene. Send to Unreal bakes and imports it through LilaLink with a material that blends the three nearest views. Base colour comes from the mesh's current colour set, else light grey. Geometry passes through. Card is the square the imposter draws on.
 
 ![Imposter](../images/nodes/Imposter.webp)
 
@@ -1188,7 +1188,7 @@ Bakes what reaches it into an octahedral imposter for Unreal: Bake in the side p
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `layout` | `octahedral`, `hemi-octahedral` | `hemi-octahedral` | octahedral: views from every side; hemi-octahedral: only from above, twice the detail for things seen from the ground. |
+| `layout` | `octahedral`, `hemi-octahedral` | `hemi-octahedral` | octahedral views it from every side. hemi-octahedral views it only from above, with twice the detail for things seen from the ground. |
 
 ### Lightmap UV
 
@@ -1216,7 +1216,7 @@ Levels of detail: LOD0 is the mesh, each further level keeps ratio^level of its 
 | `mesh` | geometry | input |  |  |
 | `levels` | int | input | `3` | Reduced levels after LOD0 (Unreal takes 8 in all). Range 0 to 7. |
 | `ratio` | float | input | `0.5` | Triangles kept per level, relative to the one before. Range 0.01 to 1. |
-| `screenSizes` | string | input | `1 0.5 0.25 0.125` | Unreal screen size per level; missing levels halve the last. |
+| `screenSizes` | string | input | `1 0.5 0.25 0.125` | Unreal screen size per level. Missing levels halve the last. |
 | `keepBorders` | bool | input | `true` | Open borders stay in place. |
 | `spacing` | float | input | `0` | Offset between levels along X, for viewing them side by side. At least 0. |
 | `level` | int | input | `0` | The level given on the mesh output. Range 0 to 7. |
@@ -1252,7 +1252,7 @@ A closed low-poly proxy that sits inside the mesh, for occlusion culling or a fa
 | `mesh` | geometry | input |  |  |
 | `resolution` | int | input | `32` | Voxels along the longest side. Range 8 to 256. |
 | `triangles` | int | input | `64` | Triangle budget. At least 4. |
-| `inset` | float | input | `-1` | How far inside the surface; negative is one voxel. |
+| `inset` | float | input | `-1` | How far inside the surface. Negative is one voxel. |
 | `mesh` | geometry | output |  |  |
 
 ### Pack UV Islands
@@ -1272,7 +1272,7 @@ Packs the selected faces' uv islands into 0..1 with padding measured in texels o
 
 ### Pivot Painter
 
-Bakes each element's pivot and axis into the mesh for foliage and per-piece animation in Unreal materials. Element pivot xy goes into uv set N and z with the element's 0..1 index into uv set N+1; the vertex colour set holds the axis from the pivot to the element's farthest point (as 0..1) and, in alpha, its length relative to the longest.
+Bakes each element's pivot and axis into the mesh for foliage and per-piece animation in Unreal materials. Element pivot xy goes into uv set N and z with the element's 0..1 index into uv set N+1. The vertex colour set has the axis from the pivot to the element's farthest point (as 0..1) and, in alpha, its length relative to the longest.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1325,7 +1325,7 @@ Rounds selected points, curve points and instance positions to a grid, for modul
 | `selection` | bool | input, field | `true` | Elements to affect. |
 | `grid` | vector | input | `[50, 50, 50]` |  |
 | `offset` | vector | input | `[0, 0, 0]` |  |
-| `rotationStep` | float | input | `0` | Degrees; 0 keeps rotations. Range 0 to 360. |
+| `rotationStep` | float | input | `0` | Degrees. 0 keeps rotations. Range 0 to 360. |
 | `geometry` | geometry | output |  |  |
 
 ### Socket Points
@@ -1348,7 +1348,7 @@ Attach points for Unreal sockets: a point per selected element with "socket" (it
 
 ### Texel Density
 
-Texture pixels per scene unit at a texture size (10.24 at 1024 is 1024 px per metre in centimetres). Apply scales the selected faces' islands about their centres to the density; the density output measures each face after.
+Texture pixels per scene unit at a texture size (10.24 at 1024 is 1024 px per metre in centimetres). Apply scales the selected faces' islands about their centres to the density. The density output measures each face after.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1363,7 +1363,7 @@ Texture pixels per scene unit at a texture size (10.24 at 1024 is 1024 px per me
 
 ### UV Unwrap
 
-Unwraps the selected faces' islands. Seams come from the seam input when it is linked, else the mesh's own seams, or automatic ones; islands are packed into 0..1 when Pack is on.
+Unwraps the selected faces' islands. Seams come from the seam input when it is linked, else the mesh's own seams, or automatic ones. Islands are packed into 0..1 when Pack is on.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1383,7 +1383,7 @@ Unwraps the selected faces' islands. Seams come from the seam input when it is l
 
 ### Vertex Animation Texture
 
-Encodes the animation of what reaches it (a simulation, anything that changes over time) into Vertex Animation Textures for Unreal: Encode in the side panel samples this node's input over the playback range and writes a rest mesh FBX, position and normal textures and a JSON of the material inputs into vat/ next to the scene. The geometry passes through unchanged.
+Encodes the animation of what reaches it (a simulation, anything that changes over time) into Vertex Animation Textures for Unreal. Encode in the side panel samples this node's input over the playback range. It writes a rest mesh FBX, position and normal textures and a JSON of the material inputs into vat/ next to the scene. The geometry passes through unchanged.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1407,7 +1407,7 @@ Faces a character can stand on: no steeper than the slope, with clearance above 
 | `mesh` | geometry | input |  |  |
 | `maxSlope` | float | input | `45` | Steepest walkable slope, degrees. Range 0 to 90. |
 | `stepHeight` | float | input | `35` | Tallest step a character climbs. At least 0. |
-| `clearance` | float | input | `180` | Free height needed above; 0 skips the test. At least 0. |
+| `clearance` | float | input | `180` | Free height needed above. 0 skips the test. At least 0. |
 | `up` | vector | input | `[0, 1, 0]` |  |
 | `mesh` | geometry | output |  |  |
 | `walkable` | bool | output, field |  | Face selection. |
@@ -1420,7 +1420,7 @@ Faces a character can stand on: no steeper than the slope, with clearance above 
 
 ### Bake
 
-Saves what reaches it to disk, then gives that back instead of evaluating the nodes before it: freeze an expensive result, or a simulation, so playing and editing downstream stay fast. Bake and Delete Bake are in the Node Editor's side panel. Still saves one result; Animation saves one per frame over the playback range. Items carry values besides the geometry.
+Saves what reaches it to disk, then gives that back instead of evaluating the nodes before it. Use it to freeze an expensive result or a simulation, so playing and editing downstream are fast. Bake and Delete Bake are in the Node Editor's side panel. Still saves one result. Animation saves one per frame over the playback range. Items save values besides the geometry.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1429,7 +1429,7 @@ Saves what reaches it to disk, then gives that back instead of evaluating the no
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `still`, `animation` | `still` | still: one result for every frame; animation: one per frame. |
+| `mode` | `still`, `animation` | `still` | still: one result for every frame. animation: one per frame. |
 
 ### Bounding Box
 
@@ -1471,7 +1471,7 @@ The smallest convex mesh round every point of the geometry.
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `geometry` | geometry | input |  |  |
-| `maxPoints` | int | input | `0` | Above this many points the hull is built from extreme points only; 0 uses all. Range 0 to 2147483647. |
+| `maxPoints` | int | input | `0` | Above this many points the hull is built from extreme points only. 0 uses all. Range 0 to 2147483647. |
 | `convexHull` | geometry | output |  |  |
 
 ### Delete Geometry
@@ -1492,7 +1492,7 @@ Removes the selected elements. Deleting points or edges also removes the faces u
 
 ### Duplicate Elements
 
-Copies each selected element amount times; faces become separate pieces. Duplicate Index counts the copies from 0.
+Copies each selected element amount times. Faces become separate pieces. Duplicate Index counts the copies from 0.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1656,7 +1656,7 @@ Splits geometry into the selected part and the rest.
 
 ### Set Geometry Name
 
-Labels the geometry. Joins keep the first part's name; nodes that edit geometry keep it.
+Labels the geometry. Joins keep the first part's name. Nodes that edit geometry keep it.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1716,13 +1716,13 @@ Moves, rotates and scales all of the geometry.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `components`, `matrix` | `components` | components: separate translation, rotation and scale; matrix: one transform matrix. |
+| `mode` | `components`, `matrix` | `components` | components is separate translation, rotation and scale. matrix is one transform matrix. |
 
 ## Gizmo
 
 ### Dial Gizmo
 
-A ring in the viewport at position around the up axis, turned to change value by the angle in radians (an angle input shows degrees). Link a group input into value; dragging the handle edits that input.
+A ring in the viewport at position around the up axis, turned to change value by the angle in radians (an angle input shows degrees). Link a group input into value. Dragging the handle edits that input.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1733,7 +1733,7 @@ A ring in the viewport at position around the up axis, turned to change value by
 
 ### Linear Gizmo
 
-An arrow in the viewport at position, dragged along direction: one unit of value per unit moved, scaled by direction's length. Link a group input into value; dragging the handle edits that input.
+An arrow in the viewport at position, dragged along direction: one unit of value per unit moved, scaled by direction's length. Link a group input into value. Dragging the handle edits that input.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1747,7 +1747,7 @@ An arrow in the viewport at position, dragged along direction: one unit of value
 
 ### Transform Gizmo
 
-Move arrows, rotate rings and scale boxes at a matrix's origin, editing the matrix. Link a group input into value; dragging the handle edits that input.
+Move arrows, rotate rings and scale boxes at a matrix's origin, editing the matrix. Link a group input into value. Dragging the handle edits that input.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1760,12 +1760,12 @@ Move arrows, rotate rings and scale boxes at a matrix's origin, editing the matr
 
 ### For Each Element
 
-Runs a node group once per element of the geometry, each run seeing only that element, and joins what they return. Int inputs named index and count read the element's number and how many there are. Runs are evaluated in parallel; data outputs come from the last element.
+Runs a node group once per element of the geometry, each run seeing only that element, and joins what they return. Int inputs named index and count read the element's number and how many there are. Runs are evaluated in parallel. Data outputs come from the last element.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `group` |  |  | Name of the node group to run per element. |
-| `element` | `part`, `face`, `curve`, `instance` | `part` | part: each connected mesh part; face: each mesh face; curve: each curve; instance: each instance, realized. |
+| `element` | `part`, `face`, `curve`, `instance` | `part` | part: each connected mesh part. face: each mesh face. curve: each curve. instance: each instance, realized. |
 
 ### Group
 
@@ -1813,13 +1813,13 @@ Writes a per-strand channel for later nodes or the shader: a number, a map or an
 | --- | --- | --- | --- | --- |
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `name` | string | input | `attr` | The attribute's name: the per-strand channel this node writes (an attribute map, an expression, a renderer reads it by name; a name made upstream is overwritten) |
+| `name` | string | input | `attr` | The attribute's name, which is the per-strand channel this node writes. An attribute map, an expression or a renderer reads it by name. A name made upstream is overwritten |
 | `value` | float | input | `1` | The value per strand (mappable: a number, a map, or an expression such as fit(rand, 0.2, 0.8) for a random value per strand) |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Bands
 
@@ -1836,7 +1836,7 @@ Bands of another pigment along each hair, on the guard hairs: agouti, ticked, sh
 | `redness` | float | input | `0.6` | The bands' redness, 0 (brown) to 1 (red): agouti's band is a pale yellow-red Range 0 to 1. |
 | `dye` | vector | input | `[1, 1, 1]` | Dye over the bands' pigment, linear RGB (white: none) |
 | `count` | int | input | `1` | How many times the profile repeats root to tip (ticked fur: several) Range 1 to 1000. |
-| `guards` | float | input | `1` | Share of the strands that are guard hairs, which take the bands and keep the tip color (1: all); the rest are undercoat in the plain color Range 0 to 1. |
+| `guards` | float | input | `1` | Share of the strands that are guard hairs, which take the bands and keep the tip color (1: all). The rest are undercoat in the plain color Range 0 to 1. |
 | `undercoatDye` | vector | input | `[1, 1, 1]` | Tint over the undercoat's color, linear RGB (white: the hair's own) |
 | `melaninRandom` | float | input | `0.1` | Random offset of each strand's band pigment (melanin and redness), +/- |
 | `offsetRandom` | float | input | `0.15` | Random shift of each strand's bands along it, as a share of a period, so bands do not line up across the coat Range 0 to 1. |
@@ -1847,30 +1847,30 @@ Bands of another pigment along each hair, on the guard hairs: agouti, ticked, sh
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `guardsBy` | `random`, `longest` | `random` | Which strands are the guard hairs: at random, or the longest |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Bend
 
 Type `groomBend`.
 
-Bends strands toward or away from the scalp, or combs them toward a direction, between a start and an end; start and end 0 stand them up at the root.
+Bends strands toward or away from the scalp, or combs them toward a direction, between a start and an end. Start and end 0 stand them up at the root.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `angle` | float | input | `30` | Degrees the strands bend between start and end (mappable), never past the direction; positive toward it (with the normal: away from the scalp), negative away from it (down onto the scalp); 180 with start and end 0 points them along it |
+| `angle` | float | input | `30` | Degrees the strands bend between start and end (mappable), never past the direction. Positive is toward it (with the normal, away from the scalp). Negative is away from it (down onto the scalp). At 180 with start and end 0 they point along it |
 | `start` | float | input | `0` | Where the bend starts along the length, 0 root to 1 tip Range 0 to 1. |
 | `end` | float | input | `1` | Where it ends: the strand turns evenly between start and end and holds its shape past it Range 0 to 1. |
-| `direction` | vector | input | `[1, 0, 0]` | The way strands bend (world space; or an expression giving a vector per strand) |
+| `direction` | vector | input | `[1, 0, 0]` | The way strands bend (world space, or an expression giving a vector per strand) |
 | `randomness` | float | input | `0` | Each strand's angle scaled down by up to this share, at random Range 0 to 1. |
 | `seed` | int | input | `0` | Random seed |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `along` | `normal`, `tangent`, `direction` | `normal` | normal: the scalp's normal at the root (never below the scalp's tangent plane); tangent: the scalp's U direction (its UVs; without them the direction below); direction: the direction below, laid onto the scalp at the root (as a comb lays hair) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `along` | `normal`, `tangent`, `direction` | `normal` | normal: the scalp's normal at the root (never below the scalp's tangent plane). tangent: the scalp's U direction from its UVs, or the direction below when it has none. direction: the direction below, laid onto the scalp at the root (as a comb lays hair) |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Blend
 
@@ -1891,7 +1891,7 @@ Mixes two looks of the same strands (dry to wet).
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `include` | `shapeAndLook`, `shape` | `shapeAndLook` | What moves toward b: the shape (points, widths) and the look (HairColor's color, melanin, redness, roughness), or the shape alone; IDs and other channels always stay a's |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Blend Neighbors
 
@@ -1907,12 +1907,12 @@ Pulls each strand toward its neighbours' shape for a coherent flow.
 | `strength` | float | input | `1` | How far each strand moves toward its neighbours' mean shape, 0-1 (mappable) Range 0 to 1. |
 | `preserveLength` | bool | input | `true` | Scale the blended strand back to its own length |
 | `respectParts` | bool | input | `true` | Never blend with a strand across a part |
-| `regionChannel` | string | input | `region` | Channel numbering each strand's region (an Interpolate's regionMap writes region): strands blend only with strands of their own region; empty, or a channel the strands lack: across regions |
+| `regionChannel` | string | input | `region` | Channel numbering each strand's region (an Interpolate's regionMap writes region). Strands blend only with strands of their own region. With it empty, or a channel the strands lack, they blend across regions |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Braid
 
@@ -1926,7 +1926,7 @@ Braids strands along paths: three-, four- and five-strand braids, fishtails, rop
 | `braids` | geometry | input |  | Guide curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
 | `sections` | int | input | `0` | A rope's plies (2-8, 0: two) or a fishtail's strips a side (3-12, 0: six) Range 0 to 12. |
-| `dutch` | bool | input | `false` | Cross the sections under instead of over (a raised braid; a rope twists the other way) |
+| `dutch` | bool | input | `false` | Cross the sections under instead of over (a raised braid). A rope twists the other way |
 | `width` | float | input | `0.25` | Braid width at its start, scene units |
 | `tightness` | float | input | `1` | How close the crossings are: 1 a natural braid, 2 twice as many in the same length. A crossing is a share of the width long, so a tapering braid's crossings shrink with it At least 0.05. |
 | `flatness` | float | input | `0.3` | 0: round sections, 1: flat bands (a flatter braid) Range 0 to 1. |
@@ -1934,9 +1934,9 @@ Braids strands along paths: three-, four- and five-strand braids, fishtails, rop
 | `loops` | float | input | `0` | Share of the sections' stretches between crossings where the hair on the section's outer side bows out of the braid in a loop and goes back in before the next crossing Range 0 to 1. |
 | `loopSize` | float | input | `0.5` | How far a loop reaches out, in braid widths (each a little more or less) At least 0. |
 | `roll` | float | input | `0` | Turns the braid's face about its path, degrees (it faces out of the scalp, or away from the head) |
-| `region` | float | input | `0.25` | Strands rooted within this distance of a braid's root join it (large: a ponytail's), or with feed of its path (the nearer braid's, when two reach); without a braids input, its own braids are about this far apart |
+| `region` | float | input | `0.25` | Strands rooted within this distance of a braid's root join it (large: a ponytail's), or with feed of its path (the nearer braid's, when two reach). Without a braids input, its own braids are about this far apart |
 | `feed` | bool | input | `false` | Pick up strands all along the path, where they grow (cornrows, French braids) |
-| `feedUntil` | float | input | `1` | With feed: pick up strands along this share of the path only; past it the braid hangs free (0: only the root region, a ponytail braid) Range 0 to 1. |
+| `feedUntil` | float | input | `1` | With feed: pick up strands along this share of the path only. Past it the braid hangs free (0: only the root region, a ponytail braid) Range 0 to 1. |
 | `gather` | float | input | `0.15` | Share of the strand spent leaving the scalp into the braid Range 0 to 0.9. |
 | `tail` | float | input | `0.12` | Share at the end where the sections let go (fan, tuft) Range 0 to 0.9. |
 | `ties` | int | input | `0` | Ties along each braid (beads, cuffs, hair ties): the braid tightens round each, and the ties output hands them on for an Instance node's along input. 1: one where the weave ends Range 0 to 32. |
@@ -1953,9 +1953,9 @@ Braids strands along paths: three-, four- and five-strand braids, fishtails, rop
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `style` | `three`, `four`, `five`, `fishtail`, `rope`, `cornrow` | `three` | three, four or five sections, a fishtail, a rope (twisted plies) or a cornrow (raised, on the scalp) |
-| `end` | `fan`, `tuft`, `bound` | `fan` | How the braid ends: fan (over the tail the sections let go and the ends spread), tuft (they let go into a gathered tuft, as below a hair tie) or bound (woven to the tip, narrowing: sealed box-braid ends, no tail) |
-| `display` | `hair`, `paths` | `hair` | hair: the braided strands; paths: each braid's path and its sections' center curves in their place, to see the weave |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `end` | `fan`, `tuft`, `bound` | `fan` | How the braid ends. With fan, the sections let go over the tail and the ends spread. With tuft, they let go into a gathered tuft, as below a hair tie. With bound, it is woven to the tip and narrows, like sealed box-braid ends without a tail |
+| `display` | `hair`, `paths` | `hair` | hair: the braided strands. paths: each braid's path and its sections' center curves in their place, to see the weave |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Cards
 
@@ -1968,9 +1968,9 @@ Hair cards for game engines, with baked maps and LODs.
 | `strands` | geometry | input |  | Strand curves. |
 | `guides` | geometry | input |  | Guide curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `clumpChannel` | string | input | `clumpId` | Group strands by this channel (Clump writes clumpId); without it, strands group by root into as many groups as maxCards allows (0: 60) |
-| `cardsPerClump` | int | input | `1` | Cards per clump: its strands split into this many groups lying together, each a card along its own mean curve (1: one card per clump; a hero groom wants 4 to 8) Range 1 to 64. |
-| `layers` | int | input | `1` | Depth layers per clump (1 to 3): inner and outer shells of cards, each showing its own strands, alternately turned; cards per clump in all: cardsPerClump x layers Range 1 to 3. |
+| `clumpChannel` | string | input | `clumpId` | Group strands by this channel (Clump writes clumpId). Without it, strands group by root into as many groups as maxCards allows (0: 60) |
+| `cardsPerClump` | int | input | `1` | Cards per clump. Its strands split into this many groups lying together, each a card along its own mean curve (1 is one card per clump, a hero groom wants 4 to 8) Range 1 to 64. |
+| `layers` | int | input | `1` | Depth layers per clump (1 to 3). They are inner and outer shells of cards, each showing its own strands, alternately turned. A clump has cardsPerClump x layers cards in all Range 1 to 3. |
 | `segments` | int | input | `8` | Quads along each card Range 1 to 256. |
 | `widthSegments` | int | input | `2` | Quads across each card (2 gives one center edge loop) Range 1 to 16. |
 | `widthScale` | float | input | `1` | Card width, times its strands' spread |
@@ -1980,13 +1980,13 @@ Hair cards for game engines, with baked maps and LODs.
 | `curvature` | float | input | `0` | 0 flat, 1 a half-tube bowed out of the scalp Range 0 to 1. |
 | `ruffle` | float | input | `0.3` | Alternate cards of a clump push in and out along their normal (a share of their width) and turn a little the other way, so layered cards never share a plane Range 0 to 1. |
 | `minStrands` | int | input | `3` | Groups with fewer strands make no card (their strands are flyaways) At least 1. |
-| `flyawayCards` | int | input | `0` | Thin cards for strands no card holds (small clumps, strands without one), the farthest from any card first; the rest join the nearest card within reach Range 0 to 100000. |
+| `flyawayCards` | int | input | `0` | Thin cards for strands no card holds (small clumps, strands without one), the farthest from any card first. The rest join the nearest card within reach Range 0 to 100000. |
 | `minWidth` | float | input | `0.002` | Narrowest card |
-| `maxCards` | int | input | `0` | At most this many cards (sub-cards, crossed and flyaway cards count): clumps give up sub-cards, then neighbouring clumps share wider cards (0: no limit). Lower LODs use fewer. The one budget: without clumps, the strands group into as many as it allows Range 0 to 100000. |
+| `maxCards` | int | input | `0` | At most this many cards (sub-cards, crossed and flyaway cards count). Clumps give up sub-cards, then neighbouring clumps share wider cards (0 is no limit). Lower LODs use fewer. It is the one budget, so without clumps the strands group into as many as it allows Range 0 to 100000. |
 | `variations` | int | input | `16` | Textures the cards share: alike cards (length, width, how their strands lie, color) use one, for sharper textures in the same atlas (0: every card its own) Range 0 to 4096. |
 | `mirror` | bool | input | `true` | Cards sharing a texture alternate mirrored, so the repeat doesn't show |
 | `crossCount` | int | input | `2` | Cards in a cross (crossStyle, a braid's cards, a down feather's): 2 an X, 3 a star, up to 6 Range 2 to 6. |
-| `braids` | bool | input | `true` | Braided strands (a Braid node's braidId channel) make one card set per braid: cards crossed along the braid, a cornrow one card lying on the scalp; off, they are carded by their clumps |
+| `braids` | bool | input | `true` | Braided strands (a Braid node's braidId channel) make one card set per braid. The cards cross along the braid, and a cornrow is one card lying on the scalp. When off, they are carded by their clumps |
 | `segmentsByLength` | bool | input | `true` | Segments in proportion to each card's length: `segments` for the longest, fewer for short ones (the UVs don't change) |
 | `minSegments` | int | input | `2` | With segmentsByLength: the fewest segments a card gets Range 1 to 256. |
 | `volumeNormals` | bool | input | `true` | Shade cards like the hair volume (normals out from the scalp) rather than as flat planes |
@@ -1996,24 +1996,24 @@ Hair cards for game engines, with baked maps and LODs.
 | `featherMinSegments` | int | input | `2` | With Feather Segments by Length: the fewest segments a feather gets Range 1 to 256. |
 | `featherMinLength` | float | input | `0` | Feathers shorter than this share of the longest make no card (drop small down feathers at low LODs) Range 0 to 1. |
 | `featherSpine` | bool | input | `true` | A vertex column down each feather card's shaft, each half folding to follow its vane (lift, droop, cupping): two quads per segment. Off: a flat strip |
-| `flatten` | float | input | `1` | How flat each hair card lies: 1 uses one best-fit plane along its centerline, preventing twisted quads from showing a wavy diagonal; 0 follows the rotation-minimizing frame Range 0 to 1. |
-| `featherFlatten` | float | input | `1` | How flat each feather card lies: 1 one plane along the shaft and one fold per half (every quad flat), 0 turning and folding with its barbs station by station (closer to the strands, but twisted quads show the texture faceted) Range 0 to 1. |
+| `flatten` | float | input | `1` | How flat each hair card lies: 1 uses one best-fit plane along its centerline, preventing twisted quads from showing a wavy diagonal. 0 follows the rotation-minimizing frame Range 0 to 1. |
+| `featherFlatten` | float | input | `1` | How flat each feather card lies. At 1 it is one plane along the shaft and one fold per half (every quad flat). At 0 it turns and folds with its barbs station by station (closer to the strands, but twisted quads show the texture faceted) Range 0 to 1. |
 | `separation` | float | input | `0` | Cards closer than this gap to another card, or passing through it, are pushed apart along their normals, roots held (a share of the narrower card's width; 0: off). The texture is baked against the separated final card Range 0 to 1. |
 | `featherSeparation` | float | input | `0` | Feather cards closer than this gap to another card, or passing through it, are pushed apart along their normals, roots held, so overlapping feathers lie on each other instead of clipping (a share of the narrower card's width; 0: off). The texture is baked against the separated final card Range 0 to 1. |
 | `separationIterations` | int | input | `8` | Passes of the cards' separation (separation, featherSeparation): more settle crowded cards further Range 1 to 64. |
-| `atlasSize` | int | input | `2048` | Atlas resolution to bake (pixels); several Cards nodes share one atlas and bake, at the largest of theirs Range 16 to 16384. |
+| `atlasSize` | int | input | `2048` | Atlas resolution to bake (pixels). Several Cards nodes share one atlas and bake, at the largest of theirs Range 16 to 16384. |
 | `strandsRootFade` | float | input | `0.06` | Share of each strands card, from its root, over which coverage fades in so hair cards blend into the scalp and each other (0: none) Range 0 to 1. |
 | `featherRootFade` | float | input | `0` | Share of each feather card, from its shaft root, over which coverage fades in (0 keeps the feather texture planted at the scalp) Range 0 to 1. |
-| `thinnestStrand` | float | input | `0` | Minimum solid strand width in atlas pixels. 0 preserves the upstream Width node and its root-to-tip profile with antialiased fractional coverage; raise it only for alpha-tested cards that need minimum solid pixels. Several Cards nodes share one bake, at the largest of theirs Range 0 to 8. |
+| `thinnestStrand` | float | input | `0` | Minimum solid strand width in atlas pixels. 0 preserves the upstream Width node and its root-to-tip profile with antialiased fractional coverage. Raise it only for alpha-tested cards that need minimum solid pixels. Several Cards nodes share one bake, at the largest of theirs Range 0 to 8. |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `cardsFrom` | `strands`, `guides` | `strands` | What the hair's cards follow: strands: the strands, grouped by their clumps (else by root), each card along its own strands; guides: the guides input, a card (or a cross) along each guide itself from where it grows, as wide as the strands nearest it and baked from them (clumps, cardsPerClump, layers and flyawayCards then do nothing) |
+| `cardsFrom` | `strands`, `guides` | `strands` | What the hair's cards follow. With strands, each card follows its own strands, grouped by their clumps (else by root). With guides, a card (or a cross) follows each guide of the guides input from where it grows, as wide as the strands nearest it and baked from them (clumps, cardsPerClump, layers and flyawayCards then do nothing) |
 | `crossStyle` | `auto`, `single`, `cross` | `auto` | Cards per clump: single (one ribbon), cross (crossCount crossed around its axis) or auto (a cross for round tufts standing off the scalp, one ribbon elsewhere) |
-| `featherMode` | `auto`, `perFeather`, `perVane`, `off` | `auto` | Feathers (a Propagate node's barbs): auto cards each feather as one strip along its shaft spanning both vanes (down feathers crossed cards) and the rest as hair; perFeather cards only the feathers; perVane cards everything as hair (a card per vane or split); off cards only the hair |
-| `padding` | `Full`, `None` | `Full` | How baked values spread outside strand coverage: Full fills all empty texels from the nearest strand for mip-safe textures; None leaves them undilated. Coverage is never padded |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `featherMode` | `auto`, `perFeather`, `perVane`, `off` | `auto` | How to card feathers (a Propagate node's barbs). With auto, each feather is one strip along its shaft spanning both vanes (down feathers crossed cards) and the rest is carded as hair. With perFeather, only the feathers are carded. With perVane, everything is carded as hair (a card per vane or split). With off, only the hair is carded |
+| `padding` | `Full`, `None` | `Full` | How baked values spread outside strand coverage: Full fills all empty texels from the nearest strand for mip-safe textures. None leaves them undilated. Coverage is never padded |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Clump
 
@@ -2029,15 +2029,15 @@ Pulls strands toward their clump's center (or into round locks; Twist after it f
 | `strength` | float | input | `0.7` | Overall pull toward the clump center, -1 to 1 (mappable, per point). Negative pushes strands away from the centers (part fur around whiskers, horns, eyes): those within repelRadius, out toward it |
 | `count` | int | input | `300` | About how many clumps (clumpBy count); 0: none (the strands as they came) At least 0. |
 | `size` | float | input | `1` | Clump size (clumpBy size): about how far apart the centers are, so the count follows the scalp's area; 0: none At least 0. |
-| `randomness` | float | input | `0.3` | How random the centers it picks are: 0 evenly spread (blue noise, every one about the average spacing from its neighbors), 1 at random (some side by side); in between each center moves smoothly from its even spot toward its random one (the same clumps, their borders shifting), past 1 on beyond it, up to 2. As Scatter's Range 0 to 2. |
+| `randomness` | float | input | `0.3` | How random the centers it picks are. 0 is evenly spread (blue noise, every one about the average spacing from its neighbors) and 1 is at random (some side by side). In between, each center moves smoothly from its even spot toward its random one (the same clumps, their borders shifting). Past 1 it moves on beyond it, up to 2. As Scatter's Range 0 to 2. |
 | `centerWeight` | float | input | `1` | Chance each strand can be a center it picks, 0-1 (mappable: e.g. an Expression favoring long strands, or guideInfluence) |
-| `clumpChannel` | string | input | `clumpId` | Per-strand channel receiving the clump's number, from its center's ID (the same while that center is; empty: none). Chained Clumps each want their own (lockId, then clumpId), for a Twist, Cards or HairColor's clumpShare to follow the one it names |
+| `clumpChannel` | string | input | `clumpId` | Per-strand channel receiving the clump's number, from its center's ID (the same while that center is, empty for none). Chained Clumps each want their own (lockId, then clumpId), for a Twist, Cards or HairColor's clumpShare to follow the one it names |
 | `seed` | int | input | `0` | Random seed for the centers it picks and the per-clump variation |
 | `respectParts` | bool | input | `true` | Never clump toward a center on the other side of a part |
-| `regionChannel` | string | input | `region` | Channel numbering each strand's region (an Interpolate's regionMap writes region): strands clump only toward centers of their own region (a center's region is its strand's, its own value of the channel, or else the nearest strand's), and a region without a center stays unclumped; empty, or a channel the strands lack: across regions |
-| `followTubes` | bool | input | `true` | Strands filling tube guides (an Interpolate's fillTubes: tubeId, tubeU and tubeV) clump inside their own tube: each tube's centers are picked among its strands (as far apart as clumpBy says for the whole scalp) and a strand gathers toward its tube's nearest, so the clumps flatten, twist and taper with the tube; strands in no tube clump as ever. Off: by root across tubes. Strands without those channels clump as ever either way |
-| `lockRadius` | float | input | `0` | Lock radius: strands gather into a round lock this thick around the center (dreads, wet strings; a Twist node after it turns them into ropes); 0: onto the center At least 0. |
-| `repelRadius` | float | input | `0.5` | With a negative strength: how far from its center a strand is pushed out to at least (the part's half width): those within twice it move out, the nearest to it, keeping their order; those farther away stay as they are At least 0. |
+| `regionChannel` | string | input | `region` | Channel numbering each strand's region (an Interpolate's regionMap writes region). Strands clump only toward centers of their own region (a center's region is its strand's, its own value of the channel, or else the nearest strand's). A region without a center isn't clumped. With it empty, or a channel the strands lack, they clump across regions |
+| `followTubes` | bool | input | `true` | Strands filling tube guides (an Interpolate's fillTubes, with tubeId, tubeU and tubeV) clump inside their own tube. Each tube's centers are picked among its strands (as far apart as clumpBy says for the whole scalp). A strand gathers toward its tube's nearest, so the clumps flatten, twist and taper with the tube. Strands in no tube clump as usual. When off, they clump by root across tubes. Strands without those channels clump as usual either way |
+| `lockRadius` | float | input | `0` | Lock radius: strands gather into a round lock this thick around the center (dreads, wet strings). A Twist node after it turns them into ropes. 0 gathers them onto the center At least 0. |
+| `repelRadius` | float | input | `0.5` | With a negative strength, how far from its center a strand is pushed out to at least (the part's half width). Those within twice it move out, the nearest to it, keeping their order. Those farther away don't move At least 0. |
 | `flatness` | float | input | `0` | Squashes each clump across into a ribbon, 0-1, as much as it clumps there (wet hair) Range 0 to 1. |
 | `flatDirection` | vector | input | `[1, 0, 0]` | Flatten direction: the way a ribbon's width runs (world space) |
 | `volumize` | float | input | `0` | Pushes each clump's strands out from its axis by this share of how far they are from it, most near the root, filling the clump's volume (mappable) |
@@ -2049,11 +2049,11 @@ Pulls strands toward their clump's center (or into round locks; Twist after it f
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `centersFrom` | `pick`, `inputPoints`, `inputCurves` | `pick` | Where the clumps' centers come from: pick: it picks them among the strands (clumpBy), each axis the picked strand, and a centers input is ignored; inputPoints: the centers input (guides or strands: a Scatter, guides, single points) only says where the clumps are (their roots), each axis the strand it gathers nearest its center's root (the hair as grown there); inputCurves: each axis is the center curve itself (groomed clump curves, a Noise on the centers waving each clump as one). Connecting centers in the Graph Editor sets inputPoints (a Guides node: inputCurves) |
-| `clumpBy` | `count`, `size` | `count` | The clumps it picks among the strands: count: about `count` of them, whatever the scalp's size (re-fitted to the scalp's area: an edit that changes it by more than 1% moves every clump); size: clumps about `size` apart, as many as the scalp holds (a whole body gets more than a head, of the same size; an edit of the scalp changes the clumps only near it) |
-| `pastTip` | `gather`, `extend` | `gather` | A strand longer than its clump's axis: gather: its points past the axis's tip gather at the tip; extend: they go on past it, along the axis's last direction, so long hair keeps its length |
-| `flatAlong` | `surface`, `random`, `direction` | `surface` | Which way a flat clump lies: surface: flat along the scalp; random: turned at random per clump; direction: its width along flatDirection |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `centersFrom` | `pick`, `inputPoints`, `inputCurves` | `pick` | Where the clumps' centers come from. With pick it picks them among the strands (clumpBy). Each axis is the picked strand, and a centers input is ignored. With inputPoints the centers input (guides or strands, such as a Scatter or single points) only says where the clumps are (their roots). Each axis is the strand it gathers nearest its center's root (the hair as grown there). With inputCurves each axis is the center curve itself (groomed clump curves, a Noise on the centers waving each clump as one). Connecting centers in the Graph Editor sets inputPoints (inputCurves for a Guides node) |
+| `clumpBy` | `count`, `size` | `count` | The clumps it picks among the strands. With count it picks about `count` of them, whatever the scalp's size (re-fitted to the scalp's area, so an edit that changes it by more than 1% moves every clump). With size it picks clumps about `size` apart, as many as the scalp has room for. A whole body gets more than a head, of the same size, and an edit of the scalp changes the clumps only near it |
+| `pastTip` | `gather`, `extend` | `gather` | What a strand longer than its clump's axis does. With gather, its points past the axis's tip gather at the tip. With extend, they go on past it, along the axis's last direction, so long hair keeps its length |
+| `flatAlong` | `surface`, `random`, `direction` | `surface` | Which way a flat clump lies. surface: flat along the scalp. random: turned at random per clump. direction: its width along flatDirection |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Collide
 
@@ -2068,14 +2068,14 @@ Pushes strands out of the scalp and any collider. Best last.
 | `collider` | geometry | input |  | The scalp mesh. |
 | `offset` | float | input | `0.05` | Distance kept between strands and the surfaces |
 | `maxDepth` | float | input | `3` | Points deeper under a surface than this are not pushed |
-| `softness` | float | input | `0` | Length along the strand, before it meets the collider, over which it curves onto it and then slides along it, its segments' lengths kept, instead of folding flat where it touches (0: a hard push; the scalp's always is) At least 0. |
+| `softness` | float | input | `0` | Length along the strand, before it meets the collider, over which it curves onto it. It then slides along it, with its segments' lengths kept, instead of folding flat where it touches (0 is a hard push, as the scalp's always is) At least 0. |
 | `iterations` | int | input | `2` | Root-to-tip passes Range 1 to 16. |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `method` | `field`, `exact` | `field` | field: each surface's signed distance field alone, made once and kept (fast, within a small fraction of the offset of exact; what the GPU preview runs); exact: the closest point on the mesh at every point (the CPU's alone) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `method` | `field`, `exact` | `field` | field: each surface's signed distance field alone, made once and kept. It is fast, within a small fraction of the offset of exact, and is what the GPU preview runs. exact: the closest point on the mesh at every point (the CPU's alone) |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Cull
 
@@ -2093,7 +2093,7 @@ Thins strands out: bald or thin patches.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Curl
 
@@ -2105,26 +2105,26 @@ Helical curls around each strand.
 | --- | --- | --- | --- | --- |
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `radius` | float | input | `0.5` | Curl radius, scene units (mappable, per point); a coil's is coilWidths |
+| `radius` | float | input | `0.5` | Curl radius, scene units (mappable, per point). A coil's is coilWidths |
 | `frequency` | float | input | `0.4` | Turns per unit of length |
 | `randomness` | float | input | `0.3` | Per-strand variation of radius and frequency, 0-1 Range 0 to 1. |
 | `spacingRandom` | float | input | `0` | Smooth random variation of the spacing along each strand (each clump's with coherence clump), 0-1: the frequency varies by up to this share every turn or two Range 0 to 1. |
-| `coilWidths` | float | input | `3` | Coil: its radius in strand widths at each point (the widths the strands carry: put a Width node before it) |
+| `coilWidths` | float | input | `3` | Coil: its radius in strand widths at each point (the strands' own widths, so put a Width node before it) |
 | `phase` | float | input | `0` | Where along a turn every curl starts, in turns (0-1) |
 | `phaseRandom` | float | input | `1` | How much of a turn each strand's (or clump's) start varies at random, 0-1 Range 0 to 1. |
 | `clumpChannel` | string | input | `clumpId` | Coherence clump: the channel naming each strand's clump (Clump writes clumpId) |
-| `weight` | float | input | `0` | How much each part of a curl stretches under the hair hanging below it, 0 or more: its turns spread apart where more turns hang below them along weightDirection (loose at the root, tight at the tip; long ringlets more than short curls, hair lying across it or pointing up barely), each turn keeping its length, so the radius narrows (an overstretched curl goes straight). 0: none; 1: 10 turns hanging straight below a point double its spacing Range 0 to 10. |
+| `weight` | float | input | `0` | How much each part of a curl stretches under the hair hanging below it, 0 or more. Its turns spread apart where more turns hang below them along weightDirection (loose at the root, tight at the tip). Long ringlets stretch more than short curls, and hair lying across it or pointing up barely stretches. Each turn keeps its length, so the radius narrows (an overstretched curl goes straight). 0 is none. At 1, 10 turns hanging straight below a point double its spacing Range 0 to 10. |
 | `weightDirection` | vector | input | `[0, -1, 0]` | The way the weight pulls (world space): curls stretch where the strands hang along it |
-| `tolerance` | float | input | `0.5` | How far a straight segment may stray from the round curl, a share of its radius: where the points coming in are too few a turn for it, Curl cuts each segment evenly along the smooth strand first (0.5: 3 a turn, so no curl aliases into another; 0.3: 4; 0.1: 7; 0.03: 13; a zigzag more than 2 / tolerance, keeping its kinks' peaks). 0: only the points coming in. Points added take the GPU preview off this node: more Resample segments keep it Range 0 to 1. |
+| `tolerance` | float | input | `0.5` | How far a straight segment may stray from the round curl, a share of its radius. Where the points coming in are too few a turn for it, Curl cuts each segment evenly along the smooth strand first. At 0.5 that is 3 a turn, so no curl aliases into another, at 0.3 it is 4, at 0.1 7 and at 0.03 13. A zigzag gets more than 2 / tolerance, keeping its kinks' peaks. 0 uses only the points coming in. Points added take the GPU preview off this node, and more Resample segments keep it Range 0 to 1. |
 | `maxSegments` | int | input | `256` | The most segments a strand may have with the points Curl adds Range 1 to 4096. |
 | `seed` | int | input | `0` | Random seed |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `shape` | `helix`, `wave`, `zigzag`, `coil` | `helix` | helix: around the strand; wave: a planar sine; zigzag: sharp planar kinks (kinky hair); coil: a tight helix coilWidths strand widths across (coily hair) |
-| `coherence` | `strand`, `clump` | `strand` | strand: each strand curls on its own; clump: the strands of a clump curl together around its middle, with one phase, frequency and plane (ringlets; after a Clump) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `shape` | `helix`, `wave`, `zigzag`, `coil` | `helix` | helix: around the strand. wave: a planar sine. zigzag: sharp planar kinks (kinky hair). coil: a tight helix coilWidths strand widths across (coily hair) |
+| `coherence` | `strand`, `clump` | `strand` | strand curls each strand on its own. clump curls the strands of a clump together around its middle, with one phase, frequency and plane (for ringlets, after a Clump) |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Direction
 
@@ -2147,8 +2147,8 @@ Points strands by inclination from the scalp and roll around its normal, at the 
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `along` | `tangent`, `direction` | `direction` | Where roll 0 points: direction: the direction below, laid onto the scalp (no seams); tangent: the scalp's U direction (its UVs, so a UV seam draws a line through the hair; without UVs the direction below) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `along` | `tangent`, `direction` | `direction` | Where roll 0 points. direction is the direction below, flat on the scalp (no seams). tangent is the scalp's U direction from its UVs, so a UV seam draws a line through the hair. Without UVs it is the direction below |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Displace
 
@@ -2160,14 +2160,14 @@ Moves strands along the scalp's normal (or a direction): volume off the scalp.
 | --- | --- | --- | --- | --- |
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `distance` | float | input | `0.1` | How far each point moves, scene units (mappable, per point; negative: the other way) |
-| `direction` | vector | input | `[0, 1, 0]` | The way strands move (world space; unrooted strands too; or an expression giving a vector per strand) |
+| `distance` | float | input | `0.1` | How far each point moves, scene units (mappable, per point). Negative moves the other way |
+| `direction` | vector | input | `[0, 1, 0]` | The way strands move (world space, unrooted strands too, or an expression giving a vector per strand) |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `along` | `normal`, `direction` | `normal` | normal: along the scalp's normal at the root; direction: along `direction` |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `along` | `normal`, `direction` | `normal` | normal: along the scalp's normal at the root. direction: along `direction` |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Feather Color
 
@@ -2184,11 +2184,11 @@ Patterns on feathers (bars, spots, an eye, a painted image), a down color and ir
 | `redness` | float | input | `0` | The pattern's redness Range 0 to 1. |
 | `dye` | vector | input | `[1, 1, 1]` | Dye over the pattern's pigment, linear RGB |
 | `count` | float | input | `6` | Bars, chevrons, rows of spots per feather length At least 0.01. |
-| `width` | float | input | `0.4` | Bars, chevrons, spots: the share of each period the shape takes; eye: its diameter (a share of the feather's length); fringe: the share of each barb from its tip |
-| `angle` | float | input | `0` | Degrees: bars' tilt from straight across; chevrons' arms (try 30); an eye's tilt |
+| `width` | float | input | `0.4` | Bars, chevrons, spots: the share of each period the shape takes. eye: its diameter (a share of the feather's length). fringe: the share of each barb from its tip |
+| `angle` | float | input | `0` | Bars' tilt from straight across, chevrons' arms (try 30) or an eye's tilt, degrees |
 | `sharpness` | float | input | `0.7` | Edges, 0 soft to 1 hard Range 0 to 1. |
-| `offset` | float | input | `0.7` | Along the feather, 0 root .. 1 tip: shifts bars and spots; the eye spot's center |
-| `texture` | string | input |  | With pattern texture: an image of the feather laid flat, the shaft up the middle, the left vane on the left, the root at the bottom; its alpha says where it covers |
+| `offset` | float | input | `0.7` | Along the feather, 0 root .. 1 tip. Shifts bars and spots, and sets the eye spot's center |
+| `texture` | string | input |  | With pattern texture, an image of the feather laid flat, the shaft up the middle, the left vane on the left, the root at the bottom. Its alpha says where it covers |
 | `textureRight` | string | input |  | Optional: the right vane's own image (texture is then the left vane's), the shaft along the left edge |
 | `offsetRandom` | float | input | `0.2` | Random shift of each feather's pattern, as a share of its spacing (eye: its size) At least 0. |
 | `scaleRandom` | float | input | `0.1` | Random size of each feather's pattern, +/- this share Range 0 to 0.95. |
@@ -2196,23 +2196,23 @@ Patterns on feathers (bars, spots, an eye, a painted image), a down color and ir
 | `downColor` | vector | input | `[0.8999999761581421, 0.8799999952316284, 0.8199999928474426]` | The down zone's barbs' color (Propagate's down), linear RGB |
 | `downStrength` | float | input | `1` | How far the down zone's barbs go to downColor, 0-1 Range 0 to 1. |
 | `iridescence` | float | input | `0` | Structural color, 0 none to 1 full (mappable, per point): an angle-dependent sheen the hair shading mixes in (the iridescence channel) Range 0 to 1. |
-| `iridescenceColor` | vector | input | `[0.05000000074505806, 0.550000011920929, 0.20000000298023224]` | The structural color seen face-on (along the strand's normal: a feather's vane), linear RGB. Groom-wide: the first FeatherColor with iridescence sets it for the whole groom |
+| `iridescenceColor` | vector | input | `[0.05000000074505806, 0.550000011920929, 0.20000000298023224]` | The structural color seen face-on (along the strand's normal, or a feather's vane), linear RGB. It is groom-wide, so the first FeatherColor with iridescence sets it for the whole groom |
 | `iridescenceShift` | float | input | `0.3` | How far its hue turns from face-on to edge-on, in turns (+/-). Groom-wide, as iridescenceColor |
 | `seed` | int | input | `0` | Random seed |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `pattern` | `none`, `texture`, `bars`, `chevrons`, `spots`, `fringe`, `eye` | `bars` | A pattern on the feathers in their own flat space: a painted image of the feather, bars, chevrons, spots, an edge fringe or an eye spot, in the pattern color (none: only the down color and iridescence) |
+| `pattern` | `none`, `texture`, `bars`, `chevrons`, `spots`, `fringe`, `eye` | `bars` | A pattern on the feathers in their own flat space, in the pattern color. It can be a painted image of the feather, bars, chevrons or spots, or an edge fringe or eye spot. none leaves only the down color and iridescence |
 | `vanes` | `both`, `left`, `right` | `both` | Which vanes the pattern covers (left and right seen from the vane's top, the tip up) |
 | `iridescenceOn` | `all`, `leftVane`, `rightVane`, `pattern`, `notPattern` | `all` | Where the iridescence shows: everywhere, on one vane of a feather, or where the pattern is (or is not) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Flow
 
 Type `groomFlow`.
 
-Lays short hair along the flow arrows on the scalp. The arrows are kept on the groom, laid with the Flow tool (Groom Tools > Create > Flow); GroomLab > Utilities > Delete All Flow Arrows removes them.
+Lays short hair along the flow arrows on the scalp. The arrows are stored on the groom. You lay them with the Flow tool (Groom Tools > Create > Flow), and GroomLab > Utilities > Delete All Flow Arrows removes them.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2226,7 +2226,7 @@ Lays short hair along the flow arrows on the scalp. The arrows are kept on the g
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Flyaway
 
@@ -2249,26 +2249,26 @@ Stray hairs leaving the flow. After Clump.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Gravity
 
 Type `groomGravity`.
 
-Bends strands from the root under their weight; stiff at the root (a Collide after it keeps them off the scalp).
+Bends strands from the root under their weight. They are stiff at the root (a Collide after it keeps them off the scalp).
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
 | `strength` | float | input | `1` | How far strands bend under their weight (mappable): 0 none, 1 hanging, more heavier |
-| `direction` | vector | input | `[0, -1, 0]` | Gravity's direction (world space; or an expression giving a vector per strand: a painted one, vmap("name") * 2 - 1) |
+| `direction` | vector | input | `[0, -1, 0]` | Gravity's direction (world space, or an expression giving a vector per strand such as a painted one, vmap("name") * 2 - 1) |
 | `stiffness` | float | input | `1` | Bend stiffness: how much strands resist bending, 0-1, times stiffnessProfile (1 there: not at all) Range 0 to 1. |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Group
 
@@ -2294,16 +2294,16 @@ Names a set of strands (a region, a map, an expression, guide groups) for other 
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `by` | `sphere`, `box`, `map`, `guideGroup` | `sphere` | What makes the group: the roots inside a sphere or a box; where the value (a map, or an expression bound to it) passes the threshold; or near the guides of hierarchy groups |
+| `by` | `sphere`, `box`, `map`, `guideGroup` | `sphere` | What makes the group. It is the roots inside a sphere or a box, where the value (a map, or an expression bound to it) passes the threshold, or near the guides of hierarchy groups |
 | `at` | `root`, `tip` | `root` | Which point of a strand is tested against the sphere or box |
 | `combine` | `replace`, `add`, `subtract`, `intersect` | `replace` | With a group of the same name made before: replace it, add to it (the larger), subtract from it, or keep where both are (the smaller) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Hair Color
 
 Type `groomHairColor`.
 
-The hair's look: pigment and dye, a map, greys, randomness, a tip color and the highlight (specular, roughness, tilt).
+Sets the hair's pigment and dye, or a map, and the highlight (specular, roughness, tilt). Also adds greys, randomness and a tip color.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2311,18 +2311,18 @@ The hair's look: pigment and dye, a map, greys, randomness, a tip color and the 
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
 | `melanin` | float | input | `0.35` | Pigment, 0 (white, blond) to 1 (black) (mappable) Range 0 to 1. |
 | `redness` | float | input | `0.2` | Share of red pigment (pheomelanin), 0 (brown, black) to 1 (red) (mappable) Range 0 to 1. |
-| `dye` | vector | input | `[1, 1, 1]` | A color dyeing the pigment (white: none): its absorption adds to the pigment's, as aiStandardHair combines its melanin and base color (a Map's rgb output can drive it) |
-| `color` | vector | input | `[0.800000011920929, 0.800000011920929, 0.800000011920929]` | The hair's color, as it shows and renders (white hair: 1, 1, 1); a Map's rgb output plugged in colors each strand by its root (times this color) |
-| `map` | string | input |  | A color read at each root (empty: none): a map painted in Groom Tools > Paint, by name, a color set of that name on the scalp, or an image file at the scalp's UVs. Mode color: it is the color; mode melanin: it dyes the pigment |
+| `dye` | vector | input | `[1, 1, 1]` | A color dyeing the pigment (white is none). Its absorption adds to the pigment's, as aiStandardHair combines its melanin and base color (a Map's rgb output can drive it) |
+| `color` | vector | input | `[0.800000011920929, 0.800000011920929, 0.800000011920929]` | The hair's color, as it shows and renders (white hair: 1, 1, 1). A Map's rgb output plugged in colors each strand by its root (times this color) |
+| `map` | string | input |  | A color read at each root (empty for none). It is a map painted in Groom Tools > Paint, by name, a color set of that name on the scalp, or an image file at the scalp's UVs. In mode color it is the color. In mode melanin it dyes the pigment |
 | `greys` | float | input | `0` | Share of strands with almost no pigment: grey and white hairs (mappable) Range 0 to 1. |
 | `melaninRandom` | float | input | `0.1` | Each strand's melanin up to this much more or less, at random Range 0 to 1. |
 | `valueRandom` | float | input | `0` | Each strand's color up to this share lighter or darker, at random Range 0 to 1. |
 | `hueRandom` | float | input | `0` | Each strand's hue turned at random, up to half a turn either way at 1 Range 0 to 1. |
 | `saturationRandom` | float | input | `0` | Each strand's saturation up to this share more or less, at random (grey and white stay neutral) Range 0 to 1. |
 | `clumpShare` | float | input | `0.5` | How much of the randomness the strands of one clump share: 0 each strand its own, 1 the whole clump alike (needs a Clump before HairColor: its clumpChannel) Range 0 to 1. |
-| `clumpChannel` | string | input | `clumpId` | The channel naming each strand's clump, for clumpShare: a Clump's clumpChannel (clumpId by default; with chained Clumps, the one whose clumps should share a color) |
+| `clumpChannel` | string | input | `clumpId` | The channel naming each strand's clump, for clumpShare. It is a Clump's clumpChannel (clumpId by default, or with chained Clumps, the one whose clumps should share a color) |
 | `seed` | int | input | `0` | Random seed |
-| `tipColor` | vector | input | `[0.550000011920929, 0.41999998688697815, 0.2800000011920929]` | The color the strands blend toward at the tip (with tipStrength above 0; a Map's rgb output can drive it) |
+| `tipColor` | vector | input | `[0.550000011920929, 0.41999998688697815, 0.2800000011920929]` | The color the strands blend toward at the tip, with tipStrength above 0 (a Map's rgb output can drive it) |
 | `tipStrength` | float | input | `0` | How far toward tipColor the tips go, 0-1 (mappable, per point: a painted per-point layer or an expression of t paints color along the strands) Range 0 to 1. |
 | `tipOffsetRandom` | float | input | `0` | Each strand's tip color starts up to this share of its length earlier or later, at random Range 0 to 1. |
 | `specular` | float | input | `0.3` | Highlight strength, 0 none to 1 bright (mappable; 0.3 is aiStandardHair's full specular tint) Range 0 to 1. |
@@ -2334,8 +2334,8 @@ The hair's look: pigment and dye, a map, greys, randomness, a tip color and the 
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `melanin`, `color` | `melanin` | What colors the hair: melanin (natural hair: melanin and redness, and a dye) or color (the color you pick, as it shows and renders); PxrHairColor's Physical and Artistic modes |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `mode` | `melanin`, `color` | `melanin` | What colors the hair: melanin (natural hair, from melanin and redness, and a dye) or color (the color you pick, as it shows and renders). These are PxrHairColor's Physical and Artistic modes |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Instance
 
@@ -2348,7 +2348,7 @@ Copies a mesh (leaves, feathers, beads) along the strands.
 | `strands` | geometry | input |  | Strand curves. |
 | `along` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `prototype` | string | input | `instance` | The mesh to instance (its name in the scene); several separated by spaces are variants, one per instance (variantBy) |
+| `prototype` | string | input | `instance` | The mesh to instance (its name in the scene). Several separated by spaces are variants, one per instance (variantBy) |
 | `variant` | float | input | `0` | variantBy map: which prototype, 0 the first to 1 the last (mappable) Range 0 to 1. |
 | `count` | int | input | `1` | Instances tried per strand Range 0 to 64. |
 | `probability` | float | input | `0.1` | Chance each one is kept, per strand (mappable) |
@@ -2356,8 +2356,8 @@ Copies a mesh (leaves, feathers, beads) along the strands.
 | `tMax` | float | input | `1` | Nearest the tip they sit Range 0 to 1. |
 | `scale` | float | input | `0.02` | Size, scene units (mappable) |
 | `fitScale` | float | input | `1` | Length along +Y, a fraction of the strand's rest length (1: the whole strand) (mappable) |
-| `aspect` | float | input | `0.1` | Width across (X and Z) over the length along +Y (mappable); with fitWidth, over the strand's width At least 0. |
-| `fitWidth` | bool | input | `false` | Across: the strand's width where it sits (times aspect) instead of its length: beads and cuffs round a Braid node's ties, as thick as the braid |
+| `aspect` | float | input | `0.1` | Width across (X and Z) over the length along +Y (mappable). With fitWidth, over the strand's width At least 0. |
+| `fitWidth` | bool | input | `false` | Across, use the strand's width at its place (times aspect) instead of its length. Use it for beads and cuffs round a Braid node's ties, as thick as the braid |
 | `scaleByWidth` | bool | input | `true` | Scale each one by the strand's width where it sits over its root width (the Width node's profile): smaller toward thin tips |
 | `offset` | float | input | `0` | Distance off the strand, scene units |
 | `pinToRest` | bool | input | `false` | Keep each one at a fixed distance from the root, measured on the strand's rest pose, instead of a fraction of its length now: strands that stretch (simulated guides) don't slide them |
@@ -2369,11 +2369,11 @@ Copies a mesh (leaves, feathers, beads) along the strands.
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `variantBy` | `random`, `map` | `random` | With several prototypes: random (by each instance's ID and the seed) or map (the variant param, 0-1 over the list) |
-| `sizeMode` | `fixed`, `fitStrand` | `fixed` | fixed (scale: a size in scene units) or fitStrand (each spans its strand: fitScale of the strand's rest length along its +Y, aspect of that across; stable while strands stretch) |
-| `deform` | `none`, `alongStrand` | `none` | none: each one rigid, placed by its frame; alongStrand: bent along its strand (Yeti's instance deform), the prototype's long axis (deformAxis) laid onto the strand from where it sits, facing the vane (a feather's) or the skin: leaves on vines, feather meshes following a shaft, ribbons |
-| `deformAxis` | `x`, `y`, `z` | `y` | deform alongStrand: the prototype's axis laid along the strand (its length); the next two (cyclically) face up and across |
+| `sizeMode` | `fixed`, `fitStrand` | `fixed` | fixed (scale is a size in scene units) or fitStrand (each spans its strand). With fitStrand it is fitScale of the strand's rest length along its +Y and aspect of that across, stable while strands stretch |
+| `deform` | `none`, `alongStrand` | `none` | With none, each one is rigid and its frame places it. With alongStrand, it bends along its strand (Yeti's instance deform). The prototype's long axis (deformAxis) is laid onto the strand from its place, facing the vane (a feather's) or the skin. Use it for leaves on vines, feather meshes following a shaft, or ribbons |
+| `deformAxis` | `x`, `y`, `z` | `y` | deform alongStrand: the prototype's axis laid along the strand (its length). The next two (cyclically) face up and across |
 | `orient` | `strand`, `up`, `root`, `random` | `strand` | strand (along it), up (world up), root (the root direction) or random |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Interpolate
 
@@ -2388,24 +2388,24 @@ Grows each root into a strand shaped like the guides around it.
 | `scalp` | geometry | input |  | The scalp mesh. |
 | `smoothness` | float | input | `0.5` | How softly the guides blend into one another: 0 sharp (each strand mostly its nearest guide: crisp locks, soft edges), 1 soft (each guide reaching twice as far, its neighbours blended evenly); 0.5 between (2 neighbors or more) Range 0 to 1. |
 | `neighbors` | int | input | `3` | How far each guide reaches: to its neighbors-th nearest guide (times 1.5, scaled by smoothness). 1: every strand takes its nearest guide alone, with hard edges Range 1 to 16. |
-| `guideWeight` | float | input | `1` | How strongly each guide pulls the strands around it against its neighbours, read at its root, 0 or more (mappable: paint where guides pull more or less; a number alone changes nothing, every guide weighed alike: paint it, Groom Tools > Paint > + New Map > Guide weight). 0: a guide that shapes only strands no other guide reaches (2 neighbors or more) At least 0. |
-| `preserveLength` | bool | input | `true` | Scale each blended strand to its guides' blended length (blending guides that point different ways would shorten it; take shape; blend directions keeps it already) |
-| `keepClearance` | bool | input | `true` | Keep strands out of the skin: where the skin under a strand bulges more than under its guides (an ear, a cheek, the neck), the part that would sink in is lifted just onto the skin, its length kept, and past the bulge the strand eases back to its groomed path, so hair drapes over an ear instead of standing off it (take shape; needs the scalp input) |
+| `guideWeight` | float | input | `1` | How strongly each guide pulls the strands around it against its neighbours, read at its root, 0 or more. It is mappable, and a number alone weighs every guide alike, so paint where guides pull more or less (Groom Tools > Paint > + New Map > Guide weight). At 0 a guide shapes only strands no other guide reaches (2 neighbors or more) At least 0. |
+| `preserveLength` | bool | input | `true` | Scale each blended strand to its guides' blended length (blending guides that point different ways would shorten it). For take shape. Blend directions keeps it already |
+| `keepClearance` | bool | input | `true` | Keep strands out of the skin. Where the skin under a strand bulges more than under its guides (an ear, a cheek, the neck), the part that would sink in is lifted just onto the skin and keeps its length. Past the bulge the strand eases back to its groomed path, so hair drapes over an ear instead of standing off it (take shape, needs the scalp input) |
 | `respectParts` | bool | input | `true` | Never blend guides from the other side of a part |
 | `followSurface` | bool | input | `true` | Measure how far guides reach along the scalp (the scalp input), not in a straight line, so they do not reach across an ear, a fold or a thin shell (the same on a smooth scalp) |
 | `limitDistance` | float | input | `0` | How far guides reach: strands farther from every guide root keep their incoming shape (e.g. from Flow); 0: every strand follows the guides (and falloff and influenceChannel do nothing) At least 0. |
 | `influenceChannel` | string | input | `guideInfluence` | With limitDistance above 0: per-strand channel receiving the guides' influence, 0-1 (empty: none) |
-| `regionMap` | string | input |  | Regions painted on the scalp in colors (empty: none): a strand blends only the guides rooted in its own region, with a hard edge between regions, like a part. Each color guides are rooted on is a region (soft paint between two joins the nearer); a strand in a color no guide is rooted on blends the nearest guides of any region. A map painted in Groom Tools > Paint by name, a color set of that name on the scalp, or an image file at the scalp's UVs |
+| `regionMap` | string | input |  | Regions painted on the scalp in colors (empty for none). A strand blends only the guides rooted in its own region, with a hard edge between regions, like a part. Each color guides are rooted on is a region (soft paint between two joins the nearer). A strand in a color no guide is rooted on blends the nearest guides of any region. Use a map painted in Groom Tools > Paint by name, a color set of that name on the scalp, or an image file at the scalp's UVs |
 | `regionChannel` | string | input | `region` | With a regionMap: per-strand channel receiving each strand's region number (-1: none), which Clump, BlendNeighbors and Tangle keep within (empty: none) |
-| `fillTubes` | bool | input | `false` | Fill the guides' tubes (tube guides: a hierarchy's guides with their sections and shape): a strand rooted inside a guide's tube takes its place in the tube's section there and keeps it to the tip, so it stays inside the tube as it flattens, twists and tapers, and is as long as the guide, instead of blending the nearest guides. Where tubes overlap, the one it lies most centrally in; strands rooted in no tube blend as ever. Writes tubeId, tubeU and tubeV, which Clump's followTubes clumps inside each tube by (take shape) |
-| `tubeBlend` | float | input | `0.25` | With fillTubes: the tubes' soft edge, as a share of each tube's half-width at its root. Strands rooted outside a tube but within this of its outline lean from the guides' blend toward riding the tube, all the way at the outline and not at all at the edge, so no seam shows round a tube; 0: a hard edge Range 0 to 1. |
+| `fillTubes` | bool | input | `false` | Fill the guides' tubes (tube guides are a hierarchy's guides with their sections and shape). A strand rooted inside a guide's tube takes its place in the tube's section there and keeps it to the tip, instead of blending the nearest guides. It stays inside the tube as it flattens, twists and tapers, and is as long as the guide. Where tubes overlap, it fills the one it lies most centrally in. Strands rooted in no tube blend as ever. Writes tubeId, tubeU and tubeV, which Clump's followTubes clumps inside each tube by (take shape) |
+| `tubeBlend` | float | input | `0.25` | With fillTubes, the tubes' soft edge, as a share of each tube's half-width at its root. Strands rooted outside a tube but within this of its outline go from the guides' blend toward following the tube. They follow it fully at the outline and not at all at the edge, so no seam shows round a tube. 0 is a hard edge Range 0 to 1. |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `blend` | `offsets`, `directions` | `directions` | How the guides' shapes combine: offsets: their points averaged (guides pointing different ways pull the strand in, preserveLength scales it back); directions: each segment along their segments' average way, at their average length (no pulling in; a strand between two parted guides keeps their length) |
-| `take` | `shape`, `length` | `shape` | shape: the guides' shape and length; length: each strand keeps its own shape and takes the guides' length |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `blend` | `offsets`, `directions` | `directions` | How the guides' shapes combine. offsets averages their points (guides pointing different ways pull the strand in, and preserveLength scales it back). With directions, each segment goes along their segments' average way, at their average length. It doesn't pull strands in, so a strand between two parted guides keeps their length |
+| `take` | `shape`, `length` | `shape` | shape takes the guides' shape and length. With length, each strand keeps its own shape and takes the guides' length |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Length
 
@@ -2417,7 +2417,7 @@ Trims strands to a share of their length.
 | --- | --- | --- | --- | --- |
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `keep` | float | input | `1` | Share of each strand's length kept from the root, 0-1 (mappable; to lengthen, Transform's scale) Range 0 to 1. |
+| `keep` | float | input | `1` | Share of each strand's length kept from the root, 0-1 (mappable, to lengthen use Transform's scale) Range 0 to 1. |
 | `fraction` | float | input | `1` | Share of the strands trimmed at random, 0-1 (mappable) |
 | `randomness` | float | input | `0` | The most share of its kept length a strand trimmed at random loses, 0-1: each loses up to this (0: no random trim) Range 0 to 1. |
 | `seed` | int | input | `0` | Random seed |
@@ -2425,7 +2425,7 @@ Trims strands to a share of their length.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Merge
 
@@ -2438,13 +2438,13 @@ Combines two sets of strands.
 | `a` | geometry | input |  | Strand curves. |
 | `b` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `blend` | float | input | `0` | Where a and b meet, strands this close to the other side take on its shape, meeting halfway at the seam (0: no blending; nothing on b: a passes through) |
+| `blend` | float | input | `0` | Where a and b meet, strands this close to the other side take on its shape, meeting halfway at the seam. 0 is no blending. With nothing on b, a passes through |
 | `strength` | float | input | `1` | How far the shapes meet at the seam, 0-1 Range 0 to 1. |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Mesh Cut
 
@@ -2461,8 +2461,8 @@ Cuts strands where they cross a mesh: an obstacle, or a haircut's hull.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `keep` | `outside`, `inside` | `outside` | outside: the mesh is an obstacle, strands are cut where they first go into it; inside: the mesh is a hull (a haircut's shape), strands are cut where they first come out of it. A strand rooted on the side cut away is cut to nothing (with nothing on the mesh input the strands pass through) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `keep` | `outside`, `inside` | `outside` | With outside, the mesh is an obstacle and strands are cut where they first go into it. With inside, the mesh is a hull (a haircut's shape) and strands are cut where they first come out of it. A strand rooted on the side cut away is cut to nothing (with nothing on the mesh input the strands pass through) |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Mirror
 
@@ -2481,15 +2481,15 @@ Mirrors guides or strands across a plane: groom one half, get both.
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `axis` | `x`, `y`, `z` | `x` | The plane's normal: x, y or z |
-| `mode` | `replace`, `add` | `replace` | replace: the side's strands mirrored onto the other side, which loses its own; add: every strand's mirror added |
+| `mode` | `replace`, `add` | `replace` | replace mirrors the side's strands onto the other side, which loses its own. add adds every strand's mirror |
 | `side` | `positive`, `negative` | `positive` | Replace: the side kept and mirrored (by the roots) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Noise
 
 Type `groomNoise`.
 
-Random displacement; on a fraction of the strands at a high frequency, frizz.
+Random displacement. On a fraction of the strands at a high frequency, it makes frizz.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2504,9 +2504,9 @@ Random displacement; on a fraction of the strands at a high frequency, frizz.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `space` | `strand`, `world` | `strand` | strand: independent per strand; world: coherent across strands |
-| `mode` | `smooth`, `kinky` | `smooth` | smooth: waves; kinky: sharp kinks, straight between random offsets frequency apart (scraggle, frizz) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `space` | `strand`, `world` | `strand` | strand: independent per strand. world: coherent across strands |
+| `mode` | `smooth`, `kinky` | `smooth` | smooth makes waves. kinky makes sharp kinks, straight between random offsets frequency apart (scraggle, frizz) |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Part
 
@@ -2527,8 +2527,8 @@ Opens a gap along the parts drawn on the scalp.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `partsFrom` | `painted`, `auto` | `painted` | Where the parts come from: painted: the lines drawn with the Part tool; auto: found where the hair it takes splits on the scalp, flowing away to both sides of a line (a parting combed into the guides) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `partsFrom` | `painted`, `auto` | `painted` | Where the parts come from. painted uses the lines drawn with the Part tool. auto finds where the hair it takes splits on the scalp, flowing away to both sides of a line (a parting combed into the guides) |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Plume
 
@@ -2542,7 +2542,7 @@ Lays feathers over one another (by a rank) and off the body: no vane through ano
 | `collider` | geometry | input |  | The scalp mesh. |
 | `offset` | float | input | `0.01` | Gap kept between a feather and each lower-ranked feather under it At least 0. |
 | `bodyOffset` | float | input | `0.005` | Gap kept between the feathers and the body (the scalp, and the collider input) At least 0. |
-| `direction` | vector | input | `[0, 0, 0]` | rootDistance: feathers rooted farther along this lie on top. (0, 0, 0): each two neighbouring feathers against their mean direction, so each feather's tip lies over the base of the one behind it (roof tiles), wherever the feathers point |
+| `direction` | vector | input | `[0, 0, 0]` | For rootDistance, feathers rooted farther along this lie on top. With (0, 0, 0), each two neighbouring feathers are compared against their mean direction, so each feather's tip lies over the base of the one behind it (roof tiles), wherever the feathers point |
 | `rankChannel` | string | input |  | channel: the strand channel ranking the feathers (its shaft's value) |
 | `invert` | bool | input | `false` | Turn the order over: the feathers that would lie on top lie underneath |
 | `iterations` | int | input | `4` | Passes per feather: each turns it by what its points still need Range 0 to 32. |
@@ -2555,8 +2555,8 @@ Lays feathers over one another (by a rank) and off the body: no vane through ano
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `rankBy` | `rootDistance`, `length`, `channel`, `random` | `rootDistance` | Which feathers lie on top: rootDistance (roots farther along `direction`), length (shorter feathers over longer ones: coverts over flight feathers), channel (a higher rankChannel value) or random |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `rankBy` | `rootDistance`, `length`, `channel`, `random` | `rootDistance` | Which feathers lie on top: rootDistance (roots farther along `direction`), length (shorter feathers over longer ones, like coverts over flight feathers), channel (a higher rankChannel value) or random |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Propagate
 
@@ -2577,12 +2577,12 @@ Grows barbs off every strand it is fed (the shafts): feathers, ferns, plumes.
 | `angle` | float | input | `50` | Degrees from the shaft toward the barb's side (mappable, per shaft); 90: straight out |
 | `curl` | float | input | `20` | Degrees each barb bends within the vane over its length (positive: toward the tip) |
 | `lift` | float | input | `0` | Degrees the barbs rise out of the vane at the shaft (toward the scalp normal) |
-| `droop` | float | input | `10` | Degrees the barbs bend down out of the vane over their length (a cupped vane; around: back toward the root) |
-| `splits` | float | input | `0` | Groups per vane: neighbouring barbs gather into about this many groups, as in a ruffled feather (0 or 1: none); written to clumpId At least 0. |
+| `droop` | float | input | `10` | Degrees the barbs bend down out of the vane over their length (a cupped vane). With around, back toward the root |
+| `splits` | float | input | `0` | Groups per vane. Neighbouring barbs gather into about this many groups, as in a ruffled feather (0 or 1: none). Written to clumpId At least 0. |
 | `splitAmount` | float | input | `0.6` | How far the barbs of a split gather toward its middle barb at their tips, 0-1 Range 0 to 1. |
 | `lengthRandom` | float | input | `0.1` | Each barb's length up to this share more or less, at random Range 0 to 1. |
 | `angleRandom` | float | input | `3` | Up to this many degrees more or less angle per barb, at random |
-| `down` | float | input | `0` | The down zone (afterfeather): from start up to this far along the shaft (0 root .. 1 tip) the barbs are soft and curly, the vane's begin past it (0: none); isDown 1 on them, for FeatherColor's downColor Range 0 to 1. |
+| `down` | float | input | `0` | The down zone (afterfeather). From start up to this far along the shaft (0 root .. 1 tip) the barbs are soft and curly, and the vane's begin past it (0: none). isDown is 1 on them, for FeatherColor's downColor Range 0 to 1. |
 | `downCount` | int | input | `20` | Down barbs per side in the down zone (around: twice this) Range 0 to 100000. |
 | `downLength` | float | input | `1` | Down barbs' length, times the vane's there At least 0. |
 | `downCurl` | float | input | `140` | Degrees each down barb curls over its length |
@@ -2602,7 +2602,7 @@ Grows barbs off every strand it is fed (the shafts): feathers, ferns, plumes.
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `sides` | `both`, `left`, `right`, `around` | `both` | Where barbs grow: both sides of the vane, one side, or all around the shaft (plumes, down) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Render Data
 
@@ -2621,7 +2621,7 @@ Render controls per strand for the shader: opacity along the strands.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Resample
 
@@ -2633,15 +2633,15 @@ Evens out the points along each strand.
 | --- | --- | --- | --- | --- |
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `segments` | int | input | `16` | Segments per strand (points = segments + 1); every Scatter before it grows its strands with them (the most any Resample after it, on the way to the Output, asks for). 0: keep each strand's. Braided strands keep the points their weave is drawn with (Braid's resolution) Range 0 to 1024. |
+| `segments` | int | input | `16` | Segments per strand (points = segments + 1). Every Scatter before it grows its strands with them (the most any Resample after it, on the way to the Output, asks for). 0: keep each strand's. Braided strands keep the points their weave is drawn with (Braid's resolution) Range 0 to 1024. |
 | `minSegments` | int | input | `3` | With length or curvature: the fewest segments a strand gets At least 1. |
-| `maxAngle` | float | input | `15` | With curvature: about how far (degrees) a strand may turn per segment; smaller keeps curls rounder with more points At least 0.5. |
+| `maxAngle` | float | input | `15` | With curvature, about how far (degrees) a strand may turn per segment. Smaller keeps curls rounder with more points At least 0.5. |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `even`, `curvature`, `length` | `even` | even: segments for every strand; curvature: fewer points for render and export, fewer for straighter strands, placed where they bend; length: fewer for shorter strands |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `mode` | `even`, `curvature`, `length` | `even` | even uses segments for every strand. curvature uses fewer points for render and export, fewer for straighter strands, and puts them where they bend. length uses fewer for shorter strands |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Restore Length
 
@@ -2658,8 +2658,8 @@ Gives strands their length back after deformers.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `segments`, `scale`, `even` | `segments` | segments: each segment's length from the reference, along the deformed directions; scale: the whole strand scaled about its root to the reference's length; even: the strand's own points respaced evenly (no reference needed) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `mode` | `segments`, `scale`, `even` | `segments` | segments takes each segment's length from the reference, along the deformed directions. scale scales the strand about its root to the reference's length. even respaces the strand's own points evenly (no reference needed) |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Scales
 
@@ -2671,17 +2671,17 @@ A scale at each strand's root, lying on the skin along the strand: reptile skin,
 | --- | --- | --- | --- | --- |
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `prototype` | string | input | `groomlab:scale` | The plate (a mesh's name in the scene); several separated by spaces are variants, one per scale (variantBy). Built in: groomlab:scale, groomlab:scaleRound, groomlab:scaleShield |
+| `prototype` | string | input | `groomlab:scale` | The plate (a mesh's name in the scene). Several separated by spaces are variants, one per scale (variantBy). Built in: groomlab:scale, groomlab:scaleRound, groomlab:scaleShield |
 | `variant` | float | input | `0` | variantBy map: which prototype, 0 the first to 1 the last (mappable) Range 0 to 1. |
 | `size` | float | input | `1` | Each scale's size: times its strand's length along and its root width across (mappable) |
 | `aspect` | float | input | `0.1` | Width over length for strands without widths (mappable) At least 0. |
 | `lift` | float | input | `0` | Degrees each tip turns up off the skin, along the flow (on top of tile's rise) |
-| `tile` | float | input | `1` | How far each tip rises over the next scale's base, in plate heights (1: by its own height, as roof tiles; 0: flat; lift turns it further). Overlap comes from the density and the strands' length At least 0. |
+| `tile` | float | input | `1` | How far each tip rises over the next scale's base, in plate heights (1 is by its own height, as roof tiles, and 0 is flat). Lift turns it further. Overlap comes from the density and the strands' length At least 0. |
 | `stack` | float | input | `0.02` | A random height of their own, a fraction of the plate's: overlapping scales never share a depth (no z-fighting) Range 0 to 1. |
 | `conform` | bool | input | `true` | Bend each onto the skin, every vertex at its height above the surface under it |
 | `offset` | float | input | `0` | Their height above the skin, scene units |
 | `showStrands` | bool | input | `false` | The strands draw and render too (off: they only lay the scales out) |
-| `material` | string | input |  | The shading group or shader they render with (empty: the prototype mesh's own; the built-in plates a surface reading the scaleColor user data) |
+| `material` | string | input |  | The shading group or shader they render with. Empty uses the prototype mesh's own, and for the built-in plates a surface reading the scaleColor user data |
 | `scaleRandom` | float | input | `0.1` | Each scale's size up to this share more or less, at random Range 0 to 1. |
 | `spinRandom` | float | input | `0` | Random turn about the skin's normal, either way, 0-1 (1: half a turn) Range 0 to 1. |
 | `seed` | int | input | `0` | Random seed |
@@ -2692,8 +2692,8 @@ A scale at each strand's root, lying on the skin along the strand: reptile skin,
 | `variantBy` | `random`, `map` | `random` | With several prototypes: random (by each scale's ID and the seed) or map (the variant param, 0-1 over the list) |
 | `follow` | `skin`, `strand` | `skin` | skin (flat on the skin, tilted by lift and tile) or strand (the base on the skin, the rest bent along the strand's curve over the plate's length: swept scales, spikes and quills that follow the groom) |
 | `aim` | `tip`, `root` | `tip` | Flat on the skin: which way each points, toward its strand's tip (root to tip) or root (the strand's direction near its root: strands that curl back). follow strand always aims by the root |
-| `preview` | `auto`, `meshes`, `quads` | `auto` | In the viewport: auto (their meshes, flat quads past the viewport's budget), meshes or quads (fast while grooming); renders always take the meshes |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `preview` | `auto`, `meshes`, `quads` | `auto` | In the viewport: auto (their meshes, flat quads past the viewport's budget), meshes or quads (fast while grooming). Renders always take the meshes |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Scatter
 
@@ -2707,20 +2707,20 @@ Roots over the scalp: how many hairs, and where.
 | `guides` | geometry | input |  | Guide curves. |
 | `density` | float | input | `80` | Strands per unit area (mappable: texture, color set, expression, guide layer) At least 0. |
 | `seed` | int | input | `0` | Random seed |
-| `length` | float | input | `1` | Length of the straight strands grown along the scalp's normal. An Interpolate after it gives the strands the guides' shapes and lengths, so with guides this shows only where no guide reaches; to make hair longer or shorter, brush the guides or trim with the Length node |
-| `randomness` | float | input | `1` | How random the roots are: 0 evenly spread (blue noise), 1 at random (white noise); in between each root moves smoothly from its even spot to its random one. The same strands at every value Range 0 to 1. |
+| `length` | float | input | `1` | Length of the straight strands grown along the scalp's normal. An Interpolate after it gives the strands the guides' shapes and lengths, so with guides this shows only where no guide reaches. To make hair longer or shorter, brush the guides or trim with the Length node |
+| `randomness` | float | input | `1` | How random the roots are. 0 is evenly spread (blue noise) and 1 is random (white noise). In between, each root moves smoothly from its even spot to its random one. The same strands at every value Range 0 to 1. |
 | `gridRows` | int | input | `100` | uvGrid: rows of the grid, along V Range 1 to 20000. |
 | `gridColumns` | int | input | `100` | uvGrid: columns of the grid, along U Range 1 to 20000. |
 | `gridRandom` | float | input | `0` | uvGrid: each root moved at random up to this share of its cell Range 0 to 1. |
 | `previewAll` | bool | input | `false` | Every root in the viewport too, whatever the groom's preview density: for big pieces (instances, scales) that a thinned preview would leave bald. A scatter making 250 strands or fewer is never thinned anyway |
-| `guideRadius` | float | input | `0` | Only within this distance of a guide's root (the guides input, every level of its groups: primaries and their children): fur along drawn guides, a patch, a stripe. 0, or nothing connected to guides: the whole scalp At least 0. |
+| `guideRadius` | float | input | `0` | Only within this distance of a guide's root (the guides input, every level of its groups, primaries and their children). Use it for fur along drawn guides, a patch or a stripe. At 0, or with nothing connected to guides, it is the whole scalp At least 0. |
 | `tubeMargin` | float | input | `0` | With guideRadius: guides whose tube has a shape keep the roots on their tube's root footprint (its outline laid on the scalp) instead of a disc, and within this share of the tube's half-width round it (as Interpolate's tubeBlend measures) At least 0. |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `layout` | `random`, `uvGrid` | `random` | random: roots at random (randomness 0 spreads them evenly); uvGrid: one per cell of a grid over the scalp's UVs (rows x columns; density maps thin it) |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `layout` | `random`, `uvGrid` | `random` | random puts roots at random (randomness 0 spreads them evenly). uvGrid puts one per cell of a grid over the scalp's UVs (rows x columns), and density maps thin it |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Self Collide
 
@@ -2738,7 +2738,7 @@ Hair no longer passes through itself: where it is packed tighter than it can be,
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Smooth
 
@@ -2756,7 +2756,7 @@ Takes out bumps up to a size (a share of the length; 1 straightens), keeping len
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Split
 
@@ -2781,8 +2781,8 @@ Sends each strand to one of four outputs by share or by a map: several designs o
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `random`, `map` | `random` | random: each strand's output picked by its ID; map: by select |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `mode` | `random`, `map` | `random` | random: each strand's output picked by its ID. map: by select |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Static
 
@@ -2794,13 +2794,13 @@ Hair charged with static repels itself, like dry winter hair: strands spread, th
 | --- | --- | --- | --- | --- |
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `strength` | float | input | `0.5` | How charged the hair is (mappable): strands spread apart, the outer layer puffs out and the tips lift away; 0 leaves the strands as they came At least 0. |
+| `strength` | float | input | `0.5` | How charged the hair is (mappable): strands spread apart, the outer layer puffs out and the tips lift away. 0 leaves the strands as they came At least 0. |
 | `randomness` | float | input | `0.5` | How much the charge varies between strands, 0-1: some strands fly farther Range 0 to 1. |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Subdivide
 
@@ -2813,12 +2813,12 @@ Smooth strands from few points: each level doubles the segments along a smooth c
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
 | `levels` | int | input | `2` | Renders and exports: each level doubles the segments, a smooth curve through the points (0: as they come) Range 0 to 4. |
-| `viewportLevels` | int | input | `1` | The viewport's levels (fewer draws faster; while a param is dragged none, so the GPU previews the nodes before it) Range 0 to 4. |
+| `viewportLevels` | int | input | `1` | The viewport's levels (fewer draws faster). None while a param is dragged, so the GPU previews the nodes before it Range 0 to 4. |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Switch
 
@@ -2836,7 +2836,7 @@ Picks one of two inputs: look variants.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Tangle
 
@@ -2853,15 +2853,15 @@ Strands stuck together: mats and wet hair.
 | `strength` | float | input | `0.8` | How close stuck strands come, 0-1 (1: they meet) (mappable) Range 0 to 1. |
 | `start` | float | input | `0.3` | Where along the length spans can begin, 0 root to 1 tip Range 0 to 1. |
 | `span` | float | input | `0.4` | Length of the stuck span, a fraction of the strand Range 0.01 to 1. |
-| `clumpChannel` | string | input | `clumpId` | Strands stick only to strands of their own clump (this channel, which a Clump writes), never across the gap to the next clump; empty, or a channel the strands lack: across clumps |
-| `regionChannel` | string | input | `region` | Channel numbering each strand's region (an Interpolate's regionMap writes region): strands stick only to strands of their own region; empty, or a channel the strands lack: across regions |
+| `clumpChannel` | string | input | `clumpId` | Strands stick only to strands of their own clump (this channel, which a Clump writes), never across the gap to the next clump. Empty, or a channel the strands lack, sticks across clumps |
+| `regionChannel` | string | input | `region` | Channel numbering each strand's region (an Interpolate's regionMap writes region). Strands stick only to strands of their own region. Empty, or a channel the strands lack, sticks across regions |
 | `reach` | float | input | `0.25` | How far a strand is pulled to its partner at most, scene units: farther apart there, they do not stick (0: no limit) At least 0. |
 | `seed` | int | input | `0` | Random seed |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### To Guides
 
@@ -2875,19 +2875,19 @@ Strands become guides, for nodes that follow guides.
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
 | `fraction` | float | input | `1` | Fraction of the strands that become guides, chosen by ID (stable), of those every preview holds (all of a small or unthinned set) Range 0 to 1. |
 | `seed` | int | input | `0` | Random seed for the choice |
-| `channels` | bool | input | `true` | Carry strand channels over as guide attributes (point channels as per-point layers) |
+| `channels` | bool | input | `true` | Copy strand channels over as guide attributes (point channels as per-point layers) |
 | `color` | vector | input | `[0.25, 0.8500000238418579, 0.550000011920929]` | The color these guides draw in when they are shown as guides (a Sculpt node after this one), linear RGB |
 | `guides` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### To Mesh
 
 Type `groomToMesh`.
 
-What it is handed as a polygon mesh that follows the animation: the strands as tubes or ribbons, the scales as their plates, feathers as barbs and rachis, cards, instances. Show it in the viewport, put it in the scene or export it (OBJ, FBX, Alembic): for ZBrush, baking, printing or a renderer without curves.
+Makes a polygon mesh that follows the animation from its input (strands as tubes or ribbons, scales as plates, feathers as barbs and rachis, cards, instances). Show it in the viewport, put it in the scene or export it (OBJ, FBX, Alembic) for ZBrush, baking, printing or a renderer without curves.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2902,9 +2902,9 @@ What it is handed as a polygon mesh that follows the animation: the strands as t
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `make` | `auto`, `strands`, `scales`, `feathers`, `cards`, `instances` | `auto` | What the mesh is made of. auto: the scales when there are some, else other instances, else cards (a Cards node before it), else feathers (barbs and rachis), else the strands; strands: tubes or ribbons round every strand; scales: the scales' plates bent onto the skin; feathers: the barbs as tubes or ribbons and the rachis tubes; cards: the Cards nodes' cards, in one atlas; instances: every instance's mesh where it sits |
-| `style` | `tube`, `ribbon` | `tube` | tube: a closed tube round each strand (sides around, a fan at the tip); ribbon: a flat strip lying along the scalp |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `make` | `auto`, `strands`, `scales`, `feathers`, `cards`, `instances` | `auto` | What the mesh is made of. auto takes the scales when there are some, else other instances, else cards (a Cards node before it), else feathers (barbs and rachis), else the strands. With strands it is tubes or ribbons round every strand. With scales it is the scales' plates bent onto the skin. With feathers it is the barbs as tubes or ribbons and the rachis tubes. With cards it is the Cards nodes' cards, in one atlas. With instances it is every instance's mesh in place |
+| `style` | `tube`, `ribbon` | `tube` | tube is a closed tube round each strand (sides around, a fan at the tip). ribbon is a flat strip lying along the scalp |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### To Strands
 
@@ -2918,12 +2918,12 @@ Guides become strands: render them, or merge them in.
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
 | `segments` | int | input | `0` | Segments per strand (0: each guide's own points) Range 0 to 256. |
 | `width` | float | input | `0.005` | Strand width until a Width node sets it At least 0. |
-| `channels` | bool | input | `true` | Carry the guides' painted maps over as strand channels |
+| `channels` | bool | input | `true` | Copy the guides' painted maps as strand channels |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Transform
 
@@ -2947,8 +2947,8 @@ Moves, turns and scales strands about their roots (or the whole set), with rando
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `space` | `strand`, `world` | `strand` | strand: each strand about its own root, in its root's frame (x along the scalp's U, y its normal, z across); world: the whole set about the pivot, in world axes |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `space` | `strand`, `world` | `strand` | strand is each strand about its own root, in its root's frame (x along the scalp's U, y its normal, z across). world is the whole set about the pivot, in world axes |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Twist
 
@@ -2961,13 +2961,13 @@ Twists strands around a lock or clump: ropes, twisted locks.
 | `strands` | geometry | input |  | Strand curves. |
 | `axes` | geometry | input |  | Guide curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `turns` | float | input | `1` | Turns around the axis per unit of its length; negative turns the other way (mappable) |
+| `turns` | float | input | `1` | Turns around the axis per unit of its length. Negative turns the other way (mappable) |
 | `clumpChannel` | string | input | `clumpId` | With nothing on the axes input: strands sharing this channel (a Clump's clumpChannel) twist around their core strands' mean (those every preview holds). Unused while axes are connected |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Wet
 
@@ -2979,17 +2979,17 @@ Wet hair: small clumps near the root merging into bigger ones toward the tip, fr
 | --- | --- | --- | --- | --- |
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `wetness` | float | input | `0.7` | How wet the hair is, 0-1: small clumps near the root merging into bigger ones toward the tip, forming closer to the root and tighter the wetter it is. 0: dry, the strands as they came (animate it from 1 to 0 to dry the hair out) Range 0 to 1. |
-| `clumpSize` | float | input | `1.5` | The biggest clumps' size (at the tips): about how far apart their centers are, as Clump's size; each smaller level is half the one above At least 0. |
+| `wetness` | float | input | `0.7` | How wet the hair is, 0-1. Small clumps near the root merge into bigger ones toward the tip. The wetter it is, the closer to the root and the tighter they form. At 0 the hair is dry and the strands don't change (animate it from 1 to 0 to dry the hair out) Range 0 to 1. |
+| `clumpSize` | float | input | `1.5` | The biggest clumps' size (at the tips): about how far apart their centers are, as Clump's size. Each smaller level is half the one above At least 0. |
 | `levels` | int | input | `3` | How many sizes of clump nest inside one another, each half the size of the one above, the smallest forming nearest the root Range 1 to 5. |
 | `randomness` | float | input | `0.3` | How random the clumps' centers are: 0 evenly spread, 1 at random (some side by side), up to 2. As Clump's Range 0 to 2. |
-| `clumpChannel` | string | input | `clumpId` | Per-strand channel receiving the biggest clumps' numbers (what a Cards, Twist or HairColor's clumpShare after it follows); each smaller level writes it with the level's halvings after it (clumpId1, clumpId2...). Empty: none |
+| `clumpChannel` | string | input | `clumpId` | Per-strand channel receiving the biggest clumps' numbers (what a Cards, Twist or HairColor's clumpShare after it follows). Each smaller level writes it with the level's halvings after it (clumpId1, clumpId2...). Empty: none |
 | `seed` | int | input | `0` | Random seed for the clumps' centers |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Width
 
@@ -3008,7 +3008,7 @@ Strand thickness, root to tip.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ### Wind
 
@@ -3020,22 +3020,22 @@ Strands bend along a wind moving through space and time. Play the timeline to se
 | --- | --- | --- | --- | --- |
 | `strands` | geometry | input |  | Strand curves. |
 | `scalp` | geometry | input |  | The scalp the strands grow on: what the node measures them against. |
-| `seconds` | float | input | `0` | Time in seconds; link Scene Time to animate. |
+| `seconds` | float | input | `0` | Time in seconds. Link Scene Time to animate. |
 | `direction` | vector | input | `[1, 0, 0]` | Where the wind blows to (world space) |
 | `strength` | float | input | `0.3` | How far strands bend with the wind, 0-1 (mappable); 0: no wind |
 | `gust` | float | input | `0.5` | How much the wind varies over space and time, 0-1 (0: steady) Range 0 to 1. |
 | `frequency` | float | input | `0.1` | Gust size: noise features per scene unit (smaller: broader gusts) At least 0. |
-| `speed` | float | input | `20` | How fast the gusts travel with the wind, scene units per second |
+| `speed` | float | input | `20` | How fast the gusts move with the wind, scene units per second |
 | `turbulence` | float | input | `0.2` | A fast small flutter growing toward the tips, 0-1 At least 0. |
 | `loop` | bool | input | `false` | Repeat the wind every loopEnd - loopStart frames, seamlessly: a looping animation (the gusts repeat speed x the loop's length apart along the wind) |
 | `loopStart` | int | input | `1` | The frame the loop starts at |
-| `loopEnd` | int | input | `49` | The frame the loop ends at: the wind there is the wind at loopStart (after loopStart; else no loop) |
+| `loopEnd` | int | input | `49` | The frame the loop ends at. The wind there is the wind at loopStart. It must be after loopStart or there is no loop |
 | `seed` | int | input | `0` | Another wind with the same settings |
 | `out` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps); the sockets above win. |
+| `params` |  |  | Other params as a groom graph's JSON holds them (ramps, maps). The sockets above win. |
 
 ## Input
 
@@ -3081,7 +3081,7 @@ A constant bool.
 
 ### Collection Info
 
-The mesh and curve objects under a transform (its children, theirs and so on), each placed as it stands in the scene. Original places them relative to that transform, Relative to the mesh this group runs on. Separate gives one instance per object, named after it (Geometry Name reads it); otherwise one instance holds them all. Reset puts each at the origin. Objects moved, reparented or added under it are picked up when the group is next edited or reapplied.
+The mesh and curve objects under a transform (its children, theirs and so on), each placed as it stands in the scene. Original places them relative to that transform, and Relative to the mesh this group runs on. Separate gives one instance per object, named after it (Geometry Name reads it). Otherwise one instance has them all. Reset puts each at the origin. Objects moved, reparented or added under it are picked up when the group is next edited or reapplied.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -3131,7 +3131,7 @@ A constant int.
 
 ### Is Viewport
 
-True while the viewport shows the result; false while it is exported, sent to Unreal or rendered. Switch on it to keep the viewport light and the output detailed.
+True while the viewport shows the result. False while it is exported, rendered or going to Unreal. Switch on it to keep the viewport light and the output detailed.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -3147,7 +3147,7 @@ Surface normal on the evaluated domain.
 
 ### Object Info
 
-Another mesh or curve object's evaluated shape and transform. Its mesh (or splines) and world matrix are connected into the modifier, so editing it re-evaluates this group. A curve comes out as curves; instance places it like world.
+Another mesh or curve object's evaluated shape and transform. Its mesh (or splines) and world matrix are connected into the modifier, so editing it re-evaluates this group. A curve is output as curves, and instance places it like world.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -3159,8 +3159,8 @@ Another mesh or curve object's evaluated shape and transform. Its mesh (or splin
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `object` |  |  | Name of the mesh or curve object. |
-| `transformSpace` | `original`, `world`, `instance` | `original` | original keeps the mesh in its own space; world applies its world matrix; instance passes one instance of the mesh placed by its world matrix, which simulation nodes follow as a moving object. |
-| `relativeTo` | `world`, `owner` | `world` | world reads the object's transform as it is in the scene; owner reads it relative to the mesh this group runs on (where it stood when the object was connected), so moving both together changes nothing. |
+| `transformSpace` | `original`, `world`, `instance` | `original` | original keeps the mesh in its own space. world applies its world matrix. instance passes one instance of the mesh placed by its world matrix, which simulation nodes follow as a moving object. |
+| `relativeTo` | `world`, `owner` | `world` | world reads the object's transform as it is in the scene. owner reads it relative to the mesh this group runs on (where it stood when the object was connected), so moving both together changes nothing. |
 
 ### Position
 
@@ -3180,7 +3180,7 @@ The "radius" attribute of points and curves (1 when missing).
 
 ### Read Data Table
 
-A point per row of a CSV file (header row first) or JSON array of objects. Columns x, y, z (or position_x...) place the points; other columns become point attributes: numbers, true/false, vectors from name_x/_y/_z or three-number arrays, and text as ints numbering its distinct values. Reread when the file changes.
+A point per row of a CSV file (header row first) or JSON array of objects. Columns x, y, z (or position_x...) place the points. Other columns become point attributes. They can be numbers, true/false, vectors from name_x/_y/_z or three-number arrays. Text becomes ints numbering its distinct values. Reread when the file changes.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -3276,7 +3276,7 @@ Places copies of the instance geometry along the first curve, by count or by spa
 | `instance` | geometry | input |  |  |
 | `count` | int | input | `5` | Range 1 to 100000. |
 | `spacing` | float | input | `0` | Step between copies, cm. At least 0. |
-| `fitToLength` | bool | input | `true` | Spacing: even the step so copies run end to end. |
+| `fitToLength` | bool | input | `true` | Spacing: even the step so each copy touches the next. |
 | `startOffset` | float | input | `0` | cm. At least 0. |
 | `endOffset` | float | input | `0` | cm. At least 0. |
 | `align` | bool | input | `true` |  |
@@ -3292,7 +3292,7 @@ Places copies of the instance geometry along the first curve, by count or by spa
 
 Type `InstanceOnPoints`.
 
-Places a copy of the instance geometry on every selected point. Point attributes carry over to the instances.
+Places a copy of the instance geometry on every selected point. Point attributes are copied to the instances.
 
 ![Instance on Points](../images/nodes/InstanceOnPoints.webp)
 
@@ -3358,7 +3358,7 @@ Turns instances into real geometry.
 
 ### Rotate Instances
 
-Turns instances about a pivot. Local turns about each instance's own axes with the pivot in its own space; otherwise about the world axes with the pivot in world space.
+Turns instances about a pivot. Local turns about each instance's own axes with the pivot in its own space. Otherwise they turn about the world axes with the pivot in world space.
 
 ![Rotate Instances](../images/nodes/RotateInstances.webp)
 
@@ -3403,7 +3403,7 @@ Sets instances' translation, rotation and scale. Rotation and scale change only 
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `components`, `matrix` | `components` | components: separate translation, rotation and scale; matrix: one transform matrix. |
+| `mode` | `components`, `matrix` | `components` | components is separate translation, rotation and scale. matrix is one transform matrix. |
 
 ### Slots
 
@@ -3413,9 +3413,9 @@ Makes instances typed slots with stable ids (owner plus a path from int attribut
 | --- | --- | --- | --- | --- |
 | `instances` | geometry | input |  |  |
 | `type` | string | input | `prop` | Slot type, or a comma list indexed by Type Attribute. |
-| `owner` | string | input |  | The owner's stable id; slot ids start with it. |
+| `owner` | string | input |  | The owner's stable id. Slot ids start with it. |
 | `typeAttribute` | string | input |  | Int attribute picking each instance's entry in Type. |
-| `pathAttributes` | string | input |  | Int attributes (comma list) making each slot's path; empty uses the index. |
+| `pathAttributes` | string | input |  | Int attributes (comma list) making each slot's path. Empty uses the index. |
 | `regions` | string | input |  | Regions the slots lie in (comma list), for region rules. |
 | `tags` | string | input |  | Tags every slot carries (comma list). |
 | `instances` | geometry | output |  |  |
@@ -3520,19 +3520,19 @@ Bevels the selected manifold edges.
 | `segments` | int | input | `1` | Range 1 to 100. |
 | `profile` | float | input | `0.5` | 0.5 round, 0.25 straight, towards 1 square. Range 0 to 1. |
 | `clamp` | bool | input | `true` | Keep offsets from overlapping. |
-| `smoothingAngle` | float | input | `30` | New edges sharper than this many degrees are hard; negative leaves them soft. |
+| `smoothingAngle` | float | input | `30` | New edges sharper than this many degrees are hard. Negative leaves them soft. |
 | `mesh` | geometry | output |  |  |
 | `bevel` | bool | output, field |  | The new bevel faces. |
 
 ### Bridge Edge Loops
 
-Joins pairs of open border loops among the selected edges with faces; loops of different lengths make up the difference with quads.
+Joins pairs of open border loops among the selected edges with faces. Loops of different lengths make up the difference with quads.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `mesh` | geometry | input |  |  |
 | `selection` | bool | input, field | `true` | Elements to affect. |
-| `divisions` | int | input | `0` | Extra rows of faces between the loops; -1 picks them from the gap and the open ends. Range -1 to 1000. |
+| `divisions` | int | input | `0` | Extra rows of faces between the loops. -1 picks them from the gap and the open ends. Range -1 to 1000. |
 | `smoothness` | float | input | `1` | 0 straightens the curve, 1 is the full curve. Range 0 to 1. |
 | `tensionSource` | float | input | `1` |  |
 | `tensionTarget` | float | input | `1` |  |
@@ -3576,7 +3576,7 @@ Melts spheres at points and tubes along curves into one surface with smooth join
 
 ### Clean Mesh
 
-Finds and fixes common mesh faults: coincident points are welded, degenerate edges and faces collapsed, duplicate faces dropped, non-manifold edges and points split apart, winding made consistent, unused points and edges removed. Report only leaves the mesh as it is. The selections mark what was found, on elements that survive the fix.
+Finds and fixes common mesh faults. Coincident points are welded, degenerate edges and faces collapsed and duplicate faces dropped. Non-manifold edges and points are split apart, winding is made consistent, and unused points and edges are removed. Report only leaves the mesh as it is. The selections mark what was found, on elements that remain after the fix.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -3588,7 +3588,7 @@ Finds and fixes common mesh faults: coincident points are welded, degenerate edg
 | `nonManifold` | bool | input | `true` |  |
 | `winding` | bool | input | `true` |  |
 | `removeLoose` | bool | input | `true` |  |
-| `tolerance` | float | input | `-1` | Distance under which points coincide and faces count as degenerate; negative scales with the mesh. |
+| `tolerance` | float | input | `-1` | Distance under which points coincide and faces count as degenerate. Negative scales with the mesh. |
 | `mesh` | geometry | output |  |  |
 | `coincident` | bool | output, field |  | Points. |
 | `degenerateFaces` | bool | output, field |  | Zero-area faces and faces on zero-length edges. |
@@ -3717,14 +3717,14 @@ Extrudes faces by an offset (a field, the face normal by default) times the scal
 
 ### Fill Holes
 
-Caps open border loops. Polygon makes one face per hole, triangles cuts it into triangles, fan adds a centre point, grid fills with quads. Border uvs copies the neighbouring uvs onto the cap; planar flattens it at the surrounding texel density.
+Caps open border loops. Polygon makes one face per hole, triangles cuts it into triangles, fan adds a centre point, grid fills with quads. Border uvs copies the neighbouring uvs onto the cap. planar flattens it at the surrounding texel density.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `mesh` | geometry | input |  |  |
 | `selection` | bool | input, field | `true` | Holes with any selected border edge are filled. |
-| `maxSides` | int | input | `0` | Holes with more border edges stay open; 0 fills any. At least 0. |
-| `maxPerimeter` | float | input | `0` | Holes longer round than this stay open; 0 fills any. At least 0. |
+| `maxSides` | int | input | `0` | Holes with more border edges stay open. 0 fills any. At least 0. |
+| `maxPerimeter` | float | input | `0` | Holes longer round than this stay open. 0 fills any. At least 0. |
 | `mesh` | geometry | output |  |  |
 | `fill` | bool | output, field |  | The new faces. |
 | `holesFilled` | int | output |  |  |
@@ -3782,16 +3782,16 @@ Insets the selected faces, leaving a ring of faces round each region.
 
 ### Isotropic Remesh
 
-Rebuilds the surface as even triangles of the target edge length, kept on the original shape. Sharp, hard, seam and border edges stay as lines in the new mesh. Adaptivity makes triangles smaller where the surface curves. Attributes and uvs are sampled from the original.
+Rebuilds the surface as even triangles of the target edge length that follow the original shape. Sharp, hard, seam and border edges stay as lines in the new mesh. Adaptivity makes triangles smaller where the surface curves. Attributes and uvs are sampled from the original.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `mesh` | geometry | input |  |  |
 | `edgeLength` | float | input | `0` | Target edge length in cm; 0 keeps the mean edge length. At least 0. |
 | `iterations` | int | input | `8` | Range 1 to 100. |
-| `featureAngle` | float | input | `45` | Edges sharper than this many degrees are kept; negative off. Range -1 to 180. |
+| `featureAngle` | float | input | `45` | Edges sharper than this many degrees are kept. Negative is off. Range -1 to 180. |
 | `keepHardEdges` | bool | input | `true` |  |
-| `keepSeams` | bool | input | `true` | Uv seams stay as lines, so uvs carry over cleanly. |
+| `keepSeams` | bool | input | `true` | Uv seams stay as lines, so uvs transfer cleanly. |
 | `adaptivity` | float | input | `0` | 0 even, 1 down to a fifth of the length where curved. Range 0 to 1. |
 | `mesh` | geometry | output |  |  |
 
@@ -3807,7 +3807,7 @@ Union, difference or intersection of closed meshes (Manifold), with the seam cle
 | `meshB` | geometry | input, multi |  |  |
 | `cleanup` | bool | input | `true` | Weld slivers and stray points along the seam. |
 | `splitNgons` | bool | input | `true` | Cut the n-gons along the seam into quads that carry on the edge loops. |
-| `filletWidth` | float | input | `0` | Width of a rounded strip along the seam, cm; 0 keeps it sharp. At least 0. |
+| `filletWidth` | float | input | `0` | Width of a rounded strip along the seam, cm. 0 keeps it sharp. At least 0. |
 | `filletSegments` | int | input | `2` | Rows of faces across the fillet. Range 1 to 64. |
 | `mesh` | geometry | output |  |  |
 
@@ -3817,7 +3817,7 @@ Union, difference or intersection of closed meshes (Manifold), with the seam cle
 
 ### Mesh Tiler
 
-Tiles a module mesh along each curve of the target, or across every quad of a target mesh (a grid). Along curves the module's forward axis follows the curve and each copy bends with it: stretch fits count copies to the length, fit rounds to whole copies and evens them out, repeat keeps their own length. On a surface the module's X and Z footprint fills each quad and its Y rises along the normal; fit scales the height with the quad, stretch keeps it in cm.
+Tiles a module mesh along each curve of the target, or across every quad of a target mesh (a grid). Along curves the module's forward axis follows the curve and each copy bends with it. stretch fits count copies to the length, fit rounds to whole copies and evens them out, repeat keeps their own length. On a surface the module's X and Z footprint fills each quad and its Y rises along the normal. fit scales the height with the quad, stretch keeps it in cm.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -3863,7 +3863,7 @@ Field-aligned quad remesh following curvature and sharp edges.
 | `targetFaces` | int | input | `500` | Range 1 to 10000000. |
 | `targetEdgeLength` | float | input | `0` | Positive overrides the face count. At least 0. |
 | `adaptivity` | float | input | `0.25` | 0 uniform, 1 denser where curved. Range 0 to 1. |
-| `sharpAngle` | float | input | `40` | Edges sharper than this many degrees steer the flow; negative off. |
+| `sharpAngle` | float | input | `40` | Edges sharper than this many degrees steer the flow. Negative is off. |
 | `pureQuads` | bool | input | `true` |  |
 | `mesh` | geometry | output |  |  |
 
@@ -3914,7 +3914,7 @@ Custom normals (free: any direction per point, face or corner), or smoothing fro
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `mesh` | geometry | input |  |  |
-| `customNormal` | vector | input, field | Normal | The normal; normalized. Defaults to the current normal. |
+| `customNormal` | vector | input, field | Normal | The normal, normalized. Defaults to the current normal. |
 | `mesh` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
@@ -3952,7 +3952,7 @@ Moves the selected points onto the target's surface.
 | `target` | geometry | input |  | Mesh to wrap onto. |
 | `offset` | float | input | `0` | Distance to stay off the target, outward. |
 | `direction` | vector | input | `[0, -1, 0]` | Projection direction for direction mode. |
-| `maxDistance` | float | input | `-1` | Points farther than this stay put; negative is unlimited. |
+| `maxDistance` | float | input | `-1` | Points farther than this don't move. Negative is unlimited. |
 | `mesh` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
@@ -3976,7 +3976,7 @@ Smooths the selected points.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `relax`, `laplacian` | `relax` | Relax evens the points out on the surface; laplacian smooths the shape, which shrinks it. |
+| `mode` | `relax`, `laplacian` | `relax` | Relax evens the points out on the surface. Laplacian smooths the shape, which shrinks it. |
 
 ### Solidify
 
@@ -3996,7 +3996,7 @@ Gives the surface thickness: an inner shell along the point normals, joined at o
 
 Type `SplitByPointAttribute`.
 
-Cuts faces along a line through a point value. Threshold inserts points where the value crosses it, attributes interpolated; change inserts a point in the middle of every edge whose ends differ, so faces split between regions of different ids.
+Cuts faces along a line through a point value. Threshold inserts points where the value crosses it, with attributes interpolated. Change inserts a point in the middle of every edge whose ends differ, so faces split between regions of different ids.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -4081,12 +4081,12 @@ Splits the selected faces into triangles.
 
 ### Triangulate 2D
 
-Triangulates points, curves and mesh outlines (open borders and loose edges) in a plane, keeping each as triangle edges. Inside fills only what closed curves enclose, with curves inside others making holes; hull fills the whole outline. Points keep their height off the plane, so scattered heights make a terrain surface.
+Triangulates points, curves and mesh outlines (open borders and loose edges) in a plane, keeping each as triangle edges. Inside fills only what closed curves enclose, with curves inside others making holes. Hull fills the whole outline. Points keep their height off the plane, so scattered heights make a terrain surface.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `geometry` | geometry | input |  |  |
-| `normal` | vector | input | `[0, 1, 0]` | The plane's up; triangles face it. |
+| `normal` | vector | input | `[0, 1, 0]` | The plane's up, which triangles face. |
 | `mesh` | geometry | output |  |  |
 | `lostEdges` | int | output |  | Curve or edge segments that could not be kept, such as ones crossing another. |
 
@@ -4323,7 +4323,7 @@ Points joined by edges in a straight line.
 
 Type `MeshQuadSphere`.
 
-All-quad sphere, no poles.
+All-quad sphere without poles.
 
 ![Quad Sphere](../images/nodes/MeshQuadSphere.webp)
 
@@ -4378,9 +4378,9 @@ One of the corners that start an edge, one per face using it, chosen by sorting 
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `edgeIndex` | int | input, field | Index | The edge to look along; defaults to the index. |
+| `edgeIndex` | int | input, field | Index | The edge to look along. Defaults to the index. |
 | `weights` | float | input, field | `0` | Values the choices are sorted by, lowest first. |
-| `sortIndex` | int | input, field | `0` | Which of the sorted choices to output; wraps around. |
+| `sortIndex` | int | input, field | `0` | Which of the sorted choices to output. Wraps around. |
 | `cornerIndex` | int | output, field |  |  |
 | `total` | int | output, field |  | How many choices there are. |
 
@@ -4392,9 +4392,9 @@ A corner of a face, chosen by sorting the face's corners by weight. With equal w
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `faceIndex` | int | input, field | Index | The face to look in; defaults to the index. |
+| `faceIndex` | int | input, field | Index | The face to look in. Defaults to the index. |
 | `weights` | float | input, field | `0` | Values the choices are sorted by, lowest first. |
-| `sortIndex` | int | input, field | `0` | Which of the sorted choices to output; wraps around. |
+| `sortIndex` | int | input, field | `0` | Which of the sorted choices to output. It wraps around. |
 | `cornerIndex` | int | output, field |  |  |
 | `total` | int | output, field |  | How many choices there are. |
 
@@ -4406,9 +4406,9 @@ One of the corners around a point, chosen by sorting them by weight. With equal 
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `vertexIndex` | int | input, field | Index | The point to look around; defaults to the index. |
+| `vertexIndex` | int | input, field | Index | The point to look around. Defaults to the index. |
 | `weights` | float | input, field | `0` | Values the choices are sorted by, lowest first. |
-| `sortIndex` | int | input, field | `0` | Which of the sorted choices to output; wraps around. |
+| `sortIndex` | int | input, field | `0` | Which of the sorted choices to output. It wraps around. |
 | `cornerIndex` | int | output, field |  |  |
 | `total` | int | output, field |  | How many choices there are. |
 
@@ -4473,7 +4473,7 @@ The edges on either side of a corner in its face: the next one runs from the cor
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `cornerIndex` | int | input, field | Index | The corner; defaults to the index. |
+| `cornerIndex` | int | input, field | Index | The corner. Defaults to the index. |
 | `nextEdgeIndex` | int | output, field |  |  |
 | `previousEdgeIndex` | int | output, field |  |  |
 
@@ -4485,9 +4485,9 @@ One of the edges around a point, chosen by sorting them by weight. With equal we
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `vertexIndex` | int | input, field | Index | The point to look around; defaults to the index. |
+| `vertexIndex` | int | input, field | Index | The point to look around. Defaults to the index. |
 | `weights` | float | input, field | `0` | Values the choices are sorted by, lowest first. |
-| `sortIndex` | int | input, field | `0` | Which of the sorted choices to output; wraps around. |
+| `sortIndex` | int | input, field | `0` | Which of the sorted choices to output. It wraps around. |
 | `edgeIndex` | int | output, field |  |  |
 | `total` | int | output, field |  | How many choices there are. |
 
@@ -4512,7 +4512,7 @@ Spreads a selection over the mesh by a number of steps or a distance in cm, meas
 | `steps` | int | input | `2` | Topology mode. Range 0 to 100000. |
 | `distance` | float | input | `10` | Distance mode, cm. At least 0. |
 | `selection` | bool | output, field |  |  |
-| `distance` | float | output, field |  | Steps or cm from the selection; -1 beyond the limit. |
+| `distance` | float | output, field |  | Steps or cm from the selection. -1 beyond the limit. |
 | `falloff` | float | output, field |  |  |
 
 | Property | Options | Default | Description |
@@ -4555,7 +4555,7 @@ The face a corner belongs to, and the corner's position in that face's winding.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `cornerIndex` | int | input, field | Index | The corner; defaults to the index. |
+| `cornerIndex` | int | input, field | Index | The corner. Defaults to the index. |
 | `faceIndex` | int | output, field |  |  |
 | `indexInFace` | int | output, field |  |  |
 
@@ -4600,7 +4600,7 @@ The corner a number of steps along the face's winding from another, wrapping aro
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `cornerIndex` | int | input, field | Index | The corner; defaults to the index. |
+| `cornerIndex` | int | input, field | Index | The corner. Defaults to the index. |
 | `offset` | int | input, field | `0` |  |
 | `cornerIndex` | int | output, field |  |  |
 
@@ -4611,7 +4611,7 @@ For every point, the neighbouring point on the cheapest path along edges to the 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `endVertex` | bool | input, field | `false` | Where paths end, read per point. |
-| `edgeCost` | float | input, field | `1` | Cost of crossing each edge; negative counts as 0. |
+| `edgeCost` | float | input, field | `1` | Cost of crossing each edge. Negative counts as 0. |
 | `nextVertexIndex` | int | output, field |  |  |
 | `totalCost` | float | output, field |  |  |
 
@@ -4632,7 +4632,7 @@ Takes the outer ring off a selection per step: elements with an unselected neigh
 
 ### Sort Elements
 
-Reorders elements by group ID, then by weight within a group. Selected elements are sorted among the places they held; the rest stay where they are. Mesh points, edges and faces, point clouds and instances.
+Reorders elements by group ID, then by weight within a group. Selected elements are sorted among the places they had. The rest don't move. Works on mesh points, edges and faces, point clouds and instances.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -4663,7 +4663,7 @@ The point a corner is attached to.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `cornerIndex` | int | input, field | Index | The corner; defaults to the index. |
+| `cornerIndex` | int | input, field | Index | The corner. Defaults to the index. |
 | `vertexIndex` | int | output, field |  |  |
 
 ## Output
@@ -4702,7 +4702,7 @@ Groups the points (of the point cloud, else the mesh) into count clusters of nea
 
 Type `DistributePointsOnFaces`.
 
-Scatters points over the surface. Density is points per square metre (10000 cm2). Each point gets a stable "id", so Random Value stays put as the surface changes.
+Scatters points over the surface. Density is points per square metre (10000 cm2). Each point gets a stable "id", so Random Value doesn't change when the surface changes.
 
 ![Distribute Points on Faces](../images/nodes/DistributePointsOnFaces.webp)
 
@@ -4742,7 +4742,7 @@ A point cloud from mesh vertices, edge or face centres, or corners. Vertices kee
 
 ### Points
 
-A point cloud of count points, placed by the position field (Index tells them apart).
+A point cloud of count points. The position field places them (Index tells them apart).
 
 ![Points](../images/nodes/Points.webp)
 
@@ -4842,7 +4842,7 @@ Grows branches from the roots toward the attractor points, a step at a time, usi
 | `attractors` | geometry | input |  | Points the branches grow toward. |
 | `roots` | geometry | input |  | Where branches start. |
 | `step` | float | input | `10` | cm. At least 0.001. |
-| `influence` | float | input | `200` | Attractors farther than this from every branch are ignored until one grows near; 0 for no limit. At least 0. |
+| `influence` | float | input | `200` | Attractors farther than this from every branch are ignored until one grows near. 0 for no limit. At least 0. |
 | `killDistance` | float | input | `20` | Attractors this close to a branch are used up. At least 0. |
 | `iterations` | int | input | `200` | Range 1 to 100000. |
 | `tipRadius` | float | input | `0.5` | cm. At least 0. |
@@ -4851,7 +4851,7 @@ Grows branches from the roots toward the attractor points, a step at a time, usi
 
 ### Spline Network
 
-Lays a strip of the given width along each curve, level across and following the curve's height, for roads, paths and rails. Where curves cross, or an end meets another curve, the strips stop at a junction patch; ends meeting end to end join into one strip. Faces carry a "junction" flag; junctions gives a point per meeting of three or more with its "degree".
+Lays a strip of the given width along each curve, level across and following the curve's height, for roads, paths and rails. Where curves cross, or an end meets another curve, the strips stop at a junction patch. Ends that meet head on join into one strip. Faces have a "junction" flag, and junctions gives a point per meeting of three or more with its "degree".
 
 ![Spline Network](../images/nodes/SplineNetwork.webp)
 
@@ -4869,7 +4869,7 @@ Lays a strip of the given width along each curve, level across and following the
 
 Type `SplitBox`.
 
-Runs split rules on the mesh's faces (each as its bounding rectangle) or on the box around it. One rule per line or ';': extrude(h) R, split(x|y|z) { 120 : R | ~1 : R }, repeat(x|y|z, size) R, comp(f) { side : R | top : R | bottom : R | front/back/left/right/all : R }, or another rule's name. On faces y runs up the wall; NIL drops a piece. Names with no rule are terminals: the mesh has their pieces with a face "rule" index, and points at their centres carry "rule", "size" and "rotation" for instancing.
+Runs split rules on the mesh's faces (each as its bounding rectangle) or on the box around it. One rule per line or ';': extrude(h) R, split(x|y|z) { 120 : R | ~1 : R }, repeat(x|y|z, size) R, comp(f) { side : R | top : R | bottom : R | front/back/left/right/all : R }, or another rule's name. On faces y runs up the wall; NIL drops a piece. Names with no rule are terminals. The mesh has their pieces with a face "rule" index, and points at their centres carry "rule", "size" and "rotation" for instancing.
 
 ![Split Grammar](../images/nodes/SplitBox.webp)
 
@@ -4893,7 +4893,7 @@ Bay -> split(x) { ~1 : Wall \| 120 : Window \| ~1 : Wall }` |  |
 
 ### Wave Function Collapse
 
-Fills a grid of cells with tiles whose touching sides match, as instances with a "tile" index. Labels: each side's label comes from the rules text and sides match when the labels are equal. Profiles: sides match where the tiles' points on the shared cell face coincide (tiles centred on their cell). Restarts with a new seed on a contradiction; solved is false when every attempt failed.
+Fills a grid of cells with tiles whose touching sides match, as instances with a "tile" index. With Labels, each side's label comes from the rules text and sides match when the labels are equal. With Profiles, sides match where the tiles' points on the shared cell face coincide (tiles centred on their cell). Restarts with a new seed on a contradiction. solved is false when every attempt failed.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -4904,7 +4904,7 @@ Fills a grid of cells with tiles whose touching sides match, as instances with a
 | `cellSize` | float | input | `100` | cm. At least 0.001. |
 | `rules` | string | input |  | Labels per tile side, a tile per line or ';': "0: +x=road -x=road +z=grass". Missing sides are "". |
 | `weights` | string | input |  | Relative frequency per tile, comma separated. |
-| `boundary` | string | input |  | Label every outward side on the grid's edge must have; with profiles, any text keeps those sides open. Axes one cell thick are left free. |
+| `boundary` | string | input |  | Label every outward side on the grid's edge must have. With profiles, any text keeps those sides open. Axes one cell thick are left free. |
 | `rotations` | bool | input | `false` | Also try each tile turned 90, 180 and 270 degrees about Y. |
 | `seed` | int | input | `0` |  |
 | `attempts` | int | input | `10` | Range 1 to 1000. |
@@ -5143,13 +5143,13 @@ A number as text with a fixed number of decimals.
 
 ### Brick Texture
 
-Blender's Brick Texture: rows of bricks tinted between color1 and color2, separated by mortar; fac is the mortar mask. Brick sizes are in scaled units, so the default scale of 0.05 gives 10 cm by 5 cm bricks.
+Blender's Brick Texture, with rows of bricks tinted between color1 and color2 and separated by mortar. fac is the mortar mask. Brick sizes are in scaled units, so the default scale of 0.05 gives 10 cm by 5 cm bricks.
 
 ![Brick Texture](../images/nodes/BrickTexture.webp)
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `vector` | vector | input, field | Position | Where to sample; defaults to the position. |
+| `vector` | vector | input, field | Position | Where to sample. Defaults to the position. |
 | `color1` | color | input, field | `[0.8, 0.8, 0.8, 1]` |  |
 | `color2` | color | input, field | `[0.2, 0.2, 0.2, 1]` |  |
 | `mortar` | color | input, field | `[0, 0, 0, 1]` |  |
@@ -5171,13 +5171,13 @@ Blender's Brick Texture: rows of bricks tinted between color1 and color2, separa
 
 ### Checker Texture
 
-Blender's Checker Texture: alternating 3D cells of two colours; fac is 1 on color1. Positions are in cm, so the default scale of 0.05 gives 20 cm squares.
+Blender's Checker Texture, with alternating 3D cells of two colours. fac is 1 on color1. Positions are in cm, so the default scale of 0.05 gives 20 cm squares.
 
 ![Checker Texture](../images/nodes/CheckerTexture.webp)
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `vector` | vector | input, field | Position | Where to sample; defaults to the position. |
+| `vector` | vector | input, field | Position | Where to sample. Defaults to the position. |
 | `color1` | color | input, field | `[0.8, 0.8, 0.8, 1]` |  |
 | `color2` | color | input, field | `[0.2, 0.2, 0.2, 1]` |  |
 | `scale` | float | input, field | `0.05` |  |
@@ -5186,13 +5186,13 @@ Blender's Checker Texture: alternating 3D cells of two colours; fac is 1 on colo
 
 ### Gabor Texture
 
-Gabor noise in the manner of Blender's Gabor Texture: directional, band-limited waves scattered over cells. Anisotropy 1 aligns every wave with the orientation; 0 points them anywhere. Positions are in cm; the default scale is 0.05.
+Gabor noise like Blender's Gabor Texture. It scatters directional, band-limited waves over cells. Anisotropy 1 aligns every wave with the orientation and 0 points them anywhere. Positions are in cm and the default scale is 0.05.
 
 ![Gabor Texture](../images/nodes/GaborTexture.webp)
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `vector` | vector | input, field | Position | Where to sample; defaults to the position. |
+| `vector` | vector | input, field | Position | Where to sample. Defaults to the position. |
 | `scale` | float | input, field | `0.05` |  |
 | `frequency` | float | input, field | `2` | At least 0. |
 | `anisotropy` | float | input, field | `1` | Range 0 to 1. |
@@ -5213,7 +5213,7 @@ Blender's Gradient Texture: a ramp from the vector's X (linear, quadratic, easin
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `vector` | vector | input, field | Position | Where to sample; defaults to the position. |
+| `vector` | vector | input, field | Position | Where to sample. Defaults to the position. |
 | `color` | color | output, field |  |  |
 | `fac` | float | output, field |  |  |
 
@@ -5249,17 +5249,17 @@ Reads an image file (png, exr, tif, psd, tga) at the vector's X and Y, 0 to 1 ac
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `interpolation` | `linear`, `closest` | `linear` |  |
-| `extension` | `repeat`, `extend`, `clip` | `repeat` | Outside 0 to 1: tile, carry the edge on, or transparent black. |
+| `extension` | `repeat`, `extend`, `clip` | `repeat` | Outside 0 to 1: tile, extend the edge, or transparent black. |
 
 ### Magic Texture
 
-Blender's Magic Texture: psychedelic interference of nested sines, deeper with depth. fac is the colour's average. Positions are in cm; the default scale is 0.05.
+Blender's Magic Texture, a psychedelic interference of nested sines, deeper with depth. fac is the colour's average. Positions are in cm and the default scale is 0.05.
 
 ![Magic Texture](../images/nodes/MagicTexture.webp)
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `vector` | vector | input, field | Position | Where to sample; defaults to the position. |
+| `vector` | vector | input, field | Position | Where to sample. Defaults to the position. |
 | `scale` | float | input, field | `0.05` |  |
 | `distortion` | float | input, field | `1` |  |
 | `color` | color | output, field |  |  |
@@ -5298,7 +5298,7 @@ Worley cell noise, matching Blender's Voronoi Texture: distance to the nearest (
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `vector` | vector | input, field | Position | Where to sample; defaults to the position. |
+| `vector` | vector | input, field | Position | Where to sample. Defaults to the position. |
 | `scale` | float | input, field | `5` | Cells per unit of the vector. Positions are in cm. |
 | `detail` | float | input, field | `0` | Octaves of finer cells layered on top (0 to 15). Range 0 to 15. |
 | `roughness` | float | input, field | `0.5` | How much each finer octave contributes (0 to 1). Range 0 to 1. |
@@ -5323,7 +5323,7 @@ Blender's Wave Texture: bands or rings with a sine, saw or triangle profile, opt
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `vector` | vector | input, field | Position | Where to sample; defaults to the position. |
+| `vector` | vector | input, field | Position | Where to sample. Defaults to the position. |
 | `scale` | float | input, field | `0.05` |  |
 | `distortion` | float | input, field | `0` |  |
 | `detail` | float | input, field | `2` | Range 0 to 15. |
@@ -5348,7 +5348,7 @@ Blender's White Noise Texture: a random value and colour hashed from the coordin
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `vector` | vector | input, field | Position | Where to sample; defaults to the position. |
+| `vector` | vector | input, field | Position | Where to sample. Defaults to the position. |
 | `value` | float | output, field |  |  |
 | `color` | color | output, field |  |  |
 
@@ -5388,7 +5388,7 @@ Where the pointer was when the tool ran: viewport pixels from the top-left, the 
 
 Type `ToolSelection`.
 
-The selected elements of the mesh a tool runs on, on whatever domain it is read; everything in object mode and in modifiers.
+The selected elements of the mesh a tool runs on, on whatever domain it is read. In object mode and in modifiers it is everything.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -5459,7 +5459,7 @@ Turns a rotation so one of its axes points along a vector.
 
 ### Bit Math
 
-Bitwise operations on 32-bit integers. Shift moves left for positive b and right for negative; rotate wraps bits around.
+Bitwise operations on 32-bit integers. Shift moves left for positive b and right for negative. Rotate wraps bits around.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -5510,7 +5510,7 @@ Packs values of any type into one bundle, each under its item's name, so several
 
 ### Combine Matrix
 
-A 4x4 matrix from its sixteen values, column by column; the last column is the translation.
+A 4x4 matrix from its sixteen values, column by column. The last column is the translation.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -5613,7 +5613,7 @@ Evaluates a field on another domain and brings the result back to the one it is 
 
 ### Expression
 
-A field computed by code: the value of its last expression, such as 'a * sin(@P.x) + b'. It can read attributes but not write them. Statements end in ';'. Types: float, int, vector, vector4 (declare with 'float x = 1;' or assign). Operators + - * / % ^ (power), comparisons, && || !, ?:, x.y components, += -= *= /= ++ --; if/else, for, while, break, continue. @name reads or writes an attribute: @P position, @N normal (read-only), @Cd colour, @id, @ptnum (element index), @numelem; f@ i@ v@ p@ give a type, float otherwise. a, b, c (floats) and d (vector) or ch("a") read the inputs. Functions: sin cos tan asin acos atan atan2 sqrt pow exp log abs floor ceil frac sign radians degrees min max clamp lerp fit smooth length normalize dot cross distance rand noise set int float; PI. Division by zero gives 0.
+A field computed by code: the value of its last expression, such as 'a * sin(@P.x) + b'. It can read attributes but not write them. Statements end in ';'. The types are float, int, vector, vector4 (declare with 'float x = 1;' or assign). Operators + - * / % ^ (power), comparisons, && || !, ?:, x.y components, += -= *= /= ++ --. Control flow is if/else, for, while, break, continue. @name reads or writes an attribute, such as @P position, @N normal (read-only), @Cd colour, @id, @ptnum (element index), @numelem. f@ i@ v@ p@ give a type, float otherwise. a, b, c (floats) and d (vector) or ch("a") read the inputs. Functions: sin cos tan asin acos atan atan2 sqrt pow exp log abs floor ceil frac sign radians degrees min max clamp lerp fit smooth length normalize dot cross distance rand noise set int float. PI is a constant. Division by zero gives 0.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -5626,7 +5626,7 @@ A field computed by code: the value of its last expression, such as 'a * sin(@P.
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `dataType` | `float`, `int`, `vector`, `color`, `bool` | `float` |  |
-| `code` |  | `a` | The code; its last expression is the value. |
+| `code` |  | `a` | The code. Its last expression is the value. |
 
 ### Field Average
 
@@ -5709,7 +5709,7 @@ A stable pseudo-random integer from a value and a seed: equal inputs always give
 
 ### Index Switch
 
-Picks one of several inputs by index. For data types the index can be a field, choosing per element; out of range gives zero.
+Picks one of several inputs by index. For data types the index can be a field, choosing per element. Out of range gives zero.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -5792,7 +5792,7 @@ Float math on values or fields.
 
 ### Matrix Determinant
 
-How much the transform scales volume; negative when it mirrors.
+How much the transform scales volume. It is negative when it mirrors.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -5861,7 +5861,7 @@ Random numbers that stay the same for an element as long as its ID and the seed 
 | --- | --- | --- | --- | --- |
 | `min` | float | input, field | `0` |  |
 | `max` | float | input, field | `1` |  |
-| `id` | int | input, field | Id | Stable per-element key; defaults to the ID. |
+| `id` | int | input, field | Id | Stable per-element key. Defaults to the ID. |
 | `seed` | int | input, field | `0` |  |
 | `value` | float | output, field |  |  |
 
@@ -5871,7 +5871,7 @@ Random numbers that stay the same for an element as long as its ID and the seed 
 
 ### Separate Bundle
 
-Unpacks a bundle's values by name. An item the bundle lacks reads as its type's default; one of another type is converted where it can be.
+Unpacks a bundle's values by name. An item the bundle lacks reads as its type's default. One of another type is converted where it can be.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -5903,7 +5903,7 @@ The sixteen values of a 4x4 matrix, column by column.
 
 ### Separate Transform
 
-A transform matrix's translation, rotation and scale. Shear is lost; a mirrored matrix gives a negative X scale.
+A transform matrix's translation, rotation and scale. Shear is lost. A mirrored matrix gives a negative X scale.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -5940,7 +5940,7 @@ Picks false or true by the switch. For data types the switch can be a field.
 
 ### Transform Direction
 
-Turns and scales a direction by a rotation and scale; translation doesn't apply to directions.
+Turns and scales a direction by a rotation and scale. Translation doesn't apply to directions.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -5951,7 +5951,7 @@ Turns and scales a direction by a rotation and scale; translation doesn't apply 
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `components`, `matrix` | `components` | components: separate translation, rotation and scale; matrix: one transform matrix. |
+| `mode` | `components`, `matrix` | `components` | components is separate translation, rotation and scale. matrix is one transform matrix. |
 
 ### Transform Point
 
@@ -5967,7 +5967,7 @@ Moves a point by a transform given as translation, rotation and scale (scale fir
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `components`, `matrix` | `components` | components: separate translation, rotation and scale; matrix: one transform matrix. |
+| `mode` | `components`, `matrix` | `components` | components is separate translation, rotation and scale. matrix is one transform matrix. |
 
 ### Transpose Matrix
 
@@ -6012,7 +6012,7 @@ Rotates a vector around a center, by axis and angle, a fixed axis, or an Euler r
 
 ### Warning
 
-Reports the message when show is true and the node is evaluated (its output used downstream). An error stops the group with the message; a warning or info is logged.
+Reports the message when show is true and the node is evaluated (its output used downstream). An error stops the group with the message. A warning or info is logged.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6026,7 +6026,7 @@ Reports the message when show is true and the node is evaluated (its output used
 
 ### Wrangle
 
-Runs code on every selected element of a domain, reading and writing attributes. Writing @P moves points (and instances). Statements end in ';'. Types: float, int, vector, vector4 (declare with 'float x = 1;' or assign). Operators + - * / % ^ (power), comparisons, && || !, ?:, x.y components, += -= *= /= ++ --; if/else, for, while, break, continue. @name reads or writes an attribute: @P position, @N normal (read-only), @Cd colour, @id, @ptnum (element index), @numelem; f@ i@ v@ p@ give a type, float otherwise. a, b, c (floats) and d (vector) or ch("a") read the inputs. Functions: sin cos tan asin acos atan atan2 sqrt pow exp log abs floor ceil frac sign radians degrees min max clamp lerp fit smooth length normalize dot cross distance rand noise set int float; PI. Division by zero gives 0.
+Runs code on every selected element of a domain, reading and writing attributes. Writing @P moves points (and instances). Statements end in ';'. The types are float, int, vector, vector4 (declare with 'float x = 1;' or assign). Operators + - * / % ^ (power), comparisons, && || !, ?:, x.y components, += -= *= /= ++ --. Control flow is if/else, for, while, break, continue. @name reads or writes an attribute, such as @P position, @N normal (read-only), @Cd colour, @id, @ptnum (element index), @numelem. f@ i@ v@ p@ give a type, float otherwise. a, b, c (floats) and d (vector) or ch("a") read the inputs. Functions: sin cos tan asin acos atan atan2 sqrt pow exp log abs floor ceil frac sign radians degrees min max clamp lerp fit smooth length normalize dot cross distance rand noise set int float. PI is a constant. Division by zero gives 0.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6065,18 +6065,18 @@ Marks uv seams on edges: sharp edges first, then each island is cut open along s
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `method` | `split`, `optimise` | `split` | Split cuts and merges islands; optimise trades seam length against stretch over the whole mesh. |
+| `method` | `split`, `optimise` | `split` | Split cuts and merges islands. Optimise trades seam length against stretch over the whole mesh. |
 
 ## Volume
 
 ### Advect Grid
 
-Carries a grid's values along a velocity grid (units per second) for time seconds, each voxel reading where its value came from. Higher integration orders follow curving flow more closely.
+Moves a grid's values along a velocity grid (units per second) for time seconds, each voxel reading where its value came from. Higher integration orders follow curving flow more closely.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `grid` | geometry | input |  |  |
-| `velocity` | geometry | input |  | A vector grid; its own voxels need not match the grid's. |
+| `velocity` | geometry | input |  | A vector grid. Its own voxels need not match the grid's. |
 | `time` | float | input | `0.041666666666666664` | Seconds to advect for. |
 | `substeps` | int | input | `1` | Range 1 to 64. |
 | `grid` | geometry | output |  |  |
@@ -6089,7 +6089,7 @@ Carries a grid's values along a velocity grid (units per second) for time second
 
 Type `DistributePointsInGrid`.
 
-Points on the volume's own voxels where it is solid (a density above threshold, a signed distance below 0). Centers puts one at each such voxel's centre; random scatters density points per voxel, scaled by a density's value, within the voxel. Each point gets the voxel's value as "value".
+Points on the volume's own voxels where it is solid (a density above threshold, a signed distance below 0). Centers puts one at each such voxel's centre. random scatters density points per voxel, scaled by a density's value, within the voxel. Each point gets the voxel's value as "value".
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6107,7 +6107,7 @@ Points on the volume's own voxels where it is solid (a density above threshold, 
 
 Type `DistributePointsInVolume`.
 
-Points inside a volume. Random scatters density points per 100-unit cube, scaled by a density volume's value; a signed distance counts as 1 inside. Grid places a point every spacing where the density is above threshold, or the distance below 0.
+Points inside a volume. Random scatters density points per 100-unit cube, scaled by a density volume's value. A signed distance counts as 1 inside. Grid places a point every spacing where the density is above threshold, or the distance below 0.
 
 ![Distribute Points in Volume](../images/nodes/DistributePointsInVolume.webp)
 
@@ -6190,7 +6190,7 @@ Shrinks what a grid holds by a voxel per step: densities and vectors take their 
 
 ### Grid Gradient
 
-A vector grid of the direction and rate the value rises fastest, per world unit. On a signed distance it is the outward normal; a vector grid uses its lengths.
+A vector grid of the direction and rate the value rises fastest, per world unit. On a signed distance it is the outward normal. A vector grid uses its lengths.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6221,7 +6221,7 @@ A density grid of how much each voxel differs from the average around it, per wo
 
 ### Grid Mean
 
-Each voxel takes the average of the cube width voxels around it, softening the grid; vectors per component.
+Each voxel takes the average of the cube width voxels around it, softening the grid. Vectors are filtered per component.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6232,7 +6232,7 @@ Each voxel takes the average of the cube width voxels around it, softening the g
 
 ### Grid Median
 
-Each voxel takes the median of the cube width voxels around it, removing specks while keeping edges; vectors per component.
+Each voxel takes the median of the cube width voxels around it, removing specks while keeping edges. Vectors are filtered per component.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6267,7 +6267,7 @@ Signed distance to a closed mesh: negative inside, positive outside, kept accura
 | --- | --- | --- | --- | --- |
 | `mesh` | geometry | input |  |  |
 | `voxelSize` | float | input | `5` | Edge length of a voxel. At least 0.01. |
-| `bandWidth` | int | input | `3` | Voxels kept either side of the surface; further ones hold the band distance. Range 1 to 100. |
+| `bandWidth` | int | input | `3` | Voxels kept either side of the surface. Further ones have the band distance. Range 1 to 100. |
 | `volume` | geometry | output |  |  |
 
 ### Mesh to Volume
@@ -6310,7 +6310,7 @@ Signed distance to a sphere around each point (the points component, or the mesh
 | `points` | geometry | input |  |  |
 | `radius` | float | input, field | `10` | At least 0. |
 | `voxelSize` | float | input | `5` | Edge length of a voxel. At least 0.01. |
-| `bandWidth` | int | input | `3` | Voxels kept either side of the surface; further ones hold the band distance. Range 1 to 100. |
+| `bandWidth` | int | input | `3` | Voxels kept either side of the surface. Further ones have the band distance. Range 1 to 100. |
 | `volume` | geometry | output |  |  |
 
 ### Points to Volume
@@ -6329,7 +6329,7 @@ A density grid (fog) holding density inside a sphere around each point (the poin
 
 ### Prune Grid
 
-Crops the grid to the voxels that matter, keeping a voxel of margin. Inactive keeps voxels that differ from the background, threshold those that differ by more than threshold; sdf first clamps a signed distance to its band, then keeps the band.
+Crops the grid to the voxels that matter, keeping a voxel of margin. Inactive keeps voxels that differ from the background, threshold those that differ by more than threshold. sdf first clamps a signed distance to its band, then keeps the band.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6358,7 +6358,7 @@ A grid's value at each position: value is the float (a vector grid's length), ve
 
 ### Sample Grid Index
 
-The value of voxel (x, y, z), counted from the grid's first voxel; outside the grid it reads the background.
+The value of voxel (x, y, z), counted from the grid's first voxel. Outside the grid it reads the background.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6371,7 +6371,7 @@ The value of voxel (x, y, z), counted from the grid's first voxel; outside the g
 
 ### Sample Volume
 
-The volume's value at each position; outside the grid it reads the background.
+The volume's value at each position. Outside the grid it reads the background.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6385,14 +6385,14 @@ The volume's value at each position; outside the grid it reads the background.
 
 ### SDF Boolean
 
-Combines signed distance volumes. Union grows the grid to cover every input at a's voxel size; intersect and difference keep a's grid. Smooth rounds the seam over that distance.
+Combines signed distance volumes. Union grows the grid to cover every input at a's voxel size. Intersect and difference keep a's grid. Smooth rounds the seam over that distance.
 
 ![SDF Boolean](../images/nodes/SDFBoolean.webp)
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `a` | geometry | input |  |  |
-| `b` | geometry | input, multi |  | Volumes combined with a; difference subtracts each. |
+| `b` | geometry | input, multi |  | Volumes combined with a. Difference subtracts each. |
 | `smooth` | float | input | `0` | At least 0. |
 | `volume` | geometry | output |  |  |
 
@@ -6454,7 +6454,7 @@ A volume's grid: world bounds of its voxel centres, voxel size, voxel counts per
 
 Type `VolumeToMesh`.
 
-The volume's surface as quads, joined with any mesh the geometry already has. Density above threshold is solid; for a signed distance, distance below it, so 0 is the surface itself.
+The volume's surface as quads, joined with any mesh the geometry already has. Density above threshold is solid. For a signed distance, distance below it is solid, so 0 is the surface itself.
 
 ![Volume to Mesh](../images/nodes/VolumeToMesh.webp)
 
@@ -6492,7 +6492,7 @@ End of a closure zone: the nodes between Closure Input and here become a closure
 
 Type `ForEachInput`.
 
-Start of a for-each zone: the nodes between it and For Each Output run once per element (each mesh part, face, curve or instance), in parallel, each seeing only its element as the geometry. Values carried through besides the geometry are items, added in the Node Editor's side panel.
+Start of a for-each zone: the nodes between it and For Each Output run once per element (each mesh part, face, curve or instance), in parallel, each seeing only its element as the geometry. Values passed through besides the geometry are items, added in the Node Editor's side panel.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6503,13 +6503,13 @@ Start of a for-each zone: the nodes between it and For Each Output run once per 
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `element` | `part`, `face`, `curve`, `instance` | `part` | part: each connected mesh part; face: each mesh face; curve: each curve; instance: each instance, realized. |
+| `element` | `part`, `face`, `curve`, `instance` | `part` | part: each connected mesh part. face: each mesh face. curve: each curve. instance: each instance, realized. |
 
 ### For Each Element Output
 
 Type `ForEachOutput`.
 
-End of a for-each zone: the elements' geometry joined; items come from the last element.
+End of a for-each zone. The elements' geometry is joined, and items come from the last element.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6518,11 +6518,11 @@ End of a for-each zone: the elements' geometry joined; items come from the last 
 
 ### Repeat Input
 
-Start of a repeat zone: the nodes between it and Repeat Output run Iterations times, each pass taking the last one's geometry and items. Values carried through besides the geometry are items, added in the Node Editor's side panel.
+Start of a repeat zone: the nodes between it and Repeat Output run Iterations times, each pass taking the last one's geometry and items. Values passed through besides the geometry are items, added in the Node Editor's side panel.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `iterations` | int | input | `1` | Number of passes; 0 passes the inputs through. Range 0 to 100000. |
+| `iterations` | int | input | `1` | Number of passes. 0 passes the inputs through. Range 0 to 100000. |
 | `geometry` | geometry | input |  | Geometry going into the zone. |
 | `iteration` | int | output, field |  | The pass number, from 0. |
 | `geometry` | geometry | output |  |  |
@@ -6538,11 +6538,11 @@ End of a repeat zone: what reaches it feeds the next pass, and after the last pa
 
 ### Simulation Input
 
-Start of a simulation zone: the nodes between it and Simulation Output step the geometry and items forward one frame at a time from Start Frame, each step starting from the last. Items keep single values; store per-element state as attributes. Values carried through besides the geometry are items, added in the Node Editor's side panel.
+Start of a simulation zone. The nodes between it and Simulation Output step the geometry and items forward one frame at a time from Start Frame, each step starting from the last. Items keep single values. Store per-element state as attributes. Values passed through besides the geometry are items, added in the Node Editor's side panel.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `startFrame` | int | input | `1` | Frame the simulation starts on; before it, the inputs pass through. |
+| `startFrame` | int | input | `1` | Frame the simulation starts on. Before it, the inputs pass through. |
 | `substeps` | int | input | `1` | Steps per frame. Range 1 to 64. |
 | `geometry` | geometry | input |  | Geometry going into the zone. |
 | `deltaTime` | float | output, field |  | Seconds the step covers. |
@@ -6585,13 +6585,13 @@ Available when the Destruction extension is loaded.
 
 #### Damage Pieces
 
-Damages fractured pieces without simulating a break: cracked leaves every piece standing with a visible crack between neighbours and some slipped out of place; missing takes out the pieces around the impact; chipped takes small pieces off edges and corners; collapsed frees the pieces around the impact and lets everything settle under gravity, so what lost its support falls. The same inputs always give the same result.
+Damages fractured pieces without simulating a break. cracked leaves the pieces standing with a visible crack between neighbours and some slipped out of place. missing takes out the pieces around the impact. chipped takes small pieces off edges and corners. collapsed frees the pieces around the impact and lets everything settle under gravity, so what lost its support falls. The same inputs always give the same result.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `pieces` | geometry | input |  | Pieces, as instances (from Fracture). |
 | `links` | geometry | input |  | Links between them (from Fracture or Anchor Pieces). |
-| `colliders` | geometry | input |  | Collapsed: things the pieces land on besides the ground. |
+| `colliders` | geometry | input |  | Collapsed: what the pieces can hit besides the ground. |
 | `amount` | float | input | `0.3` | How much is damaged, 0 to 1. Range 0 to 1. |
 | `impact` | vector | input | `[0, 0, 0]` | Where the damage centres, cm (missing, collapsed). |
 | `seed` | int | input | `1` | Another seed gives another result. |
@@ -6601,7 +6601,7 @@ Damages fractured pieces without simulating a break: cracked leaves every piece 
 | `gravity` | vector | input | `[0, -981, 0]` | Collapsed: cm/s2. |
 | `ground` | bool | input | `true` | Collapsed: a floor at Ground Height. |
 | `groundHeight` | float | input | `0` | Collapsed: cm. |
-| `strength` | float | input | `1` | Collapsed: multiplies the links' strength; lower brings more down. At least 0. |
+| `strength` | float | input | `1` | Collapsed: multiplies the links' strength. Lower brings more down. At least 0. |
 | `density` | float | input | `2400` | Collapsed: kg/m3. At least 1. |
 | `seconds` | float | input | `6` | Collapsed: longest it settles for, s. Range 0.5 to 60. |
 | `pieces` | geometry | output |  | The damaged pieces. |
@@ -6614,15 +6614,15 @@ Damages fractured pieces without simulating a break: cracked leaves every piece 
 
 #### Debris From Events
 
-Small chunks and dust where things broke: each event point (a Rigid Body Solver's breaks) throws off chunks, more for harder breaks, that settle on the ground and on the pieces, ready to keep as level dressing; dust comes out as points (size, velocity, frame) for Niagara. Chunks share a few rock shapes, so they stay light. Without Settle they come out flying, with velocity, for another Rigid Body Solver.
+Makes small chunks and dust where things broke. Each event point (a Rigid Body Solver's breaks) throws off chunks, with more for harder breaks. They settle on the ground and on the pieces, and you can use them as level dressing. Dust comes out as points (size, velocity, frame) for Niagara. Chunks share a few rock shapes, so they are light. Without Settle they come out flying, with velocity, for another Rigid Body Solver.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `events` | geometry | input |  | Where things broke: points, with impulse and frame attributes when they have them. |
-| `colliders` | geometry | input |  | What chunks land on and take their inside material from: the pieces, or a mesh. |
+| `colliders` | geometry | input |  | The pieces or a mesh that chunks settle on and take their inside material from. |
 | `amount` | float | input | `4` | Chunks per break, on average. Range 0 to 1000. |
 | `size` | float | input | `8` | Typical chunk size, cm. At least 0.1. |
-| `sizeVariation` | float | input | `0.5` | 0 makes every chunk the same size; 1 from nothing to twice it. Range 0 to 1. |
+| `sizeVariation` | float | input | `0.5` | 0 makes every chunk the same size. 1 from nothing to twice it. Range 0 to 1. |
 | `spread` | float | input | `300` | How fast chunks fly off, cm/s. At least 0. |
 | `dust` | int | input | `20` | Dust points per break. Range 0 to 10000. |
 | `seed` | int | input | `1` | Another seed gives another scatter. |
@@ -6632,19 +6632,19 @@ Small chunks and dust where things broke: each event point (a Rigid Body Solver'
 | `groundHeight` | float | input | `0` | cm. |
 | `density` | float | input | `2400` | kg/m3. At least 1. |
 | `seconds` | float | input | `6` | Longest the chunks settle for, s. Range 0.5 to 60. |
-| `material` | string | input |  | Material of the chunks; empty takes the pieces' inside material. |
+| `material` | string | input |  | Material of the chunks. Leave empty for the pieces' inside material. |
 | `debris` | geometry | output |  | The chunks, as instances of a few shared shapes. |
 | `dust` | geometry | output |  | Dust points for Niagara. |
 
 #### Rigid Body Solver
 
-Simulates pieces falling, colliding and breaking apart, the same on every machine. Pieces are instances (from Fracture or Mesh to Pieces); links are two-point curves (from Connect Pieces) that hold pieces together until the force through them passes their strength; a link's strength can change over time, and 0 cuts it. Pieces with active = 0 follow their own transform until it turns 1. The simulation is cached frame by frame; changing anything upstream re-simulates from the first frame it affects.
+Simulates pieces falling, colliding and breaking apart, the same on every machine. Pieces are instances (from Fracture or Mesh to Pieces). Links are two-point curves (from Connect Pieces) that hold pieces together until the force through them passes their strength. A link's strength can change over time, and 0 cuts it. Pieces with active = 0 follow their own transform until it turns 1. The simulation is cached frame by frame. Changing anything upstream re-simulates from the first frame it affects.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `pieces` | geometry | input |  | The pieces, as instances. |
 | `links` | geometry | input |  | Links holding pieces together, as two-point curves. |
-| `colliders` | geometry | input |  | Things pieces hit: instances move with their transforms, a mesh stays put. |
+| `colliders` | geometry | input |  | Things pieces hit. Instances move with their transforms, a mesh doesn't move. |
 | `blasts` | geometry | input |  | Explosions, as points with frame, speed (cm/s) and radius (cm) attributes: join Explosion nodes here. |
 | `startFrame` | int | input | `1` | Frame the simulation starts on. |
 | `substeps` | int | input | `4` | Physics steps per frame. More is more accurate and slower. Range 1 to 32. |
@@ -6658,12 +6658,12 @@ Simulates pieces falling, colliding and breaking apart, the same on every machin
 | `sleep` | bool | input | `true` | Pieces that come to rest stop being simulated. |
 | `strength` | float | input | `1` | Multiplies every link's strength: lower breaks more. At least 0. |
 | `blastCenter` | vector | input | `[0, 0, 0]` | Where a blast pushes pieces out from, cm. |
-| `blastSpeed` | float | input | `0` | Speed given to pieces at the blast centre, cm/s; 0 for none. |
+| `blastSpeed` | float | input | `0` | Speed given to pieces at the blast centre, cm/s. 0 for none. |
 | `blastRadius` | float | input | `100` | Pieces this far away or more aren't pushed, cm. At least 0.001. |
 | `blastFrame` | int | input | `1` | Frame the blast happens on. |
 | `guideStiffness` | float | input | `2` | How fast pieces with a guide attribute (0 to 1) are pulled toward their own animated transform, Hz. At least 0. |
-| `pieces` | geometry | output |  | The pieces where the simulation put them; velocity and active attributes. |
-| `links` | geometry | output |  | The links, moved with their pieces; broken = 1 once broken. |
+| `pieces` | geometry | output |  | The pieces where the simulation put them, with velocity and active attributes. |
+| `links` | geometry | output |  | The links, moved with their pieces. broken is 1 once a link has broken. |
 | `breaks` | geometry | output |  | A point where each link broke so far: frame, impulse, pieceA, pieceB. |
 
 ## Masonry extension
@@ -6681,21 +6681,21 @@ Weathers any instances as masonry: writes age, wet (near the ground and on expos
 | `geometry` | geometry | input |  | Instances to age: stones from a masonry node, or any instances. |
 | `age` | float | input | `0` | How old it looks, 0 to 1: moss, wear and staining in the material. Range 0 to 1. |
 | `moss` | float | input | `0.5` | How much moss grows where it is wet and exposed, 0 to 1. Range 0 to 1. |
-| `wetHeight` | float | input | `0` | Damp band above the ground, cm; 0 is a fifth of the height. Range 0 to 1000000. |
-| `plaster` | float | input | `0` | How much render coat is left on the outer faces, 0 to 1; it peels high up and where damaged. Range 0 to 1. |
-| `plasterThickness` | float | input | `0` | Render coat thickness, cm; 0 is a third of a stone height. Range 0 to 10000. |
+| `wetHeight` | float | input | `0` | Damp band above the ground, cm. 0 is a fifth of the height. Range 0 to 1000000. |
+| `plaster` | float | input | `0` | How much render coat is left on the outer faces, 0 to 1. It peels high up and where damaged. Range 0 to 1. |
+| `plasterThickness` | float | input | `0` | Render coat thickness, cm. 0 is a third of a stone height. Range 0 to 10000. |
 | `ivy` | float | input | `0` | How much ivy climbs from the ground, 0 to 1. Range 0 to 1. |
 | `ivyHeight` | float | input | `0.7` | How far up the ivy reaches, 0 to 1. Range 0 to 1. |
-| `leaf` | float | input | `0` | Ivy leaf size, cm; 0 is two thirds of a typical stone. Range 0 to 10000. |
+| `leaf` | float | input | `0` | Ivy leaf size, cm. 0 is two thirds of a typical stone. Range 0 to 10000. |
 | `geometry` | geometry | output |  | The same instances with age, wet and moss. |
 
 #### Masonry Building
 
-A whole masonry building from a JSON spec: walls with openings, buttresses, bands and cornices, columns, stairs, vaults, domes, arches and floors, each a named region. The Ruin and Age inputs break and weather it; floors break into pieces that fall where nothing holds them. Stones are instances sharing a few meshes, with attributes stone, wall, course, role (0 stretcher, 1 header, 2 bat, 3 closer, 4 filler, 5 voussoir, 6 keystone, 7 lintel, 8 sill, 9 jamb, 10 column, 11 step, 12 band, 13 slab, 14 rubble), face (0 outer, 1 inner, 2 through), region, random, variant, size, height, age, damage, wet, moss and loose. Lengths are cm.
+Builds a masonry building from a JSON spec. It can have walls with openings, buttresses, bands and cornices. Columns, stairs, vaults, domes, arches and floors work too. Each part is a named region. The Ruin and Age inputs break and weather it. Floors break into pieces that fall where nothing holds them. Stones are instances sharing a few meshes. The attribute role is 0 stretcher, 1 header, 2 bat, 3 closer, 4 filler, 5 voussoir, 6 keystone, 7 lintel, 8 sill, 9 jamb, 10 column, 11 step, 12 band, 13 slab, 14 rubble. face is 0 outer, 1 inner, 2 through. The others are stone, wall, course and region, random, variant, size and height, then age, damage, wet, moss and loose. Lengths are cm.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `spec` | string | input | `{}` | The building as a JSON spec (masonrySpec reads it back; lila://masonry/spec-schema describes it). |
+| `spec` | string | input | `{}` | The building as a JSON spec (masonrySpec reads it back and lila://masonry/spec-schema describes it). |
 | `bevel` | float | input | `0.5` | Stone edge chamfer, cm. Range 0 to 10000. |
 | `wear` | float | input | `0.5` | How knocked about stone corners are, 0 to 1. Range 0 to 1. |
 | `jitter` | float | input | `1` | How far stones wander and tilt inside their joints, 0 to 1. Range 0 to 1. |
@@ -6703,30 +6703,30 @@ A whole masonry building from a JSON spec: walls with openings, buttresses, band
 | `variants` | int | input | `6` | How many differently worn versions of each stone size. Range 1 to 64. |
 | `detail` | int | input | `0` | 0 worn, 1 clean chamfer, 2 plain boxes (fast preview). Range 0 to 2. |
 | `tile` | float | input | `100` | Cm of stone per UV unit of the tiling texture. Range 1 to 10000000. |
-| `chips` | float | input | `0.3` | Chips knocked out of stone edges and corners, 0 to 1; more on old, wet and damaged stones. Range 0 to 1. |
+| `chips` | float | input | `0.3` | Chips knocked out of stone edges and corners, 0 to 1. There are more on old, wet and damaged stones. Range 0 to 1. |
 | `seed` | int | input | `1` | Another seed gives other wander, wear and cut positions. Range 0 to 2147483647. |
 | `left` | float | input | `1` | Share of the stone left standing, 0 to 1: 1 intact, 0.75, 0.5, 0.25 a stump. Range 0 to 1. |
-| `collapse` | float | input | `0` | Direction it fell toward, degrees about Y from +X; it stands lowest there and rubble lies that way. Range -360 to 360. |
+| `collapse` | float | input | `0` | Direction it fell toward, degrees about Y from +X. It stands lowest there and rubble lies that way. Range -360 to 360. |
 | `slope` | float | input | `0.5` | How much lower it stands toward the collapse side, 0 to 1. Range 0 to 1. |
 | `roughness` | float | input | `0.35` | How ragged the broken top is, 0 to 1. Range 0 to 1. |
 | `gaps` | int | input | `0` | Breaches cut down toward the ground. Range 0 to 64. |
 | `survivors` | float | input | `0.1` | Share of the stones just above the break that hang on. Range 0 to 1. |
 | `loose` | float | input | `0.4` | Share of the top stones tipped or slid. Range 0 to 1. |
 | `tip` | float | input | `40` | Most a loose stone tips, degrees. Range 0 to 89. |
-| `rubble` | float | input | `0.6` | Share of the fallen stones lying at the foot; the rest are gone. Range 0 to 1. |
+| `rubble` | float | input | `0.6` | Share of the fallen stones lying at the foot. The rest are gone. Range 0 to 1. |
 | `settle` | bool | input | `false` | Drop the rubble with the rigid-body solver (slower) instead of only heaping it. |
-| `ruinRegions` | string | input |  | Only these regions ruin, comma separated (north_wall, tower_1/door_1); empty is all. |
+| `ruinRegions` | string | input |  | Only these regions ruin, comma separated (north_wall, tower_1/door_1). Empty is all. |
 | `ruinSeed` | int | input | `1` | Another seed breaks it differently. Range 0 to 2147483647. |
 | `structural` | bool | input | `false` | Also drop what can't stand under the rigid-body solver: arches without keystones, overhangs (slower). |
 | `ruinStrokes` | string | input |  | Painted damage as JSON [{points, radius, strength}]; ruinPaint and the Ruin Brush add to it. |
 | `age` | float | input | `0` | How old it looks, 0 to 1: moss, wear and staining in the material. Range 0 to 1. |
 | `moss` | float | input | `0.5` | How much moss grows where it is wet and exposed, 0 to 1. Range 0 to 1. |
-| `wetHeight` | float | input | `0` | Damp band above the ground, cm; 0 is a fifth of the height. Range 0 to 1000000. |
-| `plaster` | float | input | `0` | How much render coat is left on the outer faces, 0 to 1; it peels high up and where damaged. Range 0 to 1. |
-| `plasterThickness` | float | input | `0` | Render coat thickness, cm; 0 is a third of a stone height. Range 0 to 10000. |
+| `wetHeight` | float | input | `0` | Damp band above the ground, cm. 0 is a fifth of the height. Range 0 to 1000000. |
+| `plaster` | float | input | `0` | How much render coat is left on the outer faces, 0 to 1. It peels high up and where damaged. Range 0 to 1. |
+| `plasterThickness` | float | input | `0` | Render coat thickness, cm. 0 is a third of a stone height. Range 0 to 10000. |
 | `ivy` | float | input | `0` | How much ivy climbs from the ground, 0 to 1. Range 0 to 1. |
 | `ivyHeight` | float | input | `0.7` | How far up the ivy reaches, 0 to 1. Range 0 to 1. |
-| `leaf` | float | input | `0` | Ivy leaf size, cm; 0 is two thirds of a typical stone. Range 0 to 10000. |
+| `leaf` | float | input | `0` | Ivy leaf size, cm. 0 is two thirds of a typical stone. Range 0 to 10000. |
 | `geometry` | geometry | output |  | Stones, core, plaster and ivy together. |
 | `stones` | geometry | output |  | The stones, as instances. |
 | `core` | geometry | output |  | The mortar core, a mesh. |
@@ -6746,22 +6746,22 @@ Links for the Rigid Body Solver between masonry stones that touch, as two-point 
 
 #### Masonry Ruin
 
-Ruins any instances as masonry: those above a ragged break fall (heaped at the foot as rubble, or gone), a few survive, nothing is left floating, and top ones tip. Writes damage and loose. Other components pass through.
+Ruins any instances as masonry. Those above a ragged break fall (heaped at the foot as rubble, or gone), but a few remain. Top ones tip and none are left floating. Writes damage and loose. Other components pass through.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `geometry` | geometry | input |  | Instances to ruin: stones from a masonry node, or any instances. |
 | `left` | float | input | `1` | Share of the stone left standing, 0 to 1: 1 intact, 0.75, 0.5, 0.25 a stump. Range 0 to 1. |
-| `collapse` | float | input | `0` | Direction it fell toward, degrees about Y from +X; it stands lowest there and rubble lies that way. Range -360 to 360. |
+| `collapse` | float | input | `0` | Direction it fell toward, degrees about Y from +X. It stands lowest there and rubble lies that way. Range -360 to 360. |
 | `slope` | float | input | `0.5` | How much lower it stands toward the collapse side, 0 to 1. Range 0 to 1. |
 | `roughness` | float | input | `0.35` | How ragged the broken top is, 0 to 1. Range 0 to 1. |
 | `gaps` | int | input | `0` | Breaches cut down toward the ground. Range 0 to 64. |
 | `survivors` | float | input | `0.1` | Share of the stones just above the break that hang on. Range 0 to 1. |
 | `loose` | float | input | `0.4` | Share of the top stones tipped or slid. Range 0 to 1. |
 | `tip` | float | input | `40` | Most a loose stone tips, degrees. Range 0 to 89. |
-| `rubble` | float | input | `0.6` | Share of the fallen stones lying at the foot; the rest are gone. Range 0 to 1. |
+| `rubble` | float | input | `0.6` | Share of the fallen stones lying at the foot. The rest are gone. Range 0 to 1. |
 | `settle` | bool | input | `false` | Drop the rubble with the rigid-body solver (slower) instead of only heaping it. |
-| `ruinRegions` | string | input |  | Only these regions ruin, comma separated (north_wall, tower_1/door_1); empty is all. |
+| `ruinRegions` | string | input |  | Only these regions ruin, comma separated (north_wall, tower_1/door_1). Empty is all. |
 | `ruinSeed` | int | input | `1` | Another seed breaks it differently. Range 0 to 2147483647. |
 | `structural` | bool | input | `false` | Also drop what can't stand under the rigid-body solver: arches without keystones, overhangs (slower). |
 | `ruinStrokes` | string | input |  | Painted damage as JSON [{points, radius, strength}]; ruinPaint and the Ruin Brush add to it. |
@@ -6769,27 +6769,27 @@ Ruins any instances as masonry: those above a ragged break fall (heaped at the f
 
 #### Masonry Wall
 
-Lays stones in courses along footprint lines and builds the mortar core they sit in. Corners turn by alternating which wall runs through; courses step over sloping ground; openings get arches or lintels, sills and jambs. The Ruin and Age inputs break and weather it. Stones are instances sharing a few meshes, with attributes stone, wall, course, role (0 stretcher, 1 header, 2 bat, 3 closer, 4 filler, 5 voussoir, 6 keystone, 7 lintel, 8 sill, 9 jamb, 10 column, 11 step, 12 band, 13 slab, 14 rubble), face (0 outer, 1 inner, 2 through), region, random, variant, size, height, age, damage, wet, moss and loose. Lengths are cm.
+Lays stones in courses along footprint lines and builds the mortar core around them. Corners turn by alternating which wall runs through. Courses step over sloping ground. Openings get arches or lintels, sills and jambs. The Ruin and Age inputs break and weather it. Stones are instances sharing a few meshes. The attribute role is 0 stretcher, 1 header, 2 bat, 3 closer, 4 filler, 5 voussoir, 6 keystone, 7 lintel, 8 sill, 9 jamb, 10 column, 11 step, 12 band, 13 slab, 14 rubble. face is 0 outer, 1 inner, 2 through. The others are stone, wall, course and region, random, variant, size and height, then age, damage, wet, moss and loose. Lengths are cm.
 
 ![Masonry Wall](../images/nodes/MasonryWall.webp)
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `footprint` | geometry | input |  | Lines the wall stands on: curves, or a mesh's loose edges (point float wallHeight sets the height per point). Y is up; each point's Y is the ground. |
+| `footprint` | geometry | input |  | Lines the wall stands on: curves, or a mesh's loose edges (point float wallHeight sets the height per point). Y is up, and each point's Y is the ground. |
 | `bond` | string | input | `running` | running, stack, english, flemish, header, gardenWall, herringbone, ashlar, rubble or dryStone. |
 | `height` | float | input | `200` | Wall height above the ground, cm, where the footprint has no per-point wallHeight. Range 0 to 10000000. |
 | `thickness` | float | input | `21.5` | Wall thickness at the base, cm. Under 1.5 stone depths the wall is one stone thick. Range 1 to 1000000. |
-| `cornerAngle` | float | input | `30` | Turns sharper than this, degrees, are corners; gentler ones curve the wall. Range 1 to 179. |
+| `cornerAngle` | float | input | `30` | Turns sharper than this, degrees, are corners. Gentler ones curve the wall. Range 1 to 179. |
 | `batter` | float | input | `0` | Degrees each face leans in, so the wall thins upward. Range 0 to 45. |
 | `bands` | string | input |  | String course heights above the lowest ground, cm: a JSON list such as [300, 600]. |
 | `cornice` | int | input | `0` | Top courses corbelled out, each further than the one below. Range 0 to 16. |
 | `openings` | string | input |  | Doors, windows and niches as a JSON list: [{"at": cm along the footprint, "width", "height", "sill", "arch": lintel\|round\|pointed\|segmental\|flat, "kind": door\|window\|niche, "name"}]. |
 | `stoneLength` | float | input | `21.5` | Stone length along the face, cm. Range 1 to 100000. |
 | `stoneHeight` | float | input | `6.5` | Stone height, cm. Courses are fitted to the wall height. Range 0.5 to 100000. |
-| `stoneDepth` | float | input | `10.25` | Stone depth into the wall, cm; also a header's width on the face. Range 0.5 to 100000. |
+| `stoneDepth` | float | input | `10.25` | Stone depth into the wall, cm. It is also a header's width on the face. Range 0.5 to 100000. |
 | `joint` | float | input | `1` | Mortar joint, cm. Range 0 to 10000. |
 | `recess` | float | input | `0.6` | How far the mortar sits behind the stone faces, cm. Range 0 to 10000. |
-| `region` | string | input |  | Region name of the wall (ruin, masonryInfo and masonryCheck use it); empty is wall_0. More footprints are region_1, region_2, ... |
+| `region` | string | input |  | Region name of the wall (ruin, masonryInfo and masonryCheck use it). Empty is wall_0. More footprints are region_1, region_2, ... |
 | `bevel` | float | input | `0.5` | Stone edge chamfer, cm. Range 0 to 10000. |
 | `wear` | float | input | `0.5` | How knocked about stone corners are, 0 to 1. Range 0 to 1. |
 | `jitter` | float | input | `1` | How far stones wander and tilt inside their joints, 0 to 1. Range 0 to 1. |
@@ -6797,30 +6797,30 @@ Lays stones in courses along footprint lines and builds the mortar core they sit
 | `variants` | int | input | `6` | How many differently worn versions of each stone size. Range 1 to 64. |
 | `detail` | int | input | `0` | 0 worn, 1 clean chamfer, 2 plain boxes (fast preview). Range 0 to 2. |
 | `tile` | float | input | `100` | Cm of stone per UV unit of the tiling texture. Range 1 to 10000000. |
-| `chips` | float | input | `0.3` | Chips knocked out of stone edges and corners, 0 to 1; more on old, wet and damaged stones. Range 0 to 1. |
+| `chips` | float | input | `0.3` | Chips knocked out of stone edges and corners, 0 to 1. There are more on old, wet and damaged stones. Range 0 to 1. |
 | `seed` | int | input | `1` | Another seed gives other wander, wear and cut positions. Range 0 to 2147483647. |
 | `left` | float | input | `1` | Share of the stone left standing, 0 to 1: 1 intact, 0.75, 0.5, 0.25 a stump. Range 0 to 1. |
-| `collapse` | float | input | `0` | Direction it fell toward, degrees about Y from +X; it stands lowest there and rubble lies that way. Range -360 to 360. |
+| `collapse` | float | input | `0` | Direction it fell toward, degrees about Y from +X. It stands lowest there and rubble lies that way. Range -360 to 360. |
 | `slope` | float | input | `0.5` | How much lower it stands toward the collapse side, 0 to 1. Range 0 to 1. |
 | `roughness` | float | input | `0.35` | How ragged the broken top is, 0 to 1. Range 0 to 1. |
 | `gaps` | int | input | `0` | Breaches cut down toward the ground. Range 0 to 64. |
 | `survivors` | float | input | `0.1` | Share of the stones just above the break that hang on. Range 0 to 1. |
 | `loose` | float | input | `0.4` | Share of the top stones tipped or slid. Range 0 to 1. |
 | `tip` | float | input | `40` | Most a loose stone tips, degrees. Range 0 to 89. |
-| `rubble` | float | input | `0.6` | Share of the fallen stones lying at the foot; the rest are gone. Range 0 to 1. |
+| `rubble` | float | input | `0.6` | Share of the fallen stones lying at the foot. The rest are gone. Range 0 to 1. |
 | `settle` | bool | input | `false` | Drop the rubble with the rigid-body solver (slower) instead of only heaping it. |
-| `ruinRegions` | string | input |  | Only these regions ruin, comma separated (north_wall, tower_1/door_1); empty is all. |
+| `ruinRegions` | string | input |  | Only these regions ruin, comma separated (north_wall, tower_1/door_1). Empty is all. |
 | `ruinSeed` | int | input | `1` | Another seed breaks it differently. Range 0 to 2147483647. |
 | `structural` | bool | input | `false` | Also drop what can't stand under the rigid-body solver: arches without keystones, overhangs (slower). |
 | `ruinStrokes` | string | input |  | Painted damage as JSON [{points, radius, strength}]; ruinPaint and the Ruin Brush add to it. |
 | `age` | float | input | `0` | How old it looks, 0 to 1: moss, wear and staining in the material. Range 0 to 1. |
 | `moss` | float | input | `0.5` | How much moss grows where it is wet and exposed, 0 to 1. Range 0 to 1. |
-| `wetHeight` | float | input | `0` | Damp band above the ground, cm; 0 is a fifth of the height. Range 0 to 1000000. |
-| `plaster` | float | input | `0` | How much render coat is left on the outer faces, 0 to 1; it peels high up and where damaged. Range 0 to 1. |
-| `plasterThickness` | float | input | `0` | Render coat thickness, cm; 0 is a third of a stone height. Range 0 to 10000. |
+| `wetHeight` | float | input | `0` | Damp band above the ground, cm. 0 is a fifth of the height. Range 0 to 1000000. |
+| `plaster` | float | input | `0` | How much render coat is left on the outer faces, 0 to 1. It peels high up and where damaged. Range 0 to 1. |
+| `plasterThickness` | float | input | `0` | Render coat thickness, cm. 0 is a third of a stone height. Range 0 to 10000. |
 | `ivy` | float | input | `0` | How much ivy climbs from the ground, 0 to 1. Range 0 to 1. |
 | `ivyHeight` | float | input | `0.7` | How far up the ivy reaches, 0 to 1. Range 0 to 1. |
-| `leaf` | float | input | `0` | Ivy leaf size, cm; 0 is two thirds of a typical stone. Range 0 to 10000. |
+| `leaf` | float | input | `0` | Ivy leaf size, cm. 0 is two thirds of a typical stone. Range 0 to 10000. |
 | `geometry` | geometry | output |  | Stones, core, plaster and ivy together. |
 | `stones` | geometry | output |  | The stones, as instances. |
 | `core` | geometry | output |  | The mortar core, a mesh. |
@@ -6838,9 +6838,9 @@ A float or vec3 grid from a NanoVDB file (.nvdb) as a volume: level sets as sign
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `path` | string | input |  | The .nvdb file; relative paths are against the scene. #### or $F4 becomes the frame. |
-| `frame` | int | input | `1` | Frame of a file sequence; wire Scene Time's frame here to play it. |
-| `grid` | string | input |  | Grid name; empty reads the first. |
+| `path` | string | input |  | The .nvdb file. Relative paths are against the scene. #### or $F4 becomes the frame. |
+| `frame` | int | input | `1` | Frame of a file sequence. Wire Scene Time's frame here to play it. |
+| `grid` | string | input |  | Grid name. Empty reads the first. |
 | `volume` | geometry | output |  |  |
 
 #### Read VDB
@@ -6849,9 +6849,9 @@ A float or vector grid from an OpenVDB file (.vdb, from Houdini, Blender or Embe
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `path` | string | input |  | The .vdb file; relative paths are against the scene. #### or $F4 becomes the frame. |
-| `frame` | int | input | `1` | Frame of a file sequence; wire Scene Time's frame here to play it. |
-| `grid` | string | input |  | Grid name, such as density; empty reads the first float grid, else the first vector grid. |
+| `path` | string | input |  | The .vdb file. Relative paths are against the scene. #### or $F4 becomes the frame. |
+| `frame` | int | input | `1` | Frame of a file sequence. Wire Scene Time's frame here to play it. |
+| `grid` | string | input |  | Grid name, such as density. Empty reads the first float grid, else the first vector grid. |
 | `volume` | geometry | output |  |  |
 
 ## OpenWorld extension
@@ -6862,12 +6862,12 @@ Available when the OpenWorld extension is loaded.
 
 #### Site Kit
 
-A site kit laid out on the ground: a cargo port, cruise terminal, cemetery, airstrip, farm, village, compound, private island or lighthouse from its spec (siteCreate writes it). Buildings come out as greybox massing of their envelopes (siteEnvelopes lists them for a building generator); every other part is an instance published as a typed slot with a stable id under the site's owner id, so slot rules and overrides swap them. Ground is the terrain the parts stand on.
+A site kit laid out on the ground from its spec (siteCreate writes it). Kits are cargo port, cruise terminal, cemetery, airstrip, farm, village, compound, private island and lighthouse. Buildings come out as greybox massing of their envelopes (siteEnvelopes lists them for a building generator). Every other part is an instance published as a typed slot with a stable id under the site's owner id, so slot rules and overrides swap them. Ground is the terrain the parts stand on.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `spec` | string | input | `{}` | The site spec, JSON. |
-| `ground` | geometry | input |  | The terrain, world space; none stands the site at height 0. |
+| `ground` | geometry | input |  | The terrain, in world space. With none, the site stands at height 0. |
 | `massing` | bool | input | `true` | Draw the buildings' envelopes as greybox massing. |
 | `geometry` | geometry | output |  |  |
 
@@ -6875,7 +6875,7 @@ A site kit laid out on the ground: a cargo port, cruise terminal, cemetery, airs
 
 #### World Remix
 
-Real places composed onto one map: each source's elevation, OSM data and land cover scaled and placed, regions cut, moved, duplicated and deleted, pins warping the land between, seams blended and eroded, roads reconnected, rivers re-solved and coastline re-merged. The spec is the remix's JSON (lila://schema/remix-spec); before shows the base map with no regions or pins. Outputs the heightfield with land cover masks and remixSeam, remixHole.
+Puts real places together on one map. It scales and places each source's elevation, OSM data and land cover. Regions can be cut, moved, duplicated and deleted, and pins warp the land between them. It blends and erodes the seams. Roads are reconnected, rivers solved again and the coastline merged again. The spec is the remix's JSON (lila://schema/remix-spec). before shows the base map without regions or pins. Outputs the heightfield with land cover masks and remixSeam, remixHole.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6895,7 +6895,7 @@ Swirling noise that stirs without making gas.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `position` | vector | input, field | Position | Domain space, cm; the voxel's own position when nothing is wired in. |
+| `position` | vector | input, field | Position | Domain space, cm. Uses the voxel's position when unconnected. |
 | `scale` | float | input, field | `0.04` | Swirls per cm. |
 | `speed` | float | input, field | `0.5` | Change per second. |
 | `vector` | vector | output, field |  |  |
@@ -6958,10 +6958,10 @@ A soft mask of a closed mesh: 1 inside, 0 outside, following its animation. A gr
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `position` | vector | input, field | Position | Domain space, cm; the voxel's own position when nothing is wired in. |
+| `position` | vector | input, field | Position | Domain space, cm. Uses the voxel's position when unconnected. |
 | `softness` | float | input, field | `5` | Width of its edge, cm. At least 0. |
 | `mask` | float | output, field |  |  |
-| `distance` | float | output, field |  | Signed, cm; capped eight voxels from the surface. |
+| `distance` | float | output, field |  | Signed, cm. Capped eight voxels from the surface. |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
@@ -6973,7 +6973,7 @@ A scene object's space: positions seen from it, following its animation.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `position` | vector | input, field | Position | Domain space, cm; the voxel's own position when nothing is wired in. |
+| `position` | vector | input, field | Position | Domain space, cm. Uses the voxel's position when unconnected. |
 | `position` | vector | output, field |  | In the object's space. |
 | `center` | vector | output, field |  | The object, in domain space. |
 
@@ -6987,7 +6987,7 @@ A grid somewhere else: its value and gradient at a position, and the flow's velo
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `position` | vector | input, field | Position | Domain space, cm; the voxel's own position when nothing is wired in. |
+| `position` | vector | input, field | Position | Domain space, cm. Uses the voxel's position when unconnected. |
 | `value` | float | output, field |  |  |
 | `gradient` | vector | output, field |  | Per cm. |
 | `velocity` | vector | output, field |  |  |
@@ -7009,7 +7009,7 @@ Writes a grid at a point in the step: set it, add to it per second, or multiply 
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `stage` | `emit`, `advect`, `burn`, `forces`, `dissipate` | `dissipate` | When in the step it runs: after emitting, after the flow moves the gas, after burning, with the forces, or at the end. |
+| `stage` | `emit`, `advect`, `burn`, `forces`, `dissipate` | `dissipate` | When in the step it runs. It can run after emitting, after the flow moves the gas, after burning, with the forces or at the end. |
 | `grid` | `density`, `temperature`, `fuel`, `flame`, `velocity`, `custom` | `density` |  |
 | `operation` | `set`, `add`, `multiply` | `multiply` |  |
 | `name` |  | `dust` | The custom grid. |
@@ -7021,7 +7021,7 @@ A soft mask: 1 inside, 0 outside. Wire Plume Object's position in to move it wit
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `position` | vector | input, field | Position | Domain space, cm; the voxel's own position when nothing is wired in. |
+| `position` | vector | input, field | Position | Domain space, cm. Uses the voxel's position when unconnected. |
 | `center` | vector | input, field | `[0, 20, 0]` | cm. |
 | `radius` | float | input, field | `20` | cm. At least 0. |
 | `softness` | float | input, field | `5` | Width of its edge, cm. At least 0. |
@@ -7053,12 +7053,12 @@ Puts smoke, heat and fuel where the mask is, and can set the gas moving.
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `set`, `add` | `set` | Set raises the gas to the values; add pours them in per second. |
+| `mode` | `set`, `add` | `set` | Set raises the gas to the values. Add pours them in per second. |
 | `useVelocity` | `false`, `true` | `false` | Pull the gas to the velocity too. |
 
 #### Plume Wrangle
 
-Slang run at every voxel. Read and write density, temperature, fuel, flame, velocity and custom grids by name; read position, a, b, vec, time, frame and dt. pAt(0, p) samples the scalars, pAt(1, p).xyz the velocity.
+Slang run at every voxel. It can read and write grids by name (density, temperature, fuel, flame, velocity and custom). It can also read position, a, b, vec, time, frame and dt. pAt(0, p) samples the scalars, pAt(1, p).xyz the velocity.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7068,14 +7068,14 @@ Slang run at every voxel. Read and write density, temperature, fuel, flame, velo
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `stage` | `emit`, `advect`, `burn`, `forces`, `dissipate` | `forces` | When in the step it runs: after emitting, after the flow moves the gas, after burning, with the forces, or at the end. |
+| `stage` | `emit`, `advect`, `burn`, `forces`, `dissipate` | `forces` | When in the step it runs. It can run after emitting, after the flow moves the gas, after burning, with the forces or at the end. |
 | `code` |  | `velocity.y += 50.0 * temperature * dt;` | Slang statements. |
 
 ### Volume
 
 #### Plume Volume
 
-A frame of a Plume domain as a volume, in the domain's space. It reads simulated frames and baked files; it never simulates. Wire Scene Time's frame into Frame to follow the timeline.
+A frame of a Plume domain as a volume, in the domain's space. It reads simulated frames and baked files but never simulates. Wire Scene Time's frame into Frame to follow the timeline.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7127,7 +7127,7 @@ Keeps the contact points (from Object Info on a seam node's points object) that 
 | `angleMax` | float | input | `180` | Widest wedge kept, degrees. Range 0 to 180. |
 | `exposureMin` | float | input | `0` | Least sky visibility kept. Range 0 to 1. |
 | `exposureMax` | float | input | `1` | Most sky visibility kept. Range 0 to 1. |
-| `depthMax` | float | input | `0` | Deepest join kept, cm; 0 keeps all. At least 0. |
+| `depthMax` | float | input | `0` | Deepest join kept, cm. 0 keeps all. At least 0. |
 | `density` | float | input | `1` | Share of the points kept. Range 0 to 1. |
 | `seed` | int | input | `0` | Which points the density keeps. |
 | `points` | geometry | output |  |  |
@@ -7164,13 +7164,13 @@ Available when the Settlement extension is loaded.
 
 #### Settlement
 
-Lays out a settlement inside an outline: arterial roads routed over the ground from the centre to gates and attractors, streets grown, gridded or ringed by the profile's pattern, blocks between them, lots along the streets and a building envelope on each lot (the space a building may fill: footprint, floors, height, roof). Exclusions (closed loops with int edge attribute exclude, or in edits) stay clear of all of it; edits add streets and routes, routed over the ground or across the walkable mesh. Streets are carriageway and sidewalk strips with face attributes street, class (0 arterial, 1 collector, 2 local, 3 alley, 4 path), path (the edit id, -1 when generated) and material (asphalt, sidewalk, earth, paving or concrete slots); ground is each block's yards, park or square and the lots that show their own ground (vacant lots, works yards, fields, graveyards), face attributes block and material; lots are outlines with an edge attribute lot; envelopes are closed volumes with face attributes lot, use (0 residential, 1 commercial, 2 civic), floors and part (0 wall, 1 roof, 2 floor). Curves carry the centrelines, lot outlines and footprints. Lengths are cm, Y up.
+Lays out a settlement inside an outline. Arterial roads run over the ground from the centre to gates and attractors, and streets are grown, gridded or ringed by the profile's pattern. Blocks fill the space between streets. Lots line the streets, and each lot has a building envelope (the space a building may fill, with its footprint, floors, height and roof). Exclusions (closed loops with int edge attribute exclude, or in edits) are left empty. Edits add streets and routes, which go over the ground or across the walkable mesh. Streets are carriageway and sidewalk strips with face attributes street, class (0 arterial, 1 collector, 2 local, 3 alley, 4 path), path (the edit id, -1 when generated) and material (asphalt, sidewalk, earth, paving or concrete slots). Ground is each block's yards, park or square and the lots that show their own ground (vacant lots, works yards, fields, graveyards). It has face attributes block and material. Lots are outlines with an edge attribute lot. Envelopes are closed volumes with face attributes lot, use (0 residential, 1 commercial, 2 civic), floors and part (0 wall, 1 roof, 2 floor). Curves has the centrelines, lot outlines and footprints. Lengths are cm, Y up.
 
 ![Settlement](../images/nodes/Settlement.webp)
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `site` | geometry | input |  | Outline (the largest closed curve or loose-edge loop), fixed streets (open lines) and points (the first is the centre, the rest attractors main roads run to). Loose edges with int attribute road are main roads arriving from outside; with int attribute water they are rivers, float attribute width their width; loops with int attribute exclude are exclusions. |
+| `site` | geometry | input |  | Outline (the largest closed curve or loose-edge loop), fixed streets (open lines) and points (the first is the centre, the rest attractors main roads run to). Loose edges with int attribute road are main roads arriving from outside. With int attribute water they are rivers, and float attribute width is their width. Loops with int attribute exclude are exclusions. |
 | `ground` | geometry | input |  | Mesh the settlement stands on. Empty for flat ground at the site's height. |
 | `profile` | string | input | `medievalTown` | Style: hamlet, streetVillage, medievalTown, usTown, mexicanCity, manhattan, europeanCity, modernCity, scifiMegacity. |
 | `pattern` | string | input |  | Override the profile's pattern: organic, grid, radial, linear, organicGrid, none, tensor, contour, osm, example. |
@@ -7198,7 +7198,7 @@ Lays out a settlement inside an outline: arterial roads routed over the ground f
 | `buildings` | geometry | output |  | Building envelopes as closed meshes, footprints as closed curves. |
 | `water` | geometry | output |  | River ribbons. |
 | `ground` | geometry | output |  | Ground of blocks and lots: yards, parks, squares, vacant lots, works yards. |
-| `levels` | geometry | output |  | Levels above the ground as curves: deck streets and outlines, elevated roads, ramps, skybridges and air lanes, with class, layer and kind (0 deck, 1 elevated, 2 ramp, 3 skybridge, 4 air, 5 deck outline). |
+| `levels` | geometry | output |  | Levels above the ground as curves. They are deck streets and outlines, elevated roads, ramps, skybridges and air lanes. Their attributes are class, layer and kind (0 deck, 1 elevated, 2 ramp, 3 skybridge, 4 air, 5 deck outline). |
 
 ## Stagehand extension
 
@@ -7208,18 +7208,18 @@ Available when the Stagehand extension is loaded.
 
 #### Base Dressing
 
-Items in a band round where things meet the ground: rubble at a wall's foot, planks leaning on a shed, weeds round a rock. Densest and biggest at the wall; tall, thin items lean on it. Any outline works. Instances carry item (which one), pose (0 upright, 1 leaning, 2 lying) and random (0 to 1). Also wallDistance (cm from the footprint).
+Items in a band round where things meet the ground: rubble at a wall's foot, planks leaning on a shed, weeds round a rock. They are densest and biggest at the wall, and tall, thin items lean on it. Any outline works. Instances have the attributes item (which one), pose (0 upright, 1 leaning, 2 lying) and random (0 to 1). Also wallDistance (cm from the footprint).
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `hosts` | geometry | input, multi |  | What the band runs round (world space): walls, buildings, rocks, Blockwork blocks. |
-| `ground` | geometry | input, multi |  | The ground (world space); none: a plane at the hosts' lowest point. |
+| `ground` | geometry | input, multi |  | The ground (world space). With none, a plane at the hosts' lowest point. |
 | `blockers` | geometry | input, multi |  | Neighbours (world space) nothing goes on, though no band grows round them. |
 | `items` | geometry | input, multi |  | The things to place: each geometry linked in is one item (Object Info of a library master, say). |
 | `weights` | string | input |  | How often each item is picked, in order, comma separated (missing ones are 1). |
 | `width` | float | input | `80` | How far out from the footprint the band reaches, cm. At least 1. |
 | `density` | float | input | `6` | Per square metre, at the wall. At least 0. |
-| `falloff` | float | input | `1.5` | 0 even across the band; higher keeps it close to the wall. Range 0 to 8. |
+| `falloff` | float | input | `1.5` | 0 is even across the band. Higher puts it closer to the wall. Range 0 to 8. |
 | `contactHeight` | float | input | `40` | Geometry this close above the ground is the footprint, cm. At least 0. |
 | `spacing` | float | input | `0.9` | Footprints kept clear, as a multiple of each item's own. At least 0. |
 | `scaleNear` | float | input | `1.15` | Scale at the wall. At least 0. |
@@ -7251,7 +7251,7 @@ Writes a 0 to 1 point attribute where things touched the mesh: patches where the
 
 #### Dent At Contacts
 
-Pushes a mesh's surface in where it was hit hard: a dinged corner, a dented tin. Hits under minImpulse leave no mark; at fullImpulse the dent is the full depth.
+Pushes a mesh's surface in where it was hit hard, like a dinged corner or a dented tin. Hits under minImpulse leave no mark, and at fullImpulse the dent is the full depth.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7265,7 +7265,7 @@ Pushes a mesh's surface in where it was hit hard: a dinged corner, a dented tin.
 
 #### Pile Items
 
-Items tumbled in layers above a footprint, nothing touching, ready for Settle Instances to drop them into a heap. Instances carry item (which one), pose (0 upright, 1 leaning, 2 lying) and random (0 to 1).
+Items tumbled in layers above a footprint, nothing touching, ready for Settle Instances to drop them into a heap. Instances have the attributes item (which one), pose (0 upright, 1 leaning, 2 lying) and random (0 to 1).
 
 ![Pile Items](../images/nodes/PileItems.webp)
 
@@ -7283,13 +7283,13 @@ Items tumbled in layers above a footprint, nothing touching, ready for Settle In
 
 #### Row Along Line
 
-Packs items along lines side by side, as books on a shelf: their X along the line, their bottoms on it, some leaning, a few lying in small stacks. Instances carry item (which one), pose (0 upright, 1 leaning, 2 lying) and random (0 to 1).
+Packs items along lines side by side, as books on a shelf: their X along the line, their bottoms on it, some leaning, a few lying in small stacks. Instances have the attributes item (which one), pose (0 upright, 1 leaning, 2 lying) and random (0 to 1).
 
 ![Row Along Line](../images/nodes/RowAlongLine.webp)
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `line` | geometry | input |  | Where the row runs: curves, or a mesh's loose edges; items stand on it, Y up. |
+| `line` | geometry | input |  | Where the row runs: curves, or a mesh's loose edges. Items stand on it, Y up. |
 | `items` | geometry | input, multi |  | The things to place: each geometry linked in is one item (Object Info of a library master, say). |
 | `gap` | float | input | `0.3` | Space between items, cm. At least 0. |
 | `gapJitter` | float | input | `0.5` | 0 to 1: how much the gaps vary. Range 0 to 1. |
@@ -7323,7 +7323,7 @@ Bends a board (a shelf, a plank) down under what rests on it, as a beam held at 
 
 #### Scatter Props
 
-Scatters items over a surface, no two closer than their footprints, on slopes gentle enough, thinned by a mask. Instances carry item (which one), pose (0 upright, 1 leaning, 2 lying) and random (0 to 1).
+Scatters items over a surface where slopes are gentle enough. They are spaced at least their footprints apart, and a mask thins them out. Instances have the attributes item (which one), pose (0 upright, 1 leaning, 2 lying) and random (0 to 1).
 
 ![Scatter Props](../images/nodes/ScatterProps.webp)
 
@@ -7337,7 +7337,7 @@ Scatters items over a surface, no two closer than their footprints, on slopes ge
 | `slopeMax` | float | input | `35` | Steepest surface used, degrees from up. Range 0 to 90. |
 | `align` | float | input | `0` | 0 upright, 1 along the surface. Range 0 to 1. |
 | `turn` | float | input | `180` | Random turn about up, degrees either way. Range 0 to 180. |
-| `mask` | string | input |  | A point attribute (0 to 1) on the surface that thins it out; empty for none. |
+| `mask` | string | input |  | A point attribute (0 to 1) on the surface that thins it out. Empty for none. |
 | `avoid` | geometry | input, multi |  | Things nothing goes in or under (world space): each linked geometry's bounds. |
 | `seed` | int | input | `1` | Another seed gives another scatter. |
 | `scaleMin` | float | input | `0.8` | Smallest uniform scale an item gets. At least 0. |
@@ -7353,8 +7353,8 @@ Lets instances fall and come to rest against the colliders with physics, determi
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `instances` | geometry | input |  | What falls. |
-| `colliders` | geometry | input, multi |  | What it lands on and never moves: meshes, in world space. |
-| `seconds` | float | input | `10` | Longest it runs; it stops sooner once everything rests. At least 0. |
+| `colliders` | geometry | input, multi |  | Meshes it falls onto, in world space. They don't move. |
+| `seconds` | float | input | `10` | Longest it runs. It stops sooner once everything rests. At least 0. |
 | `ground` | bool | input | `false` | A floor plane under everything too. |
 | `groundHeight` | float | input | `0` | Height of that floor. |
 | `density` | float | input | `600` | kg per cubic metre of every item. At least 1. |
@@ -7365,7 +7365,7 @@ Lets instances fall and come to rest against the colliders with physics, determi
 
 #### Stack Items
 
-Stacks items one on another from a point: plates, crates, books lying flat. Instances carry item (which one), pose (0 upright, 1 leaning, 2 lying) and random (0 to 1).
+Stacks items one on another from a point: plates, crates, books lying flat. Instances have the attributes item (which one), pose (0 upright, 1 leaning, 2 lying) and random (0 to 1).
 
 ![Stack Items](../images/nodes/StackItems.webp)
 
@@ -7383,7 +7383,7 @@ Stacks items one on another from a point: plates, crates, books lying flat. Inst
 
 #### Variant Pool
 
-Gives instances bowed and bulged versions of their meshes, driven by an attribute (random, pose, impact...). pool: a few variants per mesh, shared, so it stays cheap to draw and ships as instanced meshes. unique: one mesh per instance. Adds variant.
+Gives instances bowed and bulged versions of their meshes. An attribute drives it (random, pose, impact...). With pool, instances share a few variants per mesh, which is cheap to draw and exports as instanced meshes. With unique, each instance has its own mesh. Adds variant.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7396,7 +7396,7 @@ Gives instances bowed and bulged versions of their meshes, driven by an attribut
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `pool`, `unique` | `pool` | pool shares a few variants; unique makes one per instance. |
+| `mode` | `pool`, `unique` | `pool` | pool shares a few variants. unique makes one per instance. |
 
 ## Terrain extension
 
@@ -7442,23 +7442,23 @@ Stream-power erosion solved for an age instead of stepped: valleys cut back from
 | --- | --- | --- | --- | --- |
 | `heightfield` | geometry | input |  |  |
 | `age` | float | input | `0.5` | 0 is the input, 1 the steady state almost everywhere. Range 0 to 4. |
-| `strength` | float | input | `1` | Erodibility; the hardness mask slows it. At least 0. |
+| `strength` | float | input | `1` | Erodibility. The hardness mask slows it. At least 0. |
 | `areaExponent` | float | input | `0.5` | How much bigger rivers cut faster (0.3 to 0.7). Range 0.1 to 1. |
 | `hardnessMask` | string | input |  | Mask of hard rock (1) that erodes slower. |
-| `upliftMask` | string | input |  | Mask scaling the uplift that builds ranges; empty is uniform. |
+| `upliftMask` | string | input |  | Mask scaling the uplift that builds ranges. Leave empty for uniform. |
 | `keepRange` | bool | input | `true` | Rescale to the input's height range. |
 | `heightfield` | geometry | output |  |  |
 
 #### Bare Earth
 
-Surface models (Copernicus GLO-30, SRTM) measure the tops of trees and roofs. This takes down what stands up from the ground around it, up to radius wide and maxHeight tall, and smooths it into the ground; taller or wider shapes stay. Limit it to a mask such as landcover_forest. Writes mask bareEarth.
+Surface models (Copernicus GLO-30, SRTM) measure the tops of trees and roofs. This takes down what stands up from the ground around it, up to radius wide and maxHeight tall, and smooths it into the ground. Taller or wider shapes are left alone. Limit it to a mask such as landcover_forest. Writes mask bareEarth.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `heightfield` | geometry | input |  |  |
 | `radius` | float | input | `6000` | Widest object removed, cm. At least 0. |
 | `maxHeight` | float | input | `4000` | Tallest object removed, cm. At least 0. |
-| `mask` | string | input |  | Only where this mask is; empty is everywhere. |
+| `mask` | string | input |  | Only where this mask is. Empty is everywhere. |
 | `heightfield` | geometry | output |  |  |
 
 #### Blend Heightfields
@@ -7478,7 +7478,7 @@ Combines B into A on A's grid: B is read bilinearly at each of A's samples and c
 
 #### Buildable Regions
 
-Outlines of contiguous buildable land (see terrainBuildable) as closed curves, with area (m2), meanSlope and meanBuildability per curve; holes are their own curves with hole = 1.
+Outlines of contiguous buildable land (see terrainBuildable) as closed curves, with area (m2), meanSlope and meanBuildability per curve. Holes are their own curves with hole = 1.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7527,7 +7527,7 @@ Steep gullies with small catchments scour and their material runs out, settling 
 
 Type `TerrainDeposition`.
 
-Material weathered off slopes rides the drainage and settles where the flow slows: fans at valley mouths, filled valley floors and lakes. Writes sediment (depth laid down), deposit and wear.
+Material weathered off slopes moves with the drainage and settles where the flow slows. It makes fans at valley mouths, and fills valley floors and lakes. Writes sediment (depth laid down), deposit and wear.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7564,18 +7564,18 @@ The whole erosion chain as one age: macro form (analytic stream power at low res
 
 #### Erode Terrain
 
-Rivers cut valleys: stream-power erosion on the drainage network, with optional uplift building the land as it wears, and slopes over the talus angle shedding downhill. Every valley drains to the edge, which stays put. Writes masks flow (drainage), wear (removed), deposit (laid down) and lakes. Iterations is age: more is older and more carved. Lengths are cm. Device gpu runs it on the graphics card (in the app), within float tolerance of cpu, which is exact and the same everywhere; auto takes the GPU when there is one.
+Rivers cut valleys using stream-power erosion on the drainage network. Optional uplift raises the land while it erodes, and slopes over the talus angle shed downhill. Every valley drains to the edge, which does not move. Writes masks flow (drainage), wear (removed), deposit (laid down) and lakes. More iterations make an older and more carved landscape. Lengths are cm. Device gpu runs it on the graphics card (in the app), within float tolerance of cpu, which is exact and the same everywhere. auto uses the GPU when there is one.
 
 ![Erode Terrain](../images/nodes/ErodeTerrain.webp)
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `heightfield` | geometry | input |  |  |
-| `iterations` | int | input | `60` | Steps; more is an older landscape. Range 0 to 10000. |
+| `iterations` | int | input | `60` | Steps. More makes an older landscape. Range 0 to 10000. |
 | `strength` | float | input | `0.0005` | How fast rivers cut. At least 0. |
 | `areaExponent` | float | input | `0.5` | How much bigger rivers cut faster (0.3 to 0.7). Range 0.1 to 1. |
 | `uplift` | float | input | `0` | Rise per step, cm. |
-| `upliftMask` | string | input |  | Mask scaling uplift; empty is uniform. |
+| `upliftMask` | string | input |  | Mask scaling uplift. Leave empty for uniform. |
 | `hardnessMask` | string | input |  | Mask of hard rock (1) that erodes slower. |
 | `talusAngle` | float | input | `38` | Slopes steeper than this shed material, degrees. Range 1 to 89. |
 | `thermalIterations` | int | input | `2` | Thermal steps per erosion step. Range 0 to 100. |
@@ -7616,9 +7616,9 @@ Runs a texture graph (a .lilamat from texExportGraph) over the heightfield, one 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `heightfield` | geometry | input |  |  |
-| `file` | string | input |  | The .lilamat; relative paths are under the workspace. |
+| `file` | string | input |  | The .lilamat. Relative paths are under the workspace. |
 | `channel` | string | input | `height` | Channel to read: height, roughness, ao, baseColor (its red) ... |
-| `target` | string | input |  | Mask to write; empty writes the height. |
+| `target` | string | input |  | Mask to write. Leave empty to write the height. |
 | `low` | float | input | `0` | What 0 becomes. |
 | `high` | float | input | `10000` | What 1 becomes. |
 | `factor` | float | input, field | `1` | 0 to 1 per sample: how much of the change is applied. Range 0 to 1. |
@@ -7647,7 +7647,7 @@ Buckles the ground into parallel ridges with bent crests.
 
 #### Heightfield Flow
 
-Where water would go, without changing the ground: writes masks flow (0 to 1, how much drains through each sample, on a log scale: rivers are near 1) and lakes (how deep the pits are that water would fill). Fill Pits also raises the heights to those lake levels, so everything drains.
+Finds where water would go without changing the ground. The mask flow is how much drains through each sample, 0 to 1 on a log scale with rivers near 1. The mask lakes is how deep the pits are that water would fill. Fill Pits also raises the heights to those lake levels, so everything drains.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7666,7 +7666,7 @@ A flat heightfield: size along X and Z, centred on center, with resolution sampl
 | `sizeX` | float | input | `100000` | Width along X. At least 0. |
 | `sizeZ` | float | input | `100000` | Depth along Z. At least 0. |
 | `resolution` | int | input | `513` | Samples along the longer side (2 to 16385). Range 2 to 16385. |
-| `center` | vector | input | `[0, 0, 0]` | Centre; its Y is the starting height. |
+| `center` | vector | input | `[0, 0, 0]` | Centre. Its Y is the starting height. |
 | `heightfield` | geometry | output |  |  |
 
 #### Heightfield Info
@@ -7722,11 +7722,11 @@ Rills from many water drops: each runs downhill, picks up material where it spee
 
 #### Import Terrain Image
 
-Turns a painted height image (png, psd, tif, exr, tga from Photoshop, Krita or GIMP) into terrain. Mode guide keeps the painting's big shapes and lets erosion add natural detail; height takes it literally; uplift reads brightness as how fast the land rises, so ranges grow where it is bright and rivers carve them; mask leaves flat ground and puts the image in a mask; sketch reads red strokes as ridges, green as valleys, blue as rivers and yellow as flat ground over a grey base, and erosion keeps them. The image is width wide along X, its top row on the -Z edge. Erosion is slow on big grids: seconds at 1K.
+Turns a painted height image (png, psd, tif, exr, tga from Photoshop, Krita or GIMP) into terrain. Mode guide keeps the painting's big shapes and erosion adds natural detail. Mode height uses brightness as the height. Mode uplift reads brightness as how fast the land rises, so ranges grow where it is bright and rivers carve them. Mode mask leaves flat ground and puts the image in a mask. Mode sketch reads red strokes as ridges, green as valleys, blue as rivers and yellow as flat ground over a grey base, and erosion keeps them. The image is width wide along X, its top row on the -Z edge. Erosion is slow on big grids: seconds at 1K.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `file` | string | input |  | Path; relative paths are under the workspace. |
+| `file` | string | input |  | Path. Relative paths are under the workspace. |
 | `width` | float | input | `100000` | Width along X, cm. At least 0. |
 | `low` | float | input | `0` | Height of black, cm. |
 | `high` | float | input | `50000` | Height of white, cm. |
@@ -7764,43 +7764,43 @@ Bakes the highest surface of a mesh, seen from above, into a heightfield coverin
 
 Type `OsmLandcover`.
 
-OpenStreetMap land cover (.osm, Overpass .json or .osm.pbf) as masks landcover_forest, landcover_grassland, landcover_farmland, landcover_scrub, landcover_rock, landcover_sand, landcover_urban, landcover_wetland, landcover_water and landcover_glacier, placed by the georeference terrainImportOsm stored. Re-read when the file changes.
+OpenStreetMap land cover (.osm, Overpass .json or .osm.pbf) as masks landcover_forest, landcover_grassland, landcover_farmland, landcover_scrub, landcover_rock, landcover_sand, landcover_urban, landcover_wetland, landcover_water and landcover_glacier. The georeference terrainImportOsm stored places them. Re-read when the file changes.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `heightfield` | geometry | input |  |  |
-| `file` | string | input |  | OSM file; relative paths are under the workspace. |
+| `file` | string | input |  | OSM file. Relative paths are under the workspace. |
 | `georef` | string | input |  | Where the heightfield is on the earth (JSON, from terrainGeoref). |
 | `heightfield` | geometry | output |  |  |
 
 #### Read Elevation Data
 
-Loads real-world elevation: GeoTIFF (DEM tiles such as Copernicus GLO-30, national lidar), SRTM .hgt, ESRI ASCII grid (.asc), XYZ points, or Terrarium and Terrain-RGB PNG map tiles. Heights become cm, centred on center with north toward -Z; data in degrees is flattened around its middle. Voids are filled from the data around them and marked in the mask voids. Data without spacing (PNG tiles, bare XYZ) uses spacing. Projection utm or enu reprojects data in degrees to UTM metres or a tangent plane at its centre (with the earth's curvature).
+Loads real-world elevation: GeoTIFF (DEM tiles such as Copernicus GLO-30, national lidar), SRTM .hgt, ESRI ASCII grid (.asc), XYZ points, or Terrarium and Terrain-RGB PNG map tiles. Heights become cm, centred on center with north toward -Z. Data in degrees is flattened around its middle. Voids are filled from the data around them and marked in the mask voids. Data without spacing (PNG tiles, bare XYZ) uses spacing. Projection utm or enu reprojects data in degrees to UTM metres or a tangent plane at its centre (with the earth's curvature).
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `file` | string | input |  | Path; relative paths are under the workspace. |
+| `file` | string | input |  | Path. Relative paths are under the workspace. |
 | `center` | vector | input | `[0, 0, 0]` | Centre of the area. |
-| `cellSize` | float | input | `0` | Grid spacing, cm; 0 keeps the data's own. At least 0. |
+| `cellSize` | float | input | `0` | Grid spacing, cm. 0 keeps the data's own. At least 0. |
 | `spacing` | float | input | `30` | Sample spacing, metres, for files that don't carry one. At least 0. |
 | `exaggeration` | float | input | `1` | Multiplies heights. At least 0. |
 | `fromLowest` | bool | input | `false` | Lowest point at 0 instead of sea level. |
-| `fillVoids` | bool | input | `true` | Fill voids; off leaves them at 0. |
+| `fillVoids` | bool | input | `true` | Fill voids. When off, they are left at 0. |
 | `zone` | int | input | `0` | UTM zone; 0 picks the data's. Range 0 to 60. |
 | `heightfield` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `format` | `auto`, `geotiff`, `hgt`, `asc`, `xyz`, `terrarium`, `terrainrgb` | `auto` | File type; auto goes by extension, and .png is Terrarium. |
-| `projection` | `local`, `utm`, `enu` | `local` | local flattens degrees around the middle; utm and enu reproject. |
+| `format` | `auto`, `geotiff`, `hgt`, `asc`, `xyz`, `terrarium`, `terrainrgb` | `auto` | File type. auto goes by extension, and .png is Terrarium. |
+| `projection` | `local`, `utm`, `enu` | `local` | local flattens degrees around the middle. utm and enu reproject. |
 
 #### Read Heightfield
 
-Loads a heightfield file. A .lilahf (what terrainBake writes) comes back exactly, masks and placement included. An image (png, exr, tif, psd, tga) is read as height from its red channel: 0 to 1 maps to low..high, or float EXR and TIFF values are taken as heights when raw is on. Images are width wide along X with square cells, centred on center; the top row is the -Z edge as seen from above.
+Loads a heightfield file. A .lilahf (what terrainBake writes) comes back exactly, masks and placement included. An image (png, exr, tif, psd, tga) is read as height from its red channel: 0 to 1 maps to low..high, or float EXR and TIFF values are taken as heights when raw is on. Images are width wide along X with square cells, centred on center. The top row is the -Z edge as seen from above.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `file` | string | input |  | Path; relative paths are under the workspace. |
+| `file` | string | input |  | Path. Relative paths are under the workspace. |
 | `width` | float | input | `100000` | Images: width along X, cm. At least 0. |
 | `low` | float | input | `0` | Images: height of black, cm. |
 | `high` | float | input | `50000` | Images: height of white, cm. |
@@ -7815,7 +7815,7 @@ ESA WorldCover class codes from a GeoTIFF (degrees or UTM) onto the heightfield 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `heightfield` | geometry | input |  |  |
-| `file` | string | input |  | Land cover GeoTIFF; relative paths are under the workspace. |
+| `file` | string | input |  | Land cover GeoTIFF. Relative paths are under the workspace. |
 | `georef` | string | input |  | Where the heightfield is on the earth (JSON, from terrainGeoref). |
 | `mask` | string | input | `worldcover` | Mask for the class codes. |
 | `classes` | bool | input | `true` | Also write the landcover_<class> masks. |
@@ -7848,12 +7848,12 @@ Pushes up ground that stands above its surroundings, so crests read sharp.
 
 #### Sample Heightfield
 
-Reads a heightfield under each element: height, normal and slope at its X and Z, and a mask by name. Positions outside the heightfield read its nearest edge; inside says which are over it.
+Reads a heightfield under each element: height, normal and slope at its X and Z, and a mask by name. Positions outside the heightfield read its nearest edge, and inside says which are over it.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `heightfield` | geometry | input |  |  |
-| `position` | vector | input, field | Position | Where to read; only X and Z count. |
+| `position` | vector | input, field | Position | Where to read. Only X and Z count. |
 | `mask` | string | input |  | Mask to read into the mask output. |
 | `height` | float | output, field |  |  |
 | `normal` | vector | output, field |  |  |
@@ -7880,7 +7880,7 @@ Sets every sample's height from a field, combined by blend. Fields see each samp
 
 #### Set Heightfield Mask
 
-Writes a named mask (made when missing) from a field, combined by blend. Masks ride along with the heightfield, reach fields as attributes, and become point attributes when it turns into a mesh.
+Writes a named mask (made when missing) from a field, combined by blend. Masks move with the heightfield, are available to fields as attributes, and become point attributes when it turns into a mesh.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7942,13 +7942,13 @@ Steps the ground into flat treads and risers every step cm.
 | `step` | float | input | `2000` | Step height, cm. At least 1. |
 | `sharpness` | float | input | `0.8` | 0 soft to 1 sheer risers. Range 0 to 1. |
 | `offset` | float | input | `0` | Height of a tread, cm. |
-| `mask` | string | input |  | Mask scaling it; empty is everywhere. |
+| `mask` | string | input |  | Mask scaling it. Leave empty for everywhere. |
 | `strength` | float | input | `1` | 0 to 1. Range 0 to 1. |
 | `heightfield` | geometry | output |  |  |
 
 #### Terrain Bathymetry
 
-A seabed under the flat sea a land DEM leaves: a GEBCO grid (GeoTIFF or any elevation file) placed by the terrain's georeference and blended in from a shoreline profile, so the shore stays continuous and the shelf smooth; without a grid, the profile alone (shelf, then the drop to deep water); a grid it can't place leaves the seabed as it was. Writes mask seabed. terrainBathymetry sets it; it goes right after the source.
+A seabed under the flat sea a land DEM leaves. A GEBCO grid (GeoTIFF or any elevation file) is placed by the terrain's georeference and blended in from a shoreline profile, so the shore is continuous and the shelf smooth. Without a grid, it uses the profile alone (shelf, then the drop to deep water). A grid it can't place leaves the seabed as it was. Writes mask seabed. terrainBathymetry sets it. Put it right after the source.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7961,7 +7961,7 @@ A seabed under the flat sea a land DEM leaves: a GEBCO grid (GeoTIFF or any elev
 
 #### Terrain Biomes
 
-Climate and biomes over the heightfield. Writes temperature (0 to 1 over -30 to 40 C: colder with height, warmer on slopes facing the sun), moisture (rain, less in the lee of ranges, more on windward slopes and where water gathers) and biome_<name> per biome, the biome weights summing to 1 everywhere. Biomes fit by temperature (C), moisture, height and slope, or follow a painted mask or an imported landcover mask. terrainBiomes writes the spec.
+Climate and biomes over the heightfield. Writes temperature (0 to 1 over -30 to 40 C: colder with height, warmer on slopes facing the sun), moisture (rain, less in the lee of ranges, more on windward slopes and where water gathers) and biome_<name> per biome. The biome weights sum to 1 everywhere. Biomes fit by temperature (C), moisture, height and slope, or follow a painted mask or an imported landcover mask. terrainBiomes writes the spec.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7974,7 +7974,7 @@ Climate and biomes over the heightfield. Writes temperature (0 to 1 over -30 to 
 
 #### Terrain Cliff Kit
 
-Kit pieces (rock and cliff meshes) fitted along a cliff region: facing out, scaled to its height, overlapped and turned to hide repeats, base sunk, floating and over-buried pieces dropped, gaps filled with smaller pieces. Instances carry piece and filler.
+Fits kit pieces (rock and cliff meshes) along a cliff region. They face out, scale to its height, and overlap and turn to hide repeats. Bases are sunk, floating and over-buried pieces are dropped, and smaller pieces fill the gaps. Instances have piece and filler.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7984,12 +7984,12 @@ Kit pieces (rock and cliff meshes) fitted along a cliff region: facing out, scal
 | --- | --- | --- | --- |
 | `terrain` |  |  | The Object Info node of the terrain. |
 | `region` |  | `{}` | The region, JSON: {rings, low, high} in the terrain's own space. |
-| `pieces` |  | `[]` | Piece names, JSON list; each is an Object Info node Item_<name>. |
+| `pieces` |  | `[]` | Piece names, JSON list. Each is an Object Info node Item_<name>. |
 | `settings` |  | `{}` | Fitting, JSON: {overlap, rotate, scaleJitter, sink, floatTolerance, maxPenetration, gap, seed}. |
 
 #### Terrain Cliff Scatter
 
-Scatter on cliff meshes by tiers, each on its own grid (big rocks coarse, debris fine) with a seed per cell, so an edit only reshuffles the cells it touches. Pieces go where a tier's mask (a cliff mesh attribute: scatter, ledge, talus, upFacing) is high. Instances carry tier, item, slope and downhill.
+Scatter on cliff meshes by tiers, each on its own grid (big rocks coarse, debris fine) with a seed per cell, so an edit only reshuffles the cells it touches. Pieces go where a tier's mask (a cliff mesh attribute: scatter, ledge, talus, upFacing) is high. Instances have tier, item, slope and downhill.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8012,12 +8012,12 @@ A cliff wall along a curve: from the ground at its base up to height (or the pla
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `curve` |  |  | The Object Info node of the curve. |
-| `terrain` |  |  | The Object Info node of the terrain; empty stands the wall on Y = 0. |
+| `terrain` |  |  | The Object Info node of the terrain. When empty, the wall stands on Y = 0. |
 | `settings` |  | `{}` | The wall, JSON: {height, profile, custom, batter, steps, sink, detail, cell, flip, shape: {...}}. |
 
 #### Terrain Cliffs
 
-The ground under cliff meshes: a proud cliff sets the ground back under its mesh so the mesh stands in front, an inset cliff opens holes the mesh fills, and an extruded wall raises a plateau behind it and cuts the base in front. Writes masks cliff, cliffTalus (below cliffs, for scree) and cliffTop (along their tops). terrainCliffMesh and terrainCliffExtrude write it.
+The ground under cliff meshes. A proud cliff sets the ground back under its mesh so the mesh stands in front. An inset cliff opens holes the mesh fills. An extruded wall raises a plateau behind it and cuts the base in front. Writes masks cliff, cliffTalus (below cliffs, for scree) and cliffTop (along their tops). terrainCliffMesh and terrainCliffExtrude write it.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8031,7 +8031,7 @@ The ground under cliff meshes: a proud cliff sets the ground back under its mesh
 
 #### Terrain Coast
 
-The coast after the water: navigable channels carved for a craft class (braided, banks settled), beach, surf, shallows and reef masks, mangroves in the tidal band, stash-spot candidates, and the boat and air route graph (coast lanes on a depth contour, channels, river reaches, harbour approaches, airstrip corridors). Writes masks beach, surf, shallows, reef, tidal, mangrove and channel. Put it after Terrain Water Features.
+The coast after the water. It carves navigable channels for a craft class (braided, banks settled) and makes beach, surf, shallows and reef masks. It adds mangroves in the tidal band, stash-spot candidates, and the boat and air route graph (coast lanes on a depth contour, channels, river reaches, harbour approaches, airstrip corridors). Writes masks beach, surf, shallows, reef, tidal, mangrove and channel. Put it after Terrain Water Features.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8047,7 +8047,7 @@ The coast after the water: navigable channels carved for a craft class (braided,
 
 #### Terrain Constraints
 
-Drawn ridges, valleys, cliffs, rivers and flat ground shape the heightfield and are held while Erode Terrain runs, so erosion carves around them instead of through them. Each follows a path or a curve through an Object Info node in this group (moving the curve moves it). Rivers are drawn downstream: their bed only falls along the curve. terrainConstrain writes the list; put this before Erode Terrain.
+Drawn ridges, valleys, cliffs, rivers and flat ground shape the heightfield. They are held while Erode Terrain runs, so erosion carves around them instead of through them. Each follows a path or a curve through an Object Info node in this group (moving the curve moves it). Rivers are drawn downstream, so their bed only falls along the curve. terrainConstrain writes the list. Put this before Erode Terrain.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8086,11 +8086,11 @@ Writes an analysis field into a mask of the heightfield: slope, aspect, curvatur
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `field` | `height`, `slope`, `aspect`, `curvature`, `roughness`, `flow`, `flowDir`, `basinId`, `streamOrder`, `wet`, `hand`, `floodRisk`, `distanceToWater`, `nearestWaterId`, `waterDepth`, `rockHardness`, `soilDepth`, `excavationCost`, `slopeClass`, `buildability`, `prominence`, `viewshedScore`, `solar`, `windExposure` | `buildability` | Which field. |
-| `mask` |  |  | Mask to write; empty is the field's name. |
+| `mask` |  |  | Mask to write. Leave empty for the field's name. |
 
 #### Terrain Ground Cover
 
-Scatters items over a terrain by rules: each rule's items go where its ranges, biomes and layers fit, as densely as it asks, kept clear of each other by their footprints (the item's size across, or the rule's footprint). The terrain comes from the Object Info node named in terrain, each item from the Object Info node Item_<name>. Outputs instances with rule, item, fit, random, cellX and cellZ attributes, ready for Settle Instances and for unrealPlaceInstances (HISM). terrainGroundCover builds the group.
+Scatters items over a terrain by rules. Each rule's items go where its ranges, biomes and layers fit, as densely as it asks, kept clear of each other by their footprints (the item's size across, or the rule's footprint). The terrain comes from the Object Info node named in terrain, each item from the Object Info node Item_<name>. Outputs instances with rule, item, fit, random, cellX and cellZ attributes. They work with Settle Instances and unrealPlaceInstances (HISM). terrainGroundCover builds the group.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8105,22 +8105,22 @@ Scatters items over a terrain by rules: each rule's items go where its ranges, b
 
 #### Terrain Layers
 
-Material layers over the heightfield from rules: each layer (grass, rock, dirt, sand, snow, gravel, road, riverbed or your own) lies where its ranges over masks and derived fields hold (height, slope, aspect, curvature, nearCliff, flow, wear, deposit, wet, temperature, moisture, any painted mask) and in the biomes it names, with noise to break up its edges. Writes layer_<name> per layer; the first layer is the base and the weights sum to 1 everywhere. Put it last, after erosion and stamps. terrainMaterialRules writes the rules.
+Material layers over the heightfield from rules. Each layer (grass, rock, dirt, sand, snow, gravel, road, riverbed or your own) goes where its ranges over masks and derived fields match, in the biomes it names. Ranges can use height, slope, aspect, curvature, nearCliff, flow, wear, deposit, wet, temperature, moisture or any painted mask. Noise breaks up its edges. Writes layer_<name> per layer. The first layer is the base and the weights sum to 1 everywhere. Put it last, after erosion and stamps. terrainMaterialRules writes the rules.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `heightfield` | geometry | input |  |  |
 | `seed` | int | input | `0` | Moves the edge noise. |
-| `material` | string | input |  | Material the terrain's mesh is drawn with; terrainMaterialPreview sets it. |
+| `material` | string | input |  | Material the terrain's mesh is drawn with. terrainMaterialPreview sets it. |
 | `heightfield` | geometry | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `rules` |  |  | The rules, JSON: {seed, layers: [{name, material, color, when, noise, ...}]}, bottom first; empty uses the defaults. |
+| `rules` |  |  | The rules, JSON: {seed, layers: [{name, material, color, when, noise, ...}]}, bottom first. Empty uses the defaults. |
 
 #### Terrain Noise
 
-Fractal noise over world X and Z, from 0 to amplitude, combined into the heightfield's heights. Ridged turns rolling hills into sharp crests with detail gathered on them; warp bends the shapes so they don't line up. Works in world space, so neighbouring heightfields with the same settings join without a seam. Lengths are cm.
+Fractal noise over world X and Z, from 0 to amplitude, combined into the heightfield's heights. Ridged turns rolling hills into sharp crests with the detail on them. Warp bends the shapes so they don't line up. Works in world space, so neighbouring heightfields with the same settings join without a seam. Lengths are cm.
 
 ![Terrain Noise](../images/nodes/TerrainNoise.webp)
 
@@ -8157,7 +8157,7 @@ Named regions found by terrainQuery (valley floor, a pass, north slopes...), eac
 
 #### Terrain Roads
 
-Roads, paths, tracks, rail lines and runways laid into the heightfield in order: graded with vertical curves, banked into curves, cut and filled at their talus angles with retaining walls, bridge and tunnel spans left open, joined at junctions, and painted into the masks roadSurface, roadVerge, roadDirtEdge, roadWear and erosionProtect. A road follows a path or a curve through an Object Info node in this group. terrainAddRoad writes the list.
+Lays roads, paths, tracks, rail lines and runways into the heightfield in order. They are graded with vertical curves, banked into curves, and cut and filled at their talus angles with retaining walls. Bridge and tunnel spans are left open. Roads join at junctions and are painted into the masks roadSurface, roadVerge, roadDirtEdge, roadWear and erosionProtect. A road follows a path or a curve through an Object Info node in this group. terrainAddRoad writes the list.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8170,7 +8170,7 @@ Roads, paths, tracks, rail lines and runways laid into the heightfield in order:
 
 #### Terrain Sculpt
 
-Sculpt strokes replayed on the heightfield in order: raise, lower, smooth, flatten and noise, at points or along paths, with a radius and strength. terrainSculpt adds strokes; before Erode Terrain they are shaped by erosion, after it they stay as drawn.
+Replays sculpt strokes on the heightfield in order. Strokes raise, lower, smooth or flatten the ground, or add noise to it. They are at points or along paths, with a radius and strength. terrainSculpt adds strokes. Before Erode Terrain they are shaped by erosion. After it they are left as drawn.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8201,7 +8201,7 @@ Scored places for a kind of site (see terrainSites) as points with a score attri
 
 #### Terrain Stamps
 
-Footprint stamps: building pads and plazas, parks and yards flattened, carved, raised, blended, terraced or left on plinths and stilts, each with a skirt back to the ground, and their coverage written to masks such as cityFootprint. Each stamp's footprint is a polygon or follows a mesh or curve through an Object Info node in this group, so moving that object moves the stamp. terrainStampPad and terrainStampRegion write the list; put this after Erode Terrain so erosion never re-cuts a pad.
+Stamps building pads and plazas, parks and yards into the ground. A stamp can flatten, carve, raise, blend or terrace it, or leave it on plinths and stilts. Each has a skirt back to the ground. Coverage is written to masks such as cityFootprint. A stamp's footprint is a polygon, or follows a mesh or curve through an Object Info node in this group. Moving that object moves the stamp. terrainStampPad and terrainStampRegion write the list. Put this after Erode Terrain so erosion never re-cuts a pad.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8214,7 +8214,7 @@ Footprint stamps: building pads and plazas, parks and yards flattened, carved, r
 
 #### Terrain Volume
 
-Caves, tunnels, overhangs, arches and mesh stamps added to or carved from the ground as a sparse signed distance field, then split: what the heightfield can hold goes into its heights, every connected place it can't becomes a mesh piece (with LODs, triplanar uvs and material ids), with a holes mask under the pieces the ground opens for. Mesh edges drop below the ground by a skirt and sit exactly on it at the seam. terrainCave, terrainTunnel, terrainOverhang, terrainArch and terrainVolumeStamp write the list; terrainSplit sets the split. Keep it last.
+Caves, tunnels and overhangs are carved from the ground, and arches and mesh stamps added to or carved from it, as a sparse signed distance field. The result is then split. What the heightfield can hold goes into its heights, and each connected place it can't becomes a mesh piece (with LODs, triplanar uvs and material ids). A holes mask covers the pieces the ground opens for. Mesh edges meet the ground exactly at the seam, with a skirt dropping below it. The list is written by terrainCave, terrainTunnel, terrainOverhang, terrainArch and terrainVolumeStamp, and terrainSplit sets the split. Keep it last.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8228,7 +8228,7 @@ Caves, tunnels, overhangs, arches and mesh stamps added to or carved from the gr
 
 #### Terrain Water
 
-The water on a heightfield as geometry: rivers as curves with width, depth, waterLevel, bedHeight, discharge and flowSpeed per point and streamOrder per curve; lake and sea shorelines as closed curves with waterLevel; and the sites (springs, fords, bridge sites, confluences, rapids, waterfalls) as points with a score. See terrainWaterInfo.
+The water on a heightfield as geometry. Rivers are curves with width, depth, waterLevel, bedHeight, discharge and flowSpeed per point and streamOrder per curve. Lake and sea shorelines are closed curves with waterLevel. The sites (springs, fords, bridge sites, confluences, rapids, waterfalls) are points with a score. See terrainWaterInfo.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8242,7 +8242,7 @@ The water on a heightfield as geometry: rivers as curves with width, depth, wate
 
 #### Terrain Water Features
 
-Rivers, lakes and sea level on a heightfield. Rivers are carved with a bed that falls all the way to their mouth, sized by their drainage, with banks re-eroded into the ground, gravel bars inside bends and waterfalls with plunge pools at cliffs; lakes stand at their spill level or a set level; basins no water holds are filled so everything drains. Writes the masks riverBed, riverBank, gravelBar, waterfall, lakeBed, sea, water, shore and beach. terrainAddRiver, terrainAddLake and terrainSeaLevel write its lists; put it after Erode Terrain.
+Rivers, lakes and sea level on a heightfield. Rivers are sized by their drainage and carved with a bed that falls all the way to their mouth. Banks are re-eroded into the ground, with gravel bars inside bends and waterfalls with plunge pools at cliffs. Lakes are at their spill level or a set level. Basins without water are filled so everything drains. Writes the masks riverBed, riverBank, gravelBar, waterfall, lakeBed, sea, water, shore and beach. terrainAddRiver, terrainAddLake and terrainSeaLevel write its lists. Put it after Erode Terrain.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8303,7 +8303,7 @@ Maps the mesh's uvs onto a trim sheet: islands split by angle, rectified, measur
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `geometry` | geometry | input |  | The mesh to map. |
-| `sheet` | string | input |  | The .lilatrim; the current sheet when empty. |
+| `sheet` | string | input |  | The .lilatrim. Leave empty for the current sheet. |
 | `splitAngle` | float | input | `30` | Faces meeting sharper than this, degrees, become separate islands. Range 0 to 180. |
 | `orient` | string | input | `worldUp` | worldUp, longestU or asIs. |
 | `tag` | string | input |  | Only trims with this tag. |
@@ -8311,7 +8311,7 @@ Maps the mesh's uvs onto a trim sheet: islands split by angle, rectified, measur
 | `randomOffset` | bool | input | `true` | Slide islands along tiling strips. |
 | `randomFlip` | bool | input | `false` | Turn islands 180 degrees at random. |
 | `uvSet` | string | input | `uv0` | UV set to write. |
-| `palette` | string | input |  | Palette the faces use; the sheet's default when empty. |
+| `palette` | string | input |  | Palette the faces use. Leave empty for the sheet's default. |
 | `geometry` | geometry | output |  | The mesh with its uvs on the sheet. |
 
 #### Trim Sheet Generator
@@ -8320,7 +8320,7 @@ The high and low poly a trim sheet bakes from: each trim's profile swept across 
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `sheet` | string | input |  | The .lilatrim; the current sheet when empty. |
+| `sheet` | string | input |  | The .lilatrim. Leave empty for the current sheet. |
 | `tile` | bool | input | `false` | Repeat tiling strips one sheet width to each side, as the bake does. |
 | `high` | geometry | output |  | Bevelled trims with corner colour per trim. |
 | `low` | geometry | output |  | The flat plane, uv0 over the sheet. |
@@ -8342,11 +8342,11 @@ A lattice truss along each curve (or loose edge): chords along it, rings at each
 | `curve` | geometry | input |  | Curves or loose edges. |
 | `chords` | int | input | `4` | Chords round the section. Range 3 to 12. |
 | `width` | float | input | `60` | Side of the section at the start, cm. At least 0.1. |
-| `endWidth` | float | input | `-1` | Side at the end, cm; negative keeps width. |
+| `endWidth` | float | input | `-1` | Side at the end, cm. Negative keeps width. |
 | `member` | float | input | `4` | Side of each member, cm. At least 0.05. |
 | `segment` | float | input | `80` | Distance between levels, cm. At least 1. |
 | `rings` | bool | input | `true` | Members round every level, not only the ends. |
-| `unite` | bool | input | `true` | One closed mesh; off leaves overlapping beams (faster). |
+| `unite` | bool | input | `true` | One closed mesh. Off leaves overlapping beams (faster). |
 | `geometry` | geometry | output |  | The truss. |
 
 | Property | Options | Default | Description |
@@ -8359,7 +8359,7 @@ A lattice truss along each curve (or loose edge): chords along it, rings at each
 
 Type `IvyGrowth`.
 
-Grows ivy (or vines, roots, moss) over a surface from seed points or along curves: climbs, branches, hangs over ledges, and carries leaves and flowers. Without seeds it starts where the surface meets the ground. Built on Space Colonization.
+Grows ivy (or vines, roots, moss) over a surface from seed points or along curves. It climbs, branches, hangs over ledges and has leaves and flowers. Without seeds it starts where the surface meets the ground. Built on Space Colonization.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8396,24 +8396,24 @@ Grows ivy (or vines, roots, moss) over a surface from seed points or along curve
 
 Type `WeatheringRoofing`.
 
-Lays the linked pieces (sheets, planks, tiles) in overlapping rows over a host's roof faces, from the eave up, with ridge caps along ridges, then ages them: missing pieces, lifted corners, a sagging middle. Pieces are fitted by their bounds: Y out of the roof, the longer horizontal side down the slope. Instances carry slot (0 cover, 1 cap), row, lifted and random.
+Lays the linked pieces (sheets, planks, tiles) in overlapping rows over a host's roof faces, from the eave up, with ridge caps along ridges. It ages them with missing pieces, lifted corners and a sagging middle. Pieces are fitted by their bounds, with Y out of the roof and the longer horizontal side down the slope. Instances have slot (0 cover, 1 cap), row, lifted and random.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `host` | geometry | input, multi |  | The roof (world space): a building, a Blockwork block, a roof mesh. |
 | `pieces` | geometry | input, multi |  | The cover pieces laid in rows. |
-| `caps` | geometry | input, multi |  | Ridge caps; none links leaves ridges bare. |
+| `caps` | geometry | input, multi |  | Ridge caps. With no links, ridges are left bare. |
 | `weights` | string | input |  | How often each of the pieces is picked, in link order, comma separated (missing ones are 1). |
 | `capWeights` | string | input |  | How often each of the caps is picked, in link order, comma separated (missing ones are 1). |
-| `faces` | string | input |  | Face indices of the host to cover, comma separated; empty covers every face within maxSlope of up. |
+| `faces` | string | input |  | Face indices of the host to cover, comma separated. Empty covers every face within maxSlope of up. |
 | `overlap` | float | input | `0.15` | How much of a piece's length the next row covers. Range 0 to 0.9. |
 | `sideOverlap` | float | input | `0.08` | How much of a piece's width its neighbour covers. Range 0 to 0.9. |
 | `overhang` | float | input | `5` | How far the first row reaches past the eave, cm. At least 0. |
 | `scale` | float | input | `1` | Scale of every piece. At least 0.01. |
 | `damage` | float | input | `0.3` | 0 to 1: missing pieces, lifted corners and how far they lift. Range 0 to 1. |
-| `missing` | float | input | `-1` | Share of pieces left out; negative takes it from damage. |
-| `lifted` | float | input | `-1` | Share of pieces with a lifted corner; negative takes it from damage. |
-| `liftAngle` | float | input | `0` | How far corners lift, degrees; 0 takes it from damage. Range 0 to 90. |
+| `missing` | float | input | `-1` | Share of pieces left out. Negative takes it from damage. |
+| `lifted` | float | input | `-1` | Share of pieces with a lifted corner. Negative takes it from damage. |
+| `liftAngle` | float | input | `0` | How far corners lift, degrees. 0 takes it from damage. Range 0 to 90. |
 | `sag` | float | input | `0` | How far the middle of each face dips below its edges, cm. At least 0. |
 | `neatness` | float | input | `0.3` | 0 a messy roof, 1 neat regular rows. Range 0 to 1. |
 | `stagger` | float | input | `0.5` | Neat rows: how far alternate rows shift, of a piece's width. Range 0 to 1. |
@@ -8426,7 +8426,7 @@ Lays the linked pieces (sheets, planks, tiles) in overlapping rows over a host's
 
 Type `WeatheringRooftop`.
 
-The flat tops of the linked buildings (upward faces nothing stands over), with railings along some of their edges and a tower on some. tops is a gridded surface with the point float rooftopFree (0 near edges and towers), the mask Scatter Props takes to place vents, AC units and pipes on it.
+The flat tops of the linked buildings (upward faces nothing stands over), with railings along some of their edges and a tower on some. tops is a gridded surface with the point float rooftopFree (0 near edges and towers). It is the mask Scatter Props takes to place vents, AC units and pipes on it.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8449,7 +8449,7 @@ The flat tops of the linked buildings (upward faces nothing stands over), with r
 
 Type `WeatheringWindows`.
 
-Finds the openings in the linked walls (Blockwork carves, Masonry openings, holes in any wall) and fits each with a frame along its sides, a sill, glass (intact, cracked, broken, boarded or mixed) and an interior behind it (a generated room, a card or a linked mesh). Pieces are fitted by their bounds. Instances carry slot (0 frame, 1 sill, 2 pane, 3 cracked, 4 broken, 5 board, 6 interior mesh, 7 room, 8 card), window and random.
+Finds the openings in the linked walls (Blockwork carves, Masonry openings, holes in any wall). Each gets a frame along its sides, a sill and glass. The glass is intact, cracked, broken, boarded or mixed. It also gets an interior behind it (a generated room, a card or a linked mesh). Pieces are fitted by their bounds. Instances have slot (0 frame, 1 sill, 2 pane, 3 cracked, 4 broken, 5 board, 6 interior mesh, 7 room, 8 card), window and random.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |

@@ -65,7 +65,7 @@ The exact build: commit time (UTC) and sha, "-dirty" with uncommitted changes: "
 error(message)
 ```
 
-Writes an error to the log without raising; raise an exception to stop the script.
+Writes an error to the log without raising. Raise an exception to stop the script.
 
 ## info
 
@@ -81,7 +81,7 @@ Writes an info line to the log and the script editor output.
 undo_chunk(name='chunk')
 ```
 
-Groups every edit made inside into one undo step. Chunks nest; only the outermost becomes a step.
+Groups every edit made inside into one undo step. Chunks nest, and only the outermost becomes a step.
 
 ```
 with lila.undo_chunk("Build arm"):

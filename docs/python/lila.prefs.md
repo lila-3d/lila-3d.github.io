@@ -2,7 +2,7 @@
 
 # lila.prefs
 
-Read and write prefs. Changes hit disk immediately; no save step.
+Read and write prefs. Changes are written to disk immediately.
 
 ```
 lila.prefs.get("general", "/viewport/fov", 45.0)

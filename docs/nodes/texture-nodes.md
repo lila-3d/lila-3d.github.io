@@ -65,7 +65,7 @@ Each Flood Fill region's bounding box centre as a colour: u in red, v in green. 
 
 Type `fillToRandom`.
 
-A random gray value and colour per Flood Fill region; black outside the regions.
+A random gray value and colour per Flood Fill region. Black outside the regions.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ Each Flood Fill region's bounding box size in uv: its larger or smaller side, th
 
 Type `fillToUv`.
 
-Each Flood Fill region's own 0 to 1 uv across its bounding box; z is 1 inside a region.
+Each Flood Fill region's own 0 to 1 uv across its bounding box. Z is 1 inside a region.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -117,7 +117,7 @@ Finds the separate white regions of a mask (joined across the texture's edges) a
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `passes` |  | `4` | GPU sweeps; more resolve winding regions. The CPU result is always exact. |
+| `passes` |  | `4` | GPU sweeps. More resolve winding regions. The CPU result is always exact. |
 
 ### Flood Fill Mapper
 
@@ -133,7 +133,7 @@ Stamps the pattern into every Flood Fill region, fitted to the region's bounding
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `fit` | `stretch`, `keepProportions` | `stretch` | Stretch fills the box; keep proportions fits the pattern's square to the box's shorter side. |
+| `fit` | `stretch`, `keepProportions` | `stretch` | Stretch fills the box. Keep proportions fits the pattern's square to the box's shorter side. |
 | `rotation` |  | `0` | Degrees. |
 | `rotationRandom` |  | `0` |  |
 | `size` |  | `1` |  |
@@ -156,13 +156,13 @@ Stretches the input so its darkest value becomes 0 and its brightest 1. Runs as 
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `perChannel`, `luminance` | `perChannel` | Per channel stretches red, green and blue separately; luminance stretches all three by the brightness range, keeping the hues. Alpha is untouched. |
+| `mode` | `perChannel`, `luminance` | `perChannel` | Per channel stretches red, green and blue separately. Luminance stretches all three by the brightness range, keeping the hues. Alpha is untouched. |
 
 ### Bevel
 
 Type `bevel`.
 
-A height that rises from a mask's edges to full inside over Width, for chamfered panels, rounded tiles and raised lettering. Feed it a shape's mask; link the result into Height to Normal for its normals.
+A height that rises from a mask's edges to full inside over Width, for chamfered panels, rounded tiles and raised lettering. Feed it a shape's mask. Link the result into Height to Normal for its normals.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -396,7 +396,7 @@ Spreads the values evenly from 0 to 1 (histogram equalisation): crowded ranges a
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `mode` | `luminance`, `perChannel` | `luminance` | Luminance evens out the brightness and keeps the hues; per channel evens out red, green and blue separately. Alpha is untouched. |
+| `mode` | `luminance`, `perChannel` | `luminance` | Luminance evens out the brightness and keeps the hues. Per channel evens out red, green and blue separately. Alpha is untouched. |
 
 ### Erode
 
@@ -463,7 +463,7 @@ A colour to one value: luminance as the eye sees it, the channels' average, ligh
 
 Type `heightBlend`.
 
-Lays one material's height over another's: the top shows where it stands higher, so sand fills the gaps between stones. Offset raises the top; Contrast sharpens the edge. Mask limits where the top can show.
+Lays one material's height over another's: the top shows where it stands higher, so sand fills the gaps between stones. Offset raises the top. Contrast sharpens the edge. Mask limits where the top can show.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -516,7 +516,7 @@ Squeezes the values into a narrower range around a position: range 1 leaves them
 
 Type `histogramScan`.
 
-Slides a threshold through the values: position 0 is all black, 1 all white; contrast sharpens the edge. Good for growing masks from noise.
+Slides a threshold through the values: position 0 is all black, 1 all white. Contrast sharpens the edge. Good for growing masks from noise.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -532,7 +532,7 @@ Slides a threshold through the values: position 0 is all black, 1 all white; con
 
 Type `histogramSelect`.
 
-White where the input is within a band of values around a position, black elsewhere. Contrast 0 fades out from the band's centre; 1 cuts it hard.
+White where the input is within a band of values around a position, black elsewhere. Contrast 0 fades out from the band's centre. 1 cuts it hard.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -938,13 +938,13 @@ Brighter where the surface turns away from the viewer, from the mesh's world nor
 | --- | --- | --- | --- | --- |
 | `viewDirection` | vector | input | `[0, 0, -1]` | The way the camera looks, in world space. Used when View is direction. |
 | `cameraPosition` | vector | input | `[0, 0, 500]` | Where the camera is, in world space (cm). Used when View is cameraPosition. |
-| `boundsMin` | vector | input | `[0, 0, 0]` | The bake's position map spans boundsMin to boundsMax in world space. Picking a camera or taking the view fills both from the last bake; they follow live mesh maps while those run. |
+| `boundsMin` | vector | input | `[0, 0, 0]` | The bake's position map spans boundsMin to boundsMax in world space. Picking a camera or taking the view fills both from the last bake. They follow live mesh maps while those run. |
 | `boundsMax` | vector | input | `[1, 1, 1]` | The far corner of the position map's bounds. |
 | `out` | gray | output |  |  |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `view` | `direction`, `cameraPosition` | `direction` | direction: one view direction everywhere, as an orthographic camera sees it. cameraPosition: from the camera to each texel's surface, as a perspective camera sees it; needs the position map. |
+| `view` | `direction`, `cameraPosition` | `direction` | direction: one view direction everywhere, as an orthographic camera sees it. cameraPosition: from the camera to each texel's surface, as a perspective camera sees it. Needs the position map. |
 | `camera` | `camera` |  | The camera whose pose fills View Direction and Camera Position. Pick it again after moving it. |
 | `model` | `schlick`, `power` | `schlick` | schlick: physical reflectance from the index of refraction. power: one minus the facing ratio, raised to Power. |
 | `ior` |  | `1.5` | Index of refraction, for schlick: 1.33 water, 1.5 glass and plastic, 2.4 diamond. |
@@ -955,13 +955,13 @@ Brighter where the surface turns away from the viewer, from the mesh's world nor
 
 Type `image`.
 
-An image file sampled in uv, repeated tiles times. An SVG is drawn at the set's resolution, transparent outside its shapes. Relative paths resolve against the workspace, the scene's folder, then Lila's resources (strokes/strokes_soft.png names a shipped stroke sheet). The set samples the image at the set's resolution: when the image is larger, Match Set on the node raises the set to fit. 8 and 16-bit files read as 0..1; signed, 32-bit and float files (EXR, float or int16 TIFF) read as stored, so a height map keeps its units: map it with Colorize's Low and High. To show an image on an object without authoring maps, set it as a material's map in the Material Editor instead.
+An image file sampled in uv, repeated tiles times. An SVG is drawn at the set's resolution, transparent outside its shapes. Relative paths resolve against the workspace, the scene's folder, then Lila's resources (strokes/strokes_soft.png names a shipped stroke sheet). The set samples the image at the set's resolution: when the image is larger, Match Set on the node raises the set to fit. 8 and 16-bit files read as 0..1. Signed, 32-bit and float files (EXR, float or int16 TIFF) read as stored, so a height map keeps its units: map it with Colorize's Low and High. To show an image on an object without authoring maps, set it as a material's map in the Material Editor instead.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
 | `coord` | vector | input |  | Where to read the image: the mesh's uvs unless linked (Projection, Mapping). |
 | `out` | color | output |  |  |
-| `alpha` | gray | output |  | The file's alpha; 1 where the file has none. |
+| `alpha` | gray | output |  | The file's alpha. 1 where the file has none. |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
@@ -982,16 +982,16 @@ Numbered image files played over the timeline, for animated textures. Pick any o
 | --- | --- | --- | --- | --- |
 | `coord` | vector | input |  | Where to read the frames: the mesh's uvs unless linked (Projection, Mapping). |
 | `out` | color | output |  |  |
-| `alpha` | gray | output |  | The frame's alpha; 1 where the files have none. |
+| `alpha` | gray | output |  | The frame's alpha. 1 where the files have none. |
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `file` |  |  | Any frame of the sequence. |
-| `timing` | `speed`, `frame` | `speed` | speed: plays from Start Frame at Speed. frame: shows the sequence frame Frame names, and ignores Start Frame and Speed; key Frame (right-click > Make Keyable) to place the sequence over time. |
+| `timing` | `speed`, `frame` | `speed` | speed: plays from Start Frame at Speed. frame: shows the sequence frame Frame names, and ignores Start Frame and Speed. Key Frame (right-click > Make Keyable) to place the sequence over time. |
 | `frame` |  | `0` | With Timing on frame: the sequence frame shown, 0 for the first file. After End applies past the last one. |
 | `start` |  | `1` | With Timing on speed: the scene frame the sequence's first frame shows on. |
 | `offset` |  | `0` | Frames added to the sequence position: into the sequence at Start Frame, or onto Frame. |
-| `frames` |  | `0` | How many frames play before looping or holding; 0 plays every file found. |
+| `frames` |  | `0` | How many frames play before looping or holding. 0 plays every file found. |
 | `speed` |  | `1` | With Timing on speed: sequence frames per scene frame. 0.5 plays at half speed, negative plays backwards. Keyed, the speed accumulates over the frames from Start Frame, so a change of speed never jumps. |
 | `loop` | `loop`, `hold`, `pingPong` | `loop` | loop: starts over. hold: stays on the end frame (the first one before Start Frame). pingPong: plays back and forth. |
 | `interpolation` | `hold`, `blend` | `hold` | Between sequence frames, when Speed isn't a whole number. hold: shows the earlier frame. blend: crossfades into the next. |
@@ -1145,7 +1145,7 @@ A constant vector, for Vector Math, Mapping and coordinates.
 
 Type `layerBlend`.
 
-Composites a layer's channel over the stack below it: the blend mode result, mixed in by mask times opacity. addSigned adds around 0.5 (heights); saturation, color and value take that part from the layer, the rest from below.
+Composites a layer's channel over the stack below it: the blend mode result, mixed in by mask times opacity. addSigned adds around 0.5 (heights). Saturation, color and value take that part from the layer, the rest from below.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1314,7 +1314,7 @@ Places a layer's content on the mesh: by uv, or projected from a box (planar, tr
 
 Type `layerSampleAt`.
 
-Reads the input at a coordinate from another node (xy; z 0 reads nothing), turning its hue by random times hue: a scatter's instances.
+Reads the input at a coordinate from another node (xy, where z 0 reads nothing), turning its hue by random times hue: a scatter's instances.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1844,7 +1844,7 @@ Grime: blotches, spots and fine grain combined, thresholded to a coverage amount
 
 Type `fractalSum`.
 
-Layers of one base noise, each finer and fainter: perlin, value, simplex or cells. Roughness keeps more of the fine layers; Lacunarity spaces them.
+Layers of one base noise, each finer and fainter: perlin, value, simplex or cells. Roughness keeps more of the fine layers. Lacunarity spaces them.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2051,7 +2051,7 @@ Convexity from a normal map: above 0.5 on ridges, below in creases.
 
 Type `heightNormalRebuild`.
 
-The normal a material with Normals From Height shows (Unreal's MF_LilaHeightNormal): the height's own normals with the detail of the normal laid on them. Where the height is steep and the normal is well off it (a wall a bake missed), the height wins; elsewhere the normal comes through as it is. depth is the cm from height 0 to 1, sizeU and sizeV the world size of the UV square, fade the slope in degrees where the height takes over (0 keeps the normal).
+The normal a material with Normals From Height shows (Unreal's MF_LilaHeightNormal): the height's own normals with the detail of the normal laid on them. Where the height is steep and the normal is well off it (a wall a bake missed), the height's normal is used. Elsewhere the normal isn't changed. depth is the cm from height 0 to 1, sizeU and sizeV the world size of the UV square, fade the slope in degrees where the height takes over (0 keeps the normal).
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2070,7 +2070,7 @@ The normal a material with Normals From Height shows (Unreal's MF_LilaHeightNorm
 
 Type `heightToNormal`.
 
-A tangent-space normal (OpenGL, green up) from the slope of a height. depth is the cm from height 0 to 1 and sizeU, sizeV the world size of the UV square, cm, so the slopes are real ones; intensity scales them. Exports convert to the preset's convention.
+A tangent-space normal (OpenGL, green up) from the slope of a height. depth is the cm from height 0 to 1 and sizeU, sizeV the world size of the UV square, cm, so the slopes are real ones. Intensity scales them. Exports convert to the preset's convention.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2212,7 +2212,7 @@ Scales how far a normal map tilts: 0 is flat, above 1 exaggerates.
 
 Type `normalToHeight`.
 
-Rebuilds a height from a tangent-space normal (OpenGL, as Height to Normal makes; use the same intensity to round-trip). The result averages 0.5. Runs as its own pass.
+Rebuilds a height from a tangent-space normal (OpenGL, as Height to Normal makes). Use the same intensity as there. The result averages 0.5. Runs as its own pass.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2289,7 +2289,7 @@ A checkerboard of Count X by Count Y squares, tiling. Out is 1 on the first colo
 
 Type `cobblestones`.
 
-Rounded stones packed in irregular cells with gaps between: cobbles, flagstones, pebble paving. Height is each stone's rounded top; Mask fills the stones.
+Rounded stones packed in irregular cells with gaps between: cobbles, flagstones, pebble paving. Height is each stone's rounded top. Mask fills the stones.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2319,7 +2319,7 @@ Many thin strands at random places, mostly along one direction with some spread:
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `count` |  | `16` | Cells across; each holds Per Cell strands. |
+| `count` |  | `16` | Cells across. Each holds Per Cell strands. |
 | `perCell` |  | `4` | Strands per cell. |
 | `length` |  | `1.5` | Strand length, in cells. |
 | `width` |  | `0.02` | Strand width, in cells. |
@@ -2341,7 +2341,7 @@ A ramp from 0 to 1: linear (along angle), radial, angular or diamond around the 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
 | `mode` | `linear`, `radial`, `angular`, `diamond` | `linear` |  |
-| `angle` |  | `0` | Degrees; linear only. |
+| `angle` |  | `0` | Degrees. Linear only. |
 | `repeat` |  | `1` |  |
 
 ### Grid
@@ -2517,7 +2517,7 @@ Rays out from the centre, Count of them, sharpened by Sharpness: sun rays, light
 
 Type `text`.
 
-Words drawn in a font: a mask that is 1 on the letters and 0 around them, and the letters in a colour over a background. Size is the letter height as a fraction of the texture's height, so the letters keep their shape on a non-square texture. Position is where the alignment point sits, in uv; the block of lines is centred on it vertically. With Tile, letters crossing an edge come back in at the opposite one, so the texture still tiles.
+Words drawn in a font: a mask that is 1 on the letters and 0 around them, and the letters in a colour over a background. Size is the letter height as a fraction of the texture's height, so the letters keep their shape on a non-square texture. Position is where the alignment point sits, in uv. The block of lines is centred on it vertically. With Tile, letters crossing an edge come back in at the opposite one, so the texture still tiles.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2527,7 +2527,7 @@ Words drawn in a font: a mask that is 1 on the letters and 0 around them, and th
 
 | Property | Options | Default | Description |
 | --- | --- | --- | --- |
-| `text` |  | `Lila` | The words; a new line starts a new line of text. |
+| `text` |  | `Lila` | The words. A new line starts a new line of text. |
 | `font` |  | `Inter` | A family and style (Inter SemiBold), bundled or installed, or a font file. |
 | `size` |  | `0.2` | Letter height (one em) as a fraction of the texture's height. |
 | `positionX` |  | `0.5` |  |
@@ -2588,7 +2588,7 @@ Bands or rings with a sine, saw or triangle profile, Count repeats across, wobbl
 
 Type `weave`.
 
-Plain over-under weave of rounded threads: a height, a thread mask and which thread is on top (0 warp, running along v; 1 weft). The count rounds up to even so it tiles.
+Plain over-under weave of rounded threads: a height, a thread mask and which thread is on top (0 warp, running along v. 1 weft). The count rounds up to even so it tiles.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2807,7 +2807,7 @@ Signed distance (uv) to a line segment with a thickness: negative inside.
 
 Type `sdfPolygon`.
 
-Signed distance (uv) to a regular polygon; radius is to the middle of its sides. Negative inside.
+Signed distance (uv) to a regular polygon. Radius is to the middle of its sides. Negative inside.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -3070,7 +3070,7 @@ Moves, turns by quarter turns and mirrors a tiling texture so it stays tiling: r
 | `tiles` |  | `1` | Repeats across. |
 | `offsetX` |  | `0` | Slides across, in whole textures. |
 | `offsetY` |  | `0` | Slides down, in whole textures. |
-| `turn` | `none`, `quarter`, `half`, `threeQuarter`, `random` | `none` | Turns by quarter turns; random picks one from the seed. |
+| `turn` | `none`, `quarter`, `half`, `threeQuarter`, `random` | `none` | Turns by quarter turns. Random picks one from the seed. |
 | `mirror` | `none`, `horizontal`, `vertical`, `both` | `none` | Flips the texture. |
 | `randomOffset` |  | `false` | Adds a random slide from the seed. |
 | `seed` |  | `0` |  |
@@ -3233,7 +3233,7 @@ Builds a vector from x, y and z values, for example a UV for an Image's UV input
 
 Type `compare`.
 
-A before-and-after wipe for looking at two versions side by side: a left of the line, b right of it. For previewing; wire a or b on, not this.
+A before-and-after wipe for looking at two versions side by side: a left of the line, b right of it. It's for previewing, so wire a or b on.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -3245,7 +3245,7 @@ A before-and-after wipe for looking at two versions side by side: a left of the 
 | --- | --- | --- | --- |
 | `position` |  | `0.5` | Where the line crosses, across u. |
 | `angle` |  | `0` | The line's lean, degrees. |
-| `lineWidth` |  | `0.004` | The line's width; 0 hides it. |
+| `lineWidth` |  | `0.004` | The line's width. 0 hides it. |
 
 ### Comparison
 
@@ -3318,7 +3318,7 @@ Combines masks as true (white) and false (black): and, or, not, xor and their in
 
 Type `pixelProcessor`.
 
-Runs a Slang function body per texel: it sees uv, inputs a and b (colours) and c and d (grays) as a.sample(uv), the values x, y, z and w as p.x, and texel(), and returns a float4. Editing the code recompiles; the values don't.
+Runs a Slang function body per texel: it sees uv, inputs a and b (colours) and c and d (grays) as a.sample(uv), the values x, y, z and w as p.x, and texel(), and returns a float4. Editing the code recompiles it, but changing the values doesn't.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -3381,10 +3381,10 @@ Start of a repeat zone: the nodes between it and Repeat Output run Iterations ti
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `color` | color | input | `[0, 0, 0, 1]` | Carried from pass to pass. |
-| `gray` | gray | input | `0` | Carried from pass to pass. |
-| `color` | color | output |  | Carried from pass to pass. |
-| `gray` | gray | output |  | Carried from pass to pass. |
+| `color` | color | input | `[0, 0, 0, 1]` | Passed from pass to pass. |
+| `gray` | gray | input | `0` | Passed from pass to pass. |
+| `color` | color | output |  | Passed from pass to pass. |
+| `gray` | gray | output |  | Passed from pass to pass. |
 | `iteration` | float | output |  | The pass number, from 0. |
 
 | Property | Options | Default | Description |
@@ -3393,14 +3393,14 @@ Start of a repeat zone: the nodes between it and Repeat Output run Iterations ti
 
 ### Repeat Output
 
-End of a repeat zone: what reaches it feeds the next pass, and after the last pass comes out here. An unlinked input carries its value through unchanged.
+End of a repeat zone. What reaches it feeds the next pass, and after the last pass comes out here. An unlinked input passes its value through unchanged.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `color` | color | input | `[0, 0, 0, 1]` | Carried from pass to pass. |
-| `gray` | gray | input | `0` | Carried from pass to pass. |
-| `color` | color | output |  | Carried from pass to pass. |
-| `gray` | gray | output |  | Carried from pass to pass. |
+| `color` | color | input | `[0, 0, 0, 1]` | Passed from pass to pass. |
+| `gray` | gray | input | `0` | Passed from pass to pass. |
+| `color` | color | output |  | Passed from pass to pass. |
+| `gray` | gray | output |  | Passed from pass to pass. |
 
 ### Select
 
@@ -3549,7 +3549,7 @@ Turns a vector around an axis through Center by Angle: UV and Projection coordin
 
 Type `wrangle`.
 
-Runs Slang code per texel over several inputs and writes several outputs. Colour inputs a to d and gray inputs e to h are sampled at any uv with a.sample(uv); the values x, y, z and w are p.x to p.w; texel() is one texel in uv. Assign the outputs color, color2, gray and gray2 (they start black); don't return. Editing the code recompiles; the values don't.
+Runs Slang code per texel over several inputs and writes several outputs. Colour inputs a to d and gray inputs e to h are sampled at any uv with a.sample(uv). The values x, y, z and w are p.x to p.w. texel() is one texel in uv. Assign the outputs color, color2, gray and gray2 (they start black). Don't return. Editing the code recompiles it, but changing the values doesn't.
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |

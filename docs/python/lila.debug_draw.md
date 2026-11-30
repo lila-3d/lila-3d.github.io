@@ -26,7 +26,7 @@ ch.clear()
 
 A channel belongs to the extension that makes it and goes when it unloads. Lila clears every channel on File > New and Open, and Show > Clear Debug Drawing (in the hotbox) clears everything.
 
-Calls are safe from any thread. Bad input never draws: NaN, infinite or absurdly far positions are dropped with a warning, segment counts and thickness are clamped. Past the debugDraw/maxPrimitives pref (1M lines and triangles) the oldest draws go first, with one warning. In batch mode draws are kept and expire the same way, with nothing shown.
+Calls are safe from any thread. Bad input never draws: NaN, infinite or absurdly far positions are dropped with a warning, segment counts and thickness are clamped. Past the debugDraw/maxPrimitives pref (1M lines and triangles) the oldest draws go first, with one warning. In batch mode draws are kept and expire the same way, but they aren't shown.
 
 ## Channel
 
@@ -106,7 +106,7 @@ Clears it for good: later draws into it are dropped.
 channel(name, owner=None)
 ```
 
-The channel called name, made on first use and owned by the extension calling (or "python" outside one).
+The channel called name. It is made on first use and owned by the extension calling (or "python" outside one).
 
 Draws with persistent=True need one. Calling again with the same name returns the same channel.
 
@@ -132,7 +132,7 @@ A line with an arrow head arrow_size long at end.
 draw_debug_box(center: lila.math.Vector, extent: lila.math.Vector, color: lila.math.LinearColor = LinearColor(r=1.0, g=1.0, b=1.0, a=1.0), duration: float | None = None, thickness: float = 0.0, *, on_top: bool = False, persistent: bool = False, channel: lila.debug_draw.Channel | None = None, rotation: object | None = None) -> None
 ```
 
-A wire box; extent is half its size. rotation is a Rotator, a Quat or (pitch, yaw, roll).
+A wire box. extent is half its size. rotation is a Rotator, a Quat or (pitch, yaw, roll).
 
 ## draw_debug_capsule
 
@@ -188,7 +188,7 @@ A line with an arrow head arrow_size long at end.
 draw_debug_frustum(transform: lila.math.Transform, fov: float = 90.0, aspect: float = 1.7777777777777777, near: float = 10.0, far: float = 1000.0, color: lila.math.LinearColor = LinearColor(r=1.0, g=1.0, b=1.0, a=1.0), duration: float | None = None, thickness: float = 0.0, *, on_top: bool = False, persistent: bool = False, channel: lila.debug_draw.Channel | None = None) -> None
 ```
 
-A camera's view volume. transform places the camera looking along its forward vector; fov is horizontal, in degrees.
+A camera's view volume. transform places the camera looking along its forward vector. fov is horizontal, in degrees.
 
 ## draw_debug_line
 
@@ -220,7 +220,7 @@ A filled square size half wide on plane, centered where location projects onto i
 draw_debug_point(position: lila.math.Vector, size: float = 8.0, color: lila.math.LinearColor = LinearColor(r=1.0, g=1.0, b=1.0, a=1.0), duration: float | None = None, *, persistent: bool = False, channel: lila.debug_draw.Channel | None = None) -> None
 ```
 
-A square dot size pixels wide, drawn over every surface.
+A square dot size pixels wide that shows through every surface.
 
 ## draw_debug_segments
 

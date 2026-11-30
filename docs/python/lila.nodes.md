@@ -2,7 +2,7 @@
 
 # lila.nodes
 
-Object API over the scene: handles that survive renames, attributes as properties.
+Object API over the scene: handles that still work after renames, attributes as properties.
 
 ```
 loc = locator("Target", position=(0, 10, 0))
@@ -113,7 +113,7 @@ Attribute names, optionally only keyable (channel box) ones.
 get(attr)
 ```
 
-The attribute's value; a whole array input gives a list of its elements' values.
+The attribute's value. A whole array input gives a list of its elements' values.
 
 ### Node.set
 
@@ -127,7 +127,7 @@ set(attr, value)
 lock(*attrs, locked=True)
 ```
 
-Lock attributes (translate locks all three of tx/ty/tz) so nothing can change them; locked=False unlocks.
+Lock attributes (translate locks all three of tx/ty/tz) so they can't be changed. locked=False unlocks.
 
 ### Node.unlock
 
@@ -385,7 +385,7 @@ normals_array(base=False, out=None)
 tangents_array(uv_set='uv0', base=False, out=None)
 ```
 
-(C, 4) float32 numpy array of MikkTSpace tangents per face-vertex, in normals_array's order; w is the bitangent sign (see bitangents_array). Cached like normals_array.
+(C, 4) float32 numpy array of MikkTSpace tangents per face-vertex, in normals_array's order. w is the bitangent sign (see bitangents_array). Cached like normals_array.
 
 ### Node.bitangents_array
 
@@ -462,7 +462,7 @@ color_sets
 
 Read only.
 
-Color set names in order; the first is the vertex color exporters write first (Unreal's).
+Color set names in order. The first is the vertex color exporters write first (Unreal's).
 
 ### Node.current_color_set
 
@@ -478,7 +478,7 @@ The set the viewport shows and paint tools edit, or "" without any.
 add_color_set(name='', fill=(1.0, 1.0, 1.0, 1.0))
 ```
 
-Adds a color set filled with a linear RGBA color; returns its name.
+Adds a color set filled with a linear RGBA color and returns its name.
 
 ### Node.get_colors
 
@@ -494,7 +494,7 @@ get_colors(color_set='', base=True)
 set_colors(values, color_set='')
 ```
 
-Sets a color set from an (N, 4) array-like in get_colors' order; one undo step. Creates the set when missing.
+Sets a color set from an (N, 4) array-like in get_colors' order, in one undo step. Creates the set when missing.
 
 ### Node.display_layer
 
@@ -576,7 +576,7 @@ select(add=False)
 array(*items, mode='linear', count=5, offset=None, rotate=None, scale=None, axis=None, angle=None, angle_mode=None, rise=None, count_y=None, count_z=None, spacing=None, center=None, name=None)
 ```
 
-A live array of the items (Nodes or names), which become its children: shown repeated in a row (mode "linear", by offset), around a circle ("radial", over angle about axis, climbing rise per copy) or in a grid ("grid", count by count_y by count_z copies, spacing apart), about center (default the items' pivot). count includes the original. The copies are drawn and exported as instances and follow every edit to the items. Returns the array Node; edit it through its attributes (array.count = 8) and bake it with bake_array().
+A live array of the items (Nodes or names), which become its children. It repeats them in a row (mode "linear", by offset), around a circle ("radial", over angle about axis, climbing rise per copy) or in a grid ("grid", count by count_y by count_z copies, spacing apart), about center (default the items' pivot). count includes the original. The copies are drawn and exported as instances and follow every edit to the items. Returns the array Node. Edit it through its attributes (array.count = 8) and bake it with bake_array().
 
 ## display_layer
 
@@ -584,7 +584,7 @@ A live array of the items (Nodes or names), which become its children: shown rep
 display_layer(*items, name=None)
 ```
 
-A new display layer holding the items (Node handles or names); none makes an empty one.
+A new display layer holding the items (Node handles or names). Giving no items makes an empty one.
 
 ## display_layers
 
@@ -658,7 +658,7 @@ A new object set holding the items (Nodes, names or component strings like "pCub
 object_sets(quick_select=None)
 ```
 
-Every object set in creation order; quick_select=True only quick select sets, False only plain ones.
+Every object set in creation order. quick_select=True gives only quick select sets, False only plain ones.
 
 ## select
 

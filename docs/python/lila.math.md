@@ -21,7 +21,7 @@ z         +X        -Y      +Z
 
 Rotator angles mean what they mean in Unreal on those axes: yaw turns forward toward right, pitch turns forward toward up, roll turns up toward right. Quat, axis-angle and rotate_angle_axis are plain right-handed math. Transform and Matrix compose like Unreal: a * b applies a, then b.
 
-to_unreal / from_unreal convert vectors, quats, rotators, transforms, matrices and boxes to and from Unreal space (left-handed Z-up, X forward, Y right): FORWARD -> +X, RIGHT -> +Y, UP -> +Z.
+to_unreal and from_unreal convert vectors, quats, rotators and transforms to and from Unreal space. They also convert matrices and boxes. Unreal space is left-handed Z-up, with X forward and Y right: FORWARD -> +X, RIGHT -> +Y, UP -> +Z.
 
 ## Axis
 
@@ -743,7 +743,7 @@ equals(b: lila.math.LinearColor, tolerance: float = 9.999999747378752e-05) -> bo
 to_color(srgb: bool = True) -> lila.math.Color
 ```
 
-To 8-bit; srgb encodes the rgb channels.
+To 8-bit. srgb encodes the rgb channels.
 
 ### LinearColor.to_fcolor
 
@@ -1069,7 +1069,7 @@ transform_vectors(vectors: ndarray[dtype=float64, shape=(*, *), device='cpu', wr
 transform_positions_in_place(points: ndarray[dtype=float64, shape=(*, *), device='cpu']) -> None
 ```
 
-Overwrites a writable (N, 3) float64 array, no copy.
+Overwrites a writable (N, 3) float64 array without a copy.
 
 ### Matrix.transform_vectors_in_place
 
@@ -1193,7 +1193,7 @@ Quat(rotator: lila.math.Rotator) -> None
 Quat(values: collections.abc.Sequence[float]) -> None
 ```
 
-Unit quaternion (x, y, z, w), right-handed in Lila space. a * b applies b first, then a; quat * vector rotates the vector.
+Unit quaternion (x, y, z, w), right-handed in Lila space. a * b applies b first, then a. quat * vector rotates the vector.
 
 ### Quat.to_tuple
 
@@ -1478,7 +1478,7 @@ Rotator(quat: lila.math.Quat) -> None
 Rotator(values: collections.abc.Sequence[float]) -> None
 ```
 
-Pitch, yaw, roll in degrees with Unreal's meaning on Lila's FORWARD/RIGHT/UP axes: yaw turns forward toward right, pitch turns forward toward up, roll turns up toward right. Positional order is (pitch, yaw, roll) like FRotator; note unreal.Rotator in UE's Python is (roll, pitch, yaw), so prefer keywords when porting.
+Pitch, yaw, roll in degrees with Unreal's meaning on Lila's FORWARD/RIGHT/UP axes: yaw turns forward toward right, pitch turns forward toward up, roll turns up toward right. Positional order is (pitch, yaw, roll) like FRotator. Note unreal.Rotator in UE's Python is (roll, pitch, yaw), so prefer keywords when porting.
 
 ### Rotator.to_tuple
 
@@ -1692,7 +1692,7 @@ Transform(matrix: lila.math.Matrix) -> None
 Transform(rotation: object | None = None, translation: lila.math.Vector | None = None, scale3d: lila.math.Vector | None = None, *, location: lila.math.Vector | None = None, scale: lila.math.Vector | None = None) -> None
 ```
 
-Rotation (Quat), translation and scale3d; applies scale, rotation, translation. a * b applies a first, then b (child * parent). Fields return copies, as in UE's Python.
+Rotation (Quat), translation and scale3d. Applies scale, rotation, translation. a * b applies a first, then b (child * parent). Fields return copies, as in UE's Python.
 
 ### Transform.IDENTITY
 
@@ -1952,7 +1952,7 @@ transform_vectors(vectors: ndarray[dtype=float64, shape=(*, *), device='cpu', wr
 transform_positions_in_place(points: ndarray[dtype=float64, shape=(*, *), device='cpu']) -> None
 ```
 
-Overwrites a writable (N, 3) float64 array, no copy.
+Overwrites a writable (N, 3) float64 array without a copy.
 
 ### Transform.transform_vectors_in_place
 
@@ -2977,7 +2977,7 @@ grid_snap(value: float, grid: float) -> float
 has_numpy()
 ```
 
-True if numpy imports; the *_array helpers need it.
+True if numpy imports. The *_array helpers need it.
 
 ## is_nearly_zero
 
@@ -3175,7 +3175,7 @@ scale_from_unreal(scale3d: lila.math.Vector) -> lila.math.Vector
 scale_to_unreal(scale3d: lila.math.Vector) -> lila.math.Vector
 ```
 
-Per-axis scale; permutes without sign.
+Per-axis scale. Permutes without sign.
 
 ## set_up_axis
 
