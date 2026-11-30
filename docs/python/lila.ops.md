@@ -19280,6 +19280,214 @@ Press a pattern into the panels of each mesh's Panel Layout: hex, squares, diamo
 surfacePattern("Hull", pattern="hex", scale=1.5, depth=0.08)
 ```
 
+## Plume extension
+
+Available when the Plume extension is loaded.
+
+### plumeAddCollider
+
+Add a collider to a Plume domain: a shape, or the selected meshes. Returns the colliders.
+
+**Objects:** domain (default the selected or only one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `name` | `n` | str | `'plumeCollider1'` | Name. |
+| `mesh` | `m` | str |  | A mesh to shape it like; default the selected meshes. |
+| `meshShape` | `ms` | str | `'volume'` | With a mesh: its volume, a shell on its surface, or its points. |
+| `shape` | `sh` | str |  | Sphere, box or cylinder when no mesh is given. One of `sphere`, `box`, `cylinder`. |
+
+### plumeAddEmitter
+
+Add an emitter to a Plume domain: a shape, or the selected meshes. Returns the emitters.
+
+**Objects:** domain (default the selected or only one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `name` | `n` | str | `'plumeEmitter1'` | Name. |
+| `mesh` | `m` | str |  | A mesh to shape it like; default the selected meshes. |
+| `meshShape` | `ms` | str | `'volume'` | With a mesh: its volume, a shell on its surface, or its points. |
+| `shape` | `sh` | str |  | Sphere, box or cylinder when no mesh is given. One of `sphere`, `box`, `cylinder`. |
+| `fuel` | `f` | float |  | Fuel: makes it fire. |
+
+### plumeAddForce
+
+Add a force to a Plume domain: directional, radial, vortex or turbulence. Returns the forces.
+
+**Objects:** domain (default the selected or only one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `name` | `n` | str | `'plumeForce1'` | Name. |
+| `mesh` | `m` | str |  | A mesh to shape it like; default the selected meshes. |
+| `meshShape` | `ms` | str | `'volume'` | With a mesh: its volume, a shell on its surface, or its points. |
+| `kind` | `k` | str | `'directional'` | What it does. One of `directional`, `radial`, `vortex`, `turbulence`. |
+| `strength` | `s` | float |  | Acceleration, cm/s^2. |
+
+### plumeApplyPreset
+
+Set a Plume domain from a preset; with sources, also add the preset's emitters and forces.
+
+**Objects:** domain (default the selected or only one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `preset` | `p` | str | `'smoke'` | The preset. One of `smoke`, `campfire`, `torch`, `candle`, `explosion`, `smokeColumn`, `muzzleFlash`, `groundFog`, `steam`. |
+| `sources` | `s` | bool | `False` | Also add the preset's emitters and forces. |
+
+### plumeBake
+
+Write a Plume domain's frames to a VDB sequence and play them from disk: the domain switches to the files source. Returns the pattern.
+
+**Objects:** domain (default the selected or only one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `path` | `p` | str |  | File pattern with #### for the frame. |
+| `start` | `s` | int |  | First frame. |
+| `end` | `e` | int |  | Last frame. |
+
+### plumeClearCache
+
+Throw away a Plume domain's simulated frames (every domain's with all), so it simulates again from the start.
+
+**Objects:** domain (default the selected or only one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `all` | `a` | bool | `False` | Every domain. |
+
+Not undoable.
+
+### plumeConnect
+
+Plug emitters, colliders or forces into a Plume domain. The last name is the domain.
+
+**Objects:** sources... domain (default the selection, domain last)
+
+### plumeCreate
+
+Make a Plume domain (smoke, fire and explosion simulation) with an emitter, from a preset, at the world origin or from the selected meshes. Returns the domain and its sources.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `preset` | `p` | str | `'smoke'` | Starting setup. One of `smoke`, `campfire`, `torch`, `candle`, `explosion`, `smokeColumn`, `muzzleFlash`, `groundFog`, `steam`. |
+| `name` | `n` | str | `'plume1'` | Domain name. |
+| `voxelSize` | `vs` | float |  | Voxel size, cm; the preset's when left out. |
+| `position` | `pos` | tuple[float, float, float] |  | World position of the domain's floor. |
+| `fromSelection` | `fs` | bool | `False` | Emit from the selected meshes instead of the preset's own shape. |
+
+### plumeCreateGraph
+
+Give a Plume domain a node graph, edited in the Node Editor: a starter one, or an existing group's. Returns the group.
+
+**Objects:** domain (default the selection)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `group` | `g` | str |  | An existing geometry-nodes group holding Plume nodes. |
+
+### plumeExportFlipbook
+
+Render a Plume domain's frames into flipbook sheets for game sprites: lit colour with alpha, emissive, normals and motion vectors, with a JSON of the layout. Returns the files and layout.
+
+**Objects:** domain (default the selected or only one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `path` | `p` | str |  | Base path; each sheet adds _Color, _Emissive, _Normal or _Motion. Default next to the scene. |
+| `start` | `s` | int |  | First frame; default the domain's start frame. |
+| `end` | `e` | int |  | Last frame; default start + 31. |
+| `columns` | `c` | int | `0` | Frames across; 0 picks a square-ish layout. |
+| `rows` | `r` | int | `0` | Frames down; 0 fits the frames. |
+| `cellSize` | `cs` | int | `256` | Pixels per frame. |
+| `camera` | `cam` | str |  | Camera to view it from; default looking along -Z (from the front). |
+| `view` | `v` | str | `'front'` | Without a camera: the side it is seen from. One of `front`, `back`, `left`, `right`, `top`, `bottom`. |
+| `loop` | `l` | int | `0` | Frames at the end crossfaded into the start, so it loops. |
+| `motionScale` | `mv` | float | `0.0` | Motion vector range in cell widths per frame; 0 fits the motion. |
+| `channels` | `ch` | str | `'all'` | Sheets to write. One of `all`, `color`, `colorEmissive`, `colorMotion`. |
+| `format` | `fmt` | str | `'png'` | Image format. One of `png`, `exr`, `tga`. |
+| `lightAzimuth` | `laz` | float | `45.0` | Key light direction around the vertical, degrees. |
+| `lightElevation` | `lel` | float | `45.0` | Key light height, degrees. |
+
+Not undoable.
+
+### plumeExportVDB
+
+Write a Plume domain's frames as a VDB sequence (density, temperature, flames, vel grids), simulating them as needed. Returns the files written.
+
+**Objects:** domain (default the selected or only one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `path` | `p` | str |  | File pattern with #### for the frame; default plume/<domain>/<domain>.####.vdb next to the scene. |
+| `start` | `s` | int |  | First frame; default the domain's start frame. |
+| `end` | `e` | int |  | Last frame; default the playback end. |
+| `space` | `sp` | str | `'world'` | Where the files put it: in the world, or relative to the domain. |
+
+Not undoable.
+
+### plumeInfo
+
+A Plume domain's status: where it simulates (GPU or CPU, and why), cached frames, time per step, memory, resolution.
+
+**Objects:** domain (default the selected or only one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `frame` | `f` | int |  | Also measure this frame, simulating it when needed: peaks, totals, centre and top speed. |
+
+Not undoable.
+
+### plumePresets
+
+The Plume presets: id, label and what each makes.
+
+Not undoable.
+
+### plumeSimulate
+
+Simulate a Plume domain up to a frame (the current one by default), filling its cache. Returns its status.
+
+**Objects:** domain (default the selected or only one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `frame` | `f` | int |  | Last frame to simulate. |
+
+Not undoable.
+
+### unrealSendPlume
+
+Send a Plume domain's frames to the connected Unreal level: an animated Sparse Volume Texture on a Heterogeneous Volume, with MF_LilaPlume for your own materials and an instance of M_LilaPlume. Simulates as needed.
+
+**Objects:** domain (default the selection)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `start` | `s` | int |  | First frame; default the domain's start frame. |
+| `end` | `e` | int |  | Last frame; default start + 59. |
+| `folder` | `f` | str | `'/Game/Lila/Plume'` | Content folder. |
+
+Not undoable.
+
+### unrealSendPlumeFlipbook
+
+Render a Plume domain's flipbook and send it to Unreal: the sheets, MF_LilaFlipbookMotion for your own materials, and an instance of M_LilaPlumeFlipbook for a Niagara sprite.
+
+**Objects:** domain (default the selection)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `start` | `s` | int |  | First frame; default the domain's start frame. |
+| `end` | `e` | int |  | Last frame; default start + 31. |
+| `cellSize` | `cs` | int | `256` | Pixels per frame. |
+| `loop` | `l` | int | `0` | Frames at the end crossfaded into the start, so it loops. |
+| `folder` | `f` | str | `'/Game/Lila/Plume'` | Content folder. |
+
+Not undoable.
+
 ## Print extension
 
 Available when the Print extension is loaded.

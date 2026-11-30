@@ -8,11 +8,11 @@ Smoke, fire and explosions simulated in the viewport, then sent to Unreal as a v
 
 ## Get it working
 
-1. **Create > Plume > Campfire**. You get a domain box and an emitter in one group; move the group to move both.
-2. Press play. Frames simulate as the time reaches them and stay cached, so the second pass plays from memory.
-3. Select the domain. Its **Simulation** section shows the resolution, the device and the cached frames.
+1. **Create > Plume > Plume** opens the toolkit. Click **Campfire** to add it and play it, or drag it into a viewport to place it.
+2. Move its group to move the effect. Frames stay cached, so the second pass plays from memory.
+3. Drag the toolkit's sliders. Frames an edit changes simulate again. **Guides** off leaves only the effects in the view.
 
-To set your own mesh on fire, select it before step 1. To add a source later, select the domain, or the meshes to shape it like, and choose **Create > Plume > Add Emitter**, **Add Collider** or **Add Force**.
+To set your own mesh on fire, choose **Selected Meshes** above the presets and drag a preset onto the mesh. Right-click a preset to apply it to the current domain instead.
 
 ```python
 plumeCreate(preset="campfire")
@@ -20,7 +20,7 @@ plumeCreate(preset="campfire")
 
 ## Troubleshooting
 
-**Nothing appears.** The time is before the domain's **Start Frame**, or the emitter sits outside the box.
+**Nothing appears.** The toolkit names what hides the effect under its name. If it names nothing, press **Restart**: an explosion or a muzzle flash fires once and is soon gone. Then check that the emitter is inside the box and no source is muted (**M**) or soloed (**S**).
 
 **Moving the domain leaves the fire behind.** Move its group. Emitters sit beside the domain, not under it.
 
@@ -28,24 +28,42 @@ plumeCreate(preset="campfire")
 
 **The box is a little bigger than its Size.** Sides round up to 8 voxels, or 16 from 96 voxels up.
 
-**It simulates on the CPU.** The **Simulation** section says why. Batch runs have no GPU.
+**It simulates on the CPU.** The toolkit's **Simulation** section says why. Batch runs have no GPU.
 
-**Scrubbing back simulates from the start again.** The cache reached its memory limit and dropped early frames. **Bake** the domain to play it from disk.
+**Scrubbing back simulates from the start again.** The cache reached its memory limit and dropped early frames. **Bake** plays the domain from disk.
 
 **The viewport looks blockier than the simulation.** It draws at most 160 voxels on the longest side. Exports keep every voxel.
 
 **A VDB from EmberGen or Houdini shows no fire.** Set the domain's **Flame Grid** or **Temperature Grid** to the name in the file.
 
+**"A Plume graph can't run" a node.** The graph takes the Plume nodes, math, vector math, comparisons, mixes, noise and Voronoi. The message names the node.
+
+**The volume is empty in Unreal's editor.** An effect starts with nothing on its first frame. Turn on the viewport's **Realtime**, or press Play.
+
+## Node graph
+
+**Create Graph** in the toolkit's **Sources** section opens a starter graph in the Node Editor. It runs inside the solver, on the GPU, alongside the domain's emitters and forces.
+
+- **Plume Source**, **Plume Force** and **Plume Solid** act where their mask is. Build masks from **Plume Shape**, noise and **Plume Fields**.
+- **Plume Object** makes a shape follow an animated object. **Plume Mesh** masks by a closed mesh, up to four in a graph.
+- **Plume Curve** with **Age** divided by a lifetime gives a curve over life.
+- **Plume Set** writes a grid at a chosen point in the step. Its **Custom** grid adds one of your own, up to four, read back with **Plume Custom Grid**. Custom grids hold values from 0 up.
+- **Plume Wrangle** runs Slang at every voxel.
+
+A group input takes its value from the domain's attribute of the same name, so adding that attribute lets you key it.
+
 ## Export
 
-**Create > Plume > Export VDB Sequence** writes `density`, `temperature`, `flames` and `vel` grids, a file per frame. To play a sequence, set the domain's **Source** to files and **Cache Files** to its path with `####` for the frame.
+The toolkit's **Output** section exports and sends. **Preview** plays the flipbook there first.
 
-**Create > Plume > Export Flipbook** writes color, emissive, normal and motion sheets, with a JSON of the layout. **Loop** fades the last frames into the first. PNG emissive is divided by the JSON's `emissiveScale`.
+**Export VDB** writes `density`, `temperature`, `flames` and `vel` grids, a file per frame. To play a sequence, set the domain's **Source** to files and **Cache Files** to its path with `####` for the frame.
+
+**Export Flipbook** writes color, emissive, normal and motion sheets, with a JSON of the layout. **Loop** fades the last frames into the first. PNG emissive is divided by the JSON's `emissiveScale`.
 
 In geometry nodes, **Plume Volume** reads a simulated frame. Wire **Scene Time**'s frame into **Frame** to follow the timeline.
 
 ## Unreal
 
-**Create > Plume > Send to Unreal** places an animated Heterogeneous Volume with an instance of `M_LilaPlume`. **Send Flipbook to Unreal** makes an instance of `M_LilaPlumeFlipbook` for a Niagara sprite, which plays over the particle's life.
+**Volume to Unreal** places an animated Heterogeneous Volume with an instance of `M_LilaPlume`. **Flipbook to Unreal** makes an instance of `M_LilaPlumeFlipbook` and a Niagara system, `NS_` and the domain's name, that plays it on one sprite. Sending again updates the material and leaves the system, so your changes to it stay.
 
-Use `MF_LilaPlume` and `MF_LilaFlipbookMotion` in your own materials. Unreal scatters volume light evenly, so **Anisotropy** has no effect there.
+Use `MF_LilaPlume` and `MF_LilaFlipbookMotion` in your own materials. The flipbook material is premultiplied, so flames add light where there is no smoke. Unreal scatters volume light evenly, so **Anisotropy** has no effect there.

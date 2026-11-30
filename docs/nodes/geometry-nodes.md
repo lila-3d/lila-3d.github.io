@@ -6838,7 +6838,8 @@ A float or vec3 grid from a NanoVDB file (.nvdb) as a volume: level sets as sign
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `path` | string | input |  | The .nvdb file; relative paths are against the scene. |
+| `path` | string | input |  | The .nvdb file; relative paths are against the scene. #### or $F4 becomes the frame. |
+| `frame` | int | input | `1` | Frame of a file sequence; wire Scene Time's frame here to play it. |
 | `grid` | string | input |  | Grid name; empty reads the first. |
 | `volume` | geometry | output |  |  |
 
@@ -6848,7 +6849,8 @@ A float or vector grid from an OpenVDB file (.vdb, from Houdini, Blender or Embe
 
 | Socket | Type | Kind | Default | Description |
 | --- | --- | --- | --- | --- |
-| `path` | string | input |  | The .vdb file; relative paths are against the scene. |
+| `path` | string | input |  | The .vdb file; relative paths are against the scene. #### or $F4 becomes the frame. |
+| `frame` | int | input | `1` | Frame of a file sequence; wire Scene Time's frame here to play it. |
 | `grid` | string | input |  | Grid name, such as density; empty reads the first float grid, else the first vector grid. |
 | `volume` | geometry | output |  |  |
 
@@ -6880,6 +6882,207 @@ Real places composed onto one map: each source's elevation, OSM data and land co
 | `spec` | string | input | `{}` | The remix spec, JSON. |
 | `before` | bool | input | `false` | Show the base map: sources placed, nothing moved. |
 | `heightfield` | geometry | output |  |  |
+
+## Plume extension
+
+Available when the Plume extension is loaded.
+
+### Plume
+
+#### Plume Curl Noise
+
+Swirling noise that stirs without making gas.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `position` | vector | input, field | Position | Domain space, cm; the voxel's own position when nothing is wired in. |
+| `scale` | float | input, field | `0.04` | Swirls per cm. |
+| `speed` | float | input, field | `0.5` | Change per second. |
+| `vector` | vector | output, field |  |  |
+
+#### Plume Curve
+
+Remaps 0 to 1 through a curve. Divide Age by a lifetime first for a curve over life.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | float | input, field | `0` |  |
+| `value` | float | output, field |  |  |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `points` |  | `0 0, 0.2 1, 1 0` | x y pairs from 0 to 1. |
+| `interpolation` | `linear`, `smooth` | `smooth` |  |
+
+#### Plume Custom Grid
+
+A grid of your own, written by Plume Set or a wrangle. A graph holds up to four.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | float | output, field |  |  |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `name` |  | `dust` | Grid name. |
+
+#### Plume Fields
+
+The gas at each voxel, as it was when the stage began. Age is seconds since the simulation started.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `density` | float | output, field |  |  |
+| `temperature` | float | output, field |  |  |
+| `fuel` | float | output, field |  |  |
+| `flame` | float | output, field |  |  |
+| `velocity` | vector | output, field |  | cm/s. |
+| `speed` | float | output, field |  | cm/s. |
+| `position` | vector | output, field |  | Domain space, cm. |
+| `age` | float | output, field |  | Seconds. |
+
+#### Plume Force
+
+Type `PlumeForceField`.
+
+Accelerates the gas where the mask is.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `mask` | float | input, field | `1` |  |
+| `acceleration` | vector | input, field | `[0, 100, 0]` | Domain space, cm/s^2. |
+
+#### Plume Mesh
+
+A soft mask of a closed mesh: 1 inside, 0 outside, following its animation. A graph holds up to four meshes.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `position` | vector | input, field | Position | Domain space, cm; the voxel's own position when nothing is wired in. |
+| `softness` | float | input, field | `5` | Width of its edge, cm. At least 0. |
+| `mask` | float | output, field |  |  |
+| `distance` | float | output, field |  | Signed, cm; capped eight voxels from the surface. |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `mesh` |  |  | The mesh. |
+
+#### Plume Object
+
+A scene object's space: positions seen from it, following its animation.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `position` | vector | input, field | Position | Domain space, cm; the voxel's own position when nothing is wired in. |
+| `position` | vector | output, field |  | In the object's space. |
+| `center` | vector | output, field |  | The object, in domain space. |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `object` |  |  | The object. |
+
+#### Plume Sample
+
+A grid somewhere else: its value and gradient at a position, and the flow's velocity and curl there.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `position` | vector | input, field | Position | Domain space, cm; the voxel's own position when nothing is wired in. |
+| `value` | float | output, field |  |  |
+| `gradient` | vector | output, field |  | Per cm. |
+| `velocity` | vector | output, field |  |  |
+| `curl` | vector | output, field |  |  |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `grid` | `density`, `temperature`, `fuel`, `flame`, `custom` | `density` |  |
+| `name` |  | `dust` | The custom grid. |
+
+#### Plume Set
+
+Writes a grid at a point in the step: set it, add to it per second, or multiply it.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `mask` | float | input, field | `1` |  |
+| `value` | float | input, field | `1` |  |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `stage` | `emit`, `advect`, `burn`, `forces`, `dissipate` | `dissipate` | When in the step it runs: after emitting, after the flow moves the gas, after burning, with the forces, or at the end. |
+| `grid` | `density`, `temperature`, `fuel`, `flame`, `velocity`, `custom` | `density` |  |
+| `operation` | `set`, `add`, `multiply` | `multiply` |  |
+| `name` |  | `dust` | The custom grid. |
+| `carried` | `true`, `false` | `true` | A custom grid moves with the flow. |
+
+#### Plume Shape
+
+A soft mask: 1 inside, 0 outside. Wire Plume Object's position in to move it with an object.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `position` | vector | input, field | Position | Domain space, cm; the voxel's own position when nothing is wired in. |
+| `center` | vector | input, field | `[0, 20, 0]` | cm. |
+| `radius` | float | input, field | `20` | cm. At least 0. |
+| `softness` | float | input, field | `5` | Width of its edge, cm. At least 0. |
+| `mask` | float | output, field |  |  |
+| `distance` | float | output, field |  | Signed, cm. |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `shape` | `sphere`, `box`, `cylinder` | `sphere` |  |
+
+#### Plume Solid
+
+Solid where the mask is at least a half.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `mask` | float | input, field | `0` |  |
+
+#### Plume Source
+
+Puts smoke, heat and fuel where the mask is, and can set the gas moving.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `mask` | float | input, field | `1` |  |
+| `smoke` | float | input, field | `1` |  |
+| `temperature` | float | input, field | `1` |  |
+| `fuel` | float | input, field | `0` |  |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `set`, `add` | `set` | Set raises the gas to the values; add pours them in per second. |
+| `useVelocity` | `false`, `true` | `false` | Pull the gas to the velocity too. |
+
+#### Plume Wrangle
+
+Slang run at every voxel. Read and write density, temperature, fuel, flame, velocity and custom grids by name; read position, a, b, vec, time, frame and dt. pAt(0, p) samples the scalars, pAt(1, p).xyz the velocity.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `a` | float | input, field | `0` |  |
+| `b` | float | input, field | `0` |  |
+| `vector` | vector | input, field | `[0, 0, 0]` |  |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `stage` | `emit`, `advect`, `burn`, `forces`, `dissipate` | `forces` | When in the step it runs: after emitting, after the flow moves the gas, after burning, with the forces, or at the end. |
+| `code` |  | `velocity.y += 50.0 * temperature * dt;` | Slang statements. |
+
+### Volume
+
+#### Plume Volume
+
+A frame of a Plume domain as a volume, in the domain's space. It reads simulated frames and baked files; it never simulates. Wire Scene Time's frame into Frame to follow the timeline.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `domain` | string | input |  | The Plume domain's name. |
+| `grid` | string | input | `density` | density, temperature, flame or velocity. |
+| `frame` | int | input | `1` | The frame to read. |
+| `volume` | geometry | output |  |  |
 
 ## Seamwork extension
 
