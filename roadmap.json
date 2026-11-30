@@ -286,7 +286,7 @@
         {
           "id": "sky-atmosphere",
           "title": "Sky Atmosphere",
-          "status": "dev",
+          "status": "ready",
           "docs": "sky-atmosphere",
           "body": [
             "A physical sky and the haze over distance, lit by the sun, from the ground up to orbit. It lights the scene in place of the HDRI, path traces, and sends to Unreal as a SkyAtmosphere with the same settings."
@@ -304,7 +304,7 @@
         {
           "id": "plume",
           "title": "Plume",
-          "status": "dev",
+          "status": "ready",
           "docs": "plume",
           "body": [
             "Smoke, fire and explosions simulated in the viewport on the GPU, with emitters, colliders and forces, VDB sequences and flipbooks with motion vectors, sent to Unreal with material functions for your own materials."
@@ -315,7 +315,7 @@
     {
       "id": "after-alpha",
       "title": "After alpha",
-      "goal": "Soon after the alpha, possibly before it ends.",
+      "goal": "After the alpha, possibly before it ends.",
       "cards": [
         {
           "id": "puppeteer",
