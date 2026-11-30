@@ -9,7 +9,7 @@ Send meshes to ZBrush and back with GoZ.
 3. Sculpt, paint, mask or regroup in ZBrush.
 4. In ZBrush's **Tool** palette, press **GoZ** to send the current subtool back, or **All** for every subtool. Lila brings them in by itself, and starts if it isn't running. **File > Get from ZBrush** shows where those buttons are and waits for them.
 
-Each mesh becomes a subtool named after it with a closing `-` (`Head-`), and keeps that subtool if you rename the mesh. A subtool comes back into the mesh it came from; one that started in ZBrush comes in as a new mesh and goes back to the same subtool next time. Same topology: Lila moves the points and keeps the mesh's UVs, materials and hard edges. Changed topology (ZRemesher, DynaMesh, Divide): Lila replaces the mesh, keeping only what ZBrush sends. Each receive is one undo step.
+Each mesh becomes a subtool named after it with a closing `-` (`Head-`), and keeps that subtool if you rename the mesh. A subtool comes back into the mesh it came from. One that started in ZBrush comes in as a new mesh and goes back to the same subtool next time. If the topology is the same, Lila moves the points and the mesh's UVs, materials and hard edges don't change. If the topology changed (ZRemesher, DynaMesh, Divide), Lila replaces the mesh with only what ZBrush sends. Each receive is one undo step.
 
 ```python
 gozSend()                          # the selection
@@ -37,8 +37,8 @@ Meshes go out in world space, 1 ZBrush unit per metre (a person is about 2 units
 ## Troubleshooting
 
 - **ZBrush closes when you send.** ZBrush was open when Lila was added to GoZ. Restart ZBrush and send again.
-- **Send to ZBrush or Get from ZBrush says ZBrush isn't open.** Start ZBrush first; Lila doesn't start it.
-- **"Waiting for ZBrush to finish loading".** ZBrush was still starting when you sent. Lila retries for two minutes and says **Sent to ZBrush** once it arrives; after that, send again.
+- **Send to ZBrush or Get from ZBrush says ZBrush isn't open.** Start ZBrush first, because Lila doesn't start it.
+- **"Waiting for ZBrush to finish loading".** ZBrush was still starting when you sent. Lila retries for two minutes and says **Sent to ZBrush** once it arrives. After two minutes, send again.
 - **Nothing comes back when you press GoZ in ZBrush.** In ZBrush, open **Preferences > GoZ** and pick **Lila** as the target application. If Lila isn't in the list, run `gozInstall()` and restart ZBrush.
 - **ZBrush asks where Lila is.** Run `gozInstall()` from the Lila you want ZBrush to start. Use `gozInstall(exe="D:/Lila/lila.exe")` to point it at another one.
 - **Send to ZBrush says GoZ isn't installed.** Start ZBrush once so it sets up its GoZ folders (`C:\Users\Public\Pixologic` on Windows), then send again.

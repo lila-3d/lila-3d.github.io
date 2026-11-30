@@ -1,6 +1,6 @@
 # Shading channels
 
-Shading channels give a texture set sheen, coat, subsurface, anisotropy, transmission, IOR and specular colour, painted and filled like any other channel, shown in the viewport and the path-traced view, and exported under the names your renderer uses.
+Shading channels give a texture set sheen, coat, subsurface and anisotropy. They also cover transmission, IOR and specular colour. You paint and fill them like any other channel, and see them in the viewport and the path-traced view. They're exported under the names your renderer uses.
 
 ## Get it working
 
@@ -14,11 +14,11 @@ texAddShadingChannels("RockTex", channels=["coat", "coatRoughness"])
 
 ## Troubleshooting
 
-**The viewport ignores the channels.** They shade materials on the default lit model only; a material set to Painterly, Toon or another stylised model keeps it.
+**The viewport ignores the channels.** They shade materials on the default lit model only. A material set to Painterly, Toon or another stylised model is still shaded with that model.
 
-**Transmission looks like a thin sheet.** Transmission previews as a thin surface: light passes straight through, tinted by the base colour, without refraction.
+**Transmission looks like a thin sheet.** Transmission previews as a thin surface. Light passes straight through, tinted by the base colour, without refraction.
 
-**IOR reads 0.25 in the channel.** The `ior` channel stores (IOR - 1) / 2, so 0.25 is glass's 1.5 and 8-bit channels hold every useful value. Convert back with IOR = 1 + 2 × value.
+**IOR reads 0.25 in the channel.** The `ior` channel stores (IOR - 1) / 2, so 0.25 is glass's 1.5 and 8-bit channels can store all the useful values. Convert back with IOR = 1 + 2 × value.
 
 ## Options
 
@@ -38,4 +38,4 @@ texAddShadingChannels("RockTex", channels=["coat", "coatRoughness"])
 | `specularWeight` | `1` | `specular_weight`, `KHR_materials_specular.specularTexture.a`, Specular |
 | `specularColor` | white | `specular_color`, `KHR_materials_specular.specularColorTexture`, SpecularColor |
 
-Exports write each channel the set has as its own file. OpenPBR presets name the file after the OpenPBR input; other presets use a short suffix (`CC` for coat) and record the target property as the map's slot.
+Exports write each channel the set has as its own file. OpenPBR presets name the file after the OpenPBR input. Other presets use a short suffix (`CC` for coat) and record the target property as the map's slot.

@@ -1,6 +1,6 @@
 # Weight painting
 
-Paint skin weights where you decide where every bit of weight goes, see where Lila split weight for you, and relax or settle weights with a solver instead of averaging them.
+You can paint skin weights and choose which joint takes the weight you remove. Lila shows you where it split weight for you, and you can relax or settle weights with a solver instead of averaging them.
 
 <!-- media: Paint Weights palette beside a bent elbow, Strict refusing a stroke, then Settle smoothing the elbow -->
 
@@ -9,9 +9,9 @@ Paint skin weights where you decide where every bit of weight goes, see where Li
 1. Select a skinned mesh and choose **Rig > Paint Skin Weights**. The **Paint Weights** palette opens.
 2. Click the joint to paint in the influence list.
 3. Ctrl+click the joint that should take the weight you remove: the **receiver**. In the viewport, Ctrl+Alt+click a joint, or the surface to pick the heaviest other joint there. Its name shows under the list.
-4. Drag on the mesh. Weight moves between the painted joint and the receiver only; every other joint keeps its weight.
+4. Drag on the mesh. Weight moves between the painted joint and the receiver only. The other joints' weights don't change.
 
-Without a receiver, removed weight goes to the one other unlocked joint with weight at that vertex. Where more than one could take it, **Strict** refuses the vertex: the brush ring turns amber, the refused vertices flash and the readout says why.
+Without a receiver, removed weight goes to the one other unlocked joint with weight at that vertex. Where more than one could take it, **Strict** refuses the vertex. The brush ring turns amber, the refused vertices flash and the readout says why.
 
 ```python
 floodSkinWeights("Body", influence="elbow_l", receiver="upperarm_l", value=0.0, vertices=[812, 813, 840])
@@ -19,13 +19,13 @@ floodSkinWeights("Body", influence="elbow_l", receiver="upperarm_l", value=0.0, 
 
 ## Troubleshooting
 
-**The stroke does nothing and the ring is amber.** Several unlocked joints share those vertices and **Strict** won't pick between them. Ctrl+click a receiver, or Alt+click a lock in the influence list to lock every other joint.
+**The stroke does nothing and the ring is amber.** Several unlocked joints share those vertices and **Strict** won't pick between them. Ctrl+click a receiver, or Alt+click a lock in the influence list to lock all other joints.
 
-**"Nowhere for the weight to go".** Every other joint at those vertices is locked or has no weight there. Unlock one, or set a receiver that has weight there.
+**"Nowhere for the weight to go".** All other joints at those vertices are locked or have no weight there. Unlock one, or set a receiver that has weight there.
 
 **"Influence limit reached".** The vertex already has `maxInfluences` joints and the receiver isn't one of them. Lock or remove a joint there, or raise `maxInfluences` on the skinCluster.
 
-**A warning badge on the mesh: "vertices have automatic weights".** Lila chose those weights: binding, a split with **Strict** off, normalize, prune, copy or remove influence. Turn on **Show Automatic** to dot them, or run **Rig > Select Automatic Weights**. Paint, relax or settle them, or accept them as they are with **Rig > Accept Automatic Weights**.
+**A warning badge on the mesh: "vertices have automatic weights".** Lila chose those weights, through binding, a split with **Strict** off, normalize, prune, copy or remove influence. Turn on **Show Automatic** to dot them, or run **Rig > Select Automatic Weights**. Paint, relax or settle them, or accept them as they are with **Rig > Accept Automatic Weights**.
 
 **The proxy has holes where the coat meets the body.** Faces side-on to the bones (hems, cuff edges) and the inside are left out on purpose. Points under a hole take the nearest proxy edge.
 
@@ -35,28 +35,28 @@ floodSkinWeights("Body", influence="elbow_l", receiver="upperarm_l", value=0.0, 
 
 | Brush or command | What it does |
 | --- | --- |
-| **Relax** (or hold Shift) | Eases weights toward their neighbours, weighted by edge length so dense and sparse areas spread alike. Locked joints keep their weights. |
-| **Rig > Relax Weights** | Holds every vertex you set and settles the automatic ones between them. Paint the key areas, then relax the rest into place. |
-| **Settle** brush, **Rig > Settle Weights** | Fits the weights so the current pose loses its pinches and collapses: each vertex aims at a delta mush of the posed mesh. |
-| **Rig > Settle Weights (Simulate)** | Relaxes the posed mesh toward its rest edge lengths, keeping folds from passing through themselves, then fits the weights to that. |
+| **Relax** (or hold Shift) | Eases weights toward their neighbours, weighted by edge length so dense and sparse areas spread alike. Locked joints' weights don't change. |
+| **Rig > Relax Weights** | Holds the vertices you set and settles the automatic ones between them. Paint the key areas, then relax the rest into place. |
+| **Settle** brush, **Rig > Settle Weights** | Fits the weights so the current pose loses its pinches and collapses. The target for each vertex is a delta mush of the posed mesh. |
+| **Rig > Settle Weights (Simulate)** | Relaxes the posed mesh toward its rest edge lengths without folds passing through themselves, then fits the weights to that. |
 
-Pose the joint first: Settle works in the pose you see. To fit over an animation, give a frame range:
+Pose the joint first, because Settle works in the pose you see. To fit over an animation, give a frame range:
 
 ```python
 settleSkinWeights("Body", start=0, end=60, step=5)
 ```
 
-Settle stays within `maxInfluences`, keeps locked joints and exports as plain linear weights.
+Settle doesn't exceed `maxInfluences` or change locked joints, and exports as plain linear weights.
 
 ## Weight proxy
 
-Paint a light, single-sided stand-in instead of a heavy or thick render mesh (a coat with its lining, buttons and cuffs), then push the weights onto it. The stand-in's edge loops sit at the joints with an even number between them, so smoothing spreads cleanly.
+When a render mesh is heavy or thick (a coat with its lining, buttons and cuffs), you can paint a light, single-sided stand-in and push the weights onto the render mesh. The stand-in has edge loops at the joints with an even number between them, so smoothing spreads cleanly.
 
 1. Select the render meshes and choose **Rig > Weight Proxy > Create Weight Proxy**. The proxy appears beside them in the outliner, bound to the same joints, with their weights.
-2. Paint the proxy. The Paint Weights palette shows which meshes it stands in for. Too coarse round a limb: raise **Edges Around** in the option box and create it again.
+2. Paint the proxy. The Paint Weights palette shows which meshes it stands in for. If it's too coarse round a limb, raise **Edges Around** in the option box and create it again.
 3. Click **Push** in the palette (or **Rig > Weight Proxy > Push Proxy Weights**). Each render point takes the weights of the closest point on the proxy, so the outside and the lining get the same.
 
-**Pull** copies the render meshes' weights back onto the proxy. Nothing moves between them until you push or pull.
+**Pull** copies the render meshes' weights back onto the proxy. Weights only move between them when you push or pull.
 
 ```python
 createWeightProxy("Coat", "Coat_buttons", loopsPerBone=4, edgesAround=10)

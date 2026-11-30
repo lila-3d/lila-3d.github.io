@@ -21,7 +21,7 @@ lila::ui::viewportToast::showActive("Exported 12 meshes");
 ## Troubleshooting
 
 - **Nothing shows:** in batch mode (`lilabatch`, `lila -b`) there is no viewport, so the call does nothing.
-- **Only one toast for repeated calls:** the same text restarts the one already showing rather than stacking a copy. Vary the text, for example with a count, to stack them.
+- **Only one toast for repeated calls:** the same text restarts the one already showing. Vary the text, for example with a count, to stack them.
 
 ## Options
 

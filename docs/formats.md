@@ -27,9 +27,20 @@ Which formats Lila reads and writes, and what to pick for each job.
 | MaterialX | `.mtlx` | Materials | Materials |
 | ZBrush GoZ | `.GoZ` | Yes | Yes |
 
-FBX, glTF and USD all carry the hierarchy, meshes with every UV and color set, material slots, skeletons, skin weights, morph targets, animation and cameras. glTF and USD also carry full PBR materials and their textures, unlit materials, and each texture's wrap and filter. Animated points in USD and Alembic files come in as a `meshCache` deformer that plays the samples back at the scene time. DXF brings each layer in as one curve and one mesh, with arcs, circles, ellipses and splines exact and blocks expanded where they are inserted. A morph target with an Arc or Pivot path exports as its full shape plus shapes fitted to the path (`Smile_p2`, `Smile_p3`), weighted per frame in animation exports; in Unreal, the expression rig or the **Lila Morph Paths** anim node drives them from the `Smile` curve (see [Expressions](expressions.md)). Maya files bring blendShapes in as morphs: targets stored in the file or still connected as meshes, in-betweens, painted target and base weights, keyed weights, and set driven keys as driven channels.
+FBX, glTF and USD all store the hierarchy, animation and cameras. Meshes have all their UV and color sets, material slots and morph targets, and skeletons have their skin weights. glTF and USD include full PBR materials and their textures, unlit materials, and each texture's wrap and filter. Animated points in USD and Alembic files come in as a `meshCache` deformer that plays the samples back at the scene time. DXF brings each layer in as one curve and one mesh, with arcs, circles, ellipses and splines exact and blocks expanded where they are inserted. A morph target with an Arc or Pivot path exports as its full shape plus shapes fitted to the path (`Smile_p2`, `Smile_p3`), and animation exports weight them per frame. In Unreal, the expression rig or the **Lila Morph Paths** anim node drives them from the `Smile` curve (see [Expressions](expressions.md)). Maya blendShapes come in as morphs, whether their targets are stored in the file or still connected as meshes. In-betweens, keyed weights, and painted target and base weights come in with them, and set driven keys become driven channels.
 
-Blender files bring collections in as groups, collection instances as instances, and armatures, vertex groups and shape keys as joints, skins and morphs, with their keyframed animation. Materials come from the Principled BSDF, inside node groups too, and packed images are written to a `<file>.textures` folder beside the `.blend`. Mirror, Subdivision Surface, Bevel, Array, Triangulate, Solidify, Decimate and Weighted Normal modifiers come in as live Lila modifiers, and Smooth by Angle as hard edges. Files from Blender 3.6 onward open.
+Blender collections come in as groups and collection instances as instances. Armatures come in as joints, vertex groups as skins and shape keys as morphs, with their keyframed animation. Materials come from the Principled BSDF, inside node groups too, and packed images are written to a `<file>.textures` folder beside the `.blend`. These modifiers come in as live Lila modifiers:
+
+- Mirror
+- Subdivision Surface
+- Bevel
+- Array
+- Triangulate
+- Solidify
+- Decimate
+- Weighted Normal
+
+Smooth by Angle comes in as hard edges. Files from Blender 3.6 onward open.
 
 Which to use:
 
@@ -47,18 +58,18 @@ Which to use:
 | BIM models | IFC ([Large worlds](large-worlds.md)) |
 | City and terrain tilesets | 3D Tiles: tileset.json, b3dm, i3dm, pnts, cmpt ([Large worlds](large-worlds.md)) |
 | CAD models | STEP, IGES, BREP (CadImport extension) |
-| CAD meshes, large worlds, anything that must stay exact | OBJ, FBX or a Lila scene |
+| CAD meshes, large worlds, anything that needs exact positions | OBJ, FBX or a Lila scene |
 | Niagara flipbooks, cached simulations | Mesh sequences or Alembic (`exportMeshSequence`, `exportAlembic`, `importAlembic`) |
 
-COLLADA carries the hierarchy, meshes with their UV and color sets, material slots and simple materials, skeletons, skin weights and animation. Export writes the layout of Maya's COLLADA exporter: translate, jointOrient, rotate and scale on every node, each channel sampled every frame, so engines and tools built on Maya's `.dae` files read it.
+COLLADA stores the hierarchy, animation, and meshes with their UV and color sets. It also stores skeletons with skin weights, material slots and simple materials. Export writes the same layout as Maya's COLLADA exporter, so engines and tools built on Maya's `.dae` files can read it. Every node has translate, jointOrient, rotate and scale, with each channel sampled on every frame.
 
 ### Export on every save
 
-For an engine or tool that watches a plain FBX or glTF, with no importer script:
+Use this for an engine or tool that watches a plain FBX or glTF file and needs no importer script:
 
 1. Choose **File > Export on Save...**. The **Export on Save** section of **Scene Settings** opens.
 2. Set **File** to the file to write, for example `Exports/crate.fbx`. A relative path is relative to the scene file, and the extension picks the format. For FBX into Unity, Godot or Unreal 6, set **Axes** to **Unity, Godot, Unreal 6 (Y up)**.
-3. Save the scene. Every save in Lila now also exports the whole scene to that file.
+3. Save the scene. From then on, saving in Lila also exports the whole scene to that file.
 
 The setting is saved with the scene. Scripts use `exportOnSave(path="Exports/crate.fbx", options={"profile": "unity", "units": "m"})`, where `options` are the format's export flags.
 
@@ -71,7 +82,7 @@ lilabatch --quiet --export crate.lila crate.glb
 lilabatch --quiet --export crate.lila crate.fbx --export-args "profile='unity', units='m', textures=True"
 ```
 
-`--export-args` takes the format's export flags as Python keyword arguments (`exportFbx`, `exportGltf` and the rest in the [Python reference](python/lila.ops.md)). `--quiet` prints only warnings and errors. The exit code is 0 when the file was written, 1 with an `[error]` line saying why when it wasn't. `lilabatch --help` lists every option.
+`--export-args` takes the format's export flags as Python keyword arguments (`exportFbx`, `exportGltf` and the rest in the [Python reference](python/lila.ops.md)). `--quiet` prints only warnings and errors. The exit code is 0 when the file was written. When it wasn't, the exit code is 1 and an `[error]` line says why. `lilabatch --help` lists the options.
 
 ### COLLADA animation for a game engine
 
@@ -85,35 +96,45 @@ Engines that take Maya's COLLADA animations (PhyreEngine games among them) want 
 exportCollada("C:/game/attack.dae", kind="animation")
 ```
 
-Every joint the animation keys or moves gets all its channels, constant ones too, in centimetres, Y up. Unkeyed joints get none, so the game's own face and secondary animation still drives them. Run the file through the engine's converter as you would Maya's.
+A joint that the animation keys or moves gets all its channels, constant ones too, in centimetres, Y up. Unkeyed joints get none, so the game's own face and secondary animation still drives them. Run the file through the engine's converter as you would Maya's.
 
-Lila stores vertex positions in double precision, and OBJ, FBX and Lila scenes carry every digit, so a mesh comes back out bit for bit however far it sits from the origin. STL, glTF, USD, Alembic and PLY store positions as 32-bit floats: about 7 significant digits, which moves points by up to 0.04 mm at 1 km from the origin and 0.3 mm at 10 km.
+Lila stores vertex positions in double precision. OBJ, FBX and Lila scenes store all the digits, so a mesh exports bit for bit the same at any distance from the origin. STL, glTF, USD, Alembic and PLY store positions as 32-bit floats (about 7 significant digits). That moves points by up to 0.04 mm at 1 km from the origin and 0.3 mm at 10 km.
 
 Lila saves its own `.lila` scenes and hosts USD as live stages, the way Maya and Houdini do ([FAQ](faq.md#why-does-lila-save-lila-instead-of-usd)).
 
 ### USD stages
 
-**File > Open** or **Import** on a USD file makes a live stage, a `usdStage` node holding the composed stage. Nothing is flattened: variants, payloads, references and sublayers stay live, and your edits are written as overs to an edit layer. The source files are never changed.
+**File > Open** or **Import** on a USD file makes a live stage, a `usdStage` node that contains the composed stage. Lila doesn't flatten the stage, so its variants, payloads, references and sublayers remain live. Your edits are written as overs to an edit layer, and the source files are never changed.
 
-- **Edits that are written:** moving objects, including animation, hiding them, deleting them (the prim is deactivated), moving them to another parent, editing meshes, joints, skin weights and blend shapes, assigning and editing materials, adding new objects under the stage, switching variants and loading or unloading payloads. Objects inside an LOD level are written into that level's variant, and so are variants switched on prims inside a level that isn't selected; the Attribute Editor lists those per level.
-- **Instances:** an edit inside an instance, or an object added under one, makes that instance non-instanceable in the edit layer, and the stage warns. Undo those edits and it is instanced again. A point instancer's instances come in as transforms: moving one moves it on the instancer, deleting one hides it (`invisibleIds`), and editing or deleting part of a copy does so in its prototype, so every instance of it changes. An object added under an instance takes that instance out of the instancer: it is hidden there and written beside it as an Xform that references its prototype, holding the new object. Once it holds only its prototype again, it goes back into the instancer.
-- **Joints:** poses are written on the skeleton's SkelAnimation, not its rest transforms. A skeleton made in Lila is written as a new Skeleton, with a SkelRoot above it and its skinned meshes bound to it. An object added under a joint is written beside the skeleton, following the joint.
+- **Edits that are written:**
+  - Moving objects, including animation.
+  - Hiding objects.
+  - Deleting objects (the prim is deactivated).
+  - Moving objects to another parent.
+  - Editing meshes, joints, skin weights and blend shapes.
+  - Assigning and editing materials.
+  - Adding new objects under the stage.
+  - Switching variants, and loading or unloading payloads.
+- **LOD levels:** edits to objects inside an LOD level are written into that level's variant. Variants switched on prims inside a level that isn't selected are written there too, and the Attribute Editor lists those per level.
+- **Instances:** an edit inside an instance, or an object added under one, makes that instance non-instanceable in the edit layer, and the stage warns. Undo those edits and it is instanced again.
+- **Point instancers:** instances come in as transforms. Moving one moves it on the instancer, and deleting one hides it (`invisibleIds`). Editing or deleting part of a copy changes its prototype, so all instances of that prototype change. An object added under an instance takes that instance out of the instancer. The instance is hidden there and written beside it as an Xform that references its prototype and contains the new object. Once only its prototype is left, it goes back into the instancer.
+- **Joints:** poses are written on the skeleton's SkelAnimation, and its rest transforms don't change. A skeleton made in Lila is written as a new Skeleton, with a SkelRoot above it and its skinned meshes bound to it. An object added under a joint is written beside the skeleton, following the joint.
 - **Reparenting:** an object moved to another parent is written as a prim at its new place that references the original, which is deactivated. Moving an object out of the stage deactivates its prim.
 - **The edit layer** is saved inside the `.lila` by default. Set the stage's **Edit layer** to a `.usda` file to share it, or to one of the stage's own sublayers to edit that file directly.
-- **More layers:** **Add Layer...** in the stage's Attribute Editor section adds a layer under your edits and over the source. Pick a new `.usda` to create one, or an existing layer. Other tools can write into it while Lila is open, and **Write Shot...** keeps it. Scripts use `usdStageAddLayer` and `usdStageRemoveLayer`.
+- **More layers:** **Add Layer...** in the stage's Attribute Editor section adds a layer under your edits and over the source. Pick a new `.usda` to create one, or an existing layer. Other tools can write into it while Lila is open, and **Write Shot...** includes it. Scripts use `usdStageAddLayer` and `usdStageRemoveLayer`.
 - **To hand edits to Houdini or Maya**, run `usdStageWriteShot` with a path. It writes a small `.usda` that layers your edits over the source. Payloads you unloaded are recorded in it, and Lila opens the shot with them unloaded.
 - **Reload** (`usdStageReload`) reads the source files again and keeps your edits. A scene also reloads its stages on open when their source files have changed.
-- **Any prim's other properties** show in the **USD Prim** section of the Attribute Editor when you select its object. Editing one writes an over. Scripts use `usdStagePrim` and `usdStageSetProperty`, or Pixar's own API: `lila.usd.stage("kitchen")` returns the `pxr.Usd.Stage`, whose edit target is the edit layer.
+- **Any prim's other properties** show in the **USD Prim** section of the Attribute Editor when you select its object. Editing one writes an over. Scripts use `usdStagePrim` and `usdStageSetProperty`, or Pixar's own API. `lila.usd.stage("kitchen")` returns the `pxr.Usd.Stage`, whose edit target is the edit layer.
 - **Changes made by other tools or scripts** to the stage's layers show up as they happen, on the prims they touch, without a reload.
 - **To flatten instead**, run `importUsd`, which converts the stage into plain Lila objects.
-- **MaterialX materials** (OpenPBR, Standard Surface, glTF PBR, also from referenced `.mtlx` files) come in as Lila materials, preferred over a `UsdPreviewSurface` beside them. Materials you add or edit get an OpenPBR network next to their `UsdPreviewSurface` when the stage already uses MaterialX; set the stage's **MaterialX** attribute to change that.
+- **MaterialX materials** (OpenPBR, Standard Surface, glTF PBR, also from referenced `.mtlx` files) come in as Lila materials, and Lila prefers them over a `UsdPreviewSurface` beside them. Materials you add or edit get an OpenPBR network next to their `UsdPreviewSurface` when the stage already uses MaterialX. You can change that with the stage's **MaterialX** attribute.
 
 ### USD components
 
-API schemas Lila has no feature of its own for (your studio's `HealthAPI`, `PhysicsRigidBodyAPI`) and custom attributes come in as the object's own attributes, a section per schema below the **Added** line in the **Attributes** tab, named without the `API` suffix and tagged **USD**. The object's `usdApiSchemas` attribute lists the schemas. Export and live stages write both back, so they survive a round trip.
+Custom attributes come in as the object's own attributes. So do API schemas that Lila has no feature of its own for, such as your studio's `HealthAPI`, or `PhysicsRigidBodyAPI`. Each schema has a section below the **Added** line in the **Attributes** tab, named without the `API` suffix and tagged **USD**. The object's `usdApiSchemas` attribute lists the schemas. Export and live stages write both back.
 
-- **Your own schemas:** put their plugin folder (with `plugInfo.json` and `generatedSchema.usda`) under `usdPlugins` in an extension's `extension.json`, or on `PXR_PLUGINPATH_NAME`, and load it at startup. Without it, the attributes still come in, with no heading.
-- **Add a component in Lila:** add its attributes with the schema's names and its name to `usdApiSchemas`:
+- **Your own schemas:** put their plugin folder (with `plugInfo.json` and `generatedSchema.usda`) under `usdPlugins` in an extension's `extension.json`, or on `PXR_PLUGINPATH_NAME`, and load it at startup. Without it, the attributes still come in but have no heading.
+- **Add a component in Lila:** add its attributes under the schema's names, and add the schema's name to `usdApiSchemas`:
 
 ```python
 addAttr("Crate", longName="usdApiSchemas", dataType="stringArray")
@@ -122,44 +143,44 @@ addAttr("Crate", longName="health:max", attributeType="double", defaultValue=100
 ```
 
 - **Remove one:** click the **x** on its section header in the **Attributes** tab, or run `deleteAttr("Crate", category="HealthAPI")`. Both delete its attributes and take it out of `usdApiSchemas` in one undo step. In a live stage that deletes the schema from the prim and blocks the attributes. For a single attribute, right-click its label and choose **Delete Attribute**, or use **Delete Attributes** in the Channel Box's right-click menu.
-- Values go out as they are, with no axis or unit conversion. Schema attributes left at the schema's default aren't written.
+- Values are written as they are, and Lila doesn't convert axes or units. Schema attributes left at the schema's default aren't written.
 - To build an **Add Component** button into the Attribute Editor, see [Attribute Editor sections](cpp-extensions.md#attribute-editor-sections).
 
 ## Troubleshooting
 
 **A schema's attributes import with no heading.** Lila didn't find the schema's plugin. Check that the extension listing it under `usdPlugins` loads at startup, or that `PXR_PLUGINPATH_NAME` was set before Lila started.
 
-**The import report lists "attributes Lila has no attribute type for".** Lila holds bool, int, float, 3-vector, colour, matrix, string, token and asset attributes, and arrays of numbers, 3-vectors and strings. Others, such as `float2` or `quatf`, stay in the file and are left out of Lila.
+**The import report lists "attributes Lila has no attribute type for".** Lila's attribute types are bool, int, float, 3-vector, colour, matrix, string, token and asset. Arrays can be of numbers, 3-vectors or strings. Other types, such as `float2` or `quatf`, are left out of Lila but aren't removed from the file.
 
-**A USD stage edit isn't written.** The stage lists these as warnings when it saves: objects added where no prim can hold them (inside an LOD level, under a joint or a point instance's copy), deleting parts of what a prim built, and meshes skinned to a skeleton with no prim in the stage. Renaming an object keeps it linked to its prim.
+**A USD stage edit isn't written.** The stage warns when it saves if an edit can't be written. It can't write objects added where a prim can't contain them (inside an LOD level, under a joint or a point instance's copy). It also can't write the deletion of part of what a prim built, or meshes skinned to a skeleton with no prim in the stage. Renaming an object keeps it linked to its prim.
 
-**Modifiers or deformers on a stage's mesh are baked when it saves.** A layer holds only the result. The object keeps its stack in Lila, and when the stage changes it is built again under the same stack. To stop writing the result, run `usdStageExtract` on the object. That turns it into a plain Lila object and deactivates its prim.
+**Modifiers or deformers on a stage's mesh are baked when it saves.** A layer can only store the result. In Lila the object still has its stack, and when the stage changes it is built again under the same stack. To stop writing the result, run `usdStageExtract` on the object. That turns it into a plain Lila object and deactivates its prim.
 
-**A stage warns that an instance was made non-instanceable.** An edit landed inside an instance, which USD only allows once the instance is no longer instanced. The other instances of its prototype stay instanced.
+**A stage warns that an instance was made non-instanceable.** You edited something inside an instance, which USD only allows once the instance is no longer instanced. The other instances of its prototype are still instanced.
 
-**Houdini or Maya loads payloads that the shot left unloaded.** USD keeps payload load state per open stage, not in layers, so neither reads the state `usdStageWriteShot` records. Set it where you open the shot: in Houdini, a Configure Stage LOP's load options or the Scene Graph Tree; in Maya, the Load Payloads option when creating the stage, or Unload on the prim.
+**Houdini or Maya loads payloads that the shot left unloaded.** USD's payload load state belongs to the open stage and isn't saved in layers, so neither program reads the state `usdStageWriteShot` records. Set it where you open the shot. In Houdini, use a Configure Stage LOP's load options or the Scene Graph Tree. In Maya, use the Load Payloads option when creating the stage, or Unload on the prim.
 
 **Export on Save doesn't write the file.** The Script Editor log has an `Export on save: ... was not written` line with the reason, and the save itself still succeeds. Scene Settings shows **No exporter for this extension** when the file's extension isn't one Lila exports.
 
-**A mesh far from the origin moves slightly after export.** STL, glTF, USD, Alembic and PLY round positions to 32-bit floats. Export as OBJ or FBX to keep them exact.
+**A mesh far from the origin moves slightly after export.** STL, glTF, USD, Alembic and PLY round positions to 32-bit floats. Export as OBJ or FBX for exact positions.
 
-**A COLLADA animation plays on the wrong joints or bends them the wrong way in the engine.** Engines match joints by name and expect each joint's own jointOrient. Import the rig from the engine's own `.dae` (or the Maya file it came from) rather than rebuilding it, so names and jointOrients match. COLLADA import keeps the file's jointOrients and rotate orders.
+**A COLLADA animation plays on the wrong joints or bends them the wrong way in the engine.** Engines match joints by name and expect each joint's own jointOrient. Don't rebuild the rig by hand. Import it from the engine's own `.dae` (or the Maya file it came from) and the names and jointOrients will match, because COLLADA import preserves the file's jointOrients and rotate orders.
 
-**COLLADA import skips visibility channels and physics.** Lila reads translate, rotate, scale and matrix animation; visibility curves and physics scenes are listed in the import report and left out.
+**COLLADA import skips visibility channels and physics.** Lila reads translate, rotate, scale and matrix animation. Visibility curves and physics scenes are left out, and the import report lists them.
 
-**A glTF or USD import lists skipped items.** The import report lists everything that didn't come across and why.
+**A glTF or USD import lists skipped items.** The import report lists what didn't come across and why.
 
-**A value isn't the one you set.** A stronger opinion wins. Select the object and click **Opinions...** in its USD Prim section, or **...** beside one property: every layer's opinion is listed strongest first, with the arc it comes through, and the one the value comes from in bold. A property whose edit is hidden shows a warning icon, and setting it logs which layer wins. Scripts use `usdStageOpinions`.
+**A value isn't the one you set.** A stronger opinion overrides it. Select the object and click **Opinions...** in its USD Prim section, or **...** beside one property. The layers' opinions are listed strongest first, each with the arc it comes through, and the one the value comes from is in bold. A property whose edit is hidden shows a warning icon, and setting it logs which layer wins. Scripts use `usdStageOpinions`.
 
-**An edit written to a sublayer doesn't show.** With the Edit layer set to one of the stage's sublayers, the source file's own opinions are stronger than that sublayer's, so they win wherever both set the same property. The stage warns when it saves. Use an edit layer of its own (empty, or a separate `.usda`) for edits that must win.
+**An edit written to a sublayer doesn't show.** With the Edit layer set to one of the stage's sublayers, the source file's own opinions are stronger than that sublayer's, so they win where both set the same property. The stage warns when it saves. For edits that must win, use a separate edit layer (empty, or a separate `.usda`).
 
 **A USD opens with the wrong variant, or without its payloads.** Select the stage and switch them in the Attribute Editor, or with `usdStageVariant` and `usdStageLoad`.
 
-**A USD export arrives in Unreal 5 rotated.** Keep the export's up axis on Z (the default). Unreal 5 reads Y-up USD files with +X forward.
+**A USD export arrives in Unreal 5 rotated.** Leave the export's up axis on Z (the default). Unreal 5 reads Y-up USD files with +X forward.
 
-**A glTF model from elsewhere has inverted-looking normal map lighting.** glTF normal maps are green-up. Lila marks them **OpenGL** on import; check that the material's normal format didn't get changed.
+**A glTF model from elsewhere has inverted-looking normal map lighting.** glTF normal maps are green-up. Lila marks them **OpenGL** on import, so check that the material's normal format didn't get changed.
 
-**An STL or PLY comes in 10x, 100x or 1000x the wrong size.** Neither format stores units. Lila reads STL as millimetres and PLY as metres; set `unit` on the import to match the file.
+**An STL or PLY comes in 10x, 100x or 1000x the wrong size.** Neither format stores units. Lila reads STL as millimetres and PLY as metres. Set `unit` on the import to match the file.
 
 **An STL or PLY comes in lying on its side.** Lila reads both as Z up. Set `upAxis` to `y` on the import.
 
@@ -167,7 +188,7 @@ addAttr("Crate", longName="health:max", attributeType="double", defaultValue=100
 
 **A DXF comes in the wrong size.** Lila reads the unit from the file's `$INSUNITS` and takes millimetres when the file has none. Set `unit` on `importDxf` to override it.
 
-**Parts of a DXF are missing.** Text, dimensions, hatches and points are skipped, and so are ACIS solids and regions (`3DSOLID`, `REGION`, `BODY`), which need Autodesk's own libraries to read. Export those from the CAD program as a mesh or polyface first. The import report lists everything skipped. Paper space is skipped too; only model space comes in.
+**Parts of a DXF are missing.** Lila skips text, dimensions, hatches and points. It also skips ACIS solids and regions (`3DSOLID`, `REGION`, `BODY`), because reading them needs Autodesk's own libraries. Export those from the CAD program as a mesh or polyface first. Only model space comes in, and paper space is skipped. The import report lists what was skipped.
 
 **A DXF's splines need to be straight segments.** Import with `polylines` on, and `tolerance` sets how far the segments may stray from the curve. For curves already in the scene, run `convertCurve` with `type` set to `poly`.
 
@@ -181,25 +202,25 @@ addAttr("Crate", longName="health:max", attributeType="double", defaultValue=100
 
 **A Maya character with a blendShape after its skinCluster poses differently.** Lila applies morphs before skinning, as Unreal does, and the import warns. In Maya, move the blendShape ahead of the skinCluster in the object's List of Input Operations before importing.
 
-**A Blender object looks unfinished, and the Validation panel flags it.** Its modifier stack has one Lila can't rebuild, usually Geometry Nodes, so the mesh stops before it. With Blender installed, import with `evaluate` set to `unsupported`: Lila runs Blender in the background and bakes those objects' finished meshes. Objects with an armature or shape keys are never baked, so they stay animatable.
+**A Blender object looks unfinished, and the Validation panel flags it.** Its modifier stack has one Lila can't rebuild, usually Geometry Nodes, so the mesh stops before it. With Blender installed, import with `evaluate` set to `unsupported`. Lila then runs Blender in the background and bakes those objects' finished meshes. Objects with an armature or shape keys are never baked, so you can still animate them.
 
 **Evaluate warns that no Blender was found.** Lila looks for the newest version under `C:/Program Files/Blender Foundation`, then on `PATH`. Point `blenderPath` at `blender.exe` for any other install.
 
-**A Blender material is flat grey or missing its textures.** Only the Principled BSDF (or a Diffuse or Emission shader) is read; procedural textures, shader math and mix shaders are approximated, and the import report names each material. Image paths that pointed outside the `.blend` must still exist where the file says; the report lists any that don't.
+**A Blender material is flat grey or missing its textures.** Lila only reads the Principled BSDF (or a Diffuse or Emission shader). It approximates procedural textures, shader math and mix shaders, and the import report names each material. Image paths that pointed outside the `.blend` must still exist where the file says, and the report lists any that don't.
 
-**Grease pencil, hair curves, metaballs or text from Blender are empty groups.** These don't convert; the import report lists each one.
+**Grease pencil, hair curves, metaballs or text from Blender are empty groups.** These don't convert, and the import report lists each one.
 
-**An Alembic or USD mesh stops animating partway.** A mesh whose point count or faces change over time keeps its first sample, and the import warns. Mesh caches need the same topology on every sample.
+**An Alembic or USD mesh stops animating partway.** A mesh whose point count or faces change over time only imports its first sample, and the import warns. Mesh caches need the same topology in all samples.
 
 ## Options
 
-Each format's options are on its import and export commands (`importGltf`, `exportGltf`, `importCollada`, `exportCollada`, `usdStageOpen`, `importUsd`, `exportUsd`, `importFbx`, `exportFbx`, `importStl`, `exportStl`, `importPly`, `exportPly`, `importDxf`, `exportDxf`, `importMaterialX`, `exportMaterialX`, `blendImport`). See the [Python API](python/lila.ops.md) for every flag. The ones worth knowing:
+Each format's options are on its import and export commands (`importGltf`, `exportGltf`, `importCollada`, `exportCollada`, `usdStageOpen`, `importUsd`, `exportUsd`, `importFbx`, `exportFbx`, `importStl`, `exportStl`, `importPly`, `exportPly`, `importDxf`, `exportDxf`, `importMaterialX`, `exportMaterialX`, `blendImport`). See the [Python API](python/lila.ops.md) for the full list of flags. These are the main ones:
 
 | Command | Option | What it does |
 | --- | --- | --- |
-| `exportGltf` | `draco` | Draco-compresses the meshes. Much smaller files; slightly lossy positions. |
+| `exportGltf` | `draco` | Draco-compresses the meshes. Files are much smaller, and positions are slightly lossy. |
 | `exportGltf` | `embedImages` | Puts the textures inside the file. On by default for `.glb`. |
-| `exportCollada` | `kind` | `skeletal` (default) writes meshes, skins and animation, `animation` only the skeleton and its animation, `static` meshes alone. |
+| `exportCollada` | `kind` | `skeletal` (default) writes meshes, skins and animation. `animation` writes only the skeleton and its animation. `static` writes only meshes. |
 | `exportCollada` | `bakeTransforms` | Writes each node's transform as one matrix instead of Maya's translate, rotate and scale. |
 | `exportCollada` / `importCollada` | `takes` / `fps` | Several takes go out as animation clips and come back as takes. Import samples at the file's frame rate unless `fps` is set. |
 | `exportUsd` | `splitLayers` | Writes geometry, materials and animation as separate layers under one root file. |
@@ -218,11 +239,11 @@ Each format's options are on its import and export commands (`importGltf`, `expo
 | `exportStl` / `exportPly` | `binary` | Off writes ASCII. |
 | `importDxf` | `polylines` | Turns every curve into straight segments within `tolerance` (cm). |
 | `importDxf` | `merge` | One curve and one mesh for the whole file instead of one per layer. |
-| `exportDxf` | `version` | `2000` (default) writes splines and polyface meshes; `r12` writes polylines only. |
+| `exportDxf` | `version` | `2000` (default) writes splines and polyface meshes. `r12` writes polylines only. |
 | `exportDxf` | `splines` | Off writes curves as polylines within `tolerance`. |
-| `blendImport` | `evaluate` | `off` (default), `unsupported` bakes objects whose modifiers Lila can't rebuild, `all` bakes every object with modifiers. Needs Blender installed. |
+| `blendImport` | `evaluate` | Default `off`. `unsupported` bakes objects whose modifiers Lila can't rebuild. `all` bakes all objects with modifiers. Needs Blender installed. |
 | `blendImport` | `collections` | Off puts every object at the top instead of in a group per collection. |
-| `blendConvert` | | Converts a `.blend` to a `.lila` in one step. `blendInfo` lists what a file holds without importing it. |
+| `blendConvert` | | Converts a `.blend` to a `.lila` in one step. `blendInfo` lists what is in a file without importing it. |
 
 ## What reads and writes each format
 
@@ -230,7 +251,7 @@ Lila does not use the Autodesk FBX SDK, so no Autodesk licence terms come with i
 
 | Format | Import | Export |
 | --- | --- | --- |
-| FBX | [ufbx](https://github.com/ufbx/ufbx) parses the file; Lila builds the scene from it | Lila's own binary FBX 7.4 writer |
+| FBX | [ufbx](https://github.com/ufbx/ufbx) parses the file, then Lila builds the scene from it | Lila's own binary FBX 7.4 writer |
 | OBJ | Lila's own | Lila's own |
 | COLLADA | Lila's own | Lila's own |
 | STL | Lila's own | Lila's own |
@@ -239,6 +260,6 @@ Lila does not use the Autodesk FBX SDK, so no Autodesk licence terms come with i
 | GoZ | Lila's own | Lila's own |
 | glTF | [cgltf](https://github.com/jkuhlmann/cgltf) parses the file, [Draco](https://github.com/google/draco) decodes compressed meshes | Lila's own writer, Draco for compressed meshes |
 | USD | [OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD) | OpenUSD |
-| Maya | Lila's own, no Maya needed | |
-| Blender | Lila's own, no Blender needed; optional evaluation by an installed Blender | |
+| Maya | Lila's own (doesn't need Maya) | |
+| Blender | Lila's own (doesn't need Blender). Optional evaluation by an installed Blender | |
 | Alembic | [Alembic](https://github.com/alembic/alembic) | [Alembic](https://github.com/alembic/alembic) (Ogawa) |

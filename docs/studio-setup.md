@@ -1,21 +1,21 @@
 # Studio setup
 
-Give every artist the same preferences, shelves, hotkeys and marking menus from a shared folder, and lock the ones they shouldn't change.
+Give your artists the same preferences, shelves, hotkeys and marking menus from a shared folder, and lock the ones they shouldn't change.
 
 ## Get it working
 
 1. Make a folder everyone can read, for example `\\server\lila\prefs`. Only the people who manage it need write access.
-2. Point Lila at it on every workstation:
+2. Point Lila at it on each workstation:
    - Set the environment variable `LILA_STUDIO_PREFS=\\server\lila\prefs`.
    - Or put a `studio.json` next to `lila.exe` in your deployed install: `{"prefs": ["\\\\server\\lila\\prefs"]}`. A relative path is read from the install folder.
 3. Put prefs files in the folder. They have the same names and layout as an artist's own prefs in `%APPDATA%/Lila/prefs` (`~/.config/Lila/prefs` on Linux, `~/Library/Application Support/Lila/prefs` on macOS). Set things up in your own Lila, then copy the files you want, such as `general.json`, `hotkeys.json` or `shelves/Rigging.json`.
 4. Start Lila. The log shows `prefs: studio folder \\server\lila\prefs`.
 
-Any value in the studio folder is a default: an artist who changes it keeps their own value, unless it's locked.
+Values in the studio folder are defaults. Artists can change them to their own, unless they're locked.
 
 ## Lock settings
 
-List JSON pointers under `"$locked"` in a studio file. Locked keys always take the studio value; their rows in **Preferences** are greyed out with "Set by your studio".
+List JSON pointers under `"$locked"` in a studio file. Locked keys always take the studio value, and their rows in **Preferences** are greyed out with "Set by your studio".
 
 ```json
 {
@@ -24,13 +24,13 @@ List JSON pointers under `"$locked"` in a studio file. Locked keys always take t
 }
 ```
 
-- A pointer locks everything under it: `"/fileDialog"` locks every file dialog setting.
-- `"/"` locks the whole file.
+- A pointer locks all the settings under it. For example, `"/fileDialog"` locks all file dialog settings.
+- `"/"` locks all of the file.
 - A locked key with no value in the studio file falls back to Lila's built-in default.
 
 ## Studio shelves
 
-A file in `shelves/` in the studio folder appears as a shelf for everyone. Lock the whole file and it becomes read-only: a lock icon on its tab, no editing, renaming, deleting or dragging buttons in or out.
+A file in `shelves/` in the studio folder appears as a shelf for everyone. If you lock the whole file, the shelf is read-only and its tab shows a lock icon. Artists then can't edit, rename or delete it, or drag buttons in or out.
 
 ```json
 {
@@ -41,9 +41,9 @@ A file in `shelves/` in the studio folder appears as a shelf for everyone. Lock 
 }
 ```
 
-Unlocked, each artist can rearrange it as their own.
+If it's unlocked, each artist can rearrange it as their own.
 
-Hotkeys (`hotkeys.json`), keymaps (`keymaps/<name>.json`, listed in every artist's Hotkey Editor), naming rules (`naming.json`) and Lila's marking menus (`markingMenus/<name>.json`) work the same way. Layouts don't.
+Hotkeys (`hotkeys.json`), keymaps (`keymaps/<name>.json`, listed in each artist's Hotkey Editor), naming rules (`naming.json`) and Lila's marking menus (`markingMenus/<name>.json`) work the same way. Layouts don't.
 
 Sculpt [brush presets](sculpt-brushes.md#presets) in `brushes/` in the studio folder appear in everyone's Sculpt panel. Artists can't delete them from Lila.
 
@@ -51,15 +51,15 @@ Sculpt [brush presets](sculpt-brushes.md#presets) in `brushes/` in the studio fo
 
 ## Updating
 
-Edit the files in the studio folder. Every running Lila picks up the change within about 5 seconds, including new or removed shelves.
+Edit the files in the studio folder. Running copies of Lila pick up the change within about 5 seconds, including new or removed shelves.
 
 ## Troubleshooting
 
 **Nothing from the studio folder applies.** Check the log for the `prefs: studio folder` line. No line means Lila didn't see `LILA_STUDIO_PREFS` (it must be set before Lila starts) or a `studio.json` beside the `lila.exe` that ran.
 
-**A file is ignored.** It isn't valid JSON; the log says `is not a valid JSON object`. A running Lila keeps the last good version it read.
+**A file is ignored.** It isn't valid JSON, and the log says `is not a valid JSON object`. A running Lila uses the last good version it read.
 
-**An artist is off the network.** Lila keeps a copy of each studio file in `%APPDATA%/Lila/studioCache` and uses it while the folder can't be reached, so locks still hold. It catches up when the folder is back.
+**An artist is off the network.** Lila keeps a copy of each studio file in `%APPDATA%/Lila/studioCache` and uses it while the folder can't be reached, so locks still apply. It catches up when the folder is back.
 
 **A setting won't change in Preferences.** It's locked by the studio. Take it out of `"$locked"`.
 
@@ -79,13 +79,13 @@ Settings resolve in this order, later winning: Lila's built-in defaults, studio 
 | --- | --- | --- |
 | `/fileDialog/allowEdit` | `true` | Rename and new folder. |
 | `/fileDialog/allowMove` | `true` | Cut, copy, paste and drag-and-drop. |
-| `/fileDialog/allowDelete` | `true` | Delete. Files under source control are marked for delete; others go to the Recycle Bin or Trash, never deleted outright. |
+| `/fileDialog/allowDelete` | `true` | Delete. Files under source control are marked for delete. Others go to the Recycle Bin or Trash and are never deleted outright. |
 | `/fileDialog/native` | `false` | Use the system's file dialog instead of Lila's. |
 
 ### Privacy settings worth locking
 
 | Key in `general.json` | Default | What it does |
 | --- | --- | --- |
-| `/support/allowScene` | `true` | Lets **Help > Save Support Bundle** include the open scene. Lock it `false` to keep scenes out of bundles. |
+| `/support/allowScene` | `true` | Lets **Help > Save Support Bundle** include the open scene. Lock it `false` to leave scenes out of bundles. |
 | `/telemetry/usage` | Ticked at first run | Usage statistics (see [Telemetry and privacy](privacy.md)). |
-| `/telemetry/crashSend` | Asked once | Crash reports: `"auto"` sends them, `"ask"` offers it in the crash dialog, `"off"` never sends. Locked, artists aren't asked. |
+| `/telemetry/crashSend` | Asked once | Crash reports. `"auto"` sends them, `"ask"` offers to in the crash dialog, and `"off"` never sends them. If it's locked, artists aren't asked. |

@@ -1,6 +1,6 @@
 # Lens flares
 
-Ghosts, halos, star rays and anamorphic streaks from bright light, glare from lights you choose, and dirt on the lens that lights up with them.
+Bright light can make ghosts, halos, star rays and anamorphic streaks on the lens. You can choose lights to glare, and add dirt on the lens that lights up with them.
 
 ![A lamp flaring through the Vintage Glass lens](images/lens-flares.png)
 
@@ -15,7 +15,7 @@ lensPreset("Anamorphic Scope", camera="shotCam")  # also sets the camera's squee
 setAttr("lamp1.lensFlare", True)
 ```
 
-Star rays follow the camera's **aperture blades** (an odd count gives twice as many rays); with no camera, six. A camera's **anamorphic squeeze** stretches the ghosts and streaks wide.
+Star rays follow the camera's **aperture blades** (an odd count gives twice as many rays). With no camera there are six. A camera's **anamorphic squeeze** stretches the ghosts and streaks wide.
 
 **Lens dirt** is an image of smudges that bloom and flare light up. Type a built-in name into **Lens Dirt** (`dust`, `smudge`, `streaks`, `rain`) or browse to your own: a dark image with light smudges, any size (it stretches to fit the frame).
 
@@ -25,7 +25,7 @@ Star rays follow the camera's **aperture blades** (an odd count gives twice as m
 
 **The whole picture fills with colour.** A large bright area (a sky, a strong emissive) is over the threshold. Raise **Flare Threshold**, or lower **Lens Flare** and **Flare Halo**.
 
-**Lens dirt doesn't show.** It only lights where bloom or flare reach it: turn up **Bloom** or **Lens Flare**, and **Lens Dirt Intensity**.
+**Lens dirt doesn't show.** It only lights where bloom or flare reach it. Turn up **Bloom** or **Lens Flare**, and **Lens Dirt Intensity**.
 
 ## Options
 

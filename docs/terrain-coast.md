@@ -1,6 +1,6 @@
 # Coast and water
 
-Give a terrain a real seabed, beaches, reefs and mangroves, carve boat channels through lagoons, dam a valley into a reservoir, and get boat and air routes that engines can drive traffic on.
+You can give a terrain a real seabed and beaches, and add reefs and mangroves. You can also carve boat channels through lagoons and dam a valley into a reservoir. Lila also makes boat and air routes that engines can drive traffic on.
 
 ![Coast Overlay on a coast with its material layers and sea: boat lanes, depth contours off the shore and a braided channel cut inland](images/terrain-coast/overlay.png)
 
@@ -21,13 +21,13 @@ terrainRoutes('Terrain')
 waterCheck('Terrain')['ok']
 ```
 
-Everything lives in the terrain's nodes: edit the terrain and the coast follows. **Export Terrain** and **Send Terrain to Unreal** take the coast and routes along. GEBCO's credit is written to the terrain data folder's `ATTRIBUTION.txt`; ship it with your game.
+The coast is stored in the terrain's nodes, so it updates when you edit the terrain. **Export Terrain** and **Send Terrain to Unreal** include the coast and routes. GEBCO's credit is written to the terrain data folder's `ATTRIBUTION.txt`, which you should ship with your game.
 
 ## Bathymetry
 
-With no file, **Bathymetry** lays a shelf profile off the shore. **Fetch for Area** in its option box downloads GEBCO for the terrain's area through OpenTopography with your API key; the box shows the download size, and a download over 25 MB needs **Allow Large Download**.
+With no file, **Bathymetry** lays a shelf profile off the shore. **Fetch for Area** in its option box downloads GEBCO for the terrain's area through OpenTopography with your API key. The box shows the download size, and a download over 25 MB needs **Allow Large Download**.
 
-**The notes say "profile alone".** The grid wasn't used: the terrain isn't georeferenced (import it with **Real Place**), the grid doesn't cover it, or the file couldn't be read.
+**The notes say "profile alone".** The grid wasn't used. Either the terrain isn't georeferenced (import it with **Real Place**), the grid doesn't cover it, or the file couldn't be read.
 
 ## Coast masks
 
@@ -41,7 +41,7 @@ With no file, **Bathymetry** lays a shelf profile off the shore. **Fetch for Are
 
 ## Channels
 
-**Add Channel** draws on the terrain: click along the line, Enter finishes, Z or Backspace removes the last point, Esc clears and Esc again leaves. With a curve selected, the channel follows the curve. Shift+click the menu item to set the craft, braids and width first.
+**Add Channel** draws on the terrain. Click along the line and press Enter to finish. Z or Backspace removes the last point, Esc clears the line and Esc again leaves. With a curve selected, the channel follows the curve. Shift+click the menu item to set the craft, braids and width first.
 
 **A warning says the cells are coarse.** On 10 m to 20 m elevation cells, channels come out wider than asked. Raise the terrain's resolution for narrow channels.
 
@@ -49,15 +49,15 @@ With no file, **Bathymetry** lays a shelf profile off the shore. **Fetch for Are
 
 ## Reservoirs
 
-**Reservoir**: click one side of the valley, then the other. The dam fills a lake behind it to the spillway and runs a river down the valley.
+Run **Reservoir** and click one side of the valley, then the other. The dam fills a lake behind it to the spillway and runs a river down the valley.
 
 **No lake appears.** The valley behind the dam is higher than the spillway sill, so there is nothing to fill. Raise **Crest Height** or move the dam downstream.
 
 ## Routes
 
-**Water Routes** builds the route graph: coast lanes on a depth contour, channel strands, river reaches, and links joining loose lane ends over open water. **Harbour Lane** routes a berth (select a locator) out to the nearest lane. **Airstrip**: click both runway ends; it grades the runway and adds approach and departure corridors.
+**Water Routes** builds the route graph. It has coast lanes on a depth contour, channel strands, river reaches, and links that join loose lane ends over open water. **Harbour Lane** routes a berth (select a locator) out to the nearest lane. For **Airstrip**, click both runway ends. It grades the runway and adds approach and departure corridors.
 
-**Water Check** lists, each with its position:
+**Water Check** lists these issues, each with its position:
 
 | Issue | Fix |
 | --- | --- |
@@ -67,7 +67,7 @@ With no file, **Bathymetry** lays a shelf profile off the shore. **Fetch for Are
 | `airClearance` | A corridor passes too low over the ground. Move the strip or turn it away from hills. |
 | `shortRunway` | The runway is shorter than its aircraft needs. |
 
-**Route Curves** makes a curve per lane in the scene. **Export Routes** writes `<name>_coast.json` and `<name>_routes.json` (with a ZoneGraph-style block) for any engine. **Send Routes to Unreal** places each lane as a spline actor with a `LilaWaterRoute` component holding its craft, kind, width, depth or clearance, tagged `LilaWaterRoute`.
+**Route Curves** makes a curve per lane in the scene. **Export Routes** writes `<name>_coast.json` and `<name>_routes.json` (with a ZoneGraph-style block) for any engine. **Send Routes to Unreal** places each lane as a spline actor tagged `LilaWaterRoute`. The actor's `LilaWaterRoute` component stores the lane's craft, kind, width, and depth or clearance.
 
 ## Tune it
 

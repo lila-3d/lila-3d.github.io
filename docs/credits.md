@@ -9,7 +9,7 @@ Who is credited in Lila, and how to get your name listed.
 1. Support Lila on [Ko-fi](https://ko-fi.com/jaredtaylor) or [GitHub Sponsors](https://github.com/sponsors/Vaei). On Ko-fi, leave the donation public. On GitHub, make the sponsorship public.
 2. Once your total reaches $30, your name appears in **Help > Credits** within a day.
 
-Totals add up across donations, in US dollars. Buying Lila on Steam pays for Lila itself, so it doesn't count toward a tier; Lila's supporter DLC on Steam does, up to Legendary.
+Totals add up across donations, in US dollars. Buying Lila on Steam pays for Lila itself, so it doesn't count toward a tier. Lila's supporter DLC on Steam does count, up to Legendary.
 
 ## Tiers
 
@@ -28,9 +28,9 @@ Contributors and testers are credited for their work, in their own sections belo
 
 ## Links
 
-Eternal supporters and contributors can add one link: their own profile on GitHub, ArtStation, LinkedIn, YouTube or X. Personal sites aren't accepted. Every link and every change is approved by hand, and a link can change once every 12 months.
+Eternal supporters and contributors can add one link to their own profile on GitHub, ArtStation, LinkedIn, YouTube or X. Personal sites aren't accepted. All links and changes to them are approved by hand, and you can change a link once every 12 months.
 
-Links are checked every night. A link that redirects elsewhere, gets flagged by a security scanner, or stays dead for 30 days is removed; your name stays.
+Links are checked every night. A link is removed if it redirects elsewhere, gets flagged by a security scanner, or is dead for 30 days. Your name is still listed.
 
 To report a link, right-click it in **Help > Credits** and choose **Report This Link**.
 

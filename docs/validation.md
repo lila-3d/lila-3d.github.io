@@ -1,6 +1,6 @@
 # Validation
 
-Show your pipeline's info, warnings and errors on the objects, components and attributes they're about. The outliner badges the rows, the Attribute Editor marks the exact field, and **File > Validation** lists everything.
+Show your pipeline's messages (info, warning or error) on the object, component or attribute they're about. The outliner badges the rows, the Attribute Editor marks the field, and **File > Validation** lists them all.
 
 > Available for Python (`reportIssue` and friends), MCP and C++ (`#include <lila/Diagnostics.h>`, `lila::scene::diagnostics`).
 
@@ -15,7 +15,7 @@ reportIssue("/World/crate.health:max", m="Max health must be above 0", severity=
             fix="setAttr('crate.health:max', 100)")
 ```
 
-2. The row gets a badge; hover it for every issue on the object. Select it, and the Attribute Editor lists them at the top and badges the attributes.
+2. The row gets a badge. Hover it to see the object's issues. When you select the object, the Attribute Editor lists them at the top and badges the attributes.
 
 3. Make it a validator so it runs again on demand and replaces its old results:
 
@@ -42,7 +42,7 @@ validate()   # or File > Validate Scene, or Validate in the panel
 | `crate.translate`, `/World/crate.health:max` | That attribute, when the object has one by that name. |
 | `crate.transform` | A component: a node type, an attribute category, an Attribute Editor section or an attribute namespace (`health` for `health:*`). |
 | `crate.healthcomponent:health` | `healthcomponent:health` if the object has it, else `health` within that component. |
-| *(none)* | The scene as a whole. Shown only in the panel. |
+| *(none)* | The scene itself. Shown only in the panel. |
 
 ## Troubleshoot
 
@@ -50,19 +50,19 @@ validate()   # or File > Validate Scene, or Validate in the panel
 
 **A command fails with "is blocked by".** An issue lists that command in `blocks`. Fix it, or clear it with `clearIssues(id=...)`.
 
-**An Unreal send fails with "blocked by validation".** `unrealPlaceInstances`, `unrealSync` and `unrealSendCurve` run every validator first and stop on an issue on what they send whose `blocks` lists `unreal`, `*` or the command. Other issues on it come back in the result's `issues` (placements) or the log.
+**An Unreal send fails with "blocked by validation".** `unrealPlaceInstances`, `unrealSync` and `unrealSendCurve` run all validators first. They stop if something they're sending has an issue whose `blocks` lists `unreal`, `*` or the command. Its other issues come back in the result's `issues` (placements) or the log.
 
 **Issues are gone after reopening the scene.** They're never saved. Run your validators again.
 
-**Info has no badge in the outliner.** It's off by default: turn on **Preferences > Interface > Issues > Badge info in the outliner**.
+**Info has no badge in the outliner.** It's off by default. Turn on **Preferences > Interface > Issues > Badge info in the outliner**.
 
 ## Tune it
 
 | Call | What it does |
 |---|---|
 | `reportIssue(target, m=, severity=, source=, blocks=, fix=)` | `severity`: `info`, `warning` (default) or `error`. `blocks`: commands refused while it stands. `fix`: Python run by **Fix**. |
-| `clearIssues(objects, source=, severity=, id=)` | Removes matching issues; everything when nothing narrows it. |
-| `listIssues(objects, source=, severity=, blocking=, hierarchy=)` | Issues as dicts; `severity` keeps that and worse. |
+| `clearIssues(objects, source=, severity=, id=)` | Removes matching issues, or all of them when you give no arguments. |
+| `listIssues(objects, source=, severity=, blocking=, hierarchy=)` | Returns issues as dicts. `severity` limits them to that level and worse. |
 | `validate(names)`, `validate(list=True)` | Runs validators, all when none are named. |
 | `addValidator(name, command=, doc=)`, `removeValidator(names)` | A validator's issues are cleared each time it runs, and when it's removed. |
 | `fixIssue(ids)` | Runs fixes, then that issue's validator again. |

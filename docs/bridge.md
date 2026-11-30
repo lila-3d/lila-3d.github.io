@@ -6,7 +6,7 @@ Joins two borders with a band of faces that follows the shape around it, even wh
 
 ## Get it working
 
-1. In edge mode, select two borders: two holes, two open edges, or the whole border of one slot or sliver.
+1. In edge mode, select two borders. They can be two holes, two open edges, or the full border of one slot or sliver.
 2. Choose **Model > Bridge**, or tap **B** with the edges selected.
 3. Adjust **Curve Type**, **Divisions** and the rest in the panel that opens. Each change redoes the bridge.
 
@@ -28,7 +28,7 @@ polyBridge(curveType="auto", divisions=-1)
 
 ## Open ends
 
-When the two borders are open and their ends are joined by more border (the short ends of a slot), the end rows land on that border's points and weld, so nothing is left loose:
+When the two borders are open and their ends are joined by more border (the short ends of a slot), the end rows snap to that border's points and weld to them, which closes the ends:
 
 - With **Divisions** `-1`, the row count matches the points on the end border.
 - A row with no end border point within **Weld Tolerance** splits the end border edge instead.
@@ -38,7 +38,7 @@ Borders that meet at a point (a sliver between two curves) close to that point w
 
 ## Different edge counts
 
-Borders pair by length along them. The extra edges end in 3-to-1 quads spread over the middle rows; an odd difference leaves one triangle. With **Divisions** `0` there are no middle rows to spread over, so the difference is made up with triangles. **Transition** **Triangles** fans them in the middle row instead.
+Borders pair by length along them. The extra edges end in 3-to-1 quads spread over the middle rows, and an odd difference leaves one triangle. With **Divisions** `0` there are no middle rows to spread over, so the difference is made up with triangles. **Transition** **Triangles** fans them in the middle row instead.
 
 ## Troubleshooting
 
@@ -56,8 +56,8 @@ Most options explain themselves in the panel. These need a word:
 
 | Option | What it does |
 | --- | --- |
-| **Path** curve type | The band follows a curve: set **Path Curve** to a curve's name. Its ends map onto the two borders' centres. |
-| **Connect** | **Loop Pairs** joins each loop to its nearest; **Open Chain** runs one bridge through every selected loop in order (wire rings with no faces work too); **Closed Chain** also joins the last to the first. |
+| **Path** curve type | The band follows a curve. Set **Path Curve** to the curve's name. Its ends map onto the two borders' centres. |
+| **Connect** | **Loop Pairs** joins each loop to its nearest. **Open Chain** runs one bridge through all selected loops in order (wire rings with no faces work too). **Closed Chain** also joins the last to the first. |
 | **Merge** | Collapses the two borders into one row at **Merge Factor** instead of making faces. |
-| **Profile** | Bulges (positive) or pinches the middle rows, as a fraction of the gap; **Profile Shape** sets the falloff. |
+| **Profile** | Bulges (positive) or pinches the middle rows, as a fraction of the gap. **Profile Shape** sets the falloff. |
 | `pairs` flag | Further points to hold together, from Python: `polyBridge(pairs=[[12, 40], [18, 47]])`. |

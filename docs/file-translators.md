@@ -2,7 +2,7 @@
 
 Add any file format to File > Open and Import, in Python or C++.
 
-The examples read Blender 5.0's default scene: a cube, a camera and a point light in a collection. Lila opens `.blend` files with its own translator ([File formats](formats.md)); these show the API, not a replacement.
+The examples read Blender 5.0's default scene, which has a cube, a camera and a point light in a collection. They only show the API. Lila opens `.blend` files with its own translator ([File formats](formats.md)).
 
 ## Get it working
 
@@ -10,13 +10,13 @@ The full sources are in the SDK's `examples` folder: `blend_scene_py.py` (Python
 
 **Python:** copy `blend_scene_py.py` into `%APPDATA%/Lila/extensions` and run `loadExtension("blend_scene_py")`. Compressed `.blend` files need Lila's Python 3.14, for `compression.zstd`.
 
-**C++:** build `blend_scene/` like any [C++ extension](cpp-extensions.md) and run `loadExtension("blendScene")`. It links zstd: add `zstd` to your `vcpkg.json`.
+**C++:** build `blend_scene/` like any [C++ extension](cpp-extensions.md) and run `loadExtension("blendScene")`. It links zstd, so add `zstd` to your `vcpkg.json`.
 
-Then **File > Open** a `.blend`. The outliner shows a `Collection` group holding `Cube`, `Camera` and `Light`.
+Then **File > Open** a `.blend`. The outliner shows a `Collection` group containing `Cube`, `Camera` and `Light`.
 
 ## How it works
 
-A translator is a command that takes the path, registered against a file extension. Import-only is enough: Open then starts a new scene and imports into it.
+A translator is a command that takes the path, registered against a file extension. You only need an import command. Open then starts a new scene and imports into it.
 
 Python:
 
@@ -38,11 +38,11 @@ Pass `export_=` (Python) or `.exportSelection` (C++) as well to support **Export
 
 ### Reading the .blend
 
-A `.blend` is Blender's memory written to disk, so it needs no Blender to read:
+A `.blend` is Blender's memory written to disk, so you can read it without Blender:
 
 1. If it starts with the zstd magic `28 B5 2F FD`, decompress it. Blender writes several frames, so decompress as a stream.
 2. A Blender 5.0 header is 17 bytes, `BLENDER17-01v0500`. Blocks follow, each with a 32-byte header: code (4 bytes, `OB`, `ME`, `SC`, `DATA`...), struct index (4), address (8), size (8), count (8).
-3. The `DNA1` block describes every struct: its field names, types and sizes. Compute field offsets from it instead of hard-coding them, and the reader keeps working when Blender adds fields.
+3. The `DNA1` block describes every struct, with its field names, types and sizes. Compute field offsets from it, because hard-coded ones break when Blender adds fields.
 4. Pointers are addresses of other blocks. Look them up in an address-to-block map.
 
 What the example reads:
@@ -58,13 +58,13 @@ What the example reads:
 ### Converting to Lila
 
 - **Units:** Blender is in metres, Lila in cm. Multiply positions and distances by 100.
-- **Axes:** Blender is Z up. In a Z-up Lila scene its coordinates carry over unchanged. In a Y-up scene, turn them -90° on X: `(x, y, z)` becomes `(x, z, -y)`. Check `lila.math.up_axis()` (Python) or `math::upAxis()` (C++).
+- **Axes:** Blender is Z up. In a Z-up Lila scene its coordinates don't change. In a Y-up scene, turn them -90° on X: `(x, y, z)` becomes `(x, z, -y)`. Check `lila.math.up_axis()` (Python) or `math::upAxis()` (C++).
 - **Meshes:** turn the points onto Lila's axes, and the object's matrix with them (`axes * M * axesᵀ`).
 - **Cameras and lights:** both look down their local -Z in Blender and Lila, so only the world axes turn (`axes * M`).
 
 ## Troubleshooting
 
-**"not a Blender 5.0 file".** The header isn't `BLENDER17-01v`. Blender 4.x and older use a 12-byte header and 24-byte block headers; branch on the header to support them.
+**"not a Blender 5.0 file".** The header isn't `BLENDER17-01v`. Blender 4.x and older use a 12-byte header and 24-byte block headers. Branch on the header to support them.
 
 **"compressed .blend files need Python 3.14 or later".** `compression.zstd` is missing. Run it in Lila's Python, or save the `.blend` uncompressed (**File > Save As > Compress** off in Blender).
 

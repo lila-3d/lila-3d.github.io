@@ -1,6 +1,6 @@
 # Getting started
 
-A cube in the viewport that you can orbit, select, move and save, using the same mouse and keys as Maya.
+Make a cube, orbit around it, move it and save it. The mouse and keys are the same as Maya's.
 
 <!-- TODO image: persp view with a cube selected and the move manipulator showing (images/getting-started/first-cube.png) -->
 
@@ -24,7 +24,7 @@ A cube in the viewport that you can orbit, select, move and save, using the same
 | **[** and **]** | Undo and redo camera moves |
 | **Space** (tap) | Switch between one view and four |
 
-Dragging the view cube in the corner orbits too: left-drag orbits, middle-drag pans, right-drag zooms.
+You can also drag the view cube in the corner. Left-drag orbits, middle-drag pans and right-drag zooms.
 
 ## Select
 
@@ -49,7 +49,7 @@ Dragging the view cube in the corner orbits too: left-drag orbits, middle-drag p
 | **D** (hold) | Move the pivot |
 | **X**, **C**, **V** (hold) | Snap to grid, edge or vertex while dragging |
 
-Hold **W**, **E** or **R** and left-click for that tool's marking menu: world or object space, pivot editing, soft select.
+Hold **W**, **E** or **R** and left-click for that tool's marking menu, which has world or object space, pivot editing and soft select.
 
 ## See it differently
 
@@ -58,7 +58,7 @@ Hold **W**, **E** or **R** and left-click for that tool's marking menu: world or
 | **4** | Wireframe |
 | **5** | Shaded |
 | **6** | Textured |
-| **7** | Scene lights on/off (environment stays) |
+| **7** | Scene lights on/off (doesn't affect the environment) |
 | **1**, **2**, **3** | Smooth preview off, cage, on |
 | **Ctrl+1** | Only the selection (isolate) |
 | **H** | Hide or show the selection |
@@ -66,16 +66,16 @@ Hold **W**, **E** or **R** and left-click for that tool's marking menu: world or
 
 ## Find the rest
 
-- **Ctrl+T** searches every menu command by name.
-- Hold **F1** for every hotkey. **Edit > Hotkey Editor** changes them.
-- Bring your Maya hotkeys: **Import from Maya** in the Hotkey Editor reads a hotkey set from `Documents/maya/<version>/prefs/hotkeys` (`.mhk`, or `userHotkeys.mel` from older Maya). Custom scripts and Maya-only commands are listed as skipped.
-- Keep several hotkey sets: the **Keymap** list at the top of the Hotkey Editor switches between them, and its **...** menu makes, renames, imports and exports them. A `.lilakeys` file shares one with someone else.
-- Hotkeys follow the letters printed on your keys, so **Z** undoes on any layout. To keep them where they sit on a US keyboard instead, set **Preferences > Interface > Hotkeys follow** to **Key positions (US layout)**. The number keys always work by position, so AZERTY users press them unshifted.
-- Hold **Space** for the hotbox: every menu at the cursor.
-- The menu bar shows the menus for what you're doing: a sculpt tool brings up **Sculpt**, the UV editor **UV**, a joint selection **Rig**. **F3** to **F7** pin the Model, Rig, Animate, Texture or Level menus until you press the key again. **Preferences > Interface > Show all menus** keeps every menu up.
-- The tabs at the top (**Model**, **UV**, **Sculpt**, **Texture**, **Bake**, **Rig**, **Animate**, **Level**, more under **+**) arrange the panels for that work. Every tool and menu works in any of them.
+- **Ctrl+T** searches menu commands by name.
+- Hold **F1** to see all the hotkeys. You can change them in **Edit > Hotkey Editor**.
+- To bring your Maya hotkeys, use **Import from Maya** in the Hotkey Editor. It reads a hotkey set from `Documents/maya/<version>/prefs/hotkeys` (`.mhk`, or `userHotkeys.mel` from older Maya). Custom scripts and Maya-only commands are listed as skipped.
+- You can have several hotkey sets. Switch between them with the **Keymap** list at the top of the Hotkey Editor. Its **...** menu makes, renames, imports and exports them. To share one, send someone its `.lilakeys` file.
+- Hotkeys follow the letters printed on your keys, so **Z** undoes on any layout. To use their positions on a US keyboard instead, set **Preferences > Interface > Hotkeys follow** to **Key positions (US layout)**. The number keys always work by position, so AZERTY users press them unshifted.
+- Hold **Space** for the hotbox, which has every menu at the cursor.
+- The menu bar shows the menus for what you're doing. A sculpt tool shows **Sculpt**, the UV editor shows **UV** and a joint selection shows **Rig**. **F3** to **F7** pin the Model, Rig, Animate, Texture or Level menus until you press the key again. Turn on **Preferences > Interface > Show all menus** to always show all of them.
+- The tabs at the top (**Model**, **UV**, **Sculpt**, **Texture**, **Bake**, **Rig**, **Animate**, **Level**, more under **+**) arrange the panels for that work. All tools and menus work in any of them.
 - Right-click the row along the top of a viewport and choose **Customize Header...** to put any command on it, or a menu of your own commands.
-- A small triangle in the corner of a panel button means it has options: click the corner, right-click or **Shift**+click the button.
+- A small triangle in the corner of a panel button means it has options. Click the corner, or right-click or **Shift**+click the button, to open them.
 - **Z** or **Ctrl+Z** undoes, **Shift+Z** redoes, **G** repeats the last command.
 
 ## Troubleshooting
@@ -84,15 +84,15 @@ Hold **W**, **E** or **R** and left-click for that tool's marking menu: world or
 
 **The object vanished.** It's hidden (**Display > Show All**) or out of view (**A** frames everything).
 
-**A key does something else.** A tool is active and claims it; press **Esc** or **Q**.
+**A key does something else.** The active tool is using that key. Press **Esc** or **Q**.
 
-**A menu is missing from the menu bar.** It belongs to other work. Hold **Space** for the hotbox or press **Ctrl+T**; both reach every menu.
+**A menu is missing from the menu bar.** It belongs to other work. Find it by holding **Space** for the hotbox or pressing **Ctrl+T**.
 
 **Text and icons are too small on a 4K screen.** Set **Preferences > Interface > UI scale** and restart Lila.
 
-**The shelf is gone.** It's hidden by default: **\`** opens the floating shelf, and **Preferences > Interface > Show shelf** docks it.
+**The shelf is gone.** It's hidden by default. **\`** opens the floating shelf, and **Preferences > Interface > Show shelf** docks it.
 
 ## Next
 
-- [Essentials](essentials.md): snapping, pivots, symmetry, primitives at the cursor and the rest of day one.
+- [Essentials](essentials.md) covers what to know on day one, such as snapping, pivots and creating primitives in place.
 - [Duplicate and instance](duplicate.md).

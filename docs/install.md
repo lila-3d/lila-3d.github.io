@@ -1,6 +1,6 @@
 # Install Lila
 
-Lila installed on Windows, started, and keeping itself up to date.
+How to install Lila on Windows, update it and uninstall it.
 
 ## Get it working
 
@@ -11,21 +11,21 @@ Lila installed on Windows, started, and keeping itself up to date.
 
 <!-- TODO image: the "Windows protected your PC" dialog with More info clicked and Run anyway showing (images/install/smartscreen.png) -->
 
-Check your PC against the [system requirements](requirements.md) first: Lila needs 64-bit Windows 10 or 11 and a GPU with Vulkan 1.3.
+Check your PC against the [system requirements](requirements.md) first. Lila needs 64-bit Windows 10 or 11 and a GPU with Vulkan 1.3.
 
 ## Updates
 
-Lila checks for a new version each time it starts. When there is one, click **Install Now**, or **Install When Lila Closes** to keep working: Lila downloads it in the background and installs it once you close Lila. Usually it downloads only the files that changed, and an interrupted download picks up where it stopped.
+Lila checks for a new version each time it starts. When there is one, click **Install Now**. If you're still working, click **Install When Lila Closes**, and Lila downloads it in the background and installs it once you close Lila. Usually it downloads only the files that changed, and an interrupted download resumes from where it stopped.
 
 To check now, choose **Help > Check for Updates...**.
 
 ## Uninstall
 
-In Windows, open **Settings > Apps > Installed apps**, find **Lila** and choose **Uninstall**. Your preferences stay in `%APPDATA%\Lila`. Delete that folder to remove them too.
+In Windows, open **Settings > Apps > Installed apps**, find **Lila** and choose **Uninstall**. Uninstalling leaves your preferences in `%APPDATA%\Lila`. Delete that folder to remove them too.
 
 ## Troubleshooting
 
-**There's no Run anyway button.** Click **More info** first. If it's still missing, your organisation blocks unsigned apps: ask IT to allow the installer.
+**There's no Run anyway button.** Click **More info** first. If it's still missing, your organisation blocks unsigned apps, so ask IT to allow the installer.
 
 **The browser says the download isn't commonly downloaded.** Choose **Keep** from the download's menu. To be sure the file is the real one, compare its SHA-256 with the one on the download dialog:
 
@@ -39,7 +39,7 @@ Get-FileHash .\Lila-0.1.0-Setup.exe
 
 **Lila is broken after an update, or files are missing.** Choose **Help > Reinstall Lila...**. It downloads the full installer and replaces every Lila program file. Your preferences and scenes aren't touched.
 
-**Lila starts, but the viewport is black or missing.** Your GPU driver is too old: see [system requirements](requirements.md).
+**Lila starts, but the viewport is black or missing.** Your GPU driver is too old. See [system requirements](requirements.md).
 
 **Lila crashes on startup.** See [Support](support.md).
 
@@ -47,6 +47,6 @@ Get-FileHash .\Lila-0.1.0-Setup.exe
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| **Preferences > General > Check for Lila updates at startup** | On | Looks for a new version at startup. Nothing about you is sent. |
+| **Preferences > General > Check for Lila updates at startup** | On | Looks for a new version at startup. It doesn't send any information about you. |
 | **Skip This Version** on the update notice | | Stops the notice for that version. Later versions still show it. |
 | `LILA_NO_UPDATE_CHECK=1` | Unset | Environment variable that turns the startup check off, for studio machines. |

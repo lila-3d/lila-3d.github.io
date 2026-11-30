@@ -1,6 +1,6 @@
 # Threads and big meshes
 
-Scripts can read a mesh of millions of points as numpy arrays in milliseconds, crunch them on every core with worker threads, and write the result back as one undo step.
+Scripts can read a mesh of millions of points as numpy arrays in milliseconds. You can process them on all cores with worker threads and write the result back as one undo step.
 
 ## Get mesh data fast
 
@@ -16,28 +16,28 @@ uvs = ship.uvs_array("uv0")                  # (C, 2) float32, one per face-vert
 colors, domain = ship.attribute_array("color")
 ```
 
-`points_array()` is a view of the mesh itself, so it costs nothing however big the mesh is. `normals_array()` and `tangents_array()` are computed once per mesh state: later calls return the same array until the mesh changes. The other arrays are copies, made on every core.
+`points_array()` is a view of the mesh itself, so it costs nothing however big the mesh is. `normals_array()` and `tangents_array()` are computed once, and later calls return the same array until the mesh changes. The other arrays are copies, and Lila uses all cores to make them.
 
-The arrays are read-only snapshots: editing the mesh later never changes them, so any thread can read them.
+The arrays are read-only snapshots. Editing the mesh later doesn't change them, so any thread can read them.
 
-Don't use `Node.points` on big meshes: it builds one Python object per point, thousands of times slower.
+Don't use `Node.points` on big meshes. It builds one Python object per point and is thousands of times slower.
 
 ### Which row is which
 
-Each attribute lives on one domain, and its array has one row per element of that domain:
+Each attribute belongs to one domain, and its array has one row per element of that domain:
 
 | Domain | Rows | Same order as |
 | --- | --- | --- |
 | `point` | `N` points | `points_array()` |
 | `edge` | `E` edges | `edge_arrays()` |
 | `face` | `F` faces | `face_arrays()` counts |
-| `corner` | `C` face-vertices: faces in order, corners around each face | `face_arrays()` points |
+| `corner` | `C` face-vertices, with faces in order and corners around each face | `face_arrays()` points |
 
-Normals, tangents and uvs are per corner, never per point: a point on a hard edge or uv seam has a different value in each face. Corner `k`'s point is `face_points[k]`. Vertex colors can be per point or per corner, so `attribute_array` returns the domain with the array; `attribute_names()` lists every attribute as `(name, domain, type)`.
+Normals, tangents and uvs are per corner and never per point, because a point on a hard edge or uv seam has a different value in each face. Corner `k`'s point is `face_points[k]`. Vertex colors can be per point or per corner, so `attribute_array` returns the domain with the array. `attribute_names()` lists the attributes as `(name, domain, type)`.
 
 ### Write into your own buffer
 
-Every getter takes `out=`: it fills your numpy array and returns it, instead of allocating a new one. It converts while it copies, so `out=` in the dtype your engine or GPU buffer wants saves a pass:
+All the getters take `out=`. The getter then fills your numpy array and returns it instead of allocating a new one. It converts while it copies, so you save a pass if `out=` has the dtype your engine or GPU buffer wants:
 
 ```python
 import numpy as np
@@ -50,7 +50,7 @@ ship.uvs_array("uv0", out=uvs)
 counts, face_points = ship.face_arrays(out=(np.empty(n_faces, np.int32), np.empty(n_corners, np.int32)))
 ```
 
-`out` must be writable, C-contiguous, and either the getter's shape or flat. Float data takes float32 or float64; indices and int attributes take any of float32, float64, int32, uint32, int64 or bool.
+`out` must be writable, C-contiguous, and either the getter's shape or flat. Float data takes float32 or float64. Indices and int attributes also take int32, uint32, int64 or bool.
 
 ## Use worker threads
 
@@ -75,7 +75,7 @@ with ThreadPoolExecutor(max_workers=workers) as pool:
 print("mean", np.sum(sums, axis=0) / len(points))
 ```
 
-A plain `points.mean(axis=0)` is already fast. Threads pay off when each chunk does real work: distances, a KD-tree query, noise, per-face maths.
+A plain `points.mean(axis=0)` is already fast. Threads help when each chunk does real work, such as distances, noise, a KD-tree query or per-face maths.
 
 Pure Python loops (`for p in points:`) hold the GIL, so threads don't speed them up. Keep the inner loop in numpy.
 
@@ -89,7 +89,7 @@ points = ship.points_array(base=True)
 ship.set_points(points * 1.1)                # one undo step
 ```
 
-`set_points` moves every point of the base mesh (the mesh under its modifiers), so read with `base=True` when the mesh has modifiers. One row per point, in `points_array`'s order.
+`set_points` moves all the points of the base mesh (the mesh under its modifiers), so read with `base=True` when the mesh has modifiers. Give it one row per point, in `points_array`'s order.
 
 Vertex colors work the same way: `get_colors()` and `set_colors()`.
 
@@ -125,9 +125,9 @@ With a `title`, the job shows as a progress indicator with a Cancel button, and 
 
 Errors go to `on_error(exception)`, or to the script editor's log by default. `job.cancel()` asks the function to stop, and `job.result()` waits for it and returns its value.
 
-In `lilabatch`, call `job.wait()` before the script ends; it also runs `done`.
+In `lilabatch`, call `job.wait()` before the script ends. It also runs `done`.
 
-From a worker, `lila.tasks.call_on_main(fn, *args)` runs anything on the main thread and returns a `Future`.
+From a worker, `lila.tasks.call_on_main(fn, *args)` runs a function on the main thread and returns a `Future`.
 
 ## What's thread safe
 
@@ -211,12 +211,12 @@ LILA_EXTENSION_EXPORT void lilaExtensionUninit(ext::Context&)
 ```
 
 - `tasks::runInBackground(title, total, work, onDone)` runs `work(Task&)` on a new thread under a background progress indicator, then `onDone(error)` on the main thread. `error` is null on success, or what `work` threw (`tasks::Cancelled` after Cancel).
-- `Task::progress` is a `progress::Scope`: `step()` it from any thread. `Task::cancelled()` and `checkCancel()` see Cancel and `Job::cancel()`.
-- `tasks::runAndWait(fn)` runs `fn` on a worker and returns when it has, keeping the UI painting meanwhile. Use it inside a command that must finish before it returns. Open a `progress::Scope` around it for a title and bar.
+- `Task::progress` is a `progress::Scope`, and you can `step()` it from any thread. `Task::cancelled()` and `checkCancel()` see Cancel and `Job::cancel()`.
+- `tasks::runAndWait(fn)` runs `fn` on a worker and returns when it's done. The UI still paints while it waits. Use it inside a command that must finish before it returns. Open a `progress::Scope` around it for a title and bar.
 - `tasks::postToMain(fn)` queues `fn` for the main thread from any thread. `tasks::isMainThread()` tells you where you are.
 - TBB runs on Lila's own thread pool.
 
-Wait for every running job in `lilaExtensionUninit`: a job must not run the extension's code after it unloads.
+Wait for all running jobs in `lilaExtensionUninit`, because a job must not run the extension's code after it unloads.
 
 ## Troubleshooting
 
@@ -224,11 +224,11 @@ Wait for every running job in `lilaExtensionUninit`: a job must not run the exte
 
 **"points_array uses the scene, so it runs on the main thread only".** Get arrays on the main thread and pass them to the worker.
 
-**"setMeshPoints: Ship has N points, got M".** The array doesn't match the base mesh. Read it with `points_array(base=True)`: modifiers can change the point count.
+**"setMeshPoints: Ship has N points, got M".** The array doesn't match the base mesh. Read it with `points_array(base=True)`, because modifiers can change the point count.
 
 **"ValueError: assignment destination is read-only".** Arrays from the getters are snapshots. Copy before editing in place: `pts = ship.points_array().copy()`.
 
-**"points_array: out= must have shape (N, 3) or (3N,)".** The buffer is sized for another mesh state. Size it from `mesh_counts()` taken after your last edit; `base=True` counts the base mesh.
+**"points_array: out= must have shape (N, 3) or (3N,)".** The buffer is sized for another mesh state. Size it from `mesh_counts()` taken after your last edit. `base=True` counts the base mesh.
 
 **"out= must be float32 or float64 for this data".** Positions, normals, uvs and float attributes don't go into integer buffers. Convert them yourself for integers.
 
@@ -253,17 +253,17 @@ Wait for every running job in `lilaExtensionUninit`: a job must not run the exte
 | `Node.tangents_array(uv_set="uv0", base=False, out=None)` | `(C, 4)` float32 MikkTSpace tangents per corner, as Unreal computes them. `w` is the bitangent sign, +1 or -1. |
 | `Node.bitangents_array(uv_set="uv0", base=False, out=None)` | `(C, 3)` float32: `cross(normal, tangent.xyz) * tangent.w`. |
 | `Node.uvs_array(uv_set="uv0", base=False, out=None)` | `(C, 2)` float32, per corner. `Node.uv_sets` lists the sets. |
-| `Node.attribute_names(base=False)` | `[(name, domain, type)]`; type is `float`, `float2`, `float3`, `float4`, `int` or `bool`. |
+| `Node.attribute_names(base=False)` | `[(name, domain, type)]`, where type is `float`, `float2`, `float3`, `float4`, `int` or `bool`. |
 | `Node.attribute_array(name, domain=None, base=False, out=None)` | `(array, domain)`: float types as float32 `(rows,)` or `(rows, k)`, `int` as int32, `bool` as bool. Built-in names: `color`, `crease`, `bevelWeight`, `hard`, `seam` (edge), `smoothGroup`, `material` (face). |
-| `Node.morph_targets()` | One dict per morph target, in-betweens as their own entries: `name`, `weight`, `indices` (K,) uint32 rows of `points_array(base=True)`, `deltas` (K, 3) float64 object-space offsets. Dense: `d = numpy.zeros((N, 3)); d[t["indices"]] = t["deltas"]`. |
-| `Node.set_points(points)` | Moves every base point; one undo step. Also `setMeshPoints(mesh, points=[[x, y, z], ...])`. |
+| `Node.morph_targets()` | One dict per morph target, with in-betweens as their own entries. Each has `name`, `weight`, `indices` (K,) uint32 rows of `points_array(base=True)`, `deltas` (K, 3) float64 object-space offsets. For a dense array, `d = numpy.zeros((N, 3)); d[t["indices"]] = t["deltas"]`. |
+| `Node.set_points(points)` | Moves all base points as one undo step. Also `setMeshPoints(mesh, points=[[x, y, z], ...])`. |
 | `lila.run_in_background(fn, on_done=None, *, args=(), kwargs=None, on_error=None, title=None, total=0)` | A `Job`: `running`, `finished`, `cancel()`, `wait(timeout)`, `result(timeout)`. |
 | `lila.tasks.call_on_main(fn, *args, **kwargs)` | A `concurrent.futures.Future`. Don't wait on it from the main thread. |
 | `lila.tasks.is_main_thread()` | `True` on the main thread. |
 
 ## Benchmark
 
-The same per-vertex maths, timed in Lila and in Maya. Each app gathers every vertex position into an `(N, 3)` float64 numpy array, then runs the maths in `mesh_compute.py` three ways: numpy on one thread, numpy across `os.cpu_count()` worker threads, and pure Python on 100,000 vertices, extrapolated. The checksum shows every way and every app computed the same thing.
+This benchmark times the same per-vertex maths in Lila and in Maya. Each app gathers the vertex positions into an `(N, 3)` float64 numpy array, then runs the maths in `mesh_compute.py` three ways. It uses numpy on one thread, numpy across `os.cpu_count()` worker threads, and pure Python on 100,000 vertices, extrapolated. The checksum shows that all the ways computed the same thing in both apps.
 
 ```
 set LILA_EXAMPLE_MESH=X:/Tress/Art/Ship/Gen/manyships.obj

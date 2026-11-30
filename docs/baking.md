@@ -10,7 +10,7 @@ Bake normal, AO, curvature and packed maps from high meshes (or a low baked onto
 4. Pick a target in the dropdown next to the project, such as **Unreal Engine (CRM)**, then press **Bake for** that target.
 5. The Results tab shows each map as it's written. With **Unreal Engine** targets, the textures are also assigned to the low's material.
 
-Low and High add the meshes under the selection too; Shift+click adds only the selected meshes.
+Low and High add the meshes under the selection too. Shift+click adds only the selected meshes.
 
 ## Troubleshooting
 
@@ -28,11 +28,11 @@ Low and High add the meshes under the selection too; Shift+click adds only the s
 
 ## Options
 
-**ORM or CRM for Unreal.** Both pack three greyscale maps into one texture: ORM is ambient occlusion, roughness, metallic; CRM is cavity, roughness, metallic. Prefer CRM for games. Unreal draws its own ambient occlusion at runtime (Lumen, SSAO, distance field AO), so baked AO in the material darkens the same crevices a second time. Cavity holds the fine detail that runtime AO is too coarse to catch, so it pairs with it instead of doubling it. Use ORM when a material or another engine expects baked AO.
+**ORM or CRM for Unreal.** Both pack three greyscale maps into one texture: ORM is ambient occlusion, then roughness, then metallic. CRM has cavity in place of the ambient occlusion. Prefer CRM for games. Unreal draws its own ambient occlusion at runtime (Lumen, SSAO, distance field AO), so baked AO in the material darkens the same crevices a second time. Cavity holds the fine detail that runtime AO is too coarse to catch, so it pairs with it instead of doubling it. Use ORM when a material or another engine expects baked AO.
 
 **Base colour with emissive.** Add the **Base Colour + Emissive** map on the Maps tab: base colour in RGB, an emissive mask in A. Its channel rows can take any channel of any baked map.
 
-**Normals from height.** For walls that light as walls, and normals that match displacement or parallax: bake **Detail Normal** and **Height** together. The material rebuilds the shape's normals from the height and lays the detail normal on top. Assigning the maps (automatic for Unreal targets, or **Assign** in the Baker) sets this up in Lila: it fills **Height Map** and ticks **Normals From Height** in the Material Editor, with the depth and UV size the bake measured. In Unreal, drop `MF_LilaHeightNormal` (in `/Game/LilaLink/Masters`) into your material: connect the height map, the sampled detail normal and the same **HeightDepth**, **HeightUVWidth** and **HeightUVHeight**. Materials LilaLink generates use it already. Texture sets show and export their normal this way when **Normals from height** is ticked in the set's settings; trim sheets turn it on for their sets when they bake a detail normal.
+**Normals from height.** Bake **Detail Normal** and **Height** together if you want walls to light as walls, or normals to match displacement or parallax. The material rebuilds the shape's normals from the height and lays the detail normal on top. Assigning the maps (automatic for Unreal targets, or **Assign** in the Baker) sets this up in Lila. It fills **Height Map** and ticks **Normals From Height** in the Material Editor, with the depth and UV size the bake measured. In Unreal, drop `MF_LilaHeightNormal` (in `/Game/LilaLink/Masters`) into your material. Connect the height map, the sampled detail normal and the same **HeightDepth**, **HeightUVWidth** and **HeightUVHeight**. Materials LilaLink generates use it already. Texture sets show and export their normal this way when **Normals from height** is ticked in the set's settings. Trim sheets turn it on for their sets when they bake a detail normal.
 
 [Most normals are wrong. How can we fix it?](https://www.youtube.com/watch?v=FyyYLycTGyc) explains the problem well. Lila's fix differs from the one in the video.
 
@@ -40,7 +40,7 @@ Low and High add the meshes under the selection too; Shift+click adds only the s
 
 ![The same trim sheet in Unreal with parallax: the baked normal leaves the dentils flat, MF_LilaHeightNormal gives them walls](images/baking/normals-from-height-unreal.webp)
 
-**Per texture set.** On the Output tab, pick a material in **Texture Set** to give it its own resolution, format, bits, supersampling and padding.
+**Per texture set.** On the Output tab, pick a material in **Texture Set** to give it its own settings. You can set the resolution, format, bits, supersampling and padding.
 
 ```python
 setBakeOutput(material="M_Outfit", resolution=4096)

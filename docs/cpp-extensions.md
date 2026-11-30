@@ -56,25 +56,25 @@ cmake -S . -B build -G Ninja -DCMAKE_PREFIX_PATH=<sdk folder>
 cmake --build build
 ```
 
-This writes the package `build/<config>/extensions/hello.lilaext/`, holding the manifest and the DLL.
+This writes the package `build/<config>/extensions/hello.lilaext/`, which contains the manifest and the DLL.
 
 3. Copy `hello.lilaext` into `%APPDATA%/Lila/extensions` (or point `LILA_EXTENSION_PATH` at the build's `extensions` folder), then run `loadExtension("hello")` in the script editor, or enable it in **Windows > Extension Manager**.
 
 4. Run `helloExtension()`. It returns `'Hello'`.
 
-Everything registered through `ctx` belongs to the extension and is removed when it unloads. The SDK's `examples` folder has more: node types, a viewport drawer and a UI mode. For worker threads, background jobs and TBB, see [Threads and big meshes](python-threads.md#c-extensions).
+What you register through `ctx` belongs to the extension and is removed when it unloads. The SDK's `examples` folder also has examples of node types, a viewport drawer and a UI mode. For worker threads, background jobs and TBB, see [Threads and big meshes](python-threads.md#c-extensions).
 
 ### Rebuilding while Lila runs
 
-Build straight into the package while it's loaded: Lila loads an extension's libraries from a copy in the temp folder, so the package's own files stay unlocked. Extensions installed with Lila load in place. Then `reloadExtension("hello")` picks up the new build.
+You can build straight into the package while it's loaded, then run `reloadExtension("hello")` to pick up the new build. Lila loads an extension's libraries from a copy in the temp folder, so the package's own files aren't locked. Extensions installed with Lila load in place.
 
-To reload on every build, watch the package:
+To reload on each build, watch the package:
 
 ```python
 watchExtension("hello")
 ```
 
-Once the package's files stop changing for 500 ms, Lila sends the `extensionChanged` event with the changed files in `paths`, then reloads the extension. The watch is kept across sessions; `watchExtension("hello", off=True)` stops it.
+Once the package's files stop changing for 500 ms, Lila sends the `extensionChanged` event with the changed files in `paths`, then reloads the extension. The watch is kept across sessions until you stop it with `watchExtension("hello", off=True)`.
 
 To decide yourself, for example to reload only when Python changed, turn the reload off and handle the event:
 
@@ -103,11 +103,11 @@ events.subscribe("extensionChanged", changed)
 
 **A rebuilt Hydra render delegate doesn't change after a reload.** USD can't unload a render delegate once it has loaded one. Restart Lila.
 
-**"failed to initialize (code N)".** `lilaExtensionInit` returned N; anything but 0 is a failure, and Lila unloads it.
+**"failed to initialize (code N)".** `lilaExtensionInit` returned N. Any value except 0 is a failure, and Lila unloads the extension.
 
 **The configure step fails with "includes Lila's internal header".** Include only `<lila/...>` headers. The rest of Lila's headers can change in any release.
 
-**Crashes on load or when calling into Lila.** The extension was built with a different compiler, toolset or Qt version. C++ types such as `std::string`, `std::function` and Qt objects cross between Lila and the extension, so these must match exactly; the SDK's CMake warns when they don't.
+**Crashes on load or when calling into Lila.** The extension was built with a different compiler, toolset or Qt version. C++ types such as `std::string`, `std::function` and Qt objects cross between Lila and the extension, so these must all match. The SDK's CMake warns when they don't.
 
 ## Compatibility
 
@@ -139,19 +139,19 @@ The SDK is C++, not a C ABI. Binding it from another language means handling `st
 
 Lila looks for packages in these folders, in order: `LILA_EXTENSION_PATH` (separated by `;`), the folders listed under `/extensions/paths` in `%APPDATA%/Lila/prefs/general.json`, `<workspace>/.lila/extensions`, `%APPDATA%/Lila/extensions`, and the `extensions` folder beside `lila.exe`. `listExtensions(searchPaths=True)` prints them.
 
-`lilaExtensionUninit(ext::Context&)` is optional: export it to free the extension's own state when it unloads.
+`lilaExtensionUninit(ext::Context&)` is optional. Export it to free the extension's own state when it unloads.
 
-Flags that name scene nodes: wrap the flag in `nodeFlag(flag, "mesh")` (`<lila/Command.h>`) so its option box field becomes a node picker. Types are `mesh`, `curve`, `joint`, `camera`, `transform` (any object) or `node` (anything); join several with `|`. Python extensions pass `"nodeType"` in the flag dict.
+For flags that name scene nodes, wrap the flag in `nodeFlag(flag, "mesh")` (`<lila/Command.h>`) so its option box field becomes a node picker. Types are `mesh`, `curve`, `joint`, `camera`, `transform` (any object) or `node` (any node). Join several with `|`. Python extensions pass `"nodeType"` in the flag dict.
 
-Sculpt brushes (`<lila/Sculpt.h>`): see [Extension brushes](sculpt-brushes.md#extension-brushes).
+For sculpt brushes (`<lila/Sculpt.h>`), see [Extension brushes](sculpt-brushes.md#extension-brushes).
 
-GPU compute (`<lila/GpuCompute.h>`, UI extensions): a `lila::gpu::Session` owns buffers and kernels, and `Session::run` records work on the render thread and waits for it. Buffers are reached from Slang through device addresses, so pass them in push constants or another buffer. Compile shaders with `lila_add_shaders(<target> FILES a.slang OUTPUT_DIR <package>/shaders)` (needs `slangc`), and load them with `Recorder::kernel` by absolute path from `ext::Context::root()`. It needs the viewport running: `lila::gpu::available()` is false in batch runs, so keep a CPU path.
+For GPU compute (`<lila/GpuCompute.h>`, UI extensions), a `lila::gpu::Session` owns buffers and kernels, and `Session::run` records work on the render thread and waits for it. Buffers are reached from Slang through device addresses, so pass them in push constants or another buffer. Compile shaders with `lila_add_shaders(<target> FILES a.slang OUTPUT_DIR <package>/shaders)` (needs `slangc`), and load them with `Recorder::kernel` by absolute path from `ext::Context::root()`. It needs the viewport running. `lila::gpu::available()` is false in batch runs, so keep a CPU path.
 
 ### Attribute Editor sections
 
-`ui::attributeEditor::addSection(ctx, type, title, factory)` (`<lila/UI.h>`, needs `UI` in `lila_add_extension`) adds a section to the Attribute Editor of every node whose type is or derives from `type`; `"transform"` covers every object. The factory gets the node and returns any `QWidget`, or `nullptr` to skip that node. The section goes away when the extension unloads.
+`ui::attributeEditor::addSection(ctx, type, title, factory)` (`<lila/UI.h>`, needs `UI` in `lila_add_extension`) adds a section to the Attribute Editor of nodes whose type is or derives from `type`. `"transform"` covers all objects. The factory gets the node and returns any `QWidget`, or `nullptr` to skip that node. The section goes away when the extension unloads.
 
-This one adds an **Add Component...** button that picks from a list and adds the component's attributes, in a section named after it below the **Added** line in the **Attributes** tab, as one undo step:
+This example adds an **Add Component...** button. You pick a component from a list and its attributes are added as one undo step, in a section named after it below the **Added** line in the **Attributes** tab:
 
 ```cpp
 #include <lila/Command.h>
@@ -207,4 +207,4 @@ LILA_EXTENSION_EXPORT int lilaExtensionInit(ext::Context& ctx)
 }
 ```
 
-To make a component a USD API schema, give its attributes the schema's names and add the schema's name to the object's `usdApiSchemas` string array; USD export and live stages then apply it. See [USD components](formats.md#usd-components).
+To make a component a USD API schema, give its attributes the schema's names and add the schema's name to the object's `usdApiSchemas` string array. USD export and live stages then apply it. See [USD components](formats.md#usd-components).

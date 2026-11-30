@@ -1,22 +1,22 @@
 # Displacement preview
 
-Displacement preview subdivides a mesh in the viewport and moves it by its texture set's height channel, so painted height shows as real relief and silhouettes, updating as you paint.
+Displacement preview subdivides a mesh in the viewport and moves its surface by its texture set's height channel. Height you paint shows as real relief, silhouette included, and updates as you paint.
 
 ## Get it working
 
 1. Give the mesh's material a texture set with a `height` channel (the standard channels include it), and show materials in the viewport.
 2. Select the mesh and choose **Texture > Displacement Preview**.
-3. Paint or fill height: the surface rises above 0.5 and sinks below it.
+3. Paint or fill height. The surface rises where height is above 0.5 and sinks where it's below.
 
 ```python
 displacementPreview("rock", enable=True)
 ```
 
-How far height 0 to 1 moves the surface is the set's **Height Depth** (cm), the same value its normals from height use.
+The set's **Height Depth** (cm) is how far the surface moves from height 0 to 1. The set's normals from height use the same value.
 
 ## Troubleshooting
 
-**Nothing moves.** Run `displacementPreview("rock")`: its `status` says why. Common answers:
+**Nothing moves.** Run `displacementPreview("rock")` and read its `status`, which says why. Common answers:
 
 - `materials hidden`: turn on textured display (**Display > Textured**).
 - `no height channel`: add a `height` channel to the set.

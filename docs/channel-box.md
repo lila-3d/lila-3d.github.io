@@ -4,9 +4,9 @@ The Channel Box works like Maya's, plus a filter, an object strip and a stripe o
 
 ## Get it working
 
-1. Select objects. With more than one, the strip at the top lists them in selection order: click one to make it the lead, drag to reorder.
-2. Type in **Filter channels**, or click the filter icons under it: once for only those channels, twice for all but those (the icon shows crossed out), again for off.
-3. Click a value and type. It goes to every selected object that has the channel; the values shown are the lead's.
+1. Select objects. With more than one, the strip at the top lists them in selection order. Click one to make it the lead, or drag to reorder.
+2. Type in **Filter channels**, or click the filter icons under it. Click once to show only those channels, twice for all but those (the icon shows crossed out), and again to turn it off.
+3. Click a value and type. It goes to every selected object that has the channel. The values shown are the lead's.
 
 The stripe left of each name:
 
@@ -21,19 +21,37 @@ The stripe left of each name:
 | Yellow | Other connection | Select the source |
 | Grey | Locked | |
 
-The right-click menu shows only what applies: key, breakdown and mute; copy and paste values; **Drive...**; break or select the source; lock; hide or make nonkeyable an added attribute; freeze; add to an anim layer.
+The right-click menu shows only what applies:
+
+- Key, breakdown or mute
+- Copy and paste values
+- **Drive...**
+- Break or select the source
+- Lock
+- Hide or make nonkeyable an added attribute
+- Freeze
+- Add to an anim layer
 
 ## Troubleshooting
 
-**A value changed on one object only.** **Edit all selected** (gear button) is off: hold Alt while you type or scrub, or turn it back on.
+**A value changed on one object only.** **Edit all selected** (gear button) is off. Hold Alt while you type or scrub, or turn it back on.
 
 **Middle-drag in the viewport doesn't scrub the highlighted channels.** The scrub setting (gear button) is **Off**, or **Select tool only** with the move, rotate or scale tool active.
 
-**The Graph Editor shows only some curves.** Its sync button in the Channel Box is on: it shows the highlighted channels.
+**The Graph Editor shows only some curves.** Its sync button in the Channel Box is on, so it shows the highlighted channels.
 
 ## Options
 
-The gear button: scrub speed (the feather, walker and runner set 0.25, 1 and 4), hyperbolic scrubbing (faster drags go further), when a viewport middle drag scrubs, decimal places and namespaces (both shared with the Attribute Editor), **Edit all selected** (off edits the lead only, Alt edits all) and the lead-only hint. The **Nice/Long/Short** button switches names in both editors.
+The gear button has these settings:
+
+- Scrub speed. The feather, walker and runner set 0.25, 1 and 4.
+- Hyperbolic scrubbing, where faster drags go further.
+- When a viewport middle drag scrubs.
+- Decimal places and namespaces, both shared with the Attribute Editor.
+- **Edit all selected**. When off, you edit the lead only, and Alt edits all.
+- The lead-only hint.
+
+The **Nice/Long/Short** button switches names in both editors.
 
 | Filter icon | Shows |
 | --- | --- |

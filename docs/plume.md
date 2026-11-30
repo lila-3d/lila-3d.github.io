@@ -1,6 +1,6 @@
 # Plume
 
-Smoke, fire and explosions simulated in the viewport, then sent to Unreal as a volume or a flipbook.
+With Plume you can simulate smoke, fire or explosions in the viewport and send them to Unreal as a volume or a flipbook.
 
 > **Experimental:** Plume is subject to change and may lose data between versions. Feedback is welcome.
 
@@ -9,8 +9,8 @@ Smoke, fire and explosions simulated in the viewport, then sent to Unreal as a v
 ## Get it working
 
 1. **Create > Plume > Plume** opens the toolkit. Click **Campfire** to add it and play it, or drag it into a viewport to place it.
-2. Move its group to move the effect. Frames stay cached, so the second pass plays from memory.
-3. Drag the toolkit's sliders. Frames an edit changes simulate again. **Guides** off leaves only the effects in the view.
+2. Move its group to move the effect. Frames are cached, so the second pass plays from memory.
+3. Drag the toolkit's sliders. Frames that an edit changes simulate again. Turn **Guides** off to show only the effects in the view.
 
 To set your own mesh on fire, choose **Selected Meshes** above the presets and drag a preset onto the mesh. Right-click a preset to apply it to the current domain instead.
 
@@ -20,9 +20,9 @@ plumeCreate(preset="campfire")
 
 ## Troubleshooting
 
-**Nothing appears.** The toolkit names what hides the effect under its name. If it names nothing, press **Restart**: an explosion or a muzzle flash fires once and is soon gone. Then check that the emitter is inside the box and no source is muted (**M**) or soloed (**S**).
+**The effect doesn't appear.** The toolkit shows what is hiding the effect under the effect's name. If it doesn't show a reason, press **Restart**, because an explosion or a muzzle flash fires once and is soon gone. Then check that the emitter is inside the box and no source is muted (**M**) or soloed (**S**).
 
-**Moving the domain leaves the fire behind.** Move its group. Emitters sit beside the domain, not under it.
+**Moving the domain leaves the fire behind.** Move its group. Emitters are beside the domain in the group, and aren't its children.
 
 **"Became unstable".** Raise **Substeps**, or lower the emitter's **Normal Speed** or the domain's **Expansion**.
 
@@ -32,23 +32,23 @@ plumeCreate(preset="campfire")
 
 **Scrubbing back simulates from the start again.** The cache reached its memory limit and dropped early frames. **Bake** plays the domain from disk.
 
-**The viewport looks blockier than the simulation.** It draws at most 160 voxels on the longest side. Exports keep every voxel.
+**The viewport looks blockier than the simulation.** It draws at most 160 voxels on the longest side. Exports have all the voxels.
 
 **A VDB from EmberGen or Houdini shows no fire.** Set the domain's **Flame Grid** or **Temperature Grid** to the name in the file.
 
 **"A Plume graph can't run" a node.** The graph takes the Plume nodes, math, vector math, comparisons, mixes, noise and Voronoi. The message names the node.
 
-**The volume is empty in Unreal's editor.** An effect starts with nothing on its first frame. Turn on the viewport's **Realtime**, or press Play.
+**The volume is empty in Unreal's editor.** An effect is empty on its first frame. Turn on the viewport's **Realtime**, or press Play.
 
 ## Node graph
 
 **Create Graph** in the toolkit's **Sources** section opens a starter graph in the Node Editor. It runs inside the solver, on the GPU, alongside the domain's emitters and forces.
 
-- **Plume Source**, **Plume Force** and **Plume Solid** act where their mask is. Build masks from **Plume Shape**, noise and **Plume Fields**.
+- **Plume Source**, **Plume Force** and **Plume Solid** act where their mask is. You can build masks from **Plume Shape** and **Plume Fields**, or from noise.
 - **Plume Object** makes a shape follow an animated object. **Plume Mesh** masks by a closed mesh, up to four in a graph.
 - **Plume Curve** with **Age** divided by a lifetime gives a curve over life.
-- **Plume Set** writes a grid at a chosen point in the step. Its **Custom** grid adds one of your own, up to four, read back with **Plume Custom Grid**. Custom grids hold values from 0 up.
-- **Plume Wrangle** runs Slang at every voxel.
+- **Plume Set** writes a grid at a chosen point in the step. Its **Custom** grid adds one of your own, up to four, and you read it with **Plume Custom Grid**. Custom grids store values from 0 up.
+- **Plume Wrangle** runs Slang at each voxel.
 
 A group input takes its value from the domain's attribute of the same name, so adding that attribute lets you key it.
 
@@ -64,6 +64,6 @@ In geometry nodes, **Plume Volume** reads a simulated frame. Wire **Scene Time**
 
 ## Unreal
 
-**Volume to Unreal** places an animated Heterogeneous Volume with an instance of `M_LilaPlume`. **Flipbook to Unreal** makes an instance of `M_LilaPlumeFlipbook` and a Niagara system, `NS_` and the domain's name, that plays it on one sprite. Sending again updates the material and leaves the system, so your changes to it stay.
+**Volume to Unreal** places an animated Heterogeneous Volume with an instance of `M_LilaPlume`. **Flipbook to Unreal** makes an instance of `M_LilaPlumeFlipbook` and a Niagara system, `NS_` and the domain's name, that plays it on one sprite. Sending again updates the material but not the system, so you don't lose your changes to it.
 
 Use `MF_LilaPlume` and `MF_LilaFlipbookMotion` in your own materials. The flipbook material is premultiplied, so flames add light where there is no smoke. Unreal scatters volume light evenly, so **Anisotropy** has no effect there.

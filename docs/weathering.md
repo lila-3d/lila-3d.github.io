@@ -1,6 +1,6 @@
 # Weathering
 
-Drag rubble, grunge, worn edges, ivy and roofs onto anything (a mesh, a Blockwork level, a Masonry wall), one effect at a time, in realistic or toon style, from your own pieces.
+Weathering adds effects such as rubble, worn edges and ivy to a mesh, a Blockwork level or a Masonry wall. You drag on one effect at a time, in realistic or toon style, and can use your own pieces.
 
 ![Four weathered blocks on a rubble ground](images/weathering/overview.png)
 
@@ -8,7 +8,7 @@ Drag rubble, grunge, worn edges, ivy and roofs onto anything (a mesh, a Blockwor
 
 1. Open **Level > Weathering > Library Presets**.
 2. Drag a preset onto an object in the viewport. Drop on empty space, or double-click the preset, to apply it to the selection.
-3. Drag on the next one. Each drop is one effect and one undo step, and stays live: move or edit the block and it rebuilds.
+3. Drag on the next one. Each drop is one effect and one undo step, and it rebuilds when you move or edit the block.
 
 ![The Presets tab of the Prop Library](images/weathering/presets.png)
 
@@ -19,7 +19,7 @@ weather("Ruins", preset="Ivy", style="toon")        # ivy in the toon look
 groundDressing("Yard", preset="Asphalt Crack")      # scatter, ground material and tint
 ```
 
-**Use your own pieces.** Every preset fills its pieces (rubble, planks, ivy leaves, roof tiles) from the library by role. Select your meshes and run **Level > Weathering > Add Pieces** with a role, and every preset uses them instead of the placeholders. To use them once, pass them in the `pieces` slot:
+**Use your own pieces.** Presets get their pieces (rubble, planks, ivy leaves, roof tiles) from the library by role. Select your meshes and run **Level > Weathering > Add Pieces** with a role, and all presets use them instead of the placeholders. To use them once, pass them in the `pieces` slot:
 
 ```python
 weatheringAddPieces(["Chunk1", "Chunk2", "Chunk3"], role="rubble", style="toon")
@@ -30,7 +30,7 @@ Roles: `rubble`, `rock`, `brick`, `plank`, `beam`, `charred`, `plant`, `grass`, 
 
 **Weather a whole level.** Drop a preset on the level group or a visgroup. More than 12 meshes are dressed in tiles, so editing one block rebuilds only its tile. The result joins the `Weathering` visgroup.
 
-**Send to Unreal.** Run **Level > Weathering > Build Unreal Materials** once per project, then send as usual. Ground tint, grunge, ivy and window interiors each ship a material function (`MF_LilaGroundTint`, `MF_LilaGrunge`, `MF_LilaFoliageWind`, `MF_LilaInterior`) to drop into your own materials, and a generated material built on it.
+**Send to Unreal.** Run **Level > Weathering > Build Unreal Materials** once per project, then send as usual. Ground tint, grunge, ivy and window interiors each have a material function you can use in your own materials (`MF_LilaGroundTint`, `MF_LilaGrunge`, `MF_LilaFoliageWind`, `MF_LilaInterior`). Each also has a generated material built on it.
 
 ## Troubleshooting
 
@@ -38,7 +38,7 @@ Roles: `rubble`, `rock`, `brick`, `plank`, `beam`, `charred`, `plant`, `grass`, 
 
 **Editing blocks is slow while blocking out.** Select the weathered objects and run **Level > Weathering > Pause Weathering**. **Resume Weathering** brings it back, rebuilt for the blocks as they are now.
 
-**The ground tint result lists `static` sources.** Those sources read the ground themselves (their grunge sees it, or they stand on it as a scatter), so they are taken as they stand. Run `groundTint` again after moving them.
+**The ground tint result lists `static` sources.** Those sources read the ground themselves (their grunge sees it, or they're a scatter on it), so the tint uses them as they are now. Run `groundTint` again after moving them.
 
 **Pieces are simple shapes or the wrong style.** Placeholders fill any role you haven't supplied. Add your own with Add Pieces, tagged with the style (`realistic` or `toon`) your preset uses.
 
@@ -54,6 +54,14 @@ Roles: `rubble`, `rock`, `brick`, `plank`, `beam`, `charred`, `plant`, `grass`, 
 | Growth | Ivy, Vines, Roots, Moss Strands |
 | Generators | Roof Sheets, Roof Tiles, Roof Planks, Windows, Rooftop Clutter |
 
-Each has a Toon version. Save your own from Python with `arrangementSave` and `"category": "Weathering"`; it shows in the Presets tab.
+Each has a Toon version. Save your own from Python with `arrangementSave` and `"category": "Weathering"`, and it shows in the Presets tab.
 
-The same effects run with every setting from **Level > Weathering**: Base Dressing, Ground Dressing, Ground Tint, Pile, Rooftop Clutter, Grunge Masks, Edge Decals, Edge Chip, Ivy, Ivy Brush, Roofing, Windows, Wires and Curve to Truss. **Masonry** buildings take `weather=` to apply one preset to a new building as it is made.
+The **Level > Weathering** menu has the same effects with all their settings:
+
+- Base Dressing, Ground Dressing, Ground Tint
+- Pile, Rooftop Clutter
+- Grunge Masks, Edge Decals, Edge Chip
+- Ivy, Ivy Brush
+- Roofing, Windows, Wires, Curve to Truss
+
+**Masonry** buildings take `weather=` to apply one preset to a new building as it is made.

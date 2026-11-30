@@ -1,6 +1,6 @@
 # Debug drawing
 
-Draw lines, boxes, spheres, arrows and text in every viewport from a script or extension, like Unreal's `DrawDebugHelpers`.
+Draw lines, boxes, spheres, arrows and text in all viewports from a script or extension, like Unreal's `DrawDebugHelpers`.
 
 > Available for Python (`lila.debug_draw`, the Kismet argument order in snake_case) and C++ (`#include <lila/DebugDraw.h>`, `lila::debugDraw`).
 
@@ -18,11 +18,11 @@ dd.draw_debug_sphere((100, 50, 0), 40)
 dd.draw_debug_string((0, 120, 0), "spawn")
 ```
 
-2. They show in every view and expire after 5 s.
+2. They show in all views and expire after 5 s.
 
 ![A circle and its 8 points drawn from the script editor](images/debug-drawing/circle-points.png)
 
-Every draw has a `duration` in seconds. Pass `0` for the next redraw only, for code that redraws on every change.
+Each draw has a `duration` in seconds. Pass `0` to draw it for the next redraw only, if your code redraws on each change.
 
 Draws that stay need `persistent=True` and a channel, and you clear them:
 
@@ -44,21 +44,21 @@ dd::lines(points, false, {.color = lila::math::LinearColor::green(), .persistent
 dd::sphere(center, 50.0, 16, {.duration = 0});  // the next redraw only
 ```
 
-Lila clears every channel on **File > New** and **Open**, and **Show > Clear Debug Drawing** in the hotbox clears everything. **Show > Debug Drawing** hides it all without clearing.
+Lila clears all channels on **File > New** and **Open**, and **Show > Clear Debug Drawing** in the hotbox clears all debug drawing. **Show > Debug Drawing** hides it without clearing.
 
-Calls are safe from any thread, Python threads included. In `lilabatch` they are kept and expire the same way, with nothing shown.
+Calls are safe from any thread, including Python threads. In `lilabatch` the draws are stored and expire the same way, but they aren't shown.
 
 ## Troubleshooting
 
-**Nothing shows.** Check **Show > Debug Drawing** is on. Then look in the log for a `debug draw:` warning: NaN or infinite positions and anything over 10,000 km from the origin are dropped rather than drawn.
+**Your drawing doesn't show.** Check **Show > Debug Drawing** is on. Then look in the log for a `debug draw:` warning: NaN or infinite positions and draws over 10,000 km from the origin are dropped.
 
 **`persistent draws need a channel`.** Pass `channel=dd.channel("name")` along with `persistent=True`.
 
-**The oldest lines vanish, with an `over the limit` warning.** Something draws on every redraw without `duration=0`, or never clears its channel. Find it, or raise the limit (below).
+**The oldest lines vanish, with an `over the limit` warning.** Something draws on each redraw without `duration=0`, or never clears its channel. Find it, or raise the limit (below).
 
 **Thick lines look thin.** `thickness` is in pixels and capped at 32; the GPU may cap it lower.
 
-**Points and text show through walls.** They always draw over every surface. Lines and boxes are depth tested unless `on_top=True`.
+**Points and text show through walls.** They always draw over surfaces. Lines and boxes are depth tested unless `on_top=True`.
 
 ## Options
 

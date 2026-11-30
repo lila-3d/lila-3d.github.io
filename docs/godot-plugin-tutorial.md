@@ -1,12 +1,12 @@
 # Tutorial: import Lila scenes with a Godot plugin
 
-Build a Godot 4 editor plugin from an empty folder that imports `.lila` files as scenes and re-imports them each time you save in Lila, add **Send to Godot** to Lila, and turn on **Lila Sync** to see objects move in Godot as you drag them in Lila. You end up with a smaller version of the [Godot example](godot-scenes.md), and the pattern to port to any engine.
+Build a Godot 4 editor plugin, starting from an empty folder. It imports `.lila` files as scenes and re-imports them each time you save in Lila. You also add **Send to Godot** to Lila, and a **Lila Sync** switch to see objects move in Godot as you drag them in Lila. You end up with a smaller version of the [Godot example](godot-scenes.md), which you can port to other engines.
 
 You need Godot 4 and Lila installed, and a Godot project open.
 
 ## 1. Export a scene from a terminal
 
-Every engine integration comes down to one command: `lilabatch` opens the scene and exports a format the engine already reads.
+An engine integration runs one command. `lilabatch` opens the scene and exports a format the engine already reads.
 
 1. In Lila, make a cube and save it in your Godot project as `models/crate.lila`.
 2. In a terminal in that `models` folder, run:
@@ -15,7 +15,7 @@ Every engine integration comes down to one command: `lilabatch` opens the scene 
 "%LOCALAPPDATA%\Programs\Lila\lilabatch.exe" --quiet --export crate.lila crate.glb
 ```
 
-`crate.glb` appears beside `crate.lila`. Delete it: the plugin makes its own from now on.
+`crate.glb` appears beside `crate.lila`. Delete it, because the plugin makes its own from now on.
 
 ## 2. Create the plugin
 
@@ -74,7 +74,7 @@ func _get_option_visibility(_path: String, _name: StringName, _options: Dictiona
 
 ## 4. Export with lilabatch
 
-Add `_import` to the same file. It runs the command from step 1, writing the `.glb` under `.godot` so it stays out of your project:
+Add `_import` to the same file. It runs the command from step 1 and writes the `.glb` under `.godot`, so it isn't added to your project:
 
 ```gdscript
 func _import(source_file: String, save_path: String, _options: Dictionary, _variants: Array[String], _gen: Array[String]) -> Error:
@@ -94,7 +94,7 @@ func _import(source_file: String, save_path: String, _options: Dictionary, _vari
 	return _save_scene(glb, source_file, save_path)
 ```
 
-`LILA_CRASH_NO_UI` stops a crash from opening a dialog that nobody sees. `output` holds Lila's log, so a failed export says why.
+`LILA_CRASH_NO_UI` stops a crash from opening a dialog that nobody sees. `output` has Lila's log, so a failed export says why.
 
 ## 5. Load the glTF into a scene
 
@@ -148,17 +148,17 @@ func _own(node: Node, root: Node) -> void:
 		_own(child, root)
 ```
 
-`HANDLE_BINARY_EMBED_AS_UNCOMPRESSED` keeps textures inside the scene rather than writing them out beside the `.glb`.
+`HANDLE_BINARY_EMBED_AS_UNCOMPRESSED` saves textures inside the scene instead of writing them out beside the `.glb`.
 
 ## 6. Try it
 
 1. Open **Project > Project Settings > Plugins** and enable **My Lila Import**.
 2. `crate.lila` shows in the FileSystem dock as a scene. Drag it into a 3D scene.
-3. In Lila, scale the cube and save. Click the Godot window: the crate updates.
+3. In Lila, scale the cube and save. Click the Godot window, and the crate updates.
 
 ## 7. Add Send to Godot in Lila
 
-Sending puts chosen objects into the project without saving a scene there. It's a Lila extension: one Python file that adds **File > Send to Godot** and **File > Connect to Godot...** under the Unreal rows. Godot imports the `.glb` it writes on its own, so the plugin doesn't change.
+Sending puts chosen objects into the project without saving a scene there. It's a Lila extension in one Python file, which adds **File > Send to Godot** and **File > Connect to Godot...** under the Unreal rows. The plugin doesn't change, because Godot imports the `.glb` files by itself.
 
 1. Save this as `godot_link.py` in `%APPDATA%\Lila\extensions`:
 
@@ -224,16 +224,16 @@ def initialize_extension():
         pass  # lilabatch has no menus
 ```
 
-2. In Lila's script editor, run `loadExtension("godot_link", autoload=True)`. It loads now and at every start.
+2. In Lila's script editor, run `loadExtension("godot_link", autoload=True)`. It loads now and each time Lila starts.
 3. Restart Lila so the rows take their place in the **File** menu.
-4. Choose **File > Connect to Godot...** and pick the folder that holds `project.godot`.
+4. Choose **File > Connect to Godot...** and pick the folder that has `project.godot` in it.
 5. Select an object, for example `barrel`, and choose **File > Send to Godot**. Click the Godot window: `res://lila/barrel.glb` appears. Drag it into your scene.
 
-Each send overwrites the `.glb`, and Godot updates every instance of it. Registering commands as well as menu rows means scripts can call `godotSend()` too.
+Each send overwrites the `.glb`, and Godot updates all instances of it. The extension registers commands as well as menu rows, so scripts can call `godotSend()` too.
 
 ## 8. Sync: follow moves live
 
-Saving and sending update meshes. To see objects move while you drag them in Lila, the plugin reads Lila's [change stream](change-stream.md): one JSON line per change over a local socket.
+Saving and sending update meshes. To see objects move while you drag them in Lila, the plugin reads Lila's [change stream](change-stream.md), which sends one JSON line per change over a local socket.
 
 1. Create `addons/my_lila/lila_sync.gd`. It connects, asks for world matrices, and turns each one into a `Transform3D`:
 
@@ -337,7 +337,7 @@ static func _sent_instances(node: Node, found: Array[Node]) -> Array[Node]:
 	return found
 ```
 
-World matrices are absolute, so the newest one for each object is all that matters: no ordering or undo bookkeeping. The `snapshot` puts everything in place the moment you connect.
+World matrices are absolute, so you only need the newest one for each object and don't have to track order or undo. The `snapshot` puts the objects in place when you connect.
 
 2. Replace `plugin.gd` with this version, which adds a **Lila Sync** switch to the editor toolbar:
 
@@ -397,22 +397,22 @@ Sync places objects where they are in Lila, wherever you dropped the instance in
 
 ## Troubleshooting
 
-**`crate.lila` shows a red cross in the FileSystem dock.** The import failed. The Output panel has the error and Lila's log under it; its `[error]` lines say why.
+**`crate.lila` shows a red cross in the FileSystem dock.** The import failed. The Output panel has the error and Lila's log under it. The log's `[error]` lines say why.
 
-**`OS.execute` returns -1.** Godot couldn't start `lilabatch`. Lila isn't in its default install folder: put the full path in `batch`.
+**`OS.execute` returns -1.** Godot couldn't start `lilabatch`. Lila isn't in its default install folder. Put the full path in `batch`.
 
 **Parse errors after pasting.** GDScript needs tabs. Re-indent the pasted code with tabs.
 
 **Nothing updates after a save or a send.** Godot looks for changed files when its window gets focus. Click it.
 
-**Send to Godot isn't in the File menu.** `loadExtension` reported an error in the script editor, or the file isn't in an extension folder: `listExtensions(searchPaths=True)` lists them. Loaded without a restart, the rows sit at the end of the **File** menu.
+**Send to Godot isn't in the File menu.** `loadExtension` reported an error in the script editor, or the file isn't in an extension folder. `listExtensions(searchPaths=True)` lists the folders. If you load it without a restart, the rows are at the end of the **File** menu.
 
 **Lila Sync turns itself off and the Output panel says "can't reach Lila".** The change stream is off, or on another port. Turn it on in Lila's **Preferences > General > Change Stream**, and match `port` in `lila_sync.gd` to the port there.
 
-**An object doesn't move with Sync on.** Sync matches objects by name, inside scenes under `res://lila/`. An object renamed in Lila since the last send has no match: send it again.
+**An object doesn't move with Sync on.** Sync matches objects by name, inside scenes under `res://lila/`. An object renamed in Lila since the last send has no match, so send it again.
 
 ## Where to go next
 
-- Compare your plugin with the [Godot example](godot-scenes.md) in `resources/engines/godot`. It adds an Editor Setting for the `lilabatch` path, a search through `LILA_BATCH`, the install folders and `PATH`, and a separate message when `lilabatch` is missing, and its Sync also follows `.lila` scenes. Its Build on it section covers collision, LODs and your own materials.
-- Sync more than transforms: subscribe with `"evaluated": true` and re-send when a mesh's `outMesh` hash changes, or follow `selection` and `time` changes. The [change stream](change-stream.md) page lists every message.
-- Another engine: the same three parts apply. Hook the engine's asset pipeline, run `lilabatch`, hand the export to the engine's importer. The [Unity tutorial](unity-plugin-tutorial.md) does it with FBX. AI coding agents can use the `lila-engine-plugin` skill in [`resources/agents/skills`](https://github.com/lila-3d/Lila/tree/main/resources/agents/skills/lila-engine-plugin), which **Help > Set Up Agent Integration...** installs in your project.
+- Compare your plugin with the [Godot example](godot-scenes.md) in `resources/engines/godot`. It adds an Editor Setting for the `lilabatch` path, and also searches `LILA_BATCH`, the install folders and `PATH`. It has a separate message when `lilabatch` is missing, and its Sync also follows `.lila` scenes. Its Build on it section covers collision, LODs and your own materials.
+- To sync more than transforms, subscribe with `"evaluated": true` and re-send when a mesh's `outMesh` hash changes, or follow `selection` and `time` changes. The [change stream](change-stream.md) page lists the messages.
+- For another engine, the same three parts apply. Hook into the engine's asset pipeline, run `lilabatch`, then pass the export to the engine's importer. The [Unity tutorial](unity-plugin-tutorial.md) does it with FBX. AI coding agents can use the `lila-engine-plugin` skill in [`resources/agents/skills`](https://github.com/lila-3d/Lila/tree/main/resources/agents/skills/lila-engine-plugin), which **Help > Set Up Agent Integration...** installs in your project.

@@ -1,12 +1,12 @@
 # Tutorial: import Lila scenes with a Unity script
 
-Build a Unity editor script from an empty file that keeps an FBX beside each `.lila` file and exports it again each time you save in Lila, add **Send to Unity** to Lila, and turn on **Tools > Lila > Sync** to see objects move in Unity as you drag them in Lila. You end up with a smaller version of the [Unity example](unity-scenes.md), and the pattern to port to any engine.
+Starting from an empty file, you build a Unity editor script that puts an FBX beside each `.lila` file and exports it again each time you save in Lila. You then add **Send to Unity** to Lila, and turn on **Tools > Lila > Sync** to see objects move in Unity as you drag them in Lila. You end up with a smaller version of the [Unity example](unity-scenes.md), which you can port to any engine.
 
 You need Unity and Lila installed, and a Unity project open.
 
 ## 1. Export a scene from a terminal
 
-Every engine integration comes down to one command: `lilabatch` opens the scene and exports a format the engine already reads.
+An engine integration needs one command. `lilabatch` opens the scene and exports a format the engine already reads.
 
 1. In Lila, make a cube and save it in your Unity project as `Assets/Models/crate.lila`.
 2. In a terminal in that `Models` folder, run:
@@ -15,11 +15,11 @@ Every engine integration comes down to one command: `lilabatch` opens the scene 
 "%LOCALAPPDATA%\Programs\Lila\lilabatch.exe" --quiet --export crate.lila crate.fbx --export-args "profile='unity', units='m', textures=True"
 ```
 
-`crate.fbx` appears beside `crate.lila`, and Unity imports it when you switch back. `--export` picks FBX from the extension, and `--export-args` passes flags to `exportFbx`: `profile='unity'` writes Y up facing +Z, which Unity imports with no rotation on the root, and `units='m'` gives a scale of 1. Delete the FBX: the script makes its own from now on.
+`crate.fbx` appears beside `crate.lila`, and Unity imports it when you switch back. `--export` picks FBX from the extension, and `--export-args` passes flags to `exportFbx`: `profile='unity'` writes Y up facing +Z, which Unity imports with no rotation on the root, and `units='m'` gives a scale of 1. Delete the FBX, because the script makes its own from here on.
 
 ## 2. Notice .lila files
 
-Create `Assets/Editor/MyLilaImporter.cs`. Unity calls `OnPostprocessAllAssets` after every import, with the paths it imported, including a `.lila` saved from Lila:
+Create `Assets/Editor/MyLilaImporter.cs`. Unity calls `OnPostprocessAllAssets` after each import, with the paths it imported, including a `.lila` saved from Lila:
 
 ```csharp
 #if UNITY_EDITOR
@@ -100,16 +100,16 @@ Add the last method. It puts the FBX beside the scene and tells Unity to import 
     }
 ```
 
-The FBX keeps its `.meta`, so rig, material and animation settings you make in the Inspector survive every export.
+The FBX keeps its `.meta`, so exporting again doesn't reset the rig, material and animation settings you make in the Inspector.
 
 ## 5. Try it
 
 1. Click the Unity window. `crate.fbx` appears beside `crate.lila`. Drag it into your scene.
-2. In Lila, scale the cube and save. Click the Unity window: the crate updates.
+2. In Lila, scale the cube and save. Click the Unity window and the crate updates.
 
 ## 6. Add Send to Unity in Lila
 
-Sending puts chosen objects into the project without saving a scene there. It's a Lila extension: one Python file that adds **File > Send to Unity** and **File > Connect to Unity...** under the Unreal rows. Unity imports the FBX it writes on its own, so the script doesn't change.
+Sending puts chosen objects into the project without saving a scene there. It's a Lila extension in one Python file, which adds **File > Send to Unity** and **File > Connect to Unity...** under the Unreal rows. Unity imports the FBX it writes on its own, so the script doesn't change.
 
 1. Save this as `unity_link.py` in `%APPDATA%\Lila\extensions`:
 
@@ -176,16 +176,16 @@ def initialize_extension():
         pass  # lilabatch has no menus
 ```
 
-2. In Lila's script editor, run `loadExtension("unity_link", autoload=True)`. It loads now and at every start.
-3. Restart Lila so the rows take their place in the **File** menu.
+2. In Lila's script editor, run `loadExtension("unity_link", autoload=True)`. It loads now and each time Lila starts.
+3. Restart Lila so the rows move to their place in the **File** menu.
 4. Choose **File > Connect to Unity...** and pick the project folder, the one holding `Assets`.
-5. Select an object, for example `barrel`, and choose **File > Send to Unity**. Click the Unity window: `Assets/Lila/barrel.fbx` appears. Drag it into your scene.
+5. Select an object, for example `barrel`, and choose **File > Send to Unity**. Click the Unity window and `Assets/Lila/barrel.fbx` appears. Drag it into your scene.
 
-Each send overwrites the FBX, and Unity updates everything that uses it. Registering commands as well as menu rows means scripts can call `unitySend()` too.
+Each send overwrites the FBX, and Unity updates the objects that use it. The extension registers commands as well as menu rows, so scripts can call `unitySend()` too.
 
 ## 7. Sync: follow moves live
 
-Saving and sending update meshes. To see objects move while you drag them in Lila, an editor script reads Lila's [change stream](change-stream.md): one JSON line per change over a local socket.
+Saving and sending update meshes. To see objects move while you drag them in Lila, an editor script reads Lila's [change stream](change-stream.md), which sends one JSON line per change over a local socket.
 
 1. Create `Assets/Editor/LilaSync.cs`. A background thread reads the lines and the editor's update loop applies them:
 
@@ -324,7 +324,7 @@ public static class LilaSync
 #endif
 ```
 
-Lila is right-handed and Unity left-handed, so `Move` mirrors X the way Unity's FBX importer does, and turns centimetres into metres. World matrices are absolute, so the newest one for each object is all that matters: no ordering or undo bookkeeping. The `snapshot` puts everything in place the moment you connect.
+Lila is right-handed and Unity left-handed, so `Move` mirrors X the way Unity's FBX importer does, and turns centimetres into metres. World matrices are absolute, so the script only needs the newest one for each object and doesn't track ordering or undo. The `snapshot` puts the objects in place when you connect.
 
 2. In Lila, turn on **Preferences > General > Change Stream**.
 3. In Unity, choose **Tools > Lila > Sync**. The barrel jumps to where it is in Lila.
@@ -334,7 +334,7 @@ Sync places objects where they are in Lila, wherever you dropped them in Unity. 
 
 ## Troubleshooting
 
-**`Win32Exception: The system cannot find the file specified`.** Unity couldn't start `lilabatch`. Lila isn't in its default install folder: put the full path in `batch`.
+**`Win32Exception: The system cannot find the file specified`.** Unity couldn't start `lilabatch`. Lila isn't in its default install folder, so put the full path in `batch`.
 
 **"Lila: lilabatch couldn't export".** The rest of the Console message is Lila's errors. Run the command from step 1 in a terminal to try it outside Unity.
 
@@ -342,14 +342,14 @@ Sync places objects where they are in Lila, wherever you dropped them in Unity. 
 
 **The script never runs.** It has to be under a folder named `Editor`.
 
-**Send to Unity isn't in the File menu.** `loadExtension` reported an error in the script editor, or the file isn't in an extension folder: `listExtensions(searchPaths=True)` lists them. Loaded without a restart, the rows sit at the end of the **File** menu.
+**Send to Unity isn't in the File menu.** `loadExtension` reported an error in the script editor, or the file isn't in an extension folder. `listExtensions(searchPaths=True)` lists those folders. If you loaded it without a restart, the rows are at the end of the **File** menu.
 
 **"Lila: nothing on port 8742".** The change stream is off, or on another port. Turn it on in Lila's **Preferences > General > Change Stream**, and match `Port` in `LilaSync.cs` to the port there.
 
-**An object doesn't move with Sync on.** Sync matches objects by name, inside models in `Assets/Lila` or beside a `.lila` file. An object renamed in Lila since the last send has no match: send it again.
+**An object doesn't move with Sync on.** Sync matches objects by name, inside models in `Assets/Lila` or beside a `.lila` file. An object renamed in Lila since the last send has no match until you send it again.
 
 ## Where to go next
 
-- Compare your script with the [Unity example](unity-scenes.md) in `resources/engines/unity`. It adds **Tools > Lila > Set lilabatch Location...**, a search through `LILA_BATCH`, the install folders and `PATH`, a progress bar, a timeout, and a warning instead of an error when `lilabatch` is missing, for teammates without Lila. Its Build on it section covers collision, LODs and your own materials.
-- Sync more than transforms: subscribe with `"evaluated": true` and re-send when a mesh's `outMesh` hash changes, or follow `selection` and `time` changes. The [change stream](change-stream.md) page lists every message.
-- Another engine: the same three parts apply. Hook the engine's asset pipeline, run `lilabatch`, hand the export to the engine's importer. The [Godot tutorial](godot-plugin-tutorial.md) does it with glTF. AI coding agents can use the `lila-engine-plugin` skill in [`resources/agents/skills`](https://github.com/lila-3d/Lila/tree/main/resources/agents/skills/lila-engine-plugin), which **Help > Set Up Agent Integration...** installs in your project.
+- Compare your script with the [Unity example](unity-scenes.md) in `resources/engines/unity`. It adds **Tools > Lila > Set lilabatch Location...** and searches `LILA_BATCH`, the install folders and `PATH`. It also has a progress bar and a timeout. For teammates without Lila, it gives a warning instead of an error when `lilabatch` is missing. Its Build on it section covers collision, LODs and your own materials.
+- To sync more than transforms, subscribe with `"evaluated": true` and re-send when a mesh's `outMesh` hash changes, or follow `selection` and `time` changes. The [change stream](change-stream.md) page lists every message.
+- Another engine needs the same three parts. Hook the engine's asset pipeline, run `lilabatch`, then pass the export to the engine's importer. The [Godot tutorial](godot-plugin-tutorial.md) does it with glTF. AI coding agents can use the `lila-engine-plugin` skill in [`resources/agents/skills`](https://github.com/lila-3d/Lila/tree/main/resources/agents/skills/lila-engine-plugin), which **Help > Set Up Agent Integration...** installs in your project.

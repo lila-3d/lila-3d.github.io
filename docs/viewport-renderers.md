@@ -1,18 +1,18 @@
 # Viewport renderers and Hydra
 
-Draw Lila's viewport with another renderer, such as your engine's, through Hydra or a C++ extension. Lila keeps its wires, selection, gizmos, tools and HUD on top.
+Draw Lila's viewport with another renderer, such as your engine's, through Hydra or a C++ extension. Lila's tools still work, and it draws the HUD and gizmos on top, along with wires and the selection.
 
-> Each viewport picks its own renderer, so one view can show your engine while another stays on Lila's.
+> Each viewport picks its own renderer, so one view can show your engine while another shows Lila's.
 
 ## Get it working: Storm
 
-1. In a viewport's toolbar, click the **Renderer** button (the camera aperture, after the palette button; in the **»** menu when the view is narrow) and pick **Hydra: Storm**.
+1. In a viewport's toolbar, click the **Renderer** button (the camera aperture, after the palette button, or in the **»** menu when the view is narrow) and pick **Hydra: Storm**.
 
    ![The Renderer menu in a viewport's toolbar](images/viewport-renderers/renderer-menu.png)
 
 2. The view redraws through Pixar's Storm.
 
-Every Hydra render delegate Lila finds is listed in that menu as **Hydra: \<name\>**. Lila ships Storm and Embree.
+The Hydra render delegates Lila finds are listed in that menu as **Hydra: \<name\>**. Lila ships Storm and Embree.
 
 ## Get it working: your engine's render delegate
 
@@ -49,7 +49,7 @@ hdMyEngine/resources/plugInfo.json
 }
 ```
 
-3. Ship it in a Lila extension: put that layout in a folder of the package and list the folder under `usdPlugins` in its `extension.json`. Your engine's other DLLs can sit beside `hdMyEngine.dll`.
+3. Ship it in a Lila extension. Put that layout in a folder of the package and list the folder under `usdPlugins` in its `extension.json`. Your engine's other DLLs can go in the same folder as `hdMyEngine.dll`.
 
 ```
 MyEngine.lilaext/extension.json
@@ -83,10 +83,10 @@ The id is `hydra` followed by the letters and digits of `displayName`.
 
 - **Lila's objects** as prims under `/Lila`, flat, with world transforms: `mesh`, `basisCurves`, `camera`, and lights as `sphereLight` (point and spot, with shaping), `distantLight`, `rectLight`, `diskLight` and `domeLight`. Units are centimetres, in the scene's up axis.
 - **Meshes** with face-varying `normals`, UVs (`st`, `st1`, ...), `displayColor` and `displayOpacity`. A mesh with smooth preview on comes refined, so you never need subdivision.
-- **Materials** under `/LilaMaterials` as `UsdPreviewSurface` networks: a `UsdUVTexture` per map, read through `UsdPrimvarReader_float2` from `st`. Each mesh binds its material for every purpose (`allPurpose`, `preview` and `full`).
-- **Live USD stages** through UsdImaging, under a prim per stage: everything UsdImaging produces, including your own schemas if your delegate handles them, and MaterialX networks as authored for prims Lila doesn't draw itself.
-- **Edits as they happen**: a moved object dirties only its transform, a deformed mesh only its points.
-- **Render settings**: `CreateDelegate` gets `lila:metersPerUnit` (`0.01`) and `lila:upAxis` (`"Y"` or `"Z"`), plus every value saved for your delegate. The settings in your `GetRenderSettingDescriptors` (bools, numbers and strings) appear under **Renderer Settings...** in the Renderer menu. A change is set with `SetRenderSetting` on every viewport using your delegate, and saved. In a script:
+- **Materials** under `/LilaMaterials` as `UsdPreviewSurface` networks, with a `UsdUVTexture` per map, read through `UsdPrimvarReader_float2` from `st`. Each mesh binds its material for all three purposes (`allPurpose`, `preview` and `full`).
+- **Live USD stages** through UsdImaging, under a prim per stage. You get all that UsdImaging produces, including your own schemas if your delegate handles them. MaterialX networks come as authored for prims Lila doesn't draw itself.
+- **Edits as they happen**. A moved object dirties only its transform, and a deformed mesh only its points.
+- **Render settings**: `CreateDelegate` gets `lila:metersPerUnit` (`0.01`) and `lila:upAxis` (`"Y"` or `"Z"`), plus the values saved for your delegate. The settings in your `GetRenderSettingDescriptors` (bools, numbers and strings) appear under **Renderer Settings...** in the Renderer menu. A change is set with `SetRenderSetting` on every viewport using your delegate, and saved. In a script:
 
 ```python
 viewportRendererSetting()                                # [{key, name, value}, ...]
@@ -97,21 +97,21 @@ viewportRendererSetting("myEngine:metersPerUnit", 0.01)
 
 - A **`color` AOV**, linear, premultiplied alpha, cleared to 0 where nothing is drawn so Lila's background shows through. Lila reads it with `HdRenderBuffer::Map`, so the buffer must be readable on the CPU after `Resolve`.
 - A **`depth` AOV** (optional), in Hydra's usual 0 to 1 window depth. With it, Lila's wires, gizmos and grid hide behind your surfaces. Without it they draw on top and the grid is hidden.
-- **Progressive delegates** report `IsConverged() == false` until done; Lila draws again every 50 ms and shows each pass.
+- **Progressive delegates** report `IsConverged() == false` until done. Until then Lila draws again every 50 ms and shows each pass.
 
-The camera is set with `SetFreeCameraMatrices` (OpenGL clip space) at the viewport's size in device pixels. Lila passes its Vulkan `Hgi` as the `renderDriver` in the render index's drivers, for delegates that want to share it; yours may ignore it.
+The camera is set with `SetFreeCameraMatrices` (OpenGL clip space) at the viewport's size in device pixels. Lila passes its Vulkan `Hgi` as the `renderDriver` in the render index's drivers, for delegates that want to share it. Yours may ignore it.
 
 ## Troubleshooting
 
-**My delegate isn't in the Renderer menu.** Lila lists delegates from `plugInfo.json` without loading them: check the extension is loaded (Extension Manager), or that `PXR_PLUGINPATH_NAME` was set before Lila started; that the folder holds `hdMyEngine/` (or the `plugInfo.json` itself); and that the type lists `HdRendererPlugin` in `bases`.
+**My delegate isn't in the Renderer menu.** Lila lists delegates from `plugInfo.json` without loading them. Check the extension is loaded (Extension Manager), or that `PXR_PLUGINPATH_NAME` was set before Lila started. Then check that the folder contains `hdMyEngine/` (or the `plugInfo.json` itself), and that the type lists `HdRendererPlugin` in `bases`.
 
-**Picking it logs "Hydra: My Engine: no render delegate ... on the plugin path".** USD couldn't load the DLL: it was built against another OpenUSD version or build settings, or a dependency isn't found: put your engine's DLLs beside `hdMyEngine.dll` in the `usdPlugins` folder, or on `PATH`.
+**Picking it logs "Hydra: My Engine: no render delegate ... on the plugin path".** USD couldn't load the DLL. Either it was built against another OpenUSD version or build settings, or a dependency isn't found. For a missing dependency, put your engine's DLLs beside `hdMyEngine.dll` in the `usdPlugins` folder, or on `PATH`.
 
 **"Hydra: My Engine: it can't run here".** Your plugin's `IsSupported` returned false. Lila passes `gpuEnabled` true and its Vulkan `Hgi` as the render driver.
 
 **The view stays black or empty.** Lila shows the `color` AOV only. Check your delegate supports it in `GetDefaultAovDescriptor` and that `Map` returns pixels (not a GPU-only buffer).
 
-**Objects look upside down or mirrored.** Lila flips Hydra's bottom-up rows itself; don't flip them in the delegate.
+**Objects look upside down or mirrored.** Lila flips Hydra's bottom-up rows itself, so don't flip them in the delegate.
 
 **Gizmos draw through my surfaces.** Your delegate has no `depth` AOV, or writes it in another convention than 0 (near) to 1 (far).
 
@@ -119,6 +119,6 @@ The camera is set with `SetFreeCameraMatrices` (OpenGL clip space) at the viewpo
 
 ## Without Hydra: a C++ extension
 
-For a renderer with no Hydra delegate, register it straight from a [C++ extension](cpp-extensions.md) with `viewportRenderers::add(ctx, {id, name, doc, open})` from `<lila/ViewportRenderers.h>`. `open(panel)` returns a `Session`; Lila calls its `render(request)` whenever the camera, size, time or scene changes. Deliver a `Frame` (colour as `rgba8`, `rgba32f` or an image on Lila's device, plus optional depth in centimetres along the view axis) through `request.deliver`, from any thread and as often as you refine. Read the scene from `request.graph` on the main thread, or follow it from another process with the [change stream](change-stream.md).
+For a renderer with no Hydra delegate, register it straight from a [C++ extension](cpp-extensions.md) with `viewportRenderers::add(ctx, {id, name, doc, open})` from `<lila/ViewportRenderers.h>`. `open(panel)` returns a `Session`, and Lila calls its `render(request)` whenever the camera, size, time or scene changes. Deliver a `Frame` (colour as `rgba8`, `rgba32f` or an image on Lila's device, plus optional depth in centimetres along the view axis) through `request.deliver`, from any thread and as often as you refine. Read the scene from `request.graph` on the main thread, or follow it from another process with the [change stream](change-stream.md).
 
 The SDK's `examples/viewport_renderer` is a CPU rasteriser on a worker thread that delivers a quarter-size frame, then the full one.

@@ -1,14 +1,14 @@
 # Rigid bind
 
-Scales, armour plates, shingles and wood strips ride a deforming mesh without bending, and push apart instead of passing through each other.
+Bind rigid pieces, such as scales, armour plates, shingles or wood strips, to a deforming mesh. The pieces move with the mesh without bending, and push apart when they collide.
 
 <!-- media: scales on a bending arm, rigid bind beside a proximity pin -->
 
 ## Get it working
 
-1. Put the pieces in one mesh (**Mesh > Combine**) sitting on the body at its bind pose. Each connected part is one piece.
+1. Put the pieces in one mesh (**Mesh > Combine**) on the body at its bind pose. Each connected part is one piece.
 2. Select the pieces mesh, then the body, and choose **Deform > Surface > Rigid Bind**.
-3. Pose or animate the body. Each piece follows the surface under it and keeps its shape.
+3. Pose or animate the body. Each piece follows the surface under it without changing shape.
 
 To see a finished setup first, open the **Rigid Bind** example from the welcome screen, or run `openExample("Rigid Bind")`.
 
@@ -18,7 +18,7 @@ rigidBind("Scales", "Arm", params={"collisionLift": 1.0})
 
 ## Send it to a game
 
-Unreal runs skin weights, joints and vertex animation, not a rigid bind. Pick one:
+Unreal can't run a rigid bind, so convert it to skin weights, joints or vertex animation:
 
 | Route | Keeps collision and relaxation | Cost in game | Use for |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ exportVertexAnimation("Scales", mode="rigid")
 
 **"the mesh's pieces changed since binding" or "a driver's points changed since binding".** The pieces or the body changed topology. Run **Deform > Rebind Deformer**.
 
-**Pieces still pass through each other.** Raise **Collision Iterations**, then **Reach** if pieces stop at the edge of how far they may move, and lower **Collision Softness** for harder contacts. Thin plates collide as boxes at least a tenth as deep as they are wide; lower **Collision Scale** if they push apart too early.
+**Pieces still pass through each other.** Raise **Collision Iterations**, then **Reach** if pieces stop at the edge of how far they may move, and lower **Collision Softness** for harder contacts. Thin plates collide as boxes at least a tenth as deep as they are wide, so lower **Collision Scale** if they push apart too early.
 
 **Pieces jitter or tilt wildly where the body creases.** The skin folds there. Raise **Rotation Smoothing** so pieces turn with the wider surface, and lower **Reach** so collisions can't throw them far.
 
@@ -65,10 +65,10 @@ exportVertexAnimation("Scales", mode="rigid")
 | `relaxation` | `0` | Pieces slide along the surface to keep their rest spacing where the body stretches or squashes. |
 | `attachment` | `0` | Pulls pieces back toward where the surface put them on every relaxation and collision pass. |
 | `reach` | `0.5` | How far collision, relaxation and the push off the body may move a piece from where the surface put it, as a fraction of the piece's size. |
-| `maxSlide`, `maxLift` | `0` | The same limit in cm, along and off the surface; 0 for none. |
-| `rotationSmoothing` | `0.5` | Pieces turn with the surface under them and their neighbours rather than only their own patch, so they stay steady where the body creases. |
+| `maxSlide`, `maxLift` | `0` | The same limit in cm, along and off the surface. 0 for none. |
+| `rotationSmoothing` | `0.5` | Pieces turn with the surface under them and their neighbours instead of only their own patch, so they don't jitter where the body creases. |
 | `collisionSoftness` | `0.1` | Contacts ease in over this fraction of a piece's size instead of snapping, at the cost of a little leftover overlap. |
 | `tangentBlend` | `0` | At 1, pieces tilt with the surface normal but ignore its twist. |
 | `collideDriver` | on | Pieces never sink deeper into the body's surface under them than at rest. |
 
-Pieces overlapping at rest, like scales, may keep that overlap; only extra overlap is pushed apart. Pieces apart at rest keep at least `thickness` between them.
+Pieces that overlap at rest, like scales, may go on overlapping that much, and only extra overlap is pushed apart. Pieces apart at rest are kept at least `thickness` apart.
