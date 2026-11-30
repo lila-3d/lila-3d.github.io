@@ -33,9 +33,9 @@ Each number is only a claim about the versions above.
 
 ## Results
 
-Results are coloured by how far they are from the best on their row: <span style="color:#22a447">green</span> is the fastest (brighter for a bigger lead), <span style="color:#c9a400">yellow</span> is close to it and <span style="color:#e0453a">red</span> is 10x slower or worse; results within 5% count as even.
+Results are coloured by how far they are from the best on their row: <span style="color:#22a447">green</span> is the fastest (brighter for a bigger lead), <span style="color:#c9a400">yellow</span> is close to it and <span style="color:#e0453a">red</span> is 10x slower or worse. Results within 5% count as even.
 
-> Lower is faster: each number is how long a task took, or how long one frame took to draw.
+> Each number is how long a task took, or how long one frame took to draw. Lower is faster.
 
 ### Files
 
@@ -46,7 +46,7 @@ Results are coloured by how far they are from the best on their row: <span style
 | Open native binary, until on screen | <span style="color:#cc9708">4.05 s</span> | <span style="color:#b3a409;font-weight:700">2.98 s</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 1.4x faster** |
 | Save native ASCII (.ma / .lilaa) | <span style="color:#d67020">19.5 s</span> | <span style="color:#6da427;font-weight:700">5.50 s</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 3.5x faster** |
 | Open native ASCII, until on screen | <span style="color:#d76a23">30.0 s</span> | <span style="color:#63a42b;font-weight:700">7.33 s</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 4.1x faster** |
-| Export FBX<br><small>Lila writes tangents by default, Maya doesn't; without them Lila took 4.7 s</small> | <span style="color:#d4771b">37.5 s</span> | <span style="color:#7aa422;font-weight:700">12.6 s</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 3.0x faster** |
+| Export FBX<br><small>Lila writes tangents by default, Maya doesn't. Without them Lila took 4.7 s</small> | <span style="color:#d4771b">37.5 s</span> | <span style="color:#7aa422;font-weight:700">12.6 s</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 3.0x faster** |
 | Import that FBX, until on screen | <span style="color:#df4937">48.7 s</span> | <span style="color:#2aa444;font-weight:700">5.40 s</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 9.0x faster** |
 
 ### File sizes, the ships
@@ -73,7 +73,7 @@ Results are coloured by how far they are from the best on their row: <span style
 | Crashes | <span style="color:#e0453a">1</span>: subdividing the ships (exception 0xc0000409, in one of two sessions) | <span style="color:#22a447">0</span> |
 | Hangs | <span style="color:#e0453a">3 of 3</span>: welding the single ship at 0.01 cm (a stress case, separate from the timed weld), ended with End Task after several minutes | <span style="color:#22a447">0</span>: the same weld finished in 0.6 s |
 
-The 0.01 cm weld is extreme: the ship is about 1 cm long, so almost every edge is shorter than that and the whole mesh collapses.
+The 0.01 cm weld is extreme. The ship is about 1 cm long, so almost all its edges are shorter than that and the mesh collapses.
 
 If Lila crashes, hangs or is slow on your files, report it.
 
@@ -82,7 +82,7 @@ If Lila crashes, hangs or is slow on your files, report it.
 | Task | <span style="background:linear-gradient(90deg,#3fcf6b,#1fb5b0);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Maya 2026.3</span> | <span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> | Difference |
 |---|---|---|---|
 | Shaded<br><small>8x antialiasing</small> | <span style="color:#d5741d">11.9 ms</span> | <span style="color:#75a424;font-weight:700">3.72 ms</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 3.2x faster** |
-| Shaded with ambient occlusion<br><small>Lila fast mode; accurate mode 6.8 ms</small> | <span style="color:#d76824">13.2 ms</span> | <span style="color:#60a42d;font-weight:700">3.10 ms</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 4.3x faster** |
+| Shaded with ambient occlusion<br><small>Lila in fast mode (6.8 ms in accurate mode)</small> | <span style="color:#d76824">13.2 ms</span> | <span style="color:#60a42d;font-weight:700">3.10 ms</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 4.3x faster** |
 | Wireframe on shaded (20 million edges) | <span style="color:#d27d18">12.2 ms</span> | <span style="color:#85a41d;font-weight:700">4.73 ms</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 2.6x faster** |
 | Object selected | <span style="color:#ce8f0d">7.79 ms</span> | <span style="color:#a3a410;font-weight:700">4.63 ms</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 1.7x faster** |
 | Vertex mode, all 6.75 million vertices selected | <span style="color:#d5711f">17.3 ms</span> | <span style="color:#70a426;font-weight:700">5.04 ms</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 3.4x faster** |
@@ -103,19 +103,19 @@ Lila's **Preferences > Viewport > Antialiasing > Mode > Temporal** draws one sam
 
 ### Python, 6.75 million vertices
 
-> Lila hands numpy its vertex buffer directly with no copy, so the gather time doesn't grow with mesh size. Maya copies every position.
+> Lila gives numpy its vertex buffer without copying it, so the gather time doesn't grow with mesh size. Maya copies the positions.
 
 | Task | <span style="background:linear-gradient(90deg,#3fcf6b,#1fb5b0);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Maya 2026.3</span> | <span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> | Difference |
 |---|---|---|---|
-| Get every vertex position into numpy, usual API<br><small>Maya: MFnMesh.getPoints; Lila: Node.points_array</small> | <span style="color:#e0453a">13.7 s</span> | <span style="color:#22a447;font-weight:700">22.2 µs</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 616667x faster** |
+| Get every vertex position into numpy, usual API<br><small>Maya uses MFnMesh.getPoints, Lila uses Node.points_array</small> | <span style="color:#e0453a">13.7 s</span> | <span style="color:#22a447;font-weight:700">22.2 µs</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 616667x faster** |
 | Get every vertex position into numpy, fastest route<br><small>Maya: API 1 MFnMesh.getRawPoints through ctypes</small> | <span style="color:#e0453a">0.0220 s</span> | <span style="color:#22a447;font-weight:700">22.2 µs</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 991x faster** |
 | Compute with numpy | <span style="color:#c9a400">1.33 s</span> | <span style="color:#c9a400">1.31 s</span> | ≈ even |
 | Compute with numpy on 32 threads | <span style="color:#c5a402;font-weight:700">0.711 s</span> | <span style="color:#caa201">0.750 s</span> | **<span style="background:linear-gradient(90deg,#3fcf6b,#1fb5b0);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Maya</span> 1.1x faster** |
 | Compute in pure Python<br><small>100,000 vertices timed, extrapolated</small> | <span style="color:#cd930a">27.3 s</span> | <span style="color:#aba40d;font-weight:700">18.0 s</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 1.5x faster** |
-| Get every normal into numpy (40.5 million face-vertices)<br><small>Maya: MFnMesh.getNormals and getNormalIds; Lila: Node.normals_array</small> | <span style="color:#e0453a">75.7 s</span> | <span style="color:#22a447;font-weight:700">0.138 s</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 549x faster** |
-| Get every tangent into numpy (MikkTSpace)<br><small>Maya: MFnMesh.getTangents; Lila: Node.tangents_array</small> | <span style="color:#e0453a">76.0 s</span> | <span style="color:#22a447;font-weight:700">3.28 s</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 23x faster** |
+| Get every normal into numpy (40.5 million face-vertices)<br><small>Maya uses MFnMesh.getNormals and getNormalIds, Lila uses Node.normals_array</small> | <span style="color:#e0453a">75.7 s</span> | <span style="color:#22a447;font-weight:700">0.138 s</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 549x faster** |
+| Get every tangent into numpy (MikkTSpace)<br><small>Maya uses MFnMesh.getTangents, Lila uses Node.tangents_array</small> | <span style="color:#e0453a">76.0 s</span> | <span style="color:#22a447;font-weight:700">3.28 s</span> | **<span style="background:linear-gradient(90deg,#4da3ff,#e8f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700">Lila</span> 23x faster** |
 
-Lila's FBX export writes tangents and binormals by default, so Unreal uses the same tangent space Lila shows. Tangents are most of the gap in FBX size: turn them off in the FBX export options (`exportFbx(path, tangents=False)`) when Unreal should compute its own.
+Lila's FBX export writes tangents and binormals by default, so Unreal uses the same tangent space Lila shows. Tangents are most of the gap in FBX size. Turn them off in the FBX export options (`exportFbx(path, tangents=False)`) when Unreal should compute its own.
 
 ### Other formats
 
@@ -175,7 +175,7 @@ Snapshots of this page from major performance pushes, each kept as it was measur
 
 ## How it was measured
 
-Each app was started fresh, with nothing else running, and timed alone. Both viewports were about 2 million pixels: Maya's 1662 x 1114, Lila's 1600 x 1260. Times "until on screen" run from the command to the first frame drawn afterwards.
+Each app was started fresh and timed alone while no other apps were running. Both viewports were about 2 million pixels: Maya's 1662 x 1114, Lila's 1600 x 1260. Times "until on screen" run from the command to the first frame drawn afterwards.
 
 ### Maya
 
@@ -190,9 +190,9 @@ Each script ran in the open Maya through a command port. The timer wraps the com
 | Subdivide | `cmds.polySmooth(mesh, dv=1)` |
 | Object to vertices | object selected, `mel.eval("ConvertSelectionToVertices")` |
 
-Viewport: Viewport 2.0 (DirectX 11), Smooth Shaded, `hardwareRenderingGlobals` at 8 samples or with multisampling off, SSAO on or off per row. The camera is framed on the ships with `viewFit`, then orbited to 8 angles 45 degrees apart (`tools/benchmarks/maya_viewport.py`); at each, `cmds.refresh(force=True, currentView=True)` runs 30 times and the time is the average per redraw. The row is the median of the 8 angles. `nvidia-smi` showed the GPU at 100% through a longer run, so the GPU set the pace and wall time is GPU time.
+Viewport: Viewport 2.0 (DirectX 11), Smooth Shaded, `hardwareRenderingGlobals` at 8 samples or with multisampling off, SSAO on or off per row. The camera is framed on the ships with `viewFit`, then orbited to 8 angles 45 degrees apart (`tools/benchmarks/maya_viewport.py`). At each, `cmds.refresh(force=True, currentView=True)` runs 30 times and the time is the average per redraw. The row is the median of the 8 angles. `nvidia-smi` showed the GPU at 100% through a longer run, so the GPU set the pace and wall time is GPU time.
 
-Snapshots before 4 November turned Maya's camera in place instead of orbiting it, so the ships left the view for about half the frames: their Maya viewport times are too low.
+Snapshots before 4 November turned Maya's camera in place instead of orbiting it. The ships left the view for about half the frames, so their Maya viewport times are too low.
 
 ### Lila
 
@@ -201,14 +201,14 @@ Each script ran in the open Lila through its MCP server. The timer wraps the com
 | Task | Command |
 | --- | --- |
 | Import | `importFile(path)`, median of three |
-| Other formats | `ops.importPly`, `ops.importStl` and `ops.importDxf` into a new scene, median of two; `ops.exportPly`, `ops.exportStl` and `ops.exportDxf` with the ships selected |
+| Other formats | `ops.importPly`, `ops.importStl` and `ops.importDxf` into a new scene, median of two. `ops.exportPly`, `ops.exportStl` and `ops.exportDxf` with the ships selected |
 | Save and open | `saveScene("ships.lila")` or `"ships.lilaa"`, then `newScene()` and `openScene(path, force=True)` |
 | FBX | `exportFbx(path, selectionOnly=False)` with the default settings (Unreal axes, tangents, triangulated), then `importFile(path)` into a new scene |
 | Weld | object selected, `polyMerge(distance=0.0001)` |
 | Subdivide | `polySubdivide(mesh, levels=1)` |
 | Object to vertices | object selected and the viewport idle for 3 s, `convertSelection("vertex")`, median of three |
 
-Viewport: shaded, framed with Frame All, at 8x antialiasing or with antialiasing off. The camera visits 8 angles 45 degrees apart; at each, timeline playback keeps the viewport drawing while `viewportStats()` reads the GPU time of each finished frame from Vulkan timestamp queries, and the angle's time is the median of those. The row is the median of the 8 angles.
+Viewport: shaded, framed with Frame All, at 8x antialiasing or with antialiasing off. The camera visits 8 angles 45 degrees apart. At each, timeline playback keeps the viewport drawing while `viewportStats()` reads the GPU time of each finished frame from Vulkan timestamp queries, and the angle's time is the median of those. The row is the median of the 8 angles.
 
 ### Python
 
