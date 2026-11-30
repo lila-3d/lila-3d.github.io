@@ -44,7 +44,7 @@ The face looks to the right of the curve's direction; `flip=True` turns it. Prof
 terrainCliffKit('Terrain', region='cliff_1', kit=['Rock_A', 'Rock_B'], saveAssembly='GraniteKit')
 ```
 
-`send='hism'` sends the result as instances; `send='assembly'` sends the pieces with Nanite and one Nanite Assembly placing them all, as a single actor (UE 5.7 or later, with `r.Nanite.AllowAssemblies=1`). **Send Cliffs** sends every kit the same way (`kitAs`); sending a kit the other way replaces what was there.
+`send='hism'` sends the result as instances; `send='assembly'` sends the pieces with Nanite and one Nanite Assembly placing them all, as a single actor (UE 5.8, with `r.Nanite.AllowAssemblies=1`). **Send Cliffs** sends every kit the same way (`kitAs`); sending a kit the other way replaces what was there.
 
 ## Scree, ledge plants and debris
 
@@ -72,7 +72,7 @@ Landscape paint layers don't stretch on steep slopes: `MF_LilaTerrainLayer` proj
 
 **Cliff detail is lower than asked for.** Each cliff is capped at `maxTriangles` (4 million by default), and the result warns when detail dropped to fit. Split the region or raise the cap.
 
-**The kit send fails with a Nanite Assembly error.** Assemblies need UE 5.7 or later and `r.Nanite.AllowAssemblies=1`. Send with `send='hism'` otherwise.
+**The kit send fails with a Nanite Assembly error.** Assemblies need UE 5.8 and `r.Nanite.AllowAssemblies=1`. Send with `send='hism'` otherwise.
 
 **The kit is mostly small filler pieces.** The hill swallows the full-size ones: raise `maxPenetration` toward 1, or lower `sink`.
 
