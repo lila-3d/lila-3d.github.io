@@ -99,6 +99,7 @@
   - [Lights](lights.md)
   - [Sky Atmosphere](sky-atmosphere.md)
   - [Volumes](volumes.md)
+  - [Plume](plume.md)
   - [Lighting Channels](lighting-channels.md)
   - [Rendering](rendering.md)
   - [Viewport renderers and Hydra](viewport-renderers.md)

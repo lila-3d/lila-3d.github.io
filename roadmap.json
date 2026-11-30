@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-22",
+  "updated": "2026-11-30",
   "sections": [
     {
       "id": "alpha",
@@ -299,6 +299,15 @@
           "docs": "volumes",
           "body": [
             "Fog, smoke and clouds filling a mesh, a geometry nodes grid or an OpenVDB file, in the viewport and the path tracer, sent to Unreal as Heterogeneous Volumes with a material function for your own materials."
+          ]
+        },
+        {
+          "id": "plume",
+          "title": "Plume",
+          "status": "dev",
+          "docs": "plume",
+          "body": [
+            "Smoke, fire and explosions simulated in the viewport on the GPU, with emitters, colliders and forces, VDB sequences and flipbooks with motion vectors, sent to Unreal with material functions for your own materials."
           ]
         }
       ]
