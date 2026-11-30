@@ -8429,7 +8429,7 @@ Insert edge loops across the ring of the first selected edge. Several loops are 
 | `fraction` |  | float | `0.5` | Where along the ring, 0 to 1; with several loops, where their middle goes. |
 | `count` |  | int | `1` | Number of loops. |
 | `spacing` |  | float | `1.0` | Several loops: gap between neighbours, 1 even spacing across the edge, smaller packs them together. |
-| `distance` |  | float | `1.0` | equalDistance: how far from the edge's first point, in object units. |
+| `distance` |  | float | `1.0` | equalDistance: how far from the edge's first point, in cm. |
 | `fromEnd` |  | bool | `False` | equalDistance: measure from the edge's second point instead. |
 
 ### polyInset
@@ -8467,7 +8467,7 @@ Knife / multi-cut: cut a mesh along a path of points, splitting the faces betwee
 | `direction` |  | tuple[float, float, float] |  | World view direction of an orthographic view. |
 | `loopEdge` |  | int | `-1` | Insert an edge loop across this edge's ring instead of cutting a path. |
 | `fraction` |  | float | `0.5` | Where along loopEdge the loop crosses it, from its first point. |
-| `distance` |  | float | `-1.0` | With loopEdge: put the loop this far (object units) from the ring's start side on every ring edge instead of at fraction, clamped to each edge. -1 uses fraction. |
+| `distance` |  | float | `-1.0` | With loopEdge: put the loop this far (cm) from the ring's start side on every ring edge instead of at fraction, clamped to each edge. -1 uses fraction. |
 | `fromEnd` |  | bool | `False` | With distance: measure from loopEdge's second point instead of its first. |
 | `deleteEdge` |  | int | `-1` | Dissolve this edge, joining its two faces, instead of cutting. |
 | `deleteLoop` |  | bool | `False` | With deleteEdge, dissolve the whole edge loop through it. |
