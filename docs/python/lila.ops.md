@@ -8561,7 +8561,7 @@ Fan each selected face into triangles around its centre.
 
 ### polyQuadrangulate
 
-Join neighbouring triangles into quads.
+Join neighbouring triangles of the selected faces (the whole mesh in object mode) into quads with even edge flow. Hard edges, seams, uv borders and material borders stay. With symmetry on, the mirrored faces join the mirrored way.
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
