@@ -9612,13 +9612,15 @@ Retopo Draw: add a face through world points, reusing existing points within wel
 
 ### retopoDrawDelete
 
-Retopo Draw: delete faces and points (base mesh ids) of the retopo mesh, mirrored with symmetry.
+Retopo Draw: delete faces and points (base mesh ids) of the retopo mesh, or dissolve edges, mirrored with symmetry.
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `mesh` |  | str |  | Retopo mesh. |
 | `faces` |  | list |  | Face ids. |
 | `points` |  | list |  | Point ids. |
+| `edges` |  | list |  | Ids of edges to dissolve, joining the faces on either side. Border edges stay. |
+| `loopEdge` |  | int | `-1` | Dissolve the whole edge loop through this edge. |
 
 ### retopoDrawInsertLoop
 
