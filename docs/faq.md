@@ -39,6 +39,10 @@ Yes, as a coding assistant. Lila's creator designed its architecture, tools and 
 
 Yes. It opens `.mb` and `.ma` files and converts them to Lila scenes, without Maya installed.
 
+### Why does my Maya scene come in distorted?
+
+Almost always because a mesh has construction history that Lila can't replay, such as bevels, extrudes or edge loops. The mesh then comes in as an earlier shape, and a rig or animation built on the finished mesh looks wrong. The **Validation** panel lists the steps it couldn't replay. In Maya, select the meshes, choose **Edit > Delete by Type > Non-Deformer History**, save, and import again. This keeps skinning and blendShapes. If it still looks wrong, send me the scene. See [Troubleshooting](formats.md#troubleshooting) for other import problems.
+
 ### When are preferences saved?
 
 Right away. Lila writes a change to preferences, hotkeys, marking menus, shelves or layouts to disk within a fraction of a second. You don't lose it if Lila crashes. Maya saves them when it quits, and loses them when it crashes.
