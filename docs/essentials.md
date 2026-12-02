@@ -290,6 +290,17 @@ The box at the top of the outliner filters what it shows.
 - **Esc** clears it.
 - With the regex toggle on, an invalid pattern shows everything.
 
+## Lock objects
+
+Click the lock on an outliner row to stop the viewport from picking that object and its children. The icon appears when the cursor is over the row. You can still select a locked object in the outliner.
+
+- Drag over the icons to change several rows at once.
+- Click the icon on a selected row to change the whole selection.
+- **Display > Unlock All** unlocks every object. Templates and display layers aren't changed.
+- **Preferences > Interface > Outliner Icons** picks which states have an icon. The rest are in the right-click menu.
+
+**A child won't unlock.** Its group or display layer is locked. Hover its dimmed lock to see which one.
+
 ## Search the scene
 
 Press **Ctrl+F** to search the scene for what you'd find in the outliner. It opens the same window as Ctrl+T.
