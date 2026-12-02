@@ -2577,6 +2577,12 @@ Create a material (Unreal default lit inputs). Faces use it through a slot of th
 | `instanceColor` |  | bool |  | Shows the colour instances carry (container liveries, building palettes): it replaces the base colour, or tints the base colour map. Off keeps this material's own colour on coloured instances. |
 | `instanceColor2` |  | bool |  | Takes the instances' second colour (their color2) instead of the first: the other tone of a two-tone piece, such as a building's trim against its walls. |
 
+### createMaterialInstance
+
+Create a material that follows another one in every input it doesn't override, like Unreal's Material Instances. Instances of instances work. Returns its name.
+
+**Objects:** parent [name]
+
 ### createMesh
 
 Make a mesh from points and faces (lists of point indices, any size). Returns its name.
@@ -3279,6 +3285,12 @@ Copy a layer, its settings and its curves, just above it. Returns the copy.
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `name` | `n` | str |  | Name of the copy. |
+
+### duplicateMaterial
+
+Copy a material with everything set on it. An instance's copy has the same parent and overrides. Returns the new name.
+
+**Objects:** material [name]
 
 ### duplicateModifier
 
@@ -6379,6 +6391,18 @@ UI layouts: [{name, origin, current, shadowsBuiltIn}]. origin is builtin | user 
 
 Not undoable.
 
+### listMaterialInstances
+
+Names of the materials that are instances of a material. With deep=True also their instances, parents first.
+
+**Objects:** material
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `deep` | `d` | bool | `False` | Instances of instances too. |
+
+Not undoable.
+
 ### listMaterials
 
 Names of every material. With objects, their slots instead: [{object, slots: [{slot, material, faces}]}].
@@ -6572,6 +6596,12 @@ List nodes, optionally filtered by type or the selection.
 
 Not undoable.
 
+### makeMaterialUnique
+
+Turn material instances into materials of their own, with the values they have and no parent.
+
+**Objects:** material...
+
 ### makeUnique
 
 Give instances and references data of their own, so edits to them stop reaching the other members. An instance gets a live copy of its source's stack, a reference its own base mesh. A source gives its data to its first instance and keeps a copy. Returns the meshes changed.
@@ -6626,7 +6656,7 @@ Not undoable.
 
 ### materialInfo
 
-Every input of a material plus the meshes using it: {name, baseColor, ..., flipGreen, usedBy: [{object, faces}]}.
+Every input of a material, its parent, the inputs it overrides, its instances and the meshes using it. Returns {name, baseColor, ..., flipGreen, parent, overrides: [input], instances: [material], usedBy: [{object, faces}]}.
 
 **Objects:** material
 
@@ -7382,6 +7412,22 @@ Make each point's weights sum to 1 (locked influences keep their values). Defaul
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `vertices` | `v` | list |  | Point ids. Defaults to the selected vertices, else all. |
+
+### objectDisplay
+
+Set how objects draw and whether the viewport can pick them. Its children take each state too. Defaults to the selection. Returns the objects.
+
+**Objects:** objects
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `lock` | `l` | str |  | off, hierarchy (it and its children) or object (only it). |
+| `template` | `tmp` | bool |  | Draw as a grey wireframe that can't be picked. |
+| `boundingBox` | `bb` | bool |  | Draw as bounding boxes in the viewport. |
+| `castsShadows` | `csh` | bool |  | Cast shadows. |
+| `receiveShadows` | `rcsh` | bool |  | Have shadows fall on it. |
+| `renderable` | `rnd` | bool |  | Draw in renders. |
+| `toggle` | `tg` | str |  | Flip this state. Every object ends up the same: changed from the default unless they all were already. One of `lock`, `template`, `boundingBox`, `castsShadows`, `receiveShadows`, `renderable`. |
 
 ### objExists
 
@@ -11038,6 +11084,27 @@ Make the last key of each curve a loop key: it mirrors the first key's value and
 | `time` | `t` | float |  | Seconds: add the loop key here when it is past the last key. |
 | `snapRange` | `sr` | bool | `True` | Move the playback range end to the loop key. |
 
+### setMaterialOverride
+
+Override inputs of a material instance with the values they have, or with on=False let them follow the parent again. Inputs are attribute names (roughness, normalMap). Setting an inherited input to a new value already overrides it. Returns the inputs it overrides now.
+
+**Objects:** material [input...]
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `on` |  | bool | `True` | Override, or follow the parent. |
+| `all` | `a` | bool | `False` | Every input. |
+
+### setMaterialParent
+
+Make a material an instance of another one. With no parent given, stop following the one it has and keep the values. Unless keepLook says otherwise, a material that had no parent overrides every input that differs from the new one, and an instance keeps its overrides.
+
+**Objects:** material [parent]
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `keepLook` | `kl` | bool |  | True overrides every input that differs from the parent. False overrides none. |
+
 ### setMaterialTexture
 
 Set or clear (path='') a texture: channel baseColor, metallic, roughness, normal, ambientOcclusion, orm, mro (the packed map with the MRO layout) or emissive. The path is stored relative to the workspace root (or the scene folder without one). Use textureSet to take the channel's map from a texture set instead ('' stops). The flags wrap, wrapU, wrapV and filter set how it is sampled. Without path they change only that.
@@ -14168,6 +14235,10 @@ Take a reference's nodes out of the scene but remember it and its edits. Clears 
 **Objects:** namespace
 
 Not undoable.
+
+### unlockAll
+
+Make every locked object pickable in the viewport again. Templates and display layers stay as they are. Returns the objects.
 
 ### unrealAssetInfo
 
@@ -19405,15 +19476,30 @@ Give a Plume domain a node graph, edited in the Node Editor: a starter one, or a
 | --- | --- | --- | --- | --- |
 | `group` | `g` | str |  | An existing geometry-nodes group holding Plume nodes. |
 
-### plumeExportFlipbook
+### plumeExportBox
 
-Render a Plume domain's frames into flipbook sheets for game sprites: lit colour with alpha, emissive, normals and motion vectors, with a JSON of the layout. Returns the files and layout.
+Write a Plume domain's frames as a box volume for a game to ray march: one BGRA8 atlas per frame, back to back in one file, Z slices tiled across each (R the square root of density over peakDensity, G heat), with a JSON of the layout and the box's world corner and edges. Returns the layout.
 
 **Objects:** domain (default the selected or only one)
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `path` | `p` | str |  | Base path. Each sheet adds _Color, _Emissive, _Normal or _Motion. Defaults to next to the scene. |
+| `path` | `p` | str |  | The file. Defaults to <domain>.box next to the scene. |
+| `start` | `s` | int |  | First frame. Defaults to the domain's start frame. |
+| `end` | `e` | int |  | Last frame. Default start + 59. |
+| `resolution` | `res` | int | `64` | Voxels along the box's longest side. |
+
+Not undoable.
+
+### plumeExportFlipbook
+
+Render a Plume domain's frames into flipbook sheets for game sprites: lit colour with alpha, emissive, normals, motion vectors and six-way light, with a JSON of the layout. Returns the files and layout.
+
+**Objects:** domain (default the selected or only one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `path` | `p` | str |  | Base path. Each sheet adds _Color, _Emissive, _Normal, _Motion, _LightA or _LightB. Defaults to next to the scene. |
 | `start` | `s` | int |  | First frame. Defaults to the domain's start frame. |
 | `end` | `e` | int |  | Last frame. Default start + 31. |
 | `columns` | `c` | int | `0` | Frames across; 0 picks a square-ish layout. |
@@ -19427,6 +19513,7 @@ Render a Plume domain's frames into flipbook sheets for game sprites: lit colour
 | `format` | `fmt` | str | `'png'` | Image format. One of `png`, `exr`, `tga`. |
 | `lightAzimuth` | `laz` | float | `45.0` | Key light direction around the vertical, degrees. |
 | `lightElevation` | `lel` | float | `45.0` | Key light height, degrees. |
+| `sixWay` | `sw` | bool | `True` | With all channels: six-way light sheets, the smoke lit from the right, above and front (_LightA) and the left, below and behind (_LightB), so a game lights it from any direction. |
 
 Not undoable.
 
@@ -19477,7 +19564,7 @@ Not undoable.
 
 ### unrealSendPlume
 
-Send a Plume domain's frames to the connected Unreal level: an animated Sparse Volume Texture on a Heterogeneous Volume, with MF_LilaPlume for your own materials and an instance of M_LilaPlume. Simulates as needed.
+Send a Plume domain's frames to the connected Unreal level as a volume: an animated Sparse Volume Texture on a Heterogeneous Volume (MF_LilaPlume, M_LilaPlume), or a box that ray marches the frames itself (MF_LilaPlumeBox, M_LilaPlumeBox, a LilaPlumeVolume actor), which works with forward shading. Simulates as needed.
 
 **Objects:** domain (default the selection)
 
@@ -19485,13 +19572,15 @@ Send a Plume domain's frames to the connected Unreal level: an animated Sparse V
 | --- | --- | --- | --- | --- |
 | `start` | `s` | int |  | First frame. Default is the domain's start frame. |
 | `end` | `e` | int |  | Last frame. Default start + 59. |
+| `volumeType` | `vt` | str | `'auto'` | How Unreal draws it. Auto sends a box when the project can't draw Heterogeneous Volumes. One of `auto`, `heterogeneous`, `box`. |
+| `resolution` | `res` | int | `64` | Box: voxels along its longest side. Memory grows with its cube. |
 | `folder` | `f` | str | `'/Game/Lila/Plume'` | Content folder. |
 
 Not undoable.
 
 ### unrealSendPlumeFlipbook
 
-Render a Plume domain's flipbook and send it to Unreal: the sheets, MF_LilaFlipbookMotion for your own materials, and an instance of M_LilaPlumeFlipbook for a Niagara sprite.
+Render a Plume domain's flipbook and send it to Unreal: the sheets, MF_LilaFlipbookMotion for your own materials, and an instance of M_LilaPlumeFlipbook, lit by the scene's sun and sky through its six-way sheets, for a Niagara system of stacked sprites.
 
 **Objects:** domain (default the selection)
 
@@ -19501,6 +19590,7 @@ Render a Plume domain's flipbook and send it to Unreal: the sheets, MF_LilaFlipb
 | `end` | `e` | int |  | Last frame. Default start + 31. |
 | `cellSize` | `cs` | int | `256` | Pixels per frame. |
 | `loop` | `l` | int | `0` | Frames at the end crossfaded into the start, so it loops. |
+| `layers` | `ly` | int | `3` | Sprites stacked in a new Niagara system, each turned a little, so it reads less flat. |
 | `folder` | `f` | str | `'/Game/Lila/Plume'` | Content folder. |
 
 Not undoable.

@@ -62,6 +62,7 @@
     - [Quad Remesh](quad-remesh.md)
   - [UVs](uvs.md)
   - [Baking](baking.md)
+  - [Material instances](material-instances.md)
   - [Texture layers](texture-layers.md)
   - [Texture painting](texture-painting.md)
   - [Animated textures](animated-textures.md)
