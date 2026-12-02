@@ -20805,7 +20805,7 @@ settlementReplan('Town')['keptBlocks']
 
 ### settlementRoadMesh
 
-Builds a settlement's roads as meshes under a group <settlement>_Streetscape, made again on every call. <name>_Roads has the carriageways swept along every road with its cross-section at the street's width, and a patch over each junction with rounded corners. Sidewalks raised by curb, kerb faces, medians and verges go in <name>_Sidewalks, with curb returns round each corner where both roads have a sidewalk. Crosswalk stripes at signalised and stop junctions go in <name>_Markings. Medieval styles get cobble and packed earth edge to edge with a gutter down the middle and no kerbs or markings. Face attributes part, surface, line and junction.
+Builds a settlement's roads as meshes under a group <settlement>_Streetscape, made again on every call. They are the street geometry the settlement mesh draws, split in two. <name>_Roads has the carriageways, junction patches and dead-end tracks. <name>_Sidewalks has everything raised by a curb. Both are welded and hard only along creases. Faces are coloured by surface with the Settlement_ materials. Crosswalk stripes at signalised and stop junctions go in <name>_Markings. Medieval styles get cobble and packed earth with no kerbs or markings. Face attributes street, class, path and material.
 
 On a Terrain, streets already laid as terrain roads with ids <settlement>/street/<street id> are built by terrainRoadBuild instead (builder says which was used, and why). Returns the meshes, areas in m2 (roads, junctions, sidewalks, curb returns, markings), counts, and crosswalk decal placements.
 
@@ -20813,8 +20813,6 @@ On a Terrain, streets already laid as terrain roads with ids <settlement>/street
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `curb` | `cb` | float | `15.0` | Height of sidewalks and medians above the road, cm. |
-| `gutter` | `gt` | float | `8.0` | How far the middle of a kerbless street dips, cm. |
 | `segment` | `sg` | float | `500.0` | Longest step between cross-sections, cm. |
 | `markings` | `mk` | str | `'both'` | Crosswalks as mesh stripes, decal placements (returned), both or none. One of `both`, `mesh`, `decals`, `none`. |
 | `surface` | `sf` | str | `'auto'` | Paving for every road. auto picks it from the style and class. One of `auto`, `asphalt`, `cobble`, `earth`, `paving`. |
