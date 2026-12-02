@@ -40,6 +40,10 @@ plumeCreate(preset="campfire")
 
 **The volume is empty in Unreal's editor.** An effect is empty on its first frame. Turn on the viewport's **Realtime**, or press Play.
 
+**A Heterogeneous Volume never draws or plays.** Unreal doesn't draw them with forward shading, or when **Heterogeneous Volumes** is off in Project Settings > Rendering. Send it again and Lila sends a box instead.
+
+**The box is too dark or too bright.** Change **LightScale** and **AmbientScale** on its material instance. In a level with no directional light or sky light, set the values in `MPC_LilaPlumeLight` instead.
+
 ## Node graph
 
 **Create Graph** in the toolkit's **Sources** section opens a starter graph in the Node Editor. It runs inside the solver, on the GPU, alongside the domain's emitters and forces.
@@ -58,12 +62,18 @@ The toolkit's **Output** section exports and sends. **Preview** plays the flipbo
 
 **Export VDB** writes `density`, `temperature`, `flames` and `vel` grids, a file per frame. To play a sequence, set the domain's **Source** to files and **Cache Files** to its path with `####` for the frame.
 
-**Export Flipbook** writes color, emissive, normal and motion sheets, with a JSON of the layout. **Loop** fades the last frames into the first. PNG emissive is divided by the JSON's `emissiveScale`.
+**Export Flipbook** writes the sprite sheets and a JSON of the layout. The `_LightA` and `_LightB` sheets hold the smoke lit from six directions, so a game can light it from any side. **Loop** fades the last frames into the first. PNG emissive is divided by the JSON's `emissiveScale`.
 
 In geometry nodes, **Plume Volume** reads a simulated frame. Wire **Scene Time**'s frame into **Frame** to follow the timeline.
 
 ## Unreal
 
-**Volume to Unreal** places an animated Heterogeneous Volume with an instance of `M_LilaPlume`. **Flipbook to Unreal** makes an instance of `M_LilaPlumeFlipbook` and a Niagara system, `NS_` and the domain's name, that plays it on one sprite. Sending again updates the material but not the system, so you don't lose your changes to it.
+**Volume to Unreal** places the effect in the open level. Where the project can draw Heterogeneous Volumes, it places one with an instance of `M_LilaPlume`. In a project that uses forward shading, it places a box instead, a `LilaPlumeVolume` actor whose `M_LilaPlumeBox` material ray marches the frames. The log says when it sent a box. A box has 64 voxels along its longest side, and `unrealSendPlume` with `resolution` changes that.
 
-Use `MF_LilaPlume` and `MF_LilaFlipbookMotion` in your own materials. The flipbook material is premultiplied, so flames add light where there is no smoke. Unreal scatters volume light evenly, so **Anisotropy** has no effect there.
+The box loops when the level starts. To play it once, turn off **Looping** on its **Volume** component and call **Play** from a Blueprint. **On Finished** fires on the last frame. Sequencer can key its **Frame**.
+
+**Flipbook to Unreal** makes an instance of `M_LilaPlumeFlipbook` and a Niagara system, `NS_` and the domain's name, that plays it on three stacked sprites, some mirrored and some a little smaller. Sending again updates the material but not the system, so you don't lose your changes to it.
+
+Boxes and flipbooks are lit by the level's brightest directional light and its sky light, which Lila copies into `MPC_LilaPlumeLight` while the level runs.
+
+Use `MF_LilaPlume`, `MF_LilaPlumeBox` and `MF_LilaFlipbookMotion` in your own materials. A box costs more the more of the screen it covers. Lower **Steps** or **ShadowSteps** on its material instance to make it cheaper. Unreal's Heterogeneous Volumes scatter light evenly, so **Anisotropy** only changes the box.
