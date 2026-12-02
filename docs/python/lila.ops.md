@@ -9038,7 +9038,7 @@ Not undoable.
 
 ### relaxMesh
 
-Even out point spacing while keeping the form: points slide over the mesh's own starting surface (or a target mesh), points on sharp creases and hard edges slide only along them, and crease corners and cone tips stay. No face is allowed to fold over. Moves only the selected components when there is a component selection. Honours the mesh's symmetry.
+Even out point spacing while keeping the form: points slide over the mesh's own starting surface (a retopo mesh's reference, or a target mesh), points on sharp creases and hard edges slide only along them, and crease corners and cone tips stay. No face is allowed to fold over. Moves only the selected components when there is a component selection. Honours the mesh's symmetry.
 
 **Objects:** objects
 
@@ -9046,7 +9046,7 @@ Even out point spacing while keeping the form: points slide over the mesh's own 
 | --- | --- | --- | --- | --- |
 | `iterations` |  | int | `10` | Smoothing passes, 1 to 1000. |
 | `strength` |  | float | `0.5` | Step toward the neighbour average per pass, 0 to 1. |
-| `target` |  | str |  | Mesh to stay on. The default is the mesh itself. |
+| `target` |  | str |  | Mesh to stay on. The default is a retopo mesh's reference, else the mesh itself. |
 | `project` |  | bool | `True` | Keep points on the surface. Off is plain smoothing, which shrinks and rounds the shape. |
 | `pinBoundary` |  | bool | `True` | Keep border points fixed. Off lets them slide along the border, keeping its outline. |
 | `sharpAngle` |  | float | `12.0` | Edges whose faces meet sharper than this are creases that keep their line, degrees. Negative turns it off. |
@@ -9561,6 +9561,21 @@ Make a retargeter from one skeleton to another. It characterises either when it 
 ```python
 retargeter(source='Hips', target='pelvis')
 ```
+
+### retopoConform
+
+Retopo Draw: move every point of the retopo mesh, borders included, to the closest point of its reference. area= limits it to the border points or to the rest. Symmetry is kept. points= limits it to those base mesh point ids. fit=True then slides points along the reference so the faces lie closer to it, and border=True matches the border to the reference's.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `mesh` |  | str |  | Retopo mesh. |
+| `points` |  | list |  | Point ids to move. Moves all when not given. |
+| `maxDistance` |  | float | `-1.0` | Leave points farther than this, cm. Negative is unlimited. |
+| `area` |  | str | `'all'` | Points to move: all, interior or border. |
+| `fit` |  | bool | `False` | Slide points inside the mesh along the reference so the faces lie closer to it. |
+| `border` |  | bool | `False` | Move border points onto the reference's open borders, creases and corners where they are near. |
+| `reach` |  | float | `0.5` | With fit or border: how far a point may slide, as a fraction of its edges' length. |
+| `creaseAngle` |  | float | `40.0` | With border: reference edges folded at least this far count, degrees. |
 
 ### retopoConstruct
 

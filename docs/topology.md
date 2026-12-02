@@ -6,8 +6,13 @@ Retopologize by hand or automatically, from the **Topology** menu or the **Topol
 
 ## Getting started
 
-1. Select the mesh to retopologize and click **Set Reference** in the toolkit, or pick a tool from **Topology**.
+1. Select the mesh to retopologize and click **New Mesh** in the toolkit, or pick a tool from **Topology**.
 2. To resume later, select either the retopo or reference mesh and pick a tool again.
+
+To edit a mesh you already have, such as a duplicate:
+
+1. Select it and click **Edit Selected** in the toolkit. If it has no reference yet, click the mesh to use.
+2. Click **Conform** to move all its points onto the reference, or **Smart** to also follow its shape. **Interior** and **Borders** do that for only the points inside the mesh or only its border.
 
 > Set symmetry in the toolkit's Session section before you start.
 
@@ -16,6 +21,7 @@ Retopologize by hand or automatically, from the **Topology** menu or the **Topol
 | Key | In every topology tool |
 | --- | --- |
 | **Shift**-drag | Live relax under the brush |
+| **Ctrl+Shift+MMB**-click a mesh | Make it the reference |
 | **Shift**+scroll | Brush size (over a strip knot: its width) |
 | **Shift**-click in a gap | Fill it with a face between the retopo vertices around the cursor |
 | **B**-drag | Brush size |
