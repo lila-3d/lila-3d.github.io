@@ -18416,7 +18416,7 @@ The site is a mesh, and its Site Kit node lays it out live from its spec. Buildi
 | `kind` | `k` | str | `'port'` | What to build: port, cruise, lighthouse, cemetery, airstrip, farm, village, compound, island, junkyard, shantytown, unfinished, fishingCamp, warehouse, ranch, arena, impound. |
 | `name` | `n` | str |  | The site's fictional name. If left out, one is generated (never a real name). |
 | `id` |  | str |  | Stable id: slot ids and terrain ids start with site:<id>. Default <kind><n>. |
-| `culture` | `cu` | str | `'mexican'` | Naming culture for every name in the site. One of `oldEnglish`, `latin`, `french`, `spanish`, `usGrid`, `sector`, `mexican`. |
+| `culture` | `cu` | str | `'mexican'` | Naming culture for every name in the site. One of `oldEnglish`, `latin`, `french`, `spanish`, `usGrid`, `sector`, `japanese`, `mexican`. |
 | `seed` | `sd` | int | `0` | Variation seed. |
 | `terrain` | `tr` | str |  | Terrain it stands on and grades. Default: the selected or only terrain, '' for none. |
 | `at` |  | list |  | Where its origin stands, [x, z] cm. Default: the selected object's position, else the origin. |
@@ -18539,7 +18539,7 @@ Change a site's name, seed, placement, water level or terrain. You can also chan
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `name` | `n` | str |  | A new fictional name. |
-| `culture` | `cu` | str |  | Naming culture. One of `oldEnglish`, `latin`, `french`, `spanish`, `usGrid`, `sector`, `mexican`. |
+| `culture` | `cu` | str |  | Naming culture. One of `oldEnglish`, `latin`, `french`, `spanish`, `usGrid`, `sector`, `japanese`, `mexican`. |
 | `seed` | `sd` | int |  | Variation seed. |
 | `terrain` | `tr` | str |  | Move it onto another terrain ('' for none). Its grading moves with it. |
 | `at` |  | list |  | New origin [x, z], cm. |
@@ -20566,7 +20566,7 @@ Makes a settlement from an OpenStreetMap file on a terrain. terrainImportOsm bri
 | `origin` | `or` | list |  | [latitude, longitude] of the terrain's centre, for terrains not from real data. |
 | `profile` | `pr` | str | `'usTown'` | Style for heights, roofs and the lots Settlement cuts itself. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
 | `overrides` | `ov` | Any |  | Profile fields to change, as a JSON object or its text, such as {"maxFloors": 6}. |
-| `culture` | `cu` | str |  | Naming culture for every name (namingCultures). Leave empty to choose one from where the data lies. One of ``, `oldEnglish`, `latin`, `french`, `spanish`, `usGrid`, `sector`, `mexican`. |
+| `culture` | `cu` | str |  | Naming culture for every name (namingCultures). Leave empty to choose one from where the data lies. One of ``, `oldEnglish`, `latin`, `french`, `spanish`, `usGrid`, `sector`, `japanese`, `mexican`. |
 | `fill` | `fl` | str | `'sparse'` | Settlement's own lots beside the imported buildings: sparse (in blocks they cover less than coverage of), all, or none. |
 | `coverage` | `cv` | float | `0.25` | Share of a block the imported buildings must cover for it to count as dense. |
 | `margin` | `mg` | float | `2000.0` | Room left round the imported streets and buildings, cm. |
@@ -24165,7 +24165,7 @@ projection utm (default) or enu reprojects to metres. local flattens degrees. Co
 | `bareEarthHeight` | `beh` | float | `4000.0` | Tallest object removed, cm. |
 | `bareEarthMask` | `bem` | str |  | Only where this mask is. |
 | `amplify` | `am` | int | `1` | Refine with erosion: 2, 4 or 8 samples per data sample; 1 is off. |
-| `amplifyDetail` | `ad` | float | `0.35` | Strength of the added detail. |
+| `amplifyDetail` | `ad` | float | `0.5` | Strength of the added detail. |
 | `cache` | `ca` | str |  | Tile cache folder. The default is the workspace's terrain/dem_cache. |
 | `offline` | `off` | bool | `False` | Use cached tiles only. |
 | `name` | `n` | str | `'Terrain'` | Name of the mesh. |
@@ -24225,7 +24225,7 @@ The terrain must come from real elevation (terrainImportDem, or terrainImport of
 | `origin` | `o` | list |  | [latitude, longitude] of the terrain's centre, for terrains not from real data. |
 | `fetch` | `f` | bool | `False` | Download the terrain's area from the Overpass API. |
 | `kinds` | `k` | list |  | Feature kinds to bring in (road, path, river, stream, lake, coastline, pier, breakwater, quay, dam, building, place). Default all. |
-| `culture` | `cu` | str |  | Naming culture for the fictional names (namingCultures). Empty chooses one from where the data lies. One of ``, `oldEnglish`, `latin`, `french`, `spanish`, `usGrid`, `sector`, `mexican`. |
+| `culture` | `cu` | str |  | Naming culture for the fictional names (namingCultures). Empty chooses one from where the data lies. One of ``, `oldEnglish`, `latin`, `french`, `spanish`, `usGrid`, `sector`, `japanese`, `mexican`. |
 | `curves` | `cv` | bool | `True` | Make curves for the features. |
 | `perFeature` | `pf` | bool | `False` | One curve per feature instead of one per kind. |
 | `landcover` | `lc` | bool | `True` | Land cover into masks. |

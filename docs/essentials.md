@@ -544,7 +544,14 @@ The presenter draws in its own windows over Lila, so capture the display in OBS 
 Lila supports AI agents through MCP and skills. Agents use the same commands you do. Ask for a geometry node setup, a material graph, a terrain or a town and the agent builds it with Lila's nodes and tools.
 
 1. Open your project's folder in Lila (**File > Open Folder**), or a folder inside it such as a `Lila` subfolder of an Unreal project.
-2. Run **Help > Set Up Agent Integration...** and click **Set Up**. It writes `.mcp.json`, a Lila section in `CLAUDE.md` and `AGENTS.md`, and Lila's skills in `.claude/skills`, to the project root: the nearest folder with `.git` or a `.uproject`.
-3. Start Claude Code anywhere in the project, from any terminal, and approve the `lila` server when asked. Lila must be running.
+2. Run **Help > Set Up Agent Integration...**, tick the agents you use and click **Set Up**. It writes each agent's server config, a Lila section in its instructions file and Lila's skills to the project root: the nearest folder with `.git` or a `.uproject`.
+3. Start the agent anywhere in the project, from any terminal. Lila must be running.
+   - Claude Code, GitHub Copilot, Cursor: approve the `lila` server when asked.
+   - Codex: trust the project when asked. Codex reads `.codex/config.toml` only in trusted projects.
+   - DeepSeek Harness: start it from the project root with `dsh web --patch .dsh/lila.patch.yml`.
 
-**The `lila` tools are missing.** Lila isn't running, its MCP server is off (the MCP button in the status bar), or the server wasn't approved: run `/mcp` in Claude Code.
+Lila supports Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, Junie, OpenCode and DeepSeek Harness. To use DeepSeek models in Claude Code, set up Claude Code and follow DeepSeek's [Claude Code guide](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/).
+
+**The `lila` tools are missing.** Lila isn't running, its MCP server is off (the MCP button in the status bar), or the agent hasn't loaded the server. In Claude Code, run `/mcp`. In Codex, check that the project is trusted.
+
+**The agent says Lila's helper can't be found.** Agents other than Claude Code and Codex start `lila-mcp` from Lila's install folder. If you moved or reinstalled Lila somewhere else, run **Help > Set Up Agent Integration...** again.
