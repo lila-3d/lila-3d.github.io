@@ -2340,6 +2340,14 @@ Copy keys (all, or those in time) to the key clipboard. Returns the number copie
 
 Not undoable.
 
+### copyModifiers
+
+Copy modifiers with their settings, for pasteModifiers. Give a mesh to copy its whole stack, or modifiers to copy just those. Keyed or driven settings copy their current value. Settings holding components of this mesh, and geometry-node modifiers, are left out. Returns the copied stack as data.
+
+**Objects:** mesh or modifiers
+
+Not undoable.
+
 ### copySkinWeights
 
 Copy weights from one skinned mesh to another by closest surface point (or point id). Influences match by joint name, and missing ones are added to the destination.
@@ -7815,6 +7823,17 @@ Paste copied keys starting at time (default the current time). One copied channe
 | `attribute` | `at` | Any |  | Attribute name or list of names (translate keys all three). |
 | `time` | `t` | float |  | Seconds. Default: the current time. |
 | `option` | `o` | str | `'merge'` | merge \| replace |
+
+### pasteModifiers
+
+Add the modifiers copyModifiers copied to the top of each mesh's stack, in their copied order. Returns the new modifiers.
+
+**Objects:** meshes
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `data` |  | Any |  | A copyModifiers result to paste instead of the last copy. |
+| `replace` |  | bool | `False` | Delete each mesh's modifiers first. |
 
 ### patchFill
 
