@@ -100,6 +100,8 @@ Press **\`** (backtick) to show or hide the floating shelf near your cursor.
 - **Ctrl+scroll wheel** changes the icon size.
 - **Ctrl+middle-click** resets the icon size.
 
+To keep a shelf docked as a grid of buttons, open **Windows > Editors > Shelf Grid**.
+
 ## Create a primitive in place
 
 Hold **Tab** and right-click to create a primitive.
