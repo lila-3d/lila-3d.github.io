@@ -7,7 +7,7 @@ Settlement lays out a village, town or city inside an outline, on flat ground, a
 ## Get it working
 
 1. **Level > Settlement > Settlement** lays out a 400 m medieval town on the best site of the selected Terrain or mesh, else of whatever is under the origin, else on flat ground. If you select an outline mesh (no faces), its loose-edge loop is the outline and its open loose-edge lines are streets, which are left as you drew them. Its first loose point is the centre and the others are attractors that main roads run to, like a bridge, harbour or gate.
-2. Change **profile** on the modifier: `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`.
+2. Change **profile** on the modifier: `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `japaneseTown`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`.
 3. Drag **growth** to watch it grow, change **seed** for another town on the same site.
 4. `settlementBuildings(mesh, route="massing")` turns the envelopes into greybox buildings with roofs.
 
@@ -85,7 +85,7 @@ Run `settlementBuildings(mesh, route=...)` for the whole settlement, or pass `po
 ```python
 settlementNames(mesh, culture="french")     # street and district names; settlementEditStreet(mesh, id=..., name=...) renames one
 settlementRoadMesh(mesh)                    # road, sidewalk and marking meshes with junctions, curb returns and crosswalks
-settlementFurniture(mesh, realize=True)     # lamps, trees, signs, benches, signals; market stalls and wells in old towns
+settlementFurniture(mesh, realize=True)     # lamps, trees, signs, benches, signals; market stalls and wells in old towns; utility poles and wires in Japanese towns
 settlementTransit(mesh, busRoutes=2, tramRoutes=1)
 ```
 

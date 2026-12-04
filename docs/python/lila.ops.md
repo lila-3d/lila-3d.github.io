@@ -18459,6 +18459,7 @@ The site is a mesh, and its Site Kit node lays it out live from its spec. Buildi
 | `fuelDrums` |  | int |  | Fuel drums by the hangar. (airstrip) |
 | `windsock` |  | bool |  | Windsock beside the runway. (airstrip) |
 | `accessTrack` |  | bool |  | Dirt track from the apron off the site. (airstrip) |
+| `planes` |  | int |  | Light aircraft parked on the apron, in front of the hangars. (airstrip) |
 | `farmWidth` |  | float |  | Farm length along its road, cm. (farm) |
 | `farmDepth` |  | float |  | Farm depth across the road (fields both sides), cm. (farm) |
 | `fieldWidth` |  | float |  | Field strip width along the road, cm. (farm) |
@@ -18481,7 +18482,7 @@ The site is a mesh, and its Site Kit node lays it out live from its spec. Buildi
 | `wallHeight` |  | float |  | Perimeter wall height, cm. (compound, island) |
 | `mansionFloors` |  | int |  | Mansion floors. (compound, island) |
 | `pool` |  | bool |  | Swimming pool. (compound, island) |
-| `helipad` |  | bool |  | Helipad. (compound, island) |
+| `helipad` |  | bool |  | Helipad. (airstrip, compound, island) |
 | `guardHouse` |  | bool |  | Guard house at the gate. (compound) |
 | `islandRadius` |  | float |  | Distance from the compound's centre to the shore on the dock side, cm. (island) |
 | `raiseIsland` |  | bool |  | Raise the ground inside the island radius above the water (an island where there was sea). (island) |
@@ -18581,6 +18582,7 @@ Change a site's name, seed, placement, water level or terrain. You can also chan
 | `fuelDrums` |  | int |  | Fuel drums by the hangar. (airstrip) |
 | `windsock` |  | bool |  | Windsock beside the runway. (airstrip) |
 | `accessTrack` |  | bool |  | Dirt track from the apron off the site. (airstrip) |
+| `planes` |  | int |  | Light aircraft parked on the apron, in front of the hangars. (airstrip) |
 | `farmWidth` |  | float |  | Farm length along its road, cm. (farm) |
 | `farmDepth` |  | float |  | Farm depth across the road (fields both sides), cm. (farm) |
 | `fieldWidth` |  | float |  | Field strip width along the road, cm. (farm) |
@@ -18603,7 +18605,7 @@ Change a site's name, seed, placement, water level or terrain. You can also chan
 | `wallHeight` |  | float |  | Perimeter wall height, cm. (compound, island) |
 | `mansionFloors` |  | int |  | Mansion floors. (compound, island) |
 | `pool` |  | bool |  | Swimming pool. (compound, island) |
-| `helipad` |  | bool |  | Helipad. (compound, island) |
+| `helipad` |  | bool |  | Helipad. (airstrip, compound, island) |
 | `guardHouse` |  | bool |  | Guard house at the gate. (compound) |
 | `islandRadius` |  | float |  | Distance from the compound's centre to the shore on the dock side, cm. (island) |
 | `raiseIsland` |  | bool |  | Raise the ground inside the island radius above the water (an island where there was sea). (island) |
@@ -20356,7 +20358,7 @@ Give outline= (and optionally streets=, attractors=), or a mesh whose loose-edge
 | `terrainWater` | `tw` | bool | `True` | On a Terrain ground with no water of its own: the terrain's rivers crossing the outline become the settlement's water. |
 | `buildingRoute` | `br` | str | `'outline'` | How buildings are made once laid out (settlementBuildings route=); buildings makes procedural ones. One of `outline`, `massing`, `library`, `masonry`, `unreal`, `buildings`. |
 | `buildingStyle` | `bs` | str |  | buildings route: one Buildings style for every building. Empty picks per envelope. |
-| `profile` | `pf` | str | `'medievalTown'` | Style. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
+| `profile` | `pf` | str | `'medievalTown'` | Style. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `japaneseTown`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
 | `pattern` | `pt` | str |  | Override the profile's pattern: organic, grid, radial, linear, organicGrid, none, tensor, contour, osm, example. |
 | `overrides` | `ov` | str |  | JSON object of profile fields to change. |
 | `growth` | `gr` | float | `1.0` | How far the settlement has grown, 0 to 1. |
@@ -20564,7 +20566,7 @@ Makes a settlement from an OpenStreetMap file on a terrain. terrainImportOsm bri
 | `ground` | `gd` | str |  | The terrain the data lies on. |
 | `file` | `fi` | str |  | The OSM file, when not given as the first argument. |
 | `origin` | `or` | list |  | [latitude, longitude] of the terrain's centre, for terrains not from real data. |
-| `profile` | `pr` | str | `'usTown'` | Style for heights, roofs and the lots Settlement cuts itself. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
+| `profile` | `pr` | str | `'usTown'` | Style for heights, roofs and the lots Settlement cuts itself. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `japaneseTown`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
 | `overrides` | `ov` | Any |  | Profile fields to change, as a JSON object or its text, such as {"maxFloors": 6}. |
 | `culture` | `cu` | str |  | Naming culture for every name (namingCultures). Leave empty to choose one from where the data lies. One of ``, `oldEnglish`, `latin`, `french`, `spanish`, `usGrid`, `sector`, `japanese`, `mexican`. |
 | `fill` | `fl` | str | `'sparse'` | Settlement's own lots beside the imported buildings: sparse (in blocks they cover less than coverage of), all, or none. |
@@ -20853,9 +20855,9 @@ Settles a whole map. Cities go on the best sites (scored as settlementSuggest sc
 | `cities` | `ci` | int | `1` | How many cities. |
 | `towns` | `to` | int | `3` | How many towns. |
 | `villages` | `vi` | int | `8` | How many villages. |
-| `cityProfile` | `cp` | str | `'europeanCity'` | Profile for cities. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
-| `townProfile` | `tp` | str | `'medievalTown'` | Profile for towns. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
-| `villageProfile` | `vp` | str | `'hamlet'` | Profile for villages. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
+| `cityProfile` | `cp` | str | `'europeanCity'` | Profile for cities. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `japaneseTown`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
+| `townProfile` | `tp` | str | `'medievalTown'` | Profile for towns. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `japaneseTown`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
+| `villageProfile` | `vp` | str | `'hamlet'` | Profile for villages. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `japaneseTown`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
 | `cityRadius` | `cr` | float | `120000.0` | Largest city radius, cm. |
 | `townRadius` | `tr` | float | `45000.0` | Largest town radius, cm. |
 | `villageRadius` | `vr` | float | `15000.0` | Largest village radius, cm. |
@@ -21101,7 +21103,7 @@ Where settlements would go. Returns the best sites inside an outline, best first
 | `count` | `c` | int | `5` | How many sites. |
 | `spacing` | `sp` | float | `0.0` | Least distance between sites, cm; 0 picks one from the area and count. |
 | `kind` | `k` | str |  | Kind of place, setting the term weights. Empty for the profile's (town). One of ``, `town`, `market`, `port`, `mining`, `fort`, `farming`, `mill`. |
-| `profile` | `pf` | str | `'medievalTown'` | Profile whose siting rules start the weights. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
+| `profile` | `pf` | str | `'medievalTown'` | Profile whose siting rules start the weights. One of `hamlet`, `streetVillage`, `medievalTown`, `usTown`, `mexicanCity`, `japaneseTown`, `manhattan`, `europeanCity`, `modernCity`, `scifiMegacity`. |
 | `rules` | `ru` | Any |  | Term weights over the kind's: {water: 0.6, defense: 0.3, ...}. |
 | `riverArea` | `ra` | float |  | Terrain: drainage area, m2, past which water is a river. |
 | `seaLevel` | `sea` | float |  | Terrain: sea level along the up axis, cm. |

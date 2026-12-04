@@ -7172,7 +7172,7 @@ Lays out a settlement inside an outline. Arterial roads run over the ground from
 | --- | --- | --- | --- | --- |
 | `site` | geometry | input |  | Outline (the largest closed curve or loose-edge loop), fixed streets (open lines) and points (the first is the centre, the rest attractors main roads run to). Loose edges with int attribute road are main roads arriving from outside. With int attribute water they are rivers, and float attribute width is their width. Loops with int attribute exclude are exclusions. |
 | `ground` | geometry | input |  | Mesh the settlement stands on. Empty for flat ground at the site's height. |
-| `profile` | string | input | `medievalTown` | Style: hamlet, streetVillage, medievalTown, usTown, mexicanCity, manhattan, europeanCity, modernCity, scifiMegacity. |
+| `profile` | string | input | `medievalTown` | Style: hamlet, streetVillage, medievalTown, usTown, mexicanCity, japaneseTown, manhattan, europeanCity, modernCity, scifiMegacity. |
 | `pattern` | string | input |  | Override the profile's pattern: organic, grid, radial, linear, organicGrid, none, tensor, contour, osm, example. |
 | `overrides` | string | input |  | JSON object of profile fields to change, such as {"maxFloors": 6}. |
 | `size` | float | input | `40000` | Side of the square used when the site has no outline. At least 100. |
