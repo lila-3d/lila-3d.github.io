@@ -1,13 +1,13 @@
 {
-    "version":  "0.22.0",
-    "page":  "https://github.com/lila-3d/Lila/releases/tag/v0.22.0",
+    "version":  "0.22.1",
+    "page":  "https://github.com/lila-3d/Lila/releases/tag/v0.22.1",
     "platforms":  {
                       "windows":  {
                                       "label":  "Windows",
                                       "requires":  "Windows 10 or 11, 64-bit",
-                                      "installer":  "https://github.com/lila-3d/Lila/releases/download/v0.22.0/Lila-0.22.0-Setup.exe",
-                                      "size":  804623732,
-                                      "sha256":  "237bfdb5fc657a4f2a6d6421d5a1bd8e8cbb4bcbc62bc0b41c09008e1f7a2a2c"
+                                      "installer":  "https://github.com/lila-3d/Lila/releases/download/v0.22.1/Lila-0.22.1-Setup.exe",
+                                      "size":  804634800,
+                                      "sha256":  "589868779556d872d066a2db240ae0c0fb6584625b535628aab798e158a33898"
                                   }
                   }
 }
