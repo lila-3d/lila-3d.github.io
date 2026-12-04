@@ -2584,6 +2584,7 @@ Create a material (Unreal default lit inputs). Faces use it through a slot of th
 | `volumeEdgeFade` |  | float |  | Volume: depth inside a filled mesh over which density fades in from its surface, cm. 0 is a hard edge. |
 | `instanceColor` |  | bool |  | Shows the colour instances carry (container liveries, building palettes): it replaces the base colour, or tints the base colour map. Off keeps this material's own colour on coloured instances. |
 | `instanceColor2` |  | bool |  | Takes the instances' second colour (their color2) instead of the first: the other tone of a two-tone piece, such as a building's trim against its walls. |
+| `tintBaseColorMap` |  | bool |  | Multiplies the base colour map by the base colour instead of replacing it, so one grey trim sheet takes each material's own colour. |
 
 ### createMaterialInstance
 
@@ -14464,7 +14465,7 @@ Send meshes to Unreal as one static mesh asset per instance source and place it 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `folder` | `f` | str | `'/Game/Lila/Instances'` | Content folder the assets go in. Each is SM_<source name>, with part of the source's link id appended when another mesh in the scene has the same name. The name is saved on the source, so it never changes. |
-| `mode` | `m` | str | `'auto'` | How members are placed: actors, ism, hism, auto (actors up to threshold members, then hism), or customHlod (World Partition Custom HLOD actors in hlodLayer, shown while their cell is unloaded: HLOD proxies). |
+| `mode` | `m` | str | `'auto'` | How members are placed: actors, ism, hism, foliage (instances of the level's foliage, one foliage type per mesh, paintable with the Foliage tool), auto (foliage for trees and plants, otherwise actors up to threshold members, then hism), or customHlod (World Partition Custom HLOD actors in hlodLayer, shown while their cell is unloaded: HLOD proxies). |
 | `threshold` | `t` | int |  | auto switches to hism above this many members (default the unreal pref /instanceThreshold, 50). |
 | `lightingChannels` | `lc` | bool | `True` | Set the actors' and lights' Lighting Channels from Lila's channels. The plan's lightingChannels lists the channels, lights and objects, the Unreal slot of each channel and any dropped. |
 | `collision` | `col` | str | `'auto'` | Collision the assets get. With auto it is ucx for a source with UCX_ children or a Stagehand body's hulls, else complexAsSimple. With none, the placed actors and instances don't collide either. The others are box, convex (Unreal's auto convex decomposition), complexAsSimple (the render mesh) and ucx (the hulls only). With ucx, a source's UCX_ child meshes go with it, and its other children into the asset too. |
@@ -24079,7 +24080,7 @@ terrainGeoref('Terrain', latLon=[[45.9763, 7.6586]])['points']
 
 ### terrainGroundCover
 
-Scatter ground cover over a terrain by rules. They can put rocks on scree (the deposit mask), trees by moisture or in the forest biome, grass on the grass layer or debris below cliffs, or be your own. Each rule is {name, items, density (per m2 where it fits fully), footprint (cm kept clear, by default the item's size across), when: {input: [min, max], biome: name(s), layer: name(s)}, scale: [min, max], align (0 upright, 1 on the normal), turn (degrees), sink (cm), solid (later rules keep clear of it), minFit, faceDownhill (turn +Z downhill)}. A rule can also be a slope band preset by name, or {preset, ...overrides}. The presets are scree (the cliffTalus band below cliffs), ledgePlants (flat spots near cliffs) and hangingRoots (cliff tops, facing downhill). Instances have rule, item, fit, random, slope and downhill. Pieces go where they fit, with a probability equal to the fit, and never inside another piece's footprint.
+Scatter ground cover over a terrain by rules. They can put rocks on scree (the deposit mask), trees by moisture or in the forest biome, grass on the grass layer or debris below cliffs, or be your own. Each rule is {name, items, density (per m2 where it fits fully), footprint (cm kept clear, by default the item's size across), when: {input: [min, max], biome: name(s), layer: name(s)}, scale: [min, max], align (0 upright, 1 on the normal), turn (degrees), sink (cm), solid (later rules keep clear of it), minFit, faceDownhill (turn +Z downhill), inTowns (also grow inside settlements, the cityFootprint and landcover_urban masks; off by default)}. A rule can also be a slope band preset by name, or {preset, ...overrides}. The presets are scree (the cliffTalus band below cliffs), ledgePlants (flat spots near cliffs) and hangingRoots (cliff tops, facing downhill). Instances have rule, item, fit, random, slope and downhill. Pieces go where they fit, with a probability equal to the fit, and never inside another piece's footprint.
 
 items= maps each item name to a mesh. An item without a mesh gets a hidden placeholder (said in the result). The scatter is a live new mesh <terrain>_GroundCover whose geometry nodes (Terrain Ground Cover) follow the terrain and the item meshes. settle=True drops the pieces with Set Dressing's physics. Send it to Unreal as foliage-style instances with unrealPlaceInstances(<mesh>, mode='hism'), or sendToUnreal=True. Returns the mesh and group. For each rule it returns the pieces placed, per hectare, those blocked by footprints, and the thinning when maxCount was reached.
 
@@ -24573,7 +24574,7 @@ Build a terrain's roads as meshes, each under a group <id>_Road made again on ev
 | --- | --- | --- | --- | --- |
 | `ids` | `i` | list |  | Road ids. Empty builds every road. |
 | `layer` | `ly` | str |  | Only this roads layer. |
-| `props` | `pp` | Any | `'library'` | library uses the Set Dressing assets Road/Delineator, Road/StreetLight, Road/EdgeLight and Road/CatenaryMast. boxes uses plain stand-ins. Or give {kind: asset id} for marker, pole, edgeLight and mast (the rest from the library). |
+| `props` | `pp` | Any | `'library'` | library uses the Set Dressing assets Road/Delineator, Road/StreetLight, Road/EdgeLight and Road/CatenaryMast. boxes uses plain stand-ins. Or give {kind: asset id} for marker, pole, edgeLight, mast, curveMirror, chevron, snowPole and bendSign (the rest from the library). A list of ids is handed out in order along each road, as for numbered bend signs. |
 
 ```python
 terrainRoadBuild('Terrain', ids=['passRoad'])[0]['surface']
@@ -25944,7 +25945,7 @@ Not undoable.
 
 ### trimSheetEdit
 
-Change a trim sheet and save it. values= merges into the trim given by trim= (index or name), or into the sheet itself without trim=. For example {'profile': {'style': 'groove', 'bevelPx': 6}}, {'tags': ['edge']} or {'pxPerM': 1024}. add= appends a trim ({'name', 'min': [x, y], 'max': [x, y], 'kind', 'profile'}) and remove= deletes one. Profile styles are flat, raised, recessed, doubleBevel, step, halfPipe, groove, ribs, rivets, bolts, vents, tread and planks. Kinds are stripU, stripV, rect, radial, unique and flat. Rebake afterwards (trimSheetBake, trims= for just the changed ones). Returns the sheet summary.
+Change a trim sheet and save it. values= merges into the trim given by trim= (index or name), or into the sheet itself without trim=. For example {'profile': {'style': 'groove', 'bevelPx': 6}}, {'tags': ['edge']} or {'pxPerM': 1024}. add= appends a trim ({'name', 'min': [x, y], 'max': [x, y], 'kind', 'profile'}) and remove= deletes one. Profile styles are flat, raised, recessed, doubleBevel, step, halfPipe, groove, ribs, rivets, bolts, vents, tread, planks and bricks. Kinds are stripU, stripV, rect, radial, unique and flat. Rebake afterwards (trimSheetBake, trims= for just the changed ones). Returns the sheet summary.
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
