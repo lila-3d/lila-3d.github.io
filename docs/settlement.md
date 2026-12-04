@@ -85,7 +85,7 @@ Run `settlementBuildings(mesh, route=...)` for the whole settlement, or pass `po
 ```python
 settlementNames(mesh, culture="french")     # street and district names; settlementEditStreet(mesh, id=..., name=...) renames one
 settlementRoadMesh(mesh)                    # road, sidewalk and marking meshes with junctions, curb returns and crosswalks
-settlementFurniture(mesh, realize=True)     # lamps, trees, signs, benches, signals; market stalls and wells in old towns; utility poles and wires in Japanese towns
+settlementFurniture(mesh, realize=True)     # lamps, trees, signs, benches, signals; market stalls and wells in old towns; utility poles, wires, phone boxes and a koban in Japanese towns
 settlementTransit(mesh, busRoutes=2, tramRoutes=1)
 ```
 
