@@ -15317,6 +15317,22 @@ Bake one input of each mesh's materials into a vertex color set. Textures are av
 | `channels` |  | str | `'rgb'` | Channels to change: some of r, g, b, a. |
 | `target` |  | str | `'auto'` | auto (the component selection, or everything without one), all, selection, or element (whole shells of the selection). |
 
+### vertexColorGrade
+
+Levels and curves per channel. rgb applies to red, green and blue before their own r, g and b; a is alpha. Each is {"levels": [inBlack, inWhite, gamma, outBlack, outWhite], "curve": [[x, y], ...]}, either key optional.
+
+**Objects:** meshes
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `colorSet` |  | str |  | Color set. Empty uses the current one (made, white, when the mesh has none). |
+| `rgb` |  | Any |  | Levels and curve on red, green and blue together. |
+| `r` |  | Any |  | Levels and curve on red. |
+| `g` |  | Any |  | Levels and curve on green. |
+| `b` |  | Any |  | Levels and curve on blue. |
+| `a` |  | Any |  | Levels and curve on alpha. |
+| `target` |  | str | `'auto'` | auto (the component selection, or everything without one), all, selection, or element (whole shells of the selection). |
+
 ### vertexColorGradient
 
 Gradient fill: colorA at start to colorB at end (linear), or from start out to the distance of end (radial), world space. Without start and end it spans the target points along axis.
