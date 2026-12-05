@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-05",
   "sections": [
     {
       "id": "alpha",
@@ -351,15 +351,6 @@
           ]
         },
         {
-          "id": "3d-printing",
-          "title": "3D printing",
-          "status": "dev",
-          "docs": "3d-printing",
-          "body": [
-            "Get a mesh ready for your slicer. Lila can close it, check that it's thick enough, and size it for your printer. If needed it can hollow the mesh or split it into parts, then export STL or 3MF."
-          ]
-        },
-        {
           "id": "blockwork",
           "title": "Blockwork",
           "status": "dev",
@@ -472,6 +463,15 @@
           "icon": "getting-started",
           "body": [
             "Follow tutorials inside Lila that check your work as you go, or join a live session to learn with other people."
+          ]
+        },
+        {
+          "id": "3d-printing",
+          "title": "3D printing",
+          "status": "paused",
+          "docs": "3d-printing",
+          "body": [
+            "Get a mesh ready for your slicer. Lila can close it, check that it's thick enough, and size it for your printer. If needed it can hollow the mesh or split it into parts, then export STL or 3MF."
           ]
         }
       ]
