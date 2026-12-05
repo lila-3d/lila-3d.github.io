@@ -203,6 +203,8 @@ You can read a road kit's cross-section to make streets match it. `settlementRoa
 
 **`checks.components` above 1, or `checks.warnings` names an unconnected street network.** Some streets don't join the rest. Either you drew streets that end early, or a network has no way over the ground to the town's. Extend them, or let **growth** fill in.
 
+**A `<scene>_cache/settlement` folder appeared beside the scene.** Saving a scene keeps each settlement's meshes there, so reopening reads them back instead of laying the town out again. A city's file can run to a few hundred MB. You can delete the folder safely, and the settlements are laid out again on the next open. Another version of Lila or Settlement ignores the files, and the log says so.
+
 **Few or no buildings.** Lots smaller than the profile's **minLot**, or with no street frontage, are left as open ground. Lower **lotScale** or **minLot**, or raise **growth**.
 
 **`contacts=True` says contacts need the ground.** Seamwork joins buildings to a ground mesh or Terrain. Give the settlement its **ground**.
