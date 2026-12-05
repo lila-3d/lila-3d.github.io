@@ -2,11 +2,11 @@
 
 You can paint skin weights and choose which joint takes the weight you remove. Lila shows you where it split weight for you, and you can relax or settle weights with a solver instead of averaging them.
 
-<!-- media: Paint Weights palette beside a bent elbow, Strict refusing a stroke, then Settle smoothing the elbow -->
+<!-- media: Skin Toolkit's Paint section beside a bent elbow, Strict refusing a stroke, then Settle smoothing the elbow -->
 
 ## Get it working
 
-1. Select a skinned mesh and choose **Rig > Paint Skin Weights**. The **Paint Weights** palette opens.
+1. Select a skinned mesh and click **Paint** in the Skin Toolkit (or **Rig > Paint Skin Weights**). The brush, influences and layers show in the toolkit's **Paint** section.
 2. Click the joint to paint in the influence list.
 3. Ctrl+click the joint that should take the weight you remove: the **receiver**. In the viewport, Ctrl+Alt+click a joint, or the surface to pick the heaviest other joint there. Its name shows under the list.
 4. Drag on the mesh. Weight moves between the painted joint and the receiver only. The other joints' weights don't change.
@@ -53,8 +53,8 @@ Settle doesn't exceed `maxInfluences` or change locked joints, and exports as pl
 When a render mesh is heavy or thick (a coat with its lining, buttons and cuffs), you can paint a light, single-sided stand-in and push the weights onto the render mesh. The stand-in has edge loops at the joints with an even number between them, so smoothing spreads cleanly.
 
 1. Select the render meshes and choose **Rig > Weight Proxy > Create Weight Proxy**. The proxy appears beside them in the outliner, bound to the same joints, with their weights.
-2. Paint the proxy. The Paint Weights palette shows which meshes it stands in for. If it's too coarse round a limb, raise **Edges Around** in the option box and create it again.
-3. Click **Push** in the palette (or **Rig > Weight Proxy > Push Proxy Weights**). Each render point takes the weights of the closest point on the proxy, so the outside and the lining get the same.
+2. Paint the proxy. The Skin Toolkit's Paint section shows which meshes it stands in for. If it's too coarse round a limb, raise **Edges Around** in the option box and create it again.
+3. Click **Push** in the Skin Toolkit (or **Rig > Weight Proxy > Push Proxy Weights**). Each render point takes the weights of the closest point on the proxy, so the outside and the lining get the same.
 
 **Pull** copies the render meshes' weights back onto the proxy. Weights only move between them when you push or pull.
 
