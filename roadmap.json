@@ -405,6 +405,26 @@
           ]
         },
         {
+          "id": "buildings",
+          "title": "Buildings",
+          "status": "dev",
+          "docs": "buildings",
+          "body": [
+            "Lila turns a settlement's lots or OpenStreetMap footprints into procedural buildings. You can paint doors and windows onto a wall bay by bay, and swap any part for your own model.",
+            "Each building has a condition from new to run-down. It sets how dirty the building is and how much clutter sits round its walls. Buildings can have interiors you walk into, and they go to Unreal as instanced meshes."
+          ]
+        },
+        {
+          "id": "open-world",
+          "title": "Open World",
+          "status": "dev",
+          "docs": "open-world",
+          "body": [
+            "Build a game map from real places. You put coasts and cities together on one terrain, and their streets and buildings come in under fictional names.",
+            "You can add ports and airstrips on top, then send the map to Unreal."
+          ]
+        },
+        {
           "id": "terrain",
           "title": "Terrain and cliffs",
           "status": "dev",
