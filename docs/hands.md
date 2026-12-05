@@ -6,7 +6,7 @@ Put a character's hand into a fist, a point, a grip or another common shape in o
 
 ## Get it working
 
-1. Make a Puppeteer character for the skeleton (**Puppeteer > Create Character**, or enter Animate mode with a skinned skeleton selected). Its hands are found and set up as it is made. This covers hand joints with two or more finger chains under them, whether the fingers are jointed or rubber hose.
+1. Bring the character into Puppeteer ([Rig a character](rigging.md#into-puppeteer)). Its hands are found and set up as it is made. This covers hand joints with two or more finger chains under them, whether the fingers are jointed or rubber hose.
 2. In Animate mode, click a finger or the hand on the mesh. The Hand Pad, a small hand diagram, appears beside it.
 3. Open **Puppeteer > Hands > Hands** and click a pose tile, for example **Fist**. The selected hand takes the pose.
 4. With auto key on, the pose is keyed at the current frame. Otherwise, click **Key**.

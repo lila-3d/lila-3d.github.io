@@ -8,8 +8,8 @@ Pose a character by dragging any joint. You pick a mode for how the body moves w
 
 ## Get it working
 
-1. To make a character, select the top joint and run **Puppeteer > Create Character** (or `puppeteerCharacter("root", template="UE5_Manny")`). Templates bring the character's contacts and lines of action with them.
-2. Switch to **Animate** mode and select a joint. The Spinner appears on it.
+1. Bring the character into Puppeteer ([Rig a character](rigging.md#into-puppeteer)). Templates bring the character's contacts and lines of action with them.
+2. In **Animate** mode, select a joint. The Spinner appears on it.
 3. Click a segment of the arc on the Spinner's left to pick the mode, top to bottom: **Default**, **Free**, **Forward**, **Backward**, **Bidirectional**, **IK**, **Full Body**. Right-click **Forward**, **Backward** or **Bidirectional** for its **All** variant (a bar along the segment shows it). You can also hold **U** and right-drag in the viewport for the modes' marking menu, or use the hotkeys below.
 4. Drag the Spinner. With the feet as contacts, dragging the knee in **Backward** swings the body round the planted foot, and dragging the hips in **IK** crouches over the feet.
 

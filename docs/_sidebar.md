@@ -90,6 +90,7 @@
     - [Sound and video](sound-and-video.md)
   - [Crowds](crowds.md)
   - [Retargeting](retargeting.md)
+  - [Rig a character](rigging.md)
   - [Weight painting](weight-painting.md)
   - [Creature rigging](creature-rigging.md)
   - [Bend Bones](bend-bones.md)
