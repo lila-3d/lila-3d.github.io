@@ -89,7 +89,7 @@ settlementFurniture(mesh, realize=True)     # lamps, trees, signs, benches, sign
 settlementTransit(mesh, busRoutes=2, tramRoutes=1)
 ```
 
-Furniture placements go out with exports and **Send to Unreal**; `engineAssets=` names the Unreal asset per kind. Wires run pole to pole (`utility.wire`), and a service drop runs from the nearest pole to each building within 25 m (`utility.wire.drop`). Give the drop a single-cable item with a slot rule. A `vacant` set dresses lots with no building: parking, crop rows or weeds, one use per lot, with `where: back` rules only on open lots. `settlementLanes(mesh)` returns the lane graph with its checks.
+Furniture placements go out with exports and **Send to Unreal**; `engineAssets=` names the Unreal asset per kind. Wires run pole to pole (`utility.wire`), and a service drop runs from the nearest pole to each building within 25 m (`utility.wire.drop`). Give the drop a single-cable item with a slot rule. A `junction` set with a `curveMirror` rule puts a curve mirror across each unsignalled T-junction (`furniture.curveMirror`). A `vacant` set dresses lots with no building: parking, crop rows or weeds, one use per lot, with `where: back` rules only on open lots. `settlementLanes(mesh)` returns the lane graph with its checks.
 
 Signalised junctions have `phases` and `walks`. `phases` lists the approaches that get green together. On a skewed junction, a through movement that would cross another gets a phase of its own, and there's a pedestrian-only phase when needed. `walks` lists the crosswalks people cross on in each phase. Turning traffic yields at a crosswalk people are walking on. Every export and **Send to Unreal** writes both.
 
