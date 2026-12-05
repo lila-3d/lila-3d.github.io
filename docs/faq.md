@@ -112,6 +112,10 @@ Its own, on Vulkan 1.3.
 
 Yes, as a viewport renderer. Any Hydra render delegate, Storm or your own engine's, can draw a viewport, and Lila draws its gizmos and selection on top. The delegate gets both Lila's objects and live USD stages. See [Viewport renderers and Hydra](viewport-renderers.md).
 
+### Can Lila render with Cycles, Arnold or another renderer?
+
+Yes, through Hydra. Lila doesn't ship them, but any Hydra render delegate built against Lila's OpenUSD version can draw a viewport, and it appears in the viewport's **Renderer** menu. See [Viewport renderers and Hydra](viewport-renderers.md). For bounced light and reflections without another renderer, use the [path traced view](path-traced-view.md).
+
 ### Is Lila built on a dependency graph?
 
 Yes. Like Maya's, it has nodes, typed attributes, connections and dirty propagation, so only what changed recomputes. Rigs and deformers are part of it, and so are construction history and procedural setups. Two things work differently from Maya:
