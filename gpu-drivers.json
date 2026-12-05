@@ -1,7 +1,7 @@
 {
  "format": "lila-gpu-drivers",
  "version": 1,
- "updated": "2026-12-02T09:54:24Z",
+ "updated": "2026-12-05T09:05:58Z",
  "vendors": {
   "0x10DE": {
    "name": "NVIDIA",
@@ -1357,6 +1357,11 @@
      "match": "Iris\\(R\\) Xe|UHD Graphics( 7\\d\\d)?$",
      "download": "https://www.intel.com/content/www/us/en/download/864990/intel-11th-14th-gen-processor-graphics-windows.html",
      "releases": [
+      {
+       "windows": "32.0.101.7095",
+       "name": "101.7095",
+       "date": "2026-12-04"
+      },
       {
        "windows": "32.0.101.7092",
        "name": "101.7092",
