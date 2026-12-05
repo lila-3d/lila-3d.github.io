@@ -10618,7 +10618,7 @@ Select objects. Replaces the selection unless add/deselect/toggle.
 | `add` |  | bool | `False` |  |
 | `deselect` | `d` | bool | `False` |  |
 | `toggle` | `tgl` | bool | `False` |  |
-| `clear` | `cl` | bool | `False` | Select nothing. |
+| `clear` | `cl` | bool | `False` | Select nothing: objects and components. |
 
 ### selectAllComponents
 
@@ -15303,7 +15303,7 @@ Flood vertex colors: blend a color over the whole mesh, the selected components,
 
 ### vertexColorFromMaterial
 
-Bake one input of each mesh's materials into a vertex color set. Textures are averaged over each corner's part of its face; an input without a texture gives its constant. Colors stay split where the material changes unless split says otherwise. Returns {sets, warnings}.
+Bake each mesh's materials into a vertex color set: base color, roughness, metallic, emissive or opacity, from the material's textures (averaged over each corner's part of its face) or its constants. Colors stay split where the material changes unless split says otherwise. Returns {sets, warnings}.
 
 **Objects:** meshes
 
@@ -20833,7 +20833,7 @@ Street and district names. Every street through its junctions has one name, stab
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `culture` | `cu` | str |  | Naming culture. Leave empty for the style's. One of `oldEnglish`, `latin`, `french`, `spanish`, `usGrid`, `sector`, `mexican`, ``. |
+| `culture` | `cu` | str |  | Naming culture (namingCultures). Leave empty for the style's. |
 | `district` | `d` | int |  | A district's id, with name=. |
 | `name` | `n` | str |  | The district's new name. Empty goes back to the culture's. |
 
