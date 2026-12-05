@@ -20650,7 +20650,7 @@ s['import']['culture']
 
 ### settlementFurniture
 
-Places street furniture. Every road gets its road profile's set (lamps, street trees, benches, bins, hydrants, or lanterns in medieval styles). Signals go on each approach of signalised junctions, stop and yield signs by junction control, and a street-name sign at each junction. Medieval squares get a well, market stalls and carts. Modern squares get benches and trees, with bollards along the main streets. Trees go in parks (the park set, parkTree on a grid of its spacing) and behind houses (the yard set, yardTree, more often the wider the house is against its spacing). A vacant set fills lots with no building: each lot takes one of its rules (gravel parking, a vegetable plot, weeds) on a grid square to its street side, spacing across and minWidth deep; a rule with where back goes only on open lots, which are bare ground. Every placement has a stable id that unrelated edits don't change.
+Places street furniture. Every road gets its road profile's set (lamps, street trees, benches, bins, hydrants, or lanterns in medieval styles). Signals go on each approach of signalised junctions, stop and yield signs by junction control, and a street-name sign at each junction. Medieval squares get a well, market stalls and carts. Modern squares get benches and trees, with bollards along the main streets. Trees go in parks (the park set, parkTree on a grid of its spacing) and behind houses (the yard set, yardTree, more often the wider the house is against its spacing). A vacant set fills lots with no building: each lot takes one of its rules (gravel parking, a vegetable plot, weeds) on a grid square to its street side, spacing across and minWidth deep; a rule with where back goes only on open lots, which are bare ground. A junction set with a curveMirror rule puts a curve mirror across each unsignalled T-junction from the street ending there, and a stopMarking rule paints the stop word before each stop line. A guardrail rule in a road profile's set rails its edges where the ground falls away, one segment per spacing. A retaining set's rule puts retaining walls on lot street sides that stand above the street (minWidth cm, 80 by default). Every placement has a stable id that unrelated edits don't change.
 
 Use sets= to replace a profile's rules, as {profile: [{kind, spacing, where, sides, minWidth}]}. In it, where is kerb, back, verge, median or edge and sides is both, alternate, right or left. With realize=True it places a Set Dressing library asset for each kind in assets= (lamp defaults to Road/StreetLight) through its place command. Kinds without an asset are listed in missingAssets. With store=True the settlement stores sets=. Use engineAssets= to name the engine asset per kind (default /Game/Settlement/Furniture/SM_<Kind>). The layout's placements, which exports and Send to Unreal read, use both. Returns counts by kind and by profile, the sets used and the placements.
 
@@ -20720,7 +20720,7 @@ settlementGenerators('Settlement')['targets']['ok']
 
 ### settlementGrade
 
-Shapes a Terrain under the settlement through the terrain contract. Streets go as terrain roads (terrainAddRoad, in roadLayer). They get their cross-section from their road profile (lanes, lane width, sidewalk, kerb), the class's steepest grade, banking from the design speed, and cut and fill. They span bridges or tunnels where their edges are flagged (or an arterial crosses water). Junctions where three or more main roads meet become roundabouts (terrainAddRoundabout). Lots become building pads (padMode) and squares become flat paved region stamps. Water the settlement builds goes in too, with canals and moats as carved channels, quays down both banks (terrainStampQuay) and rivers as terrain rivers (terrainAddRiver). Parts are keyed by the settlement and their stable id, so grading again sends only what changed and removes what is gone. With replan, a pinned plan first catches up with terrain changes (settlementReplan). Grading pins the plan at the graded terrain, so the settlement no longer moves when the ground under it changes until it is re-planned. Needs the Terrain extension. Returns counts per kind (made and sent), what was unchanged and removed, the plan state, the revision and any errors.
+Shapes a Terrain under the settlement through the terrain contract. Streets go as terrain roads (terrainAddRoad, in roadLayer). They get their cross-section from their road profile (lanes, lane width, sidewalk, kerb), the class's steepest grade, banking from the design speed, and cut and fill. They span bridges or tunnels where their edges are flagged (or an arterial crosses water). Junctions where three or more main roads meet become roundabouts (terrainAddRoundabout). Lots become building pads (padMode), with each built lot's whole outline in the cityFootprint mask that scatter keeps out of. Squares become flat paved region stamps. Water the settlement builds goes in too, with canals and moats as carved channels, quays down both banks (terrainStampQuay) and rivers as terrain rivers (terrainAddRiver). Parts are keyed by the settlement and their stable id, so grading again sends only what changed and removes what is gone. With replan, a pinned plan first catches up with terrain changes (settlementReplan). Grading pins the plan at the graded terrain, so the settlement no longer moves when the ground under it changes until it is re-planned; grading with only padMode=mask (streets, plazas and water off) leaves it unpinned. Needs the Terrain extension. Returns counts per kind (made and sent), what was unchanged and removed, the plan state, the revision and any errors.
 
 **Objects:** settlement mesh or its modifier
 
@@ -20734,7 +20734,7 @@ Shapes a Terrain under the settlement through the terrain contract. Streets go a
 | `roundabouts` | `ra` | str | `'arterial'` | Junctions made roundabouts: where three or more main roads meet, or none. One of `arterial`, `none`. |
 | `roadLayer` | `rl` | str | `'CityRoads'` | Terrain roads layer the streets go in. |
 | `replan` | `rp` | bool | `True` | Re-plan the regions the terrain changed in first. |
-| `padMode` | `pm` | str | `'flatten'` | How pads meet the slope. One of `flatten`, `carve`, `raise`, `blend`, `plinth`, `terraced`, `stilts`. |
+| `padMode` | `pm` | str | `'flatten'` | How pads meet the slope; mask leaves the ground and only marks the lots. One of `flatten`, `carve`, `raise`, `blend`, `plinth`, `terraced`, `stilts`, `mask`. |
 
 ```python
 settlementGrade('Settlement', terrain='Terrain', padMode='terraced')
@@ -25146,7 +25146,7 @@ terrainStampLibrary(folder='stamps', size=512)['files']
 
 ### terrainStampPad
 
-Stamp a building pad into a terrain. Modes are flatten (cut and fill to one level), carve (cut only), raise (fill only), blend, terraced (steps down the slope), plinth (ungraded, the building gets a raised base) or stilts (ungraded, on piles).
+Stamp a building pad into a terrain. Modes are flatten (cut and fill to one level), carve (cut only), raise (fill only), blend, terraced (steps down the slope), plinth (ungraded, the building gets a raised base), stilts (ungraded, on piles) or mask (ungraded, only writes its masks).
 
 The footprint is a polygon or follows a mesh (its faces seen from above) or closed curve live, so moving that object moves the pad. A skirt of falloff cm blends back to the ground. Stamps are in a layer after erosion, so erosion never re-cuts them. Stamping the same id again replaces it, and the coverage goes into masks (cityFootprint by default). Returns padHeight, ground min/max/mean, cut and fill (cm3 and m3), and area. Also returns plinthDepth, terraced levels, retaining walls where pad and ground part, piles for stilts and plinths, and the terrain revision.
 
@@ -25158,7 +25158,7 @@ The footprint is a polygon or follows a mesh (its faces seen from above) or clos
 | `object` | `obj` | str |  | A mesh (its faces seen from above) or closed curve the stamp follows live. |
 | `id` |  | str |  | Stable id. Stamping an id again replaces that stamp. Empty makes one. |
 | `layer` | `ly` | str | `'Stamps'` | Stamp layer (a Terrain Stamps node after erosion). The city uses City. |
-| `mode` | `m` | str | `'flatten'` | flatten, carve, raise, blend, plinth (no grading, a raised base), terraced (steps along the slope) or stilts (no grading, piles). |
+| `mode` | `m` | str | `'flatten'` | flatten, carve, raise, blend, plinth (no grading, a raised base), terraced (steps along the slope) stilts (no grading, piles) or mask (no grading, only its masks). |
 | `level` | `lv` | str |  | Target height from the ground under it: mean, min, max, median, or object (the source's lowest point). Default mean, or max for plinth and stilts. |
 | `height` | `h` | float |  | Target height along the scene's up axis, cm. Overrides level. |
 | `offset` | `of` | float | `0.0` | Added to the target height, cm. |
