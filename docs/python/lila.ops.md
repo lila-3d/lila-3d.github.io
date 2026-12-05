@@ -16148,6 +16148,33 @@ buildingCheck()
 buildingCheck('Town_Buildings_0_0')['counts']
 ```
 
+### buildingCondition
+
+How well kept buildings are, 0 new to 1 derelict. It sets their dirt and, where the style has footClutter on, the clutter round them: prop.clutter.<band> slots at the foot of the walls and prop.yard.<band> slots further out. Bands: new below 0.2, lived (lived-in) below 0.5, rundown above. Unless set, a building's condition comes from its wealth, era and style. Without value= this reports. value= sets it; auto=True goes back to the worked-out one. Returns buildings [{id, condition, band, set}] (up to limit) and counts by band.
+
+**Objects:** building ids or building meshes (default the selection's buildings)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `building` | `b` | Any |  | Building id(s). |
+| `polygon` | `pg` | list |  | Buildings inside [[x, z], ...]. |
+| `all` |  | bool | `False` | Every building in the scene. |
+| `value` | `v` | float |  | Condition to set, 0 to 1. |
+| `auto` |  | bool | `False` | Clear set conditions, so they are worked out again. |
+| `limit` | `l` | int | `200` | List at most this many buildings (the counts cover all). |
+
+```python
+buildingCondition(all=True)
+```
+
+```python
+buildingCondition(polygon=[[0, 0], [8000, 0], [8000, 8000], [0, 8000]], value=0.8)
+```
+
+```python
+buildingCondition('building:1a2b', auto=True)
+```
+
 ### buildingCreate
 
 Make live procedural buildings: from a settlement's envelopes (settlement=, lots= to pick some), envelopes given as JSON (envelopes=), closed footprint curves (curve=, one building per closed spline, with heights and roofs from OSM building curves) or a mesh's footprint (mesh=). Buildings go into one live mesh per Settlement cell (cell=, cm, 0 for one mesh) under a group, or one mesh each with standalone=True. Every module is a slot with a stable id (building:<lot>/t<tier>/f<facade>/l<floor>/b<bay>/<kind>). Edits and slot overrides are kept by id, so you can run this again without losing them, and pinned buildings don't change. Styles come from the Settlement style guess and program unless style= is given. Returns group, meshes, buildings, cells, styles, slots, timings.
@@ -20623,7 +20650,7 @@ s['import']['culture']
 
 ### settlementFurniture
 
-Places street furniture. Every road gets its road profile's set (lamps, street trees, benches, bins, hydrants, or lanterns in medieval styles). Signals go on each approach of signalised junctions, stop and yield signs by junction control, and a street-name sign at each junction. Medieval squares get a well, market stalls and carts. Modern squares get benches and trees, with bollards along the main streets. Trees go in parks (the park set, parkTree on a grid of its spacing) and behind houses (the yard set, yardTree, more often the wider the house is against its spacing). Every placement has a stable id that unrelated edits don't change.
+Places street furniture. Every road gets its road profile's set (lamps, street trees, benches, bins, hydrants, or lanterns in medieval styles). Signals go on each approach of signalised junctions, stop and yield signs by junction control, and a street-name sign at each junction. Medieval squares get a well, market stalls and carts. Modern squares get benches and trees, with bollards along the main streets. Trees go in parks (the park set, parkTree on a grid of its spacing) and behind houses (the yard set, yardTree, more often the wider the house is against its spacing). A vacant set fills lots with no building: each lot takes one of its rules (gravel parking, a vegetable plot, weeds) on a grid square to its street side, spacing across and minWidth deep; a rule with where back goes only on open lots, which are bare ground. Every placement has a stable id that unrelated edits don't change.
 
 Use sets= to replace a profile's rules, as {profile: [{kind, spacing, where, sides, minWidth}]}. In it, where is kerb, back, verge, median or edge and sides is both, alternate, right or left. With realize=True it places a Set Dressing library asset for each kind in assets= (lamp defaults to Road/StreetLight) through its place command. Kinds without an asset are listed in missingAssets. With store=True the settlement stores sets=. Use engineAssets= to name the engine asset per kind (default /Game/Settlement/Furniture/SM_<Kind>). The layout's placements, which exports and Send to Unreal read, use both. Returns counts by kind and by profile, the sets used and the placements.
 
@@ -21659,9 +21686,7 @@ libraryPaths(add='P:/Studio/PropLibrary')
 
 ### libraryRefresh
 
-Reload the masters of library assets whose files changed on disk, so every instance placed from them updates.
-
-Instances follow their master's meshes. Copies don't change. Returns the assets reloaded.
+Reload the masters of library assets whose files changed on disk, so every instance placed from them updates, slots that draw them included. Opening a scene does this by itself. Instances follow their master's meshes. Copies don't change. Returns the assets reloaded.
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
