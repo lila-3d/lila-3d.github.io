@@ -15301,6 +15301,22 @@ Flood vertex colors: blend a color over the whole mesh, the selected components,
 | `channels` |  | str | `'rgba'` | Channels to change: some of r, g, b, a. |
 | `target` |  | str | `'auto'` | auto (the component selection, or everything without one), all, selection, or element (whole shells of the selection). |
 
+### vertexColorFromMaterial
+
+Bake one input of each mesh's materials into a vertex color set. Textures are averaged over each corner's part of its face; an input without a texture gives its constant. Colors stay split where the material changes unless split says otherwise. Returns {sets, warnings}.
+
+**Objects:** meshes
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `colorSet` |  | str |  | Color set. Empty uses the current one (made, white, when the mesh has none). |
+| `map` |  | str | `'baseColor'` | Material input to bake. One of `baseColor`, `roughness`, `metallic`, `emissive`, `opacity`. |
+| `split` |  | str | `'material'` | Where a vertex keeps more than one color: material (where materials meet), none, or faces (every face its own). |
+| `samples` |  | int | `8` | Most texture samples along each side of a corner's area. |
+| `uvSet` |  | int | `0` | UV set the textures are read with. |
+| `channels` |  | str | `'rgb'` | Channels to change: some of r, g, b, a. |
+| `target` |  | str | `'auto'` | auto (the component selection, or everything without one), all, selection, or element (whole shells of the selection). |
+
 ### vertexColorGradient
 
 Gradient fill: colorA at start to colorB at end (linear), or from start out to the distance of end (radial), world space. Without start and end it spans the target points along axis.
