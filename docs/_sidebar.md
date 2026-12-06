@@ -43,6 +43,7 @@
   - [Scene origin](scene-origin.md)
   - [Large worlds](large-worlds.md)
   - [Point clouds](point-clouds.md)
+  - [Gaussian splats](gaussian-splats.md)
   - [Attributes and arrays](attributes.md)
   - [Channel Box](channel-box.md)
   - [Drive and connect](driving.md)
