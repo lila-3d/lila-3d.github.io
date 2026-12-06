@@ -1,6 +1,6 @@
 # 3D printing
 
-The Print tools get a mesh ready for the slicer. You can check that it's closed and thick enough, size it for your printer, and hollow or split it if needed. Then you export it as STL or 3MF. The tools are on the **Print** menu (the **Print** layout's menu bar, or **Ctrl+T** anywhere) and the **Print** shelf.
+The Print tools get a mesh ready for the slicer. You can check that it's closed and thick enough, size it for your printer, and hollow or split it if needed. Then you export it as STL or 3MF. The tools are on the **Print** toolkit, the **Print** menu (the **Print** layout's menu bar, or **Ctrl+T** anywhere) and the **Print** shelf.
 
 <!-- media: Wall Thickness map on a sculpt with the viewport legend -->
 
@@ -43,7 +43,7 @@ export3mf('C:/prints/statue.3mf', 'StatueTop', 'StatueBottom')
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| **Preferences > Print > Printer** | Prusa MK4 | Presets for Prusa MK4 and MINI+, Bambu Lab X1 / P1 and A1 mini, and Creality Ender-3. Also Voron 2.4 350, Formlabs Form 4, Elegoo Saturn 4 Ultra, or **Custom**. |
+| **Preferences > Print > Printer** | Prusa MK4 | Presets for Bambu Lab, Prusa, Creality, Elegoo, Anycubic, QIDI, Sovol, Snapmaker, Voron and Formlabs printers, or **Custom**. Also on the **Print** toolkit. |
 | **Preferences > Print > Custom Printer** | 200 x 200 x 200 mm, 0.4 mm nozzle, 0.8 mm wall, 45° | Build volume, nozzle, minimum wall and support angle for **Custom**. |
 | Check, Wall Thickness: **Min Wall** | printer's | Thinnest wall that prints, in mm. |
 | Overhangs, Lay Flat: **Support Angle** | printer's | Degrees from vertical that print without support. |
