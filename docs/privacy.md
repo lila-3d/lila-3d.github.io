@@ -22,8 +22,9 @@ Usage statistics, once per session:
 
 | When | What |
 | --- | --- |
-| Lila starts | Lila version, OS and language. GPU model and memory, RAM (rounded to a range) and display count. Whether Lila came from Steam, the installer or a source build, and how long ago it was installed (as a range). How many extensions are loaded. |
+| Lila starts | Lila version, OS and language. GPU model and memory, RAM (rounded to a range) and display count. Whether Lila came from Steam, the installer or a source build, and how long ago it was installed (as a range). How many extensions are loaded. Whether the welcome screen is set to open at startup. |
 | Lila closes | Session length, minutes you were actively using it, and whether it crashed. How many times each built-in command ran, and whether from the UI, Python or an AI agent. How many extension or script commands ran (counted, never named). How often the Unreal link was used, and the Unreal version. Your GPU driver and its shader compiler. Whether the path-traced view was used, and whether the driver could build it. |
+| You turn off **Show welcome at startup** | How long ago Lila was installed (as a range) |
 | You answer the optional questions | Your role, team size and the 3D app you used before Lila |
 
 Crash reports are sent each time Lila crashes with **Crash reports** set to **Send automatically**. With **Ask me each time**, a report is only sent if you choose **Send Report and Restart Lila** or **Send Report and Close** in the crash dialog. With **Never send**, the crash dialog doesn't offer it. A report sends:
