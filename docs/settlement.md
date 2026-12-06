@@ -124,7 +124,7 @@ settlementAddStreet(mesh, points=[[-50000, 60000], [50000, 60000]], profile="ave
 
 Grading again sends only what changed.
 
-Junction heights are set across the street network so each street can meet its class's grade limit, and each junction is level a few metres out along its streets. If the terrain still couldn't lay a street within its grade, the street is listed in the log and in the result's `overGrade` with the road solver's reason.
+Junction heights are set across the street network so each street can meet its grade limit, and each junction is level a few metres out along its streets. The limit is the street class's grade, or the grade of the ground the plan lays streets on where that is steeper, up to 30%, so a hill town's lanes climb with the hill instead of standing on embankments. Streets without a kerb get a level strip 1.5 m wide on each side for their signs, poles and vending machines. If the terrain still couldn't lay a street within its grade, the street is listed in the log and in the result's `overGrade` with the road solver's reason.
 
 Grading pins the plan, so the settlement doesn't change while you edit the terrain. `settlementReplan(mesh)` re-plans only the blocks in regions the terrain changed, and leaves the other blocks, lots and buildings as they were. `full=True` plans everything afresh.
 
@@ -200,6 +200,8 @@ You can read a road kit's cross-section to make streets match it. `settlementRoa
 **`settlementCheck` reports issues.** Each issue gives the id of its part. `settlementExplain(mesh, id=...)` says why that part is there, and you can edit or delete it by that id.
 
 **Hillsides stay empty.** Streets and lots are cut into terraces up to the profile's **terraceGrade** (0.5, rise over run). Steeper ground is left open. Raise it in **overrides**: `{"terraceGrade": 0.7}`, or soften the terrain.
+
+**Part of a hill town is missing, or `checks.warnings` says street pieces over ground too steep to climb were removed.** Streets are never laid down a cliff. A street network on its own shelf that no street can reach is kept as a quarter of its own when it has at least 200 m of streets, and smaller ones are removed. Soften the cliff between the shelves, or draw a street up it with `settlementAddStreet`.
 
 **`checks.components` above 1, or `checks.warnings` names an unconnected street network.** Some streets don't join the rest. Either you drew streets that end early, or a network has no way over the ground to the town's. Extend them, or let **growth** fill in.
 
