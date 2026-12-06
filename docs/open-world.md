@@ -203,7 +203,7 @@ remixApply('World')
 
 Pins move a point of the map (or hold it with no **To**) and the land around follows without folding. Use them to squeeze the empty land between two cities.
 
-The remix's regions, seams and pins draw over the viewport while its **Remix Overlay** is on. A built world starts with it off. **Overlays > Show World Remix** in the viewport header hides it in one view.
+The remix's regions, seams and pins draw over the viewport while its **Remix Overlay** is on. A built world starts with it off. **Show > Show World Remix** in the viewport header hides it in one view.
 
 ### Troubleshooting
 
@@ -317,7 +317,7 @@ zoneQuery(point=[12000, 0, -3500])['layers']['police']['attrs']['agency']
 
 New zones get fictional names in the set's naming culture.
 
-Each zone set draws the outlines and names of one layer, either the one picked in the panel or else the visible layer with the highest priority. The fill shows only while the set is selected, the panel is open or **Paint Zones** is on. **Overlays > Show Zones** in the viewport header hides them in one view.
+Each zone set draws the outlines and names of one layer, either the one picked in the panel or else the visible layer with the highest priority. The fill shows only while the set is selected, the panel is open or **Paint Zones** is on. **Show > Show Zones** in the viewport header hides them in one view.
 
 ### Troubleshooting
 

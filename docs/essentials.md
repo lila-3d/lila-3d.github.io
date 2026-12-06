@@ -89,7 +89,7 @@ By default the view follows your mouse directly. To smooth it, raise **Look smoo
 
 ## Hide the selection highlight
 
-**Overlays > Highlight Selection** in the viewport header turns off the selection highlight, so you can see the mesh change while you adjust a modifier or attribute.
+**Highlight Selection** in the viewport header turns off the selection highlight, so you can see the mesh change while you adjust a modifier or attribute.
 
 ## Floating shelf
 

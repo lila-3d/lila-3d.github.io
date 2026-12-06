@@ -35,7 +35,7 @@ For likeness work, match the camera to each photo once and come back to it later
 
 ## Show an image plane in some views only
 
-Select the image planes and tick the views they should show in under **Create > Reference Images > Image Plane Views**, for example **Persp** and **Front** only. **All Views** puts them back everywhere. Each view's **Overlays > Image Planes** menu (the eye in the view's header) also lists your image planes and ticks the ones that show in that view.
+Select the image planes and tick the views they should show in under **Create > Reference Images > Image Plane Views**, for example **Persp** and **Front** only. **All Views** puts them back everywhere. Each view's **Show > Image Planes** menu (the eye in the view's header) also lists your image planes and ticks the ones that show in that view.
 
 ```python
 imagePlaneView("frontRef", view="front", mode="only")
