@@ -3744,6 +3744,14 @@ Export the selection with the translator for the file's extension (.fbx, .gltf, 
 
 Not undoable.
 
+### exportGaussianSplat
+
+Write a Gaussian splat as a standard 3DGS .ply, cleaned by its filters and cut by its clip boxes, in its file's units and axes so other splat tools read it as they read the original. Returns {path, splats}.
+
+**Objects:** path gaussianSplat
+
+Not undoable.
+
 ### exportGltf
 
 Export the evaluated meshes, skeletons and cameras to glTF 2.0 as binary .glb, or JSON .gltf with a .bin and image files next to it (or everything embedded as data URIs). Objects default to the selection (or the whole scene with selectionOnly=False). Axes become glTF's Y up with the model facing +Z, lengths metres (see units).
@@ -5875,6 +5883,24 @@ importFootage('ref/shot010.mov')
 importFootage('ref/shot010.mov', camera='shotCam', frame=1001)
 ```
 
+### importGaussianSplat
+
+Import a Gaussian splat capture: a .ply from a trainer or capture app (3DGS or SuperSplat's compressed .ply), a .sog (SuperSplat), a .spz or a .splat. It is turned from the file's axes into the scene's and, unless level is off, levelled: the floor flat at 0, walls square to the axes and the middle at the origin. Faint splats and detached floaters are dropped (the node's minOpacity and floaters). Returns the node, its counts and the levelling.
+
+**Objects:** path
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `name` | `n` | str |  | Node name. The file's by default. |
+| `unitScale` |  | float | `100.0` | cm per file unit. Capture apps write metres. |
+| `frame` |  | str | `'auto'` | The file's axes: auto (by format), yDown (COLMAP, most .ply), yUp (.spz) or zUp. |
+| `shDegree` |  | int | `3` | View-dependent colour detail to keep, 0 to 3. |
+| `level` |  | bool | `True` | Level the capture (splatLevel) after import. |
+
+```python
+importGaussianSplat("D:/captures/house.ply")
+```
+
 ### importGltf
 
 Import a glTF 2.0 file (.gltf with its .bin and images, embedded data URIs, or binary .glb). The default scene's nodes come in as transforms, joints, meshes and cameras. Units and axes convert from glTF's Y-up metres to the scene's axes and cm.
@@ -5954,7 +5980,7 @@ Read a .lilapicker file into the scene, renamed with name= or replacing one of t
 
 ### importPly
 
-Import a PLY file (ASCII or binary, either byte order) as one mesh: polygons with normals, UVs (per vertex or MeshLab's per-corner texcoord), vertex colors as colorSet and face colors as faceColor. Other numeric vertex and face properties (quality, intensity, confidence...) become float attributes of the same name. A file with only vertices comes in as a point cloud: a mesh of loose points. Returns the new mesh names, or with report=True a dict of nodes, pointCloud, textureFiles and skipped.
+Import a PLY file (ASCII or binary, either byte order) as one mesh: polygons with normals, UVs (per vertex or MeshLab's per-corner texcoord), vertex colors as colorSet and face colors as faceColor. Other numeric vertex and face properties (quality, intensity, confidence...) become float attributes of the same name. A file with only vertices comes in as a point cloud: a mesh of loose points. A Gaussian splat .ply goes to importGaussianSplat instead. Returns the new mesh names, or with report=True a dict of nodes, pointCloud, textureFiles and skipped.
 
 **Objects:** path
 
@@ -6953,6 +6979,16 @@ Find or fix broken geometry. mode='select' selects what each enabled check finds
 | `flippedNormals` |  | bool | `True` | Faces wound against the rest of their shell, or closed shells facing inward (repair turns them). |
 | `tolerance` |  | float | `-1.0` | Distance under which points coincide and edges and faces count as zero size, cm. Negative scales with the mesh. |
 | `removeLoose` |  | bool | `True` | Repair also removes points and edges left without faces. |
+
+### meshSeparateCoplanar
+
+Move apart the parts of a mesh whose faces lie on top of each other, facing the same way (they flicker in a renderer): the smaller part of each such pair moves offset cm out along that face's normal, until none are left. Works on the editable mesh, under its modifiers. meshCheck counts them. Returns how many parts moved.
+
+**Objects:** [mesh...]
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `offset` |  | float | `0.1` | How far a part moves, cm. |
 
 ### mirrorBendBoneCVs
 
@@ -12136,6 +12172,49 @@ Create a locator. Returns its path.
 | `normal` | `nr` | tuple[float, float, float] |  | Turns the locator's up axis to this direction. |
 | `skipSelect` | `ss` | bool | `False` | Don't select the new locator. |
 
+### splatClipBox
+
+Add a clip box to a Gaussian splat, around all of it, parented under it and selected. Shrink and move it to keep only what you want, or set the splat's clipMode to outside to cut the inside away. The view, collision and every export use it. Returns the box's name.
+
+**Objects:** gaussianSplat
+
+### splatCollision
+
+Make collision for a Gaussian splat capture. Its walls, floors and ceilings become thin boxes that follow them, with windows and the ground under parked cars filled and doorways left open. What is left, such as furniture, cars, steps and kerbs, becomes solid boxes. The boxes go in one UCX_<splat> mesh under the splat, replacing any made before, so you can move, delete or add shapes before sending. It draws as a grey wireframe. Select it in the Outliner to edit it. Level the capture first with splatLevel, because the boxes follow the scene's axes. Returns counts by kind, coverage (the share of the capture's surface the boxes reach) and freeSpace (the share of room to stand over the floors that no box blocks).
+
+**Objects:** gaussianSplat
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `cell` |  | float | `10.0` | Voxel size surfaces are found at, cm. |
+| `thickness` | `t` | float | `20.0` | Wall and ceiling thickness, cm. Floors go this far down. |
+| `fillHoles` |  | float | `30.0` | Close gaps in a surface narrower than this, cm. |
+| `minPlaneArea` |  | float | `0.5` | Smallest wall, floor or ceiling, square metres. |
+| `objects` |  | bool | `True` | Boxes for what isn't wall, floor or ceiling. |
+| `objectCell` |  | float | `30.0` | Voxel size of the object boxes, cm. |
+| `maxSplatSize` |  | float | `40.0` | Splats larger than this (cm) are blur and ignored. |
+| `minDensity` |  | float | `0.5` | Summed opacity a voxel needs to be solid. Raise it for noisy captures. |
+
+### splatInfo
+
+A Gaussian splat's counts and bounds: {format, splats, read, faint, oversized, floaters, shDegree, boundsMin, boundsMax} (bounds in the node's space, cm).
+
+**Objects:** gaussianSplat
+
+Not undoable.
+
+### splatLevel
+
+Level a Gaussian splat capture from its own surfaces: the floors, ceilings and road it holds become level, its walls turn square to the axes, the lowest floor goes to height 0 and its middle to the origin. Works when the capture is already within about 35 degrees of upright (importGaussianSplat turns the file's axes first). Returns the correction: {tilt, turn, floor} in degrees and cm.
+
+**Objects:** gaussianSplat
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `square` |  | bool | `True` | Turn the walls square to the axes. |
+| `floor` |  | bool | `True` | Put the lowest floor at height 0. |
+| `center` |  | bool | `True` | Move the capture's middle to the origin. |
+
 ### splineChain
 
 Lay a run of joints along a curve. The joints from the first given to the last follow the curve by arc length. They keep their length, stretch, or stretch with a volume-keeping squash. Without a curve one is made through the joints with controls on it. Returns the splineChain.
@@ -13974,6 +14053,23 @@ Copy UVs, normals, color sets, positions or named attributes from the first obje
 | `sourceColorSet` |  | str |  | Transfer only this color set. Leave empty to transfer every set. |
 | `targetColorSet` |  | str |  | Write the source color set into this target set. Leave empty to keep its name. |
 | `live` |  | bool | `False` | Add a live transfer modifier (follows the source) instead of baking. Returns the modifiers. |
+| `faces` |  | list |  | Target face ids to transfer onto, leaving the rest as they are. Without it, a target's selected faces (or vertices or edges, as the faces they touch) are used, else every face. |
+
+### transferMorphTargets
+
+Copy morph targets onto meshes of different topology, such as a retopologized copy. Each point of a destination follows the spot nearest to it on the source surface, skipping surfaces that face away so lips and lids stay apart, or with space=uv the spot at the same place in the UV layout. Meshes match at rest, as placed in the world. In-betweens, paths, sliders, point weights and weight drivers are copied too. Same-named targets on a destination are replaced. Returns, per destination, the targets written with any torn edges (points that follow the wrong surface), and the points that found no surface facing them.
+
+**Objects:** source, destinations...
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `targets` |  | list |  | Morph target names to copy. Default: all. |
+| `space` |  | str | `'surface'` | surface \| uv |
+| `uvSet` |  | str | `'uv0'` | space=uv: the UV set both meshes share. |
+| `normalAngle` |  | float | `80.0` | Surface: skip source triangles facing more than this many degrees away. |
+| `matchShells` |  | bool | `True` | Keep each destination shell on the source shells it mostly lands on, so touching shells such as teeth stay apart. |
+| `smooth` |  | int | `0` | Relax passes over the copied offsets. |
+| `drivers` |  | bool | `True` | Connect each target's weight to what drives the source's: animation, pose drivers, expressions. |
 
 ### transferShape
 
@@ -14573,6 +14669,25 @@ Send the scene's sky to Unreal's open level. The sky atmosphere becomes a SkyAtm
 | --- | --- | --- | --- | --- |
 | `sun` | `s` | bool | `True` | Place the sun light too, marked as the atmosphere's sun. |
 | `fog` | `f` | bool | `True` | Send the height fog too. |
+
+Not undoable.
+
+### unrealSendSplat
+
+Send a Gaussian splat to the open Unreal level. Its splats go in tiles, one static mesh each with three LODs, and M_LilaGaussianSplat draws them. That material is built on MF_LilaGaussianSplat, which you can use in your own materials. The collision under the splat (splatCollision, made now when there is none) goes on a hidden actor that blocks everything. The splat stays mapped, so saving the scene sends it again when it changed. Returns what was sent, or Unreal's reply with wait=True.
+
+**Objects:** gaussianSplat (default: the selected one)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `folder` | `f` | str |  | Content folder (default /Game/Lila/Splats, or the mapped one). |
+| `name` | `n` | str |  | Asset name base: SM_<name>_<tile> (default the splat's, or the mapped one). |
+| `tileSize` |  | float |  | Tile size, cm (default 1000, or the mapped one). |
+| `lods` |  | bool |  | Make LODs with fewer, larger splats for distance (default on). |
+| `maxSplats` |  | int |  | Keep at most this many splats, the most visible ones; 0 keeps all (default). |
+| `collision` |  | bool |  | Send the collision (default on). |
+| `force` |  | bool | `True` | Send even when nothing changed since the last send. |
+| `wait` | `wt` | bool | `False` | Block until Unreal answers and return its reply. |
 
 Not undoable.
 
@@ -20978,7 +21093,7 @@ settlementReplan('Town')['keptBlocks']
 
 Builds a settlement's roads as meshes under a group <settlement>_Streetscape, made again on every call. They are the street geometry the settlement mesh draws, split in two. <name>_Roads has the carriageways, junction patches and dead-end tracks. <name>_Sidewalks has everything raised by a curb. Both are welded and hard only along creases. Faces are coloured by surface with the Settlement_ materials. Crosswalk stripes at signalised and stop junctions go in <name>_Markings. Medieval styles get cobble and packed earth with no kerbs or markings. Face attributes street, class, path and material.
 
-On a Terrain, streets already laid as terrain roads with ids <settlement>/street/<street id> are built by terrainRoadBuild instead (builder says which was used, and why). Returns the meshes, areas in m2 (roads, junctions, sidewalks, curb returns, markings), counts, and crosswalk decal placements.
+On a Terrain, builder='auto' builds streets already laid as terrain roads (ids <settlement>/street/<street id>) with terrainRoadBuild instead (builder says which was used, and why); the default, own, builds every street here and removes meshes terrainRoadBuild made for them before. Returns the meshes, areas in m2 (roads, junctions, sidewalks, curb returns, markings), counts, and crosswalk decal placements.
 
 **Objects:** settlement mesh or its modifier
 
@@ -20987,7 +21102,7 @@ On a Terrain, streets already laid as terrain roads with ids <settlement>/street
 | `segment` | `sg` | float | `500.0` | Longest step between cross-sections, cm. |
 | `markings` | `mk` | str | `'both'` | Crosswalks as mesh stripes, decal placements (returned), both or none. One of `both`, `mesh`, `decals`, `none`. |
 | `surface` | `sf` | str | `'auto'` | Paving for every road. auto picks it from the style and class. One of `auto`, `asphalt`, `cobble`, `earth`, `paving`. |
-| `builder` | `bd` | str | `'auto'` | auto uses terrainRoadBuild for streets laid as terrain roads and builds the rest here. own builds all here. |
+| `builder` | `bd` | str | `'own'` | own builds every street here, with its junctions, sidewalks and markings. auto uses terrainRoadBuild for streets laid as terrain roads and builds the rest here. |
 | `name` | `n` | str |  | Base name of the meshes (default the settlement's). |
 
 ```python
