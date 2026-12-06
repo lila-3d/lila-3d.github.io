@@ -32,11 +32,11 @@ Most captures have blurry sky and stray blobs around the edges. Raise the splat'
 
 **Collision is missing on parts of a wall or floor.** That part of the capture is too faint or blurry. Lower **minDensity**, for example `splatCollision(splat, minDensity=0.25)`.
 
-**Lots of small boxes around the edges.** They are leftover blobs. Raise the splat's **floaters**, or cut them off with a clip box, then make the collision again.
+**Lots of small boxes around the edges.** Make Collision already drops blobs that float, blobs below a floor, and blobs much fainter than the walls. Raise the splat's **floaters** or cut the rest off with a clip box, then make the collision again. `splatCollision` returns **coverage** and **freeSpace** to compare runs: how much of the capture's surface the boxes reach, and how much room to stand they leave.
 
 **"predates Gaussian splats" when sending.** The LilaLink plugin in that editor is older than Lila. Rebuild it from Lila's `ue/LilaLink`.
 
-**Brighter or more contrasty in Unreal than in Lila.** Unreal's exposure and tonemapper apply to the splats. Lower **Brightness** on `M_LilaGaussianSplat` (or an instance of it), or set your Post Process Volume's exposure to manual.
+**Colours in Unreal differ from Lila.** The material undoes Unreal's exposure and default tonemapper, so the splats show the colours they were captured with. If your Post Process Volume changes the film curve or picks the Standard ACES tonemapper, set **MatchCapture** to 0 on `M_LilaGaussianSplat` and grade the splats like any emissive.
 
 **Grainy splats in Unreal.** The material dithers its opacity so the splats don't need sorting, and TSR or TAA smooths the dither out. In VR with the forward renderer and MSAA it uses alpha to coverage instead.
 
@@ -54,4 +54,4 @@ Most captures have blurry sky and stray blobs around the edges. Raise the splat'
 | **splatScale** | 1 | Scales every splat's size in the view. |
 | **clipBoxes**, **clipMode** | inside | The clip boxes and whether they keep or cut their inside. |
 
-In Unreal, the tiles use `M_LilaGaussianSplat`, which calls the material function `MF_LilaGaussianSplat`. To change how the splats look, use the function in your own unlit, masked material with **Dither Opacity Mask** on. Its **Brightness** parameter scales the colour, and **SplatScale** and **OpacityScale** scale the splats.
+In Unreal, the tiles use `M_LilaGaussianSplat`, which calls the material function `MF_LilaGaussianSplat`. To change how the splats look, use the function in your own unlit, masked material with **Dither Opacity Mask** on. Its **Brightness** parameter scales the colour, **MatchCapture** turns the exposure and tonemapper correction on or off, and **SplatScale** and **OpacityScale** scale the splats.
