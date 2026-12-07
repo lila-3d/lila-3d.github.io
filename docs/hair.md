@@ -13,7 +13,7 @@ For realistic hair and fur grown as thousands of strands, use [Groom strands](gr
 3. Run **Curves > Groom > Groom Brushes** and brush the guides. **Comb** drags them, **Smooth** relaxes kinks and **Lift** stands them up. **Place** adds guides where you click or drag. Each stroke shows live and undoes in one step.
 4. Add looks from **Curves > Groom > Style**. Start with **Split** for chunks of chunks. You can then add **Clump**, **Curl**, **Wave** or **Frizz**. There's also **Noise**, **Length**, **Cut** and **Flyaways**. Each one appears in the **Groom** section of the Attribute Editor with its settings, where you also turn it off, reorder or remove it.
 5. Run **Curves > Groom > Settle Hair** to drop the locks onto the scalp and onto each other under gravity.
-6. Run **Curves > Groom > Hair Shell** to make `HairShell`, one closed mesh over all the locks. Set **Quads** in its option box to get the quad remeshed shell too, ready for retopology.
+6. Run **Curves > Groom > Hair Shell** to make `HairShell`, one closed mesh over all the locks. Set **Quads** in its option box to get the quad remeshed shell too, ready for retopology. For a toon game mesh in one step, see [Anime hair](anime-hair.md).
 
 For a quick start, pick a look from **Apply Preset...** in the **Groom** section instead of building the stack by hand.
 
@@ -39,6 +39,8 @@ groomShell(g["groom"], voxelSize=0.4)
 **Settle leaves locks moving.** Run it again, or raise **steps** in its option box. Lower **slip** so locks stick where they land.
 
 **The shell has gaps between locks.** Raise the shell's **Blend**. Lower **Voxel Size** for finer detail.
+
+**The shell's tips merge.** Set the shell's **Tip Blend** lower than **Blend**, so the locks join at the roots and stay apart at the tips.
 
 ## Options
 

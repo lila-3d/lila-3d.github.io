@@ -220,8 +220,11 @@ Kinds:
 - curveDeform: Bends the mesh along a curve, its forward axis running along it (Curve Warp, Path Deform). It can offset, stretch to fit and roll, with twist and scale ramps, and uses the curve's tilt and radius. Editing or moving the curve updates it.
 - decimate: Reduces the triangle count while keeping the shape, silhouette, UVs and normals. Use it for LODs or to lighten scans and sculpts.
 - extrude: Extrudes faces, or grows strips off edges, as a live modifier. The faces or edges selected when it was added follow later edits under it, and you can still adjust its thickness and offset. Without a selection it extrudes every face.
+- hairUvs: Hair UVs: uv0 with V from root to tip along the locks of a groom shell and U around the up axis, so hair textures and the toon hair band follow the locks.
 - mirror: Adds a mirrored copy across a plane and welds the seam. Model one half of a symmetrical object and let this build the other.
+- outline: Outline: turns the mesh into an inverted hull outline, pushed out along smooth normals that never split, faces inside out. Give it an unlit material; in Unreal M_LilaOutline can widen it further.
 - panelLayout: Panel Layout: lines drawn on the mesh's surface with the Layout Pencil. Line sets render as grooves cut into the mesh (Geometry), grooves displaced into a dense mesh (Sculpt), or only feed other systems (Texture, Decal, None). Closed loops of lines bound panels that plates, texture masks and nodes read.
+- proxyNormals: Proxy Normals: shading normals from a soft stand-in for the mesh (its blurred hull, a sphere, a capsule or another mesh), so stylized hair, faces and foliage shade as one simple volume. Live: follows the mesh and the source.
 - solidify: Gives a surface thickness: an inner shell offset along the normals, joined to the outer one at open borders. Use it to turn planes and open shells into solid panels.
 - splitRings: Subdivides one way as a live modifier. It adds loops across the rings of the edges or faces selected when it was added, curved to the surface. Without a selection it splits the whole mesh.
 - subdivision: Smooths the mesh with Catmull-Clark subdivision. Use it to turn a low-poly cage into a smooth high-poly surface.
@@ -2512,6 +2515,9 @@ Create a material (Unreal default lit inputs). Faces use it through a slot of th
 | `rimColor` |  | tuple[float, float, float] |  | Toon: linear rim light colour. |
 | `rimWidth` |  | float |  | Toon: how far the rim reaches in from the silhouette, 0 to 1. |
 | `rimStrength` |  | float |  | Toon: rim light brightness. 0 is off. |
+| `toonHairBand` |  | float |  | Toon: brightness of the hair highlight band (angel ring) along strands, which run along V. 0 is off. |
+| `toonBandWidth` |  | float |  | Toon: width of the hair highlight band, 0 to 1. |
+| `toonBandShift` |  | float |  | Toon: slides the hair highlight band toward the roots (negative) or the tips. |
 | `foliageBottomColor` |  | tuple[float, float, float] |  | Foliage: linear colour at the bottom of the object. |
 | `foliageTopColor` |  | tuple[float, float, float] |  | Foliage: linear colour at the top of the object. |
 | `foliageGradient` |  | float |  | Foliage: how much the bottom to top gradient replaces the base colour. |
@@ -5422,6 +5428,8 @@ One watertight mesh over a groom's locks, smooth-unioned so they join into a sin
 | --- | --- | --- | --- | --- |
 | `voxelSize` |  | float |  | Mesh resolution, cm. |
 | `blend` |  | float |  | Smooth union between locks, cm: larger fills the gaps between them. |
+| `tipBlend` |  | float |  | Smooth union at the tips, cm: locks join by Blend at the root, easing to this at the tip so the tips stay apart. Negative keeps Blend. |
+| `sharpTips` |  | bool |  | Draw tapered tips back out to a point. |
 | `inflate` |  | float |  | Grows every lock, cm. |
 | `segments` |  | int |  | Round cones per lock. 0 uses every ring. |
 | `skipStrays` |  | bool |  | Leave stray strands out. |
@@ -7647,6 +7655,28 @@ orientPivot()  # two verts picked: the object turns so its X aims from the first
 orientPivot(mode='manipulator')  # pin the component manipulator's axes instead
 ```
 
+### outlineMesh
+
+Inverted Hull Outline: a live outline mesh under each mesh, its copy pushed out along smooth normals with the faces inside out and an unlit material, for toon and anime lines that export to any engine. Returns the outline meshes.
+
+**Objects:** meshes...
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `width` | `w` | float | `0.25` | Line width, cm. |
+| `color` | `c` | tuple[float, float, float] | `[0.02, 0.02, 0.03]` | Linear line colour. |
+| `weightSet` | `ws` | str |  | Colour set whose red scales the width. |
+
+### outlineNormals
+
+Write smooth normals that never split at hard edges or seams into a data colour set (rgb = n * 0.5 + 0.5, object space), for inverted hull outlines that stay closed. LilaLink's MF_LilaOutline reads it.
+
+**Objects:** meshes...
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `colorSet` | `cs` | str | `'outlineNormal'` | Colour set to write. |
+
 ### panelLayout
 
 Add a Panel Layout to each mesh: lines drawn on its surface (Layout Pencil, or panelLayoutStroke) that render as grooves and bound panels. Returns the layout names.
@@ -8930,6 +8960,28 @@ Image files (png, tga, jpg, exr, tif, psd, hdr, bmp, dds) under the project fold
 | `refresh` | `r` | bool | `False` | Rescan the folder first. |
 
 Not undoable.
+
+### proxyNormals
+
+Proxy Normals: shade meshes as one soft volume with normals from their blurred hull, a sphere, a capsule or another mesh (from). Adds a live proxyNormals modifier to each mesh; bake writes the normals into the mesh instead. For stylized hair, anime faces and foliage. Returns the modifiers, or the meshes when baked.
+
+**Objects:** meshes...
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `source` | `s` | str | `'hull'` | hull, sphere, capsule or mesh (with from). |
+| `from` | `f` | str |  | Mesh to take normals from; sets source to mesh. |
+| `smoothness` | `sm` | float | `0.0` | Hull: blur radius, cm. 0 picks a fifth of the mesh's size. |
+| `mix` | `m` | float | `1.0` | 0 keeps the mesh's own normals, 1 takes the proxy's. |
+| `weightSet` | `w` | str |  | Colour set whose red scales mix. |
+| `outline` | `o` | bool | `False` | Also write outline normals (colour set outlineNormal). |
+| `bake` | `b` | bool | `False` | Write the normals into the mesh instead of adding a modifier. |
+
+### proxyNormalsSource
+
+Take the proxy normals of proxyNormals modifiers from a mesh: connects its mesh and world matrix and sets their source to mesh.
+
+**Objects:** modifiers..., source
 
 ### proxySetInfo
 
@@ -12450,6 +12502,25 @@ The prefs a studio can lock, from Lila and its extensions: id, label, doc, the p
 | `lockedOnly` | `lo` | bool | `False` | Only the restrictions a studio folder locks now. |
 
 Not undoable.
+
+### stylizedHair
+
+Stylized Hair Mesh: a groom's locks straight to an anime-style game mesh in one step. Joined unions the locks into one shell (tips kept apart and pointed), optionally quad remeshed; Pieces keeps each lock its own mesh. Either way it gets hair UVs, soft proxy normals so the hair shades as one volume, a toon material with the hair highlight band and, with outline, an inverted hull outline. Everything stays live on the groom. Returns {mesh, shell, outline, material}.
+
+**Objects:** groom
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `output` | `o` | str | `'joined'` | joined (one shell) or pieces (a mesh per lock). |
+| `preset` | `p` | str | `'anime'` | anime sets the locks to pointed ribbons; keep leaves them. |
+| `faces` | `f` | int | `0` | Joined: quad remesh the shell to about this many faces. 0 keeps the shell live. |
+| `blend` | `b` | float | `0.6` | Joined: how much locks merge at the root, cm. |
+| `tipBlend` | `tb` | float | `0.08` | Joined: how much locks merge at the tips, cm. |
+| `normals` | `n` | str | `'hull'` | Proxy normals: hull, sphere or capsule. |
+| `smoothness` | `sm` | float | `0.0` | Hull blur radius, cm. 0 picks a fifth of the hair's size. |
+| `mix` | `m` | float | `1.0` | How much of the proxy normals, 0 to 1. |
+| `color` | `c` | tuple[float, float, float] | `[0.35, 0.22, 0.18]` | Linear hair colour. |
+| `outline` | `ol` | float | `0.0` | Outline width, cm. 0 makes none. |
 
 ### suggestSplitPlanes
 

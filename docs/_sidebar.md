@@ -55,6 +55,7 @@
   - [Bridge](bridge.md)
   - [Curves](curves.md)
   - [Hair](hair.md)
+  - [Anime hair](anime-hair.md)
   - [Groom strands](groom-strands.md)
   - [Sculpting](sculpting.md)
     - [Brushes, presets and alphas](sculpt-brushes.md)
