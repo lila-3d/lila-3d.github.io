@@ -105,6 +105,7 @@
   - [Volumes](volumes.md)
   - [Plume](plume.md)
   - [Lighting Channels](lighting-channels.md)
+  - [Ink](ink.md)
   - [Rendering](rendering.md)
   - [Viewport renderers and Hydra](viewport-renderers.md)
 - <span class="nav-label">Pipeline and scripting</span>
