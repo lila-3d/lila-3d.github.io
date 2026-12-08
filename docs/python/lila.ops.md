@@ -9071,6 +9071,28 @@ Best-fit circle (radius and diameter). Give fixed world points, or a mesh plus v
 | `name` | `n` | str |  | Name for the measure node. |
 | `skipSelect` | `ss` | bool | `False` | Don't select the new node. |
 
+### randomPanels
+
+Fill a Panel Layout with random rectangular panels: lines along the sharp edges, then cuts across each side between them, again and again down to the smallest panel size. With the layout's mirror on, only the drawn half gets lines. Replaces the layout's lines unless keep is on. Returns the runs made.
+
+**Objects:** layout or mesh
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `seed` |  | int | `0` | Change it for another arrangement. |
+| `levels` |  | int | `3` | How many times a side is cut in two, at most. |
+| `minPanel` |  | float | `0.2` | The smallest panel side, as a share of the side. |
+| `splitChance` |  | float | `0.85` | Chance that a panel above the smallest size is cut again. |
+| `sharpAngle` |  | float | `30.0` | Edges sharper than this (degrees) separate sides and get a line. |
+| `outline` |  | bool | `True` | Put a line on every sharp edge and open border. |
+| `keep` |  | bool | `False` | Add to the layout's lines instead of replacing them. |
+| `set` |  | str |  | Line set for the new lines. Defaults to Panels (made when missing), whose lines divide panels for plates without cutting grooves. |
+| `tolerance` |  | float |  | Join and pick distance in world units (cm). Default 1/200 of the mesh size. |
+
+```python
+randomPanels("Hull", seed=4, minPanel=0.15)
+```
+
 ### rangeOfMotion
 
 Make a range-of-motion take: one pose per frame turning the skin's joints (or the given joints) about their local axes, for fitting and for Unreal ML Deformer training. Joints whose rotation is keyed or driven are left out. Activates the take. Returns {take, start, end, poses, joints}.
@@ -19542,9 +19564,9 @@ The zone layer types: built in (district, police, military, territory, pedSpawn,
 zoneTypes(define={'id': 'gangTurf', 'label': 'Gang Turf', 'defaults': {'gang': '', 'respect': 0}})
 ```
 
-## Plating extension
+## Panels extension
 
-Available when the Plating extension is loaded.
+Available when the Panels extension is loaded.
 
 ### fasteners
 
@@ -19583,6 +19605,7 @@ Turn each mesh's Panel Layout into plates. Every panel becomes a thick, bevelled
 | `gap` |  | float |  | Gap between plates, cm. |
 | `thickness` |  | float |  | Plate thickness, cm. |
 | `elevation` |  | float |  | Base offset along the surface, cm. |
+| `heightVariation` |  | float |  | Random extra thickness per plate, up to this, cm. |
 | `bevel` |  | float |  | Top edge bevel, cm. |
 | `lipWidth` |  | float |  | Rim width, cm. |
 | `keepBase` |  | bool |  | Keep the mesh under the plates. |

@@ -202,10 +202,10 @@
       "goal": "These will arrive in updates during the alpha.",
       "cards": [
         {
-          "id": "plating",
-          "title": "Plating",
+          "id": "panels",
+          "title": "Panels",
           "status": "dev",
-          "docs": "plating",
+          "docs": "panels",
           "body": [
             "Draw panel lines on a mesh and Lila turns them into grooves or plates. You can add rivets, bolts and surface patterns. It all updates when you redraw the lines."
           ]

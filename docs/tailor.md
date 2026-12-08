@@ -33,7 +33,7 @@ tailorCreateBlock(block='onesie', collider=body, params={'tail': 1, 'tailLength'
 tailorAddZip('Onesie', seam=0, open=0.2)
 ```
 
-`jumpsuit`, `flightSuit` and `coverall` are fitted one-piece suits with the same zip-ready seam 0. They share their options and differ in defaults. `jumpsuit` is skin-tight `Spandex` with a stand collar. `flightSuit` is `Nylon` with a shirt collar, cuffed sleeves and ankle cuffs, and has flapped pockets on the chest and thighs. `coverall` is loose `Twill` workwear with chest pockets and knee patches. `collar` is 0 none, 1 stand, 2 shirt. `kneePatches` and `elbowPatches` tack reinforcement panels on. For hard armour plates, use [Plating](plating.md) and [Rigid Bind](rigid-bind.md) instead.
+`jumpsuit`, `flightSuit` and `coverall` are fitted one-piece suits with the same zip-ready seam 0. They share their options and differ in defaults. `jumpsuit` is skin-tight `Spandex` with a stand collar. `flightSuit` is `Nylon` with a shirt collar, cuffed sleeves and ankle cuffs, and has flapped pockets on the chest and thighs. `coverall` is loose `Twill` workwear with chest pockets and knee patches. `collar` is 0 none, 1 stand, 2 shirt. `kneePatches` and `elbowPatches` tack reinforcement panels on. For hard armour plates, use [Panels](panels.md) and [Rigid Bind](rigid-bind.md) instead.
 
 `overalls` are bib-and-brace `Denim` trousers. They have a bib at the front, a lower bib at the back, and straps sewn over the shoulders. Set `length` to about 0.5 for short overalls.
 

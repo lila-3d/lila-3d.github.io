@@ -1,12 +1,14 @@
-# Plating
+# Panels
 
-With Plating, you draw panel lines on a mesh and turn them into grooves or plates with gaps and bevels. You can also add rivets, bolts or surface patterns. These all update as you redraw the lines. The tools are in **Mesh > Plating**, also under **Sculpt > Hard Surface** and Shift+right-click while sculpting.
+> **Experimental:** Panels is subject to change and may lose data between versions. Feedback is welcome.
 
-<!-- TODO image: a sci-fi shoulder plate with plates, gaps, rivets along the borders and a hex pattern (images/plating/overview.png) -->
+With Panels, you draw panel lines on a mesh and turn them into grooves or plates with gaps and bevels. You can also add rivets, bolts or surface patterns. These all update as you redraw the lines. The tools are in **Mesh > Panels**, also under **Sculpt > Hard Surface** and Shift+right-click while sculpting.
+
+<!-- TODO image: a sci-fi shoulder plate with plates, gaps, rivets along the borders and a hex pattern (images/panels/overview.png) -->
 
 ## Get it working
 
-1. Select a mesh and pick **Mesh > Plating > Layout Pencil**. Its palette opens with four modes: **Lines**, **Plates**, **Fasteners** and **Patterns**.
+1. Select a mesh and pick **Mesh > Panels > Layout Pencil**. Its palette opens with four modes: **Lines**, **Plates**, **Fasteners** and **Patterns**.
 2. In **Lines**, draw on the surface. Strokes become clean straights, arcs and corners. They join the lines they touch and close into panels. Lines are mirrored across X unless you untick **Mirror X**.
 3. Switch to **Plates** and click **Make Plates**. Each closed panel becomes a thick plate with a gap between it and its neighbours.
 4. Switch to **Fasteners** and click **Add Fasteners**. This adds rivets on the plates along both sides of the lines.
@@ -28,6 +30,12 @@ Each of these is a modifier on the mesh, so it updates when you redraw a line. Y
 
 With **Loop Spokes** (in the **Pencil** section), a stroke that closes on itself also gets spokes running out across the surface. Raising **Corner Bias** crowds them toward the loop's corners. Use it to lay out a mouth or an eye for a [Soft Net](soft-net.md).
 
+## Random panels
+
+**Mesh > Panels > Random Panels** fills the selected mesh with random rectangular panels. It puts a line on each sharp edge, then cuts each flat side in two again and again. Change **Seed** in the popup for another arrangement, and **Smallest Panel** for bigger or smaller panels. It replaces the lines you drew. The new lines go in a **Panels** set whose output is **None**, so they divide panels for plates without cutting grooves. Then make plates and raise **Variation** in **Plates** mode, so each plate gets a random extra thickness.
+
+A side that bends too far to lay flat, like a sphere, gets no random lines and the log says so. Draw its lines with the pencil instead.
+
 ## Line sets
 
 Each line belongs to a line set, and each set has its own width, depth, profile and output:
@@ -43,6 +51,8 @@ Each line belongs to a line set, and each set has its own width, depth, profile 
 New strokes go to the highlighted set. Right-click a set to rename it, change its output or remove it. With lines selected, **Width**, **Depth** and **Profile** change those lines only, and **Set** moves them to another set.
 
 ## Plates
+
+**Variation** makes each plate up to that much thicker, picked at random per panel. **Height Seed** on the plates modifier in the Attribute Editor picks again.
 
 In **Plates** mode, click a panel to give it its own **Elevation** or **Thickness**, or **Hide** it to leave a hole. **Reset Panel** puts it back. **Keep Mesh Under** leaves the mesh beneath the plates, for armour over a body.
 
@@ -81,7 +91,8 @@ For geometry nodes, turn on **Write Attributes** on the layout modifier in the A
 ```python
 layout = panelLayout("Hull")[0]
 panelLayoutStroke(layout, points=[[0, 10, 5], [20, 10, 5]])
-plates("Hull", gap=0.4, thickness=1.5, bevel=0.2)
+randomPanels("Hull", seed=4, minPanel=0.15)
+plates("Hull", gap=0.4, thickness=1.5, bevel=0.2, heightVariation=2.0)
 fasteners("Hull", kind="hexBolt", placement="corners")
 surfacePattern("Hull", pattern="diamondPlate", scale=1.5)
 platesPanel("Hull", point=[5, 12, 20], hidden=True)

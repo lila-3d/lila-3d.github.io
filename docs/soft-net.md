@@ -6,7 +6,7 @@ You draw a net of curves on a skinned mesh and use it to reshape the surface. Wh
 
 ## Get it working
 
-1. Select the skinned mesh and pick **Mesh > Plating > Layout Pencil**. In **Lines** mode, draw the net on the surface in the bind pose. Lila makes a knot wherever strokes meet or end. For a mouth or an eye, turn on **Loop Spokes** in the palette's **Pencil** section and draw a closed loop. Spokes run out from it and are closer together near its corners.
+1. Select the skinned mesh and pick **Mesh > Panels > Layout Pencil**. In **Lines** mode, draw the net on the surface in the bind pose. Lila makes a knot wherever strokes meet or end. For a mouth or an eye, turn on **Loop Spokes** in the palette's **Pencil** section and draw a closed loop. Spokes run out from it and are closer together near its corners.
 2. Set the line set's output to **None**, so the lines shape the surface without cutting grooves into it.
 3. With the mesh selected, pick **Rig > Soft Net** (also in **Deform**). The knots appear under `SoftNet_knots` and follow the surface.
 4. Move a knot. Its Z is the surface normal and its X follows the lines through it, so translating in Z lifts the surface along those lines.

@@ -24,7 +24,7 @@ To sculpt again, select the mesh and pick **Sculpt > Sculpt**. All the levels co
 | M or Shift+F held + drag | Brush strength |
 | Shift+F tapped | The wireframe on or off |
 | `[` `]` | Radius smaller, larger |
-| Shift+right-click | Brushes, masks, levels and the hard-surface tools ([Plating](plating.md)) |
+| Shift+right-click | Brushes, masks, levels and the hard-surface tools ([Panels](panels.md)) |
 | Esc | Leaves the tool. Sculpt mode is still on until Exit Sculpt |
 
 For lighting that shows surface form, turn on **Sculpt Lighting** in the panel's **Display** section.
