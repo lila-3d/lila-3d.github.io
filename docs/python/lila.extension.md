@@ -20,6 +20,20 @@ def initialize_extension():
 
 Commands registered while an extension loads belong to it and are removed when it unloads. The function is called with the positional args and the flags by long name. Flags not passed and without a default are left out, so Python defaults apply. Raise lila.CommandError to fail with a message.
 
+Extensions set to load at startup load before Lila's window exists. Build UI that needs the window (widgets you place yourself) from the "startupComplete" event, which runs once the window, its layout and the other extensions are ready. An extension subscribing after that (a reload, or one loaded later) is called straight away. Items added with lila.ui.add_bar_item, add_menu_item and add_panel need no waiting, because Lila places them when their bar, menu or dock appears.
+
+```
+from lila import events, ui
+
+def build_window_ui(event):
+    ...  # widgets of your own, placed with ui.main_window()
+
+def initialize_extension():
+    ui.add_action("my.sync", sync, label="Sync")
+    ui.add_bar_item("topBar", "my.sync", icon="refresh")
+    events.subscribe("startupComplete", build_window_ui)
+```
+
 ## file_translators
 
 ```python

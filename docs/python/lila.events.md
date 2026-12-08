@@ -14,7 +14,7 @@ sub = events.subscribe("sceneSaved", saved)
 events.unsubscribe(sub)
 ```
 
-The handler gets a dict {"event", "path", "paths", "name", "node", "time"}; which fields mean something depends on the event. Subscriptions made while an extension loads belong to it and go when it unloads.
+The handler gets a dict {"event", "path", "paths", "name", "node", "time"}; which fields mean something depends on the event. Subscriptions made while an extension loads belong to it and go when it unloads. "startupComplete" is sent once, when the window is shown, its layout restored and the extensions loaded. A subscriber arriving after that is called at once.
 
 ## names
 
