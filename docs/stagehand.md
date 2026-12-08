@@ -97,6 +97,13 @@ unrealPlaceAssembly("Gate", folder="/Game/Kits")
 
 `libraryAdd("Gate", collection="Kits")` saves an assembly to the library. It stores library props by id and position, and other objects in it as their own model. Assemblies can contain assemblies, and `place("Kits/Gate")` places all of it. Saved assemblies show in the Prop Library and `librarySearch` like any prop. Their results have `assembly` with the members.
 
+**Throw a sheet over props.** Select them and pick **Level > Physics Tools > Drape Sheet**. A cloth sheet drops from above and drapes over them like a tarp, tablecloth or dust sheet. Lila adds it to the scene as a new mesh.
+
+```python
+drapeSheet(['crate_01', 'crate_02'], fabric='Canvas')
+drapeSheet('table', size=180, creases=15)       # a cloth that remembers its folds
+```
+
 ## Troubleshooting
 
 **The shelf moves when I push a book.** A shelf no bigger than 8 times the book counts as something it can knock. Mark it static: `physicsBody("shelf", role="static")`, or pass `movable=[...]`.

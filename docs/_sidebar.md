@@ -99,6 +99,7 @@
   - [Soft Net](soft-net.md)
   - [Rigid bind](rigid-bind.md)
   - [Destruction](destruction.md)
+  - [Soft bodies](soft-bodies.md)
 - <span class="nav-label">Lighting and rendering</span>
   - [Lights](lights.md)
   - [Sky Atmosphere](sky-atmosphere.md)
