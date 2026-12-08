@@ -32,6 +32,8 @@ groomShell(g["groom"], voxelSize=0.4)
 
 **Locks sink into the head.** The head isn't the groom surface. Select the guides and the head and run **Curves > Groom > Set Groom Surface**.
 
+**Locks sink into a face modelled apart from the skull.** Hair grows from one scalp mesh. Select the groom and the face and run **Curves > Groom > Hair Colliders**, and the locks rest on the face and you can draw over it. To set this up from the start, select the skull first and then the face when you run **New Groom**.
+
 **Locks look doubled.** Guides mirror across X, so draw one side only, or turn off **Mirror X** in the **Groom** palette.
 
 **HairGuides stops following the groom.** A curve command that rewrites a curve's points cut its link. Run `connectAttr("HairGroom.outGuides", "HairGuides.create")` to show the groom's guides again.
