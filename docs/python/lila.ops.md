@@ -2454,6 +2454,7 @@ A new groom growing from a scalp mesh: a guide curve (empty, or the curve given,
 | `symmetry` | `sym` | str | `'x'` | Mirror the guides across the world plane: off, x, y or z. |
 | `strands` |  | bool | `False` | Also a curve showing the groom's strands, interpolated from its locks. |
 | `name` | `n` | str | `'Hair'` | Base name of the new nodes. |
+| `colliders` | `col` | list |  | More meshes the locks rest on and you draw over, such as a face modelled apart from the skull. With no scalp given, the first selected mesh is the scalp and the other selected meshes are colliders. |
 | `width` |  | float |  | Lock width, cm, times each lock's width and its points' radius. |
 | `thickness` |  | float |  | Thickness as a fraction of width. 1 is round. |
 | `profile` |  | str |  | Cross-section of every lock without one of its own. One of `tube`, `ribbon`, `crescent`, `teardrop`, `custom`. |
@@ -2591,6 +2592,10 @@ Create a material (Unreal default lit inputs). Faces use it through a slot of th
 | `instanceColor` |  | bool |  | Shows the colour instances carry (container liveries, building palettes): it replaces the base colour, or tints the base colour map. Off keeps this material's own colour on coloured instances. |
 | `instanceColor2` |  | bool |  | Takes the instances' second colour (their color2) instead of the first: the other tone of a two-tone piece, such as a building's trim against its walls. |
 | `tintBaseColorMap` |  | bool |  | Multiplies the base colour map by the base colour instead of replacing it, so one grey trim sheet takes each material's own colour. |
+| `inkLines` |  | bool |  | Ink: draw lines on surfaces with this material. Off leaves them out of every Line Set. |
+| `inkWidth` |  | float |  | Ink: scales the width of lines on this material. |
+| `inkColor` |  | tuple[float, float, float] |  | Ink: line colour on this material, linear, mixed in by inkColorMix. |
+| `inkColorMix` |  | float |  | Ink: how much inkColor replaces the Line Set's colour, 0 to 1. |
 
 ### createMaterialInstance
 
@@ -5262,6 +5267,18 @@ Gives the groom a Cards node (after the hair) set from a level-of-detail preset:
 | `lod` | `l` | str | `'mid'` | The preset. One of `hero`, `mid`, `low`. |
 | `triangles` | `t` | int |  | The triangle budget instead of the preset's. |
 
+### groomColliders
+
+Set the meshes a groom's locks rest on and you draw over besides its scalp, such as a face modelled apart from the skull. Hair still grows only from the scalp. With no meshes it lists them; add and remove change the list instead of replacing it, and clear empties it. Returns the colliders.
+
+**Objects:** groom meshes...
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `add` | `a` | bool | `False` | Add the meshes to the colliders. |
+| `remove` | `rm` | bool | `False` | Take the meshes out of the colliders. |
+| `clear` | `cl` | bool | `False` | Remove every collider. |
+
 ### groomDraw
 
 Adds locks along a stroke to a groom's guides. The points go from the root, in world space, and the root snaps to the scalp. Use shape to draw a lock, a braid (three strands), a rope (two) or a ringlet. pressure (0 to 1 per point) sets the width along it. Returns the new guides' ids.
@@ -6098,6 +6115,65 @@ Add an inflate deformer: pushes points along their normals by amount (negative d
 | `amount` |  | float | `1.0` | Distance along the normal, cm. |
 | `params` |  | Any |  | {param: value} to set on each deformer. |
 | `name` |  | str |  | Name for the deformer. |
+
+### inkBake
+
+Bake what Ink's strokes draw from a view into curves (and an SVG): silhouettes, creases, borders and marked edges of the Line Sets with strokes on (or all of them with none), split where surfaces hide them. Curves group per Line Set and can be swept into meshes or sent on. Returns {strokes, groups, svg}.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `view` | `v` | str | `'active'` | View to bake from, as captureView names them. |
+| `camera` | `cam` | str |  | Bake from this camera instead. |
+| `width` | `w` | int | `1920` | SVG width, pixels; also the view's aspect. |
+| `height` | `h` | int | `1080` | SVG height, pixels. |
+| `hidden` | `hd` | bool | `False` | Keep the hidden parts too, as their own curves. |
+| `minLength` | `ml` | float | `0.0` | Drop strokes shorter than this, cm. |
+| `curves` | `c` | bool | `True` | Make curves. Off writes only the SVG. |
+| `svg` | `s` | str |  | SVG file to write the strokes to, as they look from the view. |
+
+### inkInclude
+
+Put objects in a Line Set or take them out, by name in its include and exclude lists. Returns whether each is in it now.
+
+**Objects:** objects
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `set` | `s` | str |  | The Line Set. |
+| `on` | `o` | bool | `True` | In (true) or out (false). |
+
+### inkMarkEdges
+
+Mark the selected edges for Ink: Line Sets with strokes and strokeMarked draw them as strokes, and inkBake bakes them. With clear, unmarks them.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `clear` | `c` | bool | `False` | Unmark them. |
+
+### inkObject
+
+An object's own ink: no lines, a width scale, or a colour over its Line Sets'. With no flag, returns each object's settings.
+
+**Objects:** objects
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `lines` | `l` | bool |  | Off draws no lines on it. |
+| `width` | `w` | float |  | Scales its lines' width. |
+| `color` | `c` | tuple[float, float, float] |  | Its lines' colour, linear. |
+| `colorMix` | `cm` | float |  | How much color replaces the Line Set's colour, 0 to 1. Setting color alone makes it 1. |
+| `clear` | `clr` | bool | `False` | Remove its overrides. |
+
+### inkSet
+
+Create a Line Set: the lines Ink draws and on which objects. With existing, returns the first one instead if there is one. Presets: Toon, Comic, Technical, Sketch, Painted. Returns its name.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `name` | `n` | str |  | Name; made unique. |
+| `preset` | `p` | str |  | Set its look from a preset. |
+| `include` | `inc` | str |  | Objects it draws: names, wildcards or object sets. Empty is every object. |
+| `existing` | `e` | bool | `False` | Return the first Line Set if there is one, rather than making another. |
 
 ### insertCurvePoint
 
@@ -7666,6 +7742,8 @@ Inverted Hull Outline: a live outline mesh under each mesh, its copy pushed out 
 | `width` | `w` | float | `0.25` | Line width, cm. |
 | `color` | `c` | tuple[float, float, float] | `[0.02, 0.02, 0.03]` | Linear line colour. |
 | `weightSet` | `ws` | str |  | Colour set whose red scales the width. |
+| `fromSurface` | `fs` | float | `0.0` | 0 draws every line in color. 1 draws each material's line in its own base colour, darkened by darken, as anime outlines often are. |
+| `darken` | `dk` | float | `0.35` | fromSurface: what the base colour is multiplied by. |
 
 ### outlineNormals
 
@@ -14737,6 +14815,12 @@ Sends a groom to the connected Unreal editor as a groom asset, with its strands 
 | `actor` |  | str |  | With bindTo: the level actor (its label) that gets a groom component on its skeletal mesh. |
 | `interpolationPoints` |  | int | `100` | Binding: points the hair follows on the mesh. |
 | `wait` | `wt` | bool | `False` | Block until Unreal answers and return its reply. |
+
+Not undoable.
+
+### unrealSendInk
+
+Send the scene's Line Sets to Unreal's open level as post process lines: each becomes an instance of M_LilaInk (built on MF_LilaInk, which your own post process materials can use) on an unbound post process volume labelled LilaInk. Objects a Line Set includes by name, and objects with ink off, get a custom stencil the lines read; send them first with unrealPlaceInstances. Unreal draws outlines, contours and creases; strokes and the other line types stay in Lila. Returns what was set.
 
 Not undoable.
 
