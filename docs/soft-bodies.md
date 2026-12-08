@@ -29,8 +29,11 @@ crushMesh('Box', material='cardboard')
 
 **Shatter something brittle.** Select it and pick **Effects > Soft Bodies > Shatter** (also in **Effects > Destruction**). It cracks where the hit strains it past its strength. You get a new mesh split along the cracks, with the pieces' motion as a meshCache, and the original is hidden.
 
+An open mesh, such as a banner or a sheet, tears instead. Its top edge is pinned unless you pass `pinTop=False`.
+
 ```python
 shatter('Vase', impact=[0, 40, 10], strength=0.03)
+shatter('Banner', strength=0.3, speed=600)
 ```
 
 For walls and buildings made of rigid pieces held by breakable links, use [Destruction](destruction.md) instead.
@@ -49,7 +52,7 @@ exportMLDeformer('Body', simulate='softBody', stiffness=2e4, poses=400)
 
 **The body explodes or sinks through the floor.** The preset is too soft or too stiff for the mesh's size. Raise `iterations` (10 to 20), or try a different `preset` or `stiffness` multiplier.
 
-**The shape doesn't change after a crush.** The material didn't yield. Raise `amount`, or use a softer material: `clay` keeps any dent.
+**The shape doesn't change after a crush.** The material didn't yield. Raise `amount`, or use a softer material: `clay` yields at the slightest press.
 
 **A crushed mesh with construction history.** Lila can't edit that mesh in place, so the new shape goes in a one-frame meshCache on top of its stack.
 
