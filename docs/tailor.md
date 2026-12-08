@@ -80,7 +80,7 @@ Click a finding to see the panel or seam. `tailorCheck` returns the same list, a
 - **Auto-Sew** sews the unsewn edges that match in length and face each other where the panels are placed, plus edges that both open upwards over the body, like shoulders. It leaves hems, necklines and armholes open.
 - Clicking a panel selects its faces on the garment mesh, and selecting faces there picks their panel here. The **Tailor** layout docks the editor beside the viewport with the Tailor shelf.
 - **Tailor > Draw Panel on Body** draws a new panel straight onto the body. Click around it, then press Enter. M mirrors it across the body. The panel is flattened following the body's curve, so its lengths are true on the body, and it is sewn to the panels it meets.
-- **Tailor > Live Drape** runs the simulation continuously, and edits show as you make them. **Tailor > Grab Cloth** pulls it around in the viewport.
+- **Tailor > Live Drape** runs the simulation continuously, and edits show as you make them. **Tailor > Grab Cloth** pulls it around in the viewport. Scripts do the same with `tailorGrab('Garment', vertex=120, target=[0, 150, 40])`.
 
 ## Shape the drape
 
