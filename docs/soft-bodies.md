@@ -63,6 +63,7 @@ exportMLDeformer('Body', simulate='softBody', stiffness=2e4, poses=400)
 | `softBody` | `stiffness` | | Multiplier on the preset's stiffness. |
 | `softBody`, `crushMesh`, `shatter` | `cell` | a sixth of the thinnest side | Lattice spacing in cm. Smaller follows the shape more closely, and runs slower. |
 | `softBody`, `shatter` | `floor` | on | A ground at y = 0. |
+| `softBody` | `colliders` | | Meshes it hits. Animated ones, such as physics bodies baked by Stagehand or Destruction, push it as they move. |
 | `crushMesh` | `material` | `metal` | `metal`, `plastic`, `cardboard` or `clay`. |
 | `crushMesh` | `amount` | `0.4` | How far the plate comes down, as a share of the mesh's height. |
 | `crushMesh` | `from` | `top` | `top`, `side` or `front`. |
