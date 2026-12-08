@@ -4020,6 +4020,20 @@ Disconnects the faces on either side of the selected edges.
 | `selection` | bool | input, field | `true` | Elements to affect. |
 | `mesh` | geometry | output |  |  |
 
+### Split Faces Random
+
+Cuts each selected quad into random rectangles, for panels and greebles: follow it with Extrude Mesh and a Random Value into its Offset Scale. Min Piece is the smallest side as a share of the face. Faces that aren't quads stay whole.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `mesh` | geometry | input |  |  |
+| `selection` | bool | input, field | `true` | Elements to affect. |
+| `levels` | int | input | `3` | Range 1 to 8. |
+| `minPiece` | float | input | `0.2` | Range 0.02 to 0.5. |
+| `splitChance` | float | input | `0.85` | Range 0 to 1. |
+| `seed` | int | input | `0` |  |
+| `mesh` | geometry | output |  |  |
+
 ### Subdivide Mesh
 
 Splits every face into quads without smoothing. Uvs and colours are interpolated.
