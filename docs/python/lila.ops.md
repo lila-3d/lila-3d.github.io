@@ -22062,7 +22062,9 @@ Available when the SoftBody extension is loaded.
 
 ### crushMesh
 
-Crush or dent a mesh with a press and keep the result as its shape: crushed cans, dented barrels, folded boxes, bent sheet metal. Closed meshes crush as solids, open ones as sheets.\n\nA plate comes down by amount of the mesh's height, holds and lifts away, and what yielded stays. Returns the meshes, or the caches holding the shape when the mesh has construction history.
+Crush or dent a mesh with a press and keep the result as its shape: crushed cans, dented barrels, folded boxes, bent sheet metal. Closed meshes crush as solids, open ones as sheets.
+
+A plate comes down by amount of the mesh's height, holds and lifts away, and what yielded stays. Returns the meshes, or the caches holding the shape when the mesh has construction history.
 
 **Objects:** meshes (default the selection)
 
@@ -22089,7 +22091,9 @@ crushMesh('Box', material='cardboard')
 
 ### shatter
 
-Break a solid mesh like glass, ceramic or stone from a hit: it cracks where it strains past its strength and the pieces fly and fall. Simulated with the NeDO solver on a lattice of tets.\n\nMakes a new mesh, split along the cracks, with the motion as a meshCache deformer, and hides the original. For rigid pieces held by breakable links (walls, buildings), use breakApart. Returns the mesh, the cache and the number of pieces.
+Break a mesh from a hit. A closed mesh cracks like glass, ceramic or stone where it strains past its strength, and the pieces fly and fall. An open mesh (a sheet, a flag, a banner) tears instead. Simulated with the NeDO solver.
+
+Makes a new mesh, split along the cracks, with the motion as a meshCache deformer, and hides the original. For rigid pieces held by breakable links (walls, buildings), use breakApart. Returns the mesh, the cache and the number of pieces.
 
 **Objects:** mesh (default the selection)
 
@@ -22099,8 +22103,11 @@ Break a solid mesh like glass, ceramic or stone from a hit: it cracks where it s
 | `speed` | `sp` | float | `800.0` | How fast the hit drives in, cm/s. |
 | `strength` | `s` | float | `0.05` | Stretch it takes before cracking: 0.02 glass, 0.05 ceramic, 0.2 stone. |
 | `frames` | `f` | int | `90` | Frames to simulate. |
+| `pieces` | `pc` | int | `30` | About how many pieces it can break or tear into, smaller near the impact. |
 | `cell` | `c` | float |  | Lattice spacing, cm: smaller makes smaller pieces. |
 | `floor` | `fl` | bool | `True` | A ground at y = 0. |
+| `direction` | `dir` | tuple[float, float, float] |  | Open meshes: the way the hit pulls the cloth. Default -z. |
+| `pinTop` | `pt` | bool | `True` | Open meshes: hold the top edge, like a hung banner. |
 | `iterations` | `it` | int | `10` | Solver iterations per step. |
 
 ```python
@@ -22111,9 +22118,15 @@ shatter('Vase', impact=[0, 40, 10], strength=0.03)
 shatter('Plate', speed=1500)
 ```
 
+```python
+shatter('Banner', strength=0.3, speed=600)
+```
+
 ### softBody
 
-Simulate meshes as soft solids: they fall, squash on the floor and colliders, and wobble back. The mesh rides a lattice of tets the NeDO solver moves.\n\nmode='cache' bakes the motion as a meshCache deformer over the frames from now. Pin a part to make it follow the mesh's own animation, for secondary motion. mode='settle' keeps the shape it comes to rest in. Returns the caches or meshes.
+Simulate meshes as soft solids: they fall, squash on the floor and colliders, and wobble back. The mesh rides a lattice of tets the NeDO solver moves.
+
+mode='cache' bakes the motion as a meshCache deformer over the frames from now. Pin a part to make it follow the mesh's own animation, for secondary motion. mode='settle' keeps the shape it comes to rest in. Returns the caches or meshes.
 
 **Objects:** meshes (default the selection)
 
@@ -22125,7 +22138,7 @@ Simulate meshes as soft solids: they fall, squash on the floor and colliders, an
 | `pin` | `pn` | str | `'none'` | Lattice part held to the mesh's own animation: none, bottom, top or all (all moves it rigidly). |
 | `stiffness` | `st` | float |  | Multiplier on the preset's stiffness. |
 | `cell` | `c` | float |  | Lattice spacing, cm. Default: a sixth of the mesh's thinnest side. |
-| `colliders` | `col` | list |  | Meshes it hits that do not move. |
+| `colliders` | `col` | list |  | Meshes it hits. Ones that move rigidly over the frames (animated props, settled physics bodies) push it as they go. |
 | `floor` | `fl` | bool | `True` | A ground at y = 0. |
 | `iterations` | `it` | int | `5` | Solver iterations per step: more holds stiff presets better. |
 
@@ -23721,6 +23734,28 @@ tailorFreeze('Tunic')
 
 ```python
 tailorFreeze('Cloak', panel=['Hood'], state='active')
+```
+
+### tailorGrab
+
+Pull a live garment by one of its cloth points, as the Grab Cloth tool does: the point goes to target and the cloth follows until released. The garment must be live (tailorLive). Returns the point's position.
+
+For scripts and agents. In the viewport, use Grab Cloth.
+
+**Objects:** garment
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `vertex` | `v` | int |  | Cloth point to hold, as in the garment's simulation mesh. |
+| `target` | `t` | tuple[float, float, float] |  | Where to hold it, cm, in the garment's own space. |
+| `release` | `r` | bool | `False` | Let go instead. |
+
+```python
+tailorGrab('Garment', vertex=120, target=[0, 150, 40])
+```
+
+```python
+tailorGrab('Garment', release=True)
 ```
 
 ### tailorImportGarmentCode
