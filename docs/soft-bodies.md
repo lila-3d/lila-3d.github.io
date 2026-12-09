@@ -27,7 +27,7 @@ crushMesh('Barrel', from='side', amount=0.2)
 crushMesh('Box', material='cardboard')
 ```
 
-**Shatter something brittle.** Select it and pick **Effects > Soft Bodies > Shatter** (also in **Effects > Destruction**). It cracks where the hit strains it past its strength. You get a new mesh split along the cracks, with the pieces' motion as a meshCache, and the original is hidden.
+**Shatter something brittle.** Select it and pick **Effects > Soft Bodies > Shatter** (also in **Effects > Destruction**). It cracks where the hit strains it past its strength, into about 30 pieces that are smaller near the hit. You get a new mesh split along the cracks, with the pieces' motion as a meshCache, and the original is hidden.
 
 An open mesh, such as a banner or a sheet, tears instead. Its top edge is pinned unless you pass `pinTop=False`.
 
@@ -52,7 +52,7 @@ exportMLDeformer('Body', simulate='softBody', stiffness=2e4, poses=400)
 
 **The body explodes or sinks through the floor.** The preset is too soft or too stiff for the mesh's size. Raise `iterations` (10 to 20), or try a different `preset` or `stiffness` multiplier.
 
-**The shape doesn't change after a crush.** The material didn't yield. Raise `amount`, or use a softer material: `clay` yields at the slightest press.
+**The shape doesn't change after a crush.** The material didn't yield. Raise `amount`, or use a softer material. `clay` keeps any dent.
 
 **A crushed mesh with construction history.** Lila can't edit that mesh in place, so the new shape goes in a one-frame meshCache on top of its stack.
 
@@ -72,5 +72,6 @@ exportMLDeformer('Body', simulate='softBody', stiffness=2e4, poses=400)
 | `crushMesh` | `from` | `top` | `top`, `side` or `front`. |
 | `shatter` | `strength` | `0.05` | Stretch before it cracks: about 0.02 for glass, 0.05 for ceramic, 0.2 for stone. |
 | `shatter` | `speed` | `800` cm/s | How hard the hit drives in. |
+| `shatter` | `pieces` | `30` | About how many pieces it breaks or tears into. |
 
 All three run the NeDO solver, the same one Tailor offers for cloth. Solids are a lattice of tetrahedra with the mesh's points embedded in it, so the mesh's topology and UVs are never changed.
