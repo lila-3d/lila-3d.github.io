@@ -2,6 +2,25 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.25.0 - 2026-12-09
+
+- Ink: Line Sets, mesh strokes, inkBake to curves and SVG, an Ink panel, and MF_LilaInk for Unreal
+- Stylized hair meshes: shell tip blend and sharp tips, proxy normals, an inverted hull outline and a toon hair band
+- Groom colliders: locks rest on, and you draw over, meshes besides the scalp, such as a separate face
+- Groom palette has a Hair section, and the toolkit has tiles for Shell, Stylized, Proxy Normals and Outline
+- Plating is now Panels, with a Random Panels fill and random plate heights. The Layout Pencil palette is the Panels toolkit
+- Panel Layout edits lines and cuts plates faster on layouts with many lines
+- Split Faces Random geometry node cuts quads into random rectangles
+- Lila draws its own title bar on Windows, with the window buttons on the menu bar row, and **Use the system title bar** turns it off
+- Layout bar: pick which layout tabs stay on it, and it folds into one layout button when the menu bar runs short of room
+- Welcome page redesign: New Scene and Open in the header, scene thumbnails in Recent, news cards, and a changelog that opens over the page
+- Scene thumbnails are saved with the scene, and made on open when missing or older than the file
+- LilaLink: a TintBaseColorMap switch on the material core
+- Extensions can add top bar and status bar items and use icons from files, and the log says which extensions did not load
+- The updater says why the last update did not install and keeps the installer log
+- Menu search leaves out status labels and ignores clicks on disabled rows
+- Fixed crashes in Channel Box drags, the Vertex Color toolkit and the Texture Set panel
+
 ## 0.24.1 - 2026-12-06
 
 - Retopo Draw picks large faces across their whole area on curved references
