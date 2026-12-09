@@ -23971,7 +23971,7 @@ NeDO keeps seams, layered garments and stiff trims together at a few iterations 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `solver` | `s` | str | `'nedo'` | nedo or avbd. |
-| `iterations` | `it` | int |  | NeDO iterations per step: 4 or 5 to preview, 20 to 30 for a final drape. |
+| `iterations` | `it` | int | `5` | NeDO iterations per step: 4 or 5 to preview, 20 to 30 for a final drape. |
 
 ```python
 tailorSetSolver('Garment', solver='nedo', iterations=20)
