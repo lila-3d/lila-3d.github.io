@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lila press kit</title>
+<meta name="description" content="Screenshots and video for writing about Lila, the 3D app for games and film.">
+<meta property="og:title" content="Lila press kit">
+<meta property="og:description" content="Facts, descriptions, screenshots, video and the logo for writing about Lila.">
+<meta property="og:image" content="https://lila-3d.github.io/assets/icon.png">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+<style>
+/* Same palette and type as index.html. Each section is a heading column beside its content. */
+
+:root {
+  --ground: #0c0d0f;
+  --panel: #17191c;
+  --panel-raised: #1d2024;
+  --line: #2f3338;
+  --text: #e9eaec;
+  --muted: #a0a4ab;
+  --quiet: #7d828a;
+  --accent: #3d8bff;
+  --accent-soft: #8fbaff;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--ground);
+  scrollbar-color: var(--line) var(--ground);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--ground);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(61,139,255,.38); color: #fff; }
+
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--accent-soft); }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(1120px, 100% - 32px);
+  margin-inline: auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 22px;
+}
+
+.brand {
+  padding-left: .5em;
+  font-weight: 300;
+  font-size: 1.0625rem;
+  letter-spacing: .5em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.topbar .links {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.topbar .links a {
+  font-size: .9375rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .15s ease;
+}
+
+.topbar .links a:hover,
+.topbar .links a[aria-current] { color: var(--text); }
+
+/* ---- Lead ---- */
+
+.lead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 24px 48px;
+  padding-block: clamp(28px, 6vw, 64px) clamp(32px, 5vw, 56px);
+}
+
+.lead h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.025em;
+}
+
+.lead p {
+  max-width: 58ch;
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+.lead img {
+  width: clamp(88px, 12vw, 132px);
+  height: auto;
+  filter: drop-shadow(0 18px 32px rgba(61,139,255,.22));
+}
+
+/* ---- Sections ---- */
+
+.sec {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 3fr;
+  gap: 16px clamp(24px, 5vw, 64px);
+  padding-block: clamp(36px, 5vw, 56px);
+  border-top: 1px solid var(--line);
+}
+
+.sec h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+
+.sec .body > :first-child { margin-top: 0; }
+.sec .body > :last-child { margin-bottom: 0; }
+
+.sec p { max-width: 68ch; }
+.note { color: var(--muted); font-size: .9375rem; }
+
+/* ---- Fact sheet ---- */
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.facts dt,
+.facts dd {
+  margin: 0;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt:first-of-type,
+.facts dt:first-of-type + dd { border-top: 0; }
+
+.facts dt {
+  color: var(--quiet);
+  font-size: .9375rem;
+  font-weight: 500;
+}
+
+.facts dd { font-variant-numeric: tabular-nums; }
+
+/* ---- Copyable text ---- */
+
+.copyable {
+  position: relative;
+  margin: 0 0 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.copyable h3 {
+  margin: 0 0 8px;
+  padding-right: 96px;
+  color: var(--quiet);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.copyable p { margin: 0 0 10px; }
+.copyable p:last-child { margin-bottom: 0; }
+
+.copy {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-raised);
+  color: var(--muted);
+  font: inherit;
+  font-size: .8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+.copy:hover { color: var(--text); border-color: var(--quiet); }
+.copy svg { width: 14px; height: 14px; }
+
+blockquote.copyable { font-size: 1.0625rem; }
+blockquote.copyable footer { margin-top: 12px; color: var(--muted); font-size: .9375rem; }
+
+/* ---- Numbers ---- */
+
+.nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.nums b {
+  display: block;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.nums span { display: block; margin-top: 6px; color: var(--muted); font-size: .9375rem; }
+
+/* ---- Media grids ---- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.grid + h3 { margin-top: 44px; }
+
+.body > h3 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.item a.thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.item a.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s var(--ease-out);
+}
+
+.item a.thumb:hover img { transform: scale(1.03); }
+
+.item .play {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: rgba(12,13,15,.78);
+  color: var(--text);
+  font-size: .8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.item .play svg { width: 12px; height: 12px; }
+
+.item p { margin: 10px 0 0; font-size: .9375rem; line-height: 1.45; }
+.item .meta { margin-top: 2px; color: var(--quiet); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+
+/* ---- Logo ---- */
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin: 0 0 20px;
+}
+
+.logos figure { margin: 0; }
+
+.logos .tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.logos .tile.light { background: #f3f4f6; border-color: #f3f4f6; }
+.logos .tile img { width: 42%; height: auto; }
+
+.logos figcaption { margin-top: 10px; font-size: .9375rem; }
+.logos figcaption .meta { color: var(--quiet); font-size: .8125rem; }
+
+.rules { margin: 0; padding-left: 1.2em; }
+.rules li { margin-bottom: 6px; }
+
+.copied {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 10;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--ground);
+  font-size: .9375rem;
+  font-weight: 600;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .3s var(--ease-out);
+}
+
+.copied.show { opacity: 1; transform: translate(-50%, 0); }
+
+body > footer {
+  margin-top: clamp(24px, 4vw, 48px);
+  padding-block: 28px 40px;
+  border-top: 1px solid var(--line);
+  font-size: .8125rem;
+  color: var(--quiet);
+}
+
+body > footer p { margin: 0 0 6px; }
+
+@media (max-width: 760px) {
+  .sec { grid-template-columns: 1fr; }
+  .nums { grid-template-columns: 1fr; gap: 16px; }
+  .topbar .wide { display: none; }
+}
+
+@media (max-width: 520px) {
+  .lead { grid-template-columns: 1fr; }
+  .lead img { grid-row: 1; }
+  .facts { grid-template-columns: 1fr; }
+  .facts dt { padding-bottom: 0; }
+  .facts dd { border-top: 0; padding-top: 2px; }
+  .logos { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item a.thumb img, .copied { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar wrap" aria-label="Site">
+  <a class="brand" href="./">Lila</a>
+  <span class="links">
+    <a href="roadmap.html">Roadmap</a>
+    <a href="docs/">Docs</a>
+    <a class="wide" href="https://github.com/lila-3d/Lila">GitHub</a>
+    <a class="wide" href="https://x.com/Vaei00">@Vaei00</a>
+  </span>
+</nav>
+
+<main class="wrap">
+  <header class="lead">
+    <div>
+      <h1>Press kit</h1>
+      <p>Here are the facts, images and video for writing about Lila. You can use anything on this page in your coverage without asking.</p>
+    </div>
+    <img src="assets/press/lila-icon-512.png" alt="Lila logo" width="512" height="512">
+  </header>
+
+  <section class="sec" aria-labelledby="facts">
+    <h2 id="facts">Fact sheet</h2>
+    <div class="body">
+      <dl class="facts">
+        <dt>Name</dt><dd>Lila (<span lang="sa">लीला</span>, said LEE-laah), Sanskrit for divine play, or creation</dd>
+        <dt>What it is</dt><dd>Lila takes an asset from modeling to animation in one app.</dd>
+        <dt>Developer</dt><dd>Jared Taylor, working alone</dd>
+        <dt>First public build</dt><dd>November 2026</dd>
+        <dt>Current version</dt><dd><span data-version>0.25.0</span>, an early build that updates often</dd>
+        <dt>Platforms</dt><dd>Windows 10 and 11, 64-bit. macOS and Linux come later.</dd>
+        <dt>Price</dt><dd>Free, including for commercial use at any revenue</dd>
+        <dt>Licence</dt><dd>Source-available and perpetual. The source is public on GitHub. <a href="https://github.com/lila-3d/Lila/blob/main/LICENSE">Read the licence</a></dd>
+        <dt>Engines</dt><dd>Lila links live to Unreal Engine, and exports FBX, glTF and USD for any other engine.</dd>
+        <dt>Website</dt><dd><a href="https://lila-3d.github.io/">lila-3d.github.io</a></dd>
+        <dt>Source</dt><dd><a href="https://github.com/lila-3d/Lila">github.com/lila-3d/Lila</a></dd>
+        <dt>News</dt><dd><a href="https://x.com/Vaei00">@Vaei00 on X</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="describe">
+    <h2 id="describe">Describing Lila</h2>
+    <div class="body">
+      <div class="copyable">
+        <h3>One line</h3>
+        <p>Lila is a free 3D app for games and film that works like Maya and links live to Unreal Engine.</p>
+      </div>
+      <div class="copyable">
+        <h3>One paragraph</h3>
+        <p>Jared Taylor wrote Lila from scratch for game and film work. It uses Maya's workflow, so Maya artists already know the hotkeys, marking menus and editors, and it can open .ma and .mb files. You can take an asset from modeling to animation without switching apps. It can also generate terrain and towns. It exports FBX, glTF and USD for any engine, and its live link to Unreal reimports an asset each time you save. Lila is free for commercial use, and Windows builds are available now.</p>
+      </div>
+      <p class="note">Write the name as Lila. Please don't call Lila open source, because its licence is source-available.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="speed">
+    <h2 id="speed">Speed</h2>
+    <div class="body">
+      <ul class="nums">
+        <li><b>8.4x</b><span>faster than Maya to import a 13.5-million-triangle OBJ (6.6 s against 55.3 s)</span></li>
+        <li><b>3.5x</b><span>faster than Maya to save the same scene as text (5.5 s against 19.5 s)</span></li>
+        <li><b>0</b><span>crashes or hangs in Lila on the same tests, where Maya crashed once and hung three times</span></li>
+      </ul>
+      <p class="note">Timed against Maya 2026.3 on the same machine and files. Maya is faster at some things, and those results are published too. <a href="docs/#/performance">Full results and method</a></p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="video">
+    <h2 id="video">Video</h2>
+    <div class="body">
+      <ul class="grid">
+        <li class="item">
+          <a class="thumb" href="assets/clips/lila-showcase.mp4" download><img src="assets/clips/lila-showcase.webp" alt="" loading="lazy" width="1920" height="1080"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>2:41</span></a>
+          <p>The showcase tours the tools and ends on the live link to Unreal.</p>
+          <p class="meta">1920 × 1080 MP4, 22.9 MB</p>
+        </li>
+        <li class="item">
+          <a class="thumb" href="assets/clips/lila-vs-maya-obj-import.mp4" download><img src="assets/clips/lila-vs-maya-obj-import.webp" alt="" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>0:22</span></a>
+          <p>Lila and Maya import the same 13.5-million-triangle OBJ side by side</p>
+          <p class="meta">1920 × 1080 MP4, 2.8 MB</p>
+        </li>
+        <li class="item">
+          <a class="thumb" href="assets/clips/lila-modeling.mp4" download><img src="assets/clips/lila-modeling.webp" alt="" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>0:17</span></a>
+          <p>Modeling with booleans and auto-bevel</p>
+          <p class="meta">1920 × 1080 MP4, 2.4 MB</p>
+        </li>
+        <li class="item">
+          <a class="thumb" href="assets/clips/lila-retopo.mp4" download><img src="assets/clips/lila-retopo.webp" alt="" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>0:20</span></a>
+          <p>Retopology by hand and automatic, on a character</p>
+          <p class="meta">1920 × 1080 MP4, 2.3 MB</p>
+        </li>
+        <li class="item">
+          <a class="thumb" href="assets/clips/lila-uvs.mp4" download><img src="assets/clips/lila-uvs.webp" alt="" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>0:13</span></a>
+          <p>UVs: automatic unwrap, hose UVs and packing</p>
+          <p class="meta">1920 × 1080 MP4, 1.1 MB</p>
+        </li>
+        <li class="item">
+          <a class="thumb" href="assets/clips/lila-destruction.mp4" download><img src="assets/clips/lila-destruction.webp" alt="" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>0:08</span></a>
+          <p>Destruction: a floor breaks apart</p>
+          <p class="meta">1920 × 1080 MP4, 0.8 MB</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="images">
+    <h2 id="images">Screenshots</h2>
+    <div class="body">
+      <h3>With the interface</h3>
+      <ul class="grid">
+        <li class="item">
+          <a class="thumb" href="assets/press/lila-geometry-nodes.jpg" download><img src="assets/press/lila-geometry-nodes.jpg" alt="Lila with a geometry node graph, the UV Editor and the Modeling Toolkit open around a spiky mesh" loading="lazy" width="2560" height="1440"></a>
+          <p>Geometry nodes, the UV Editor and the Modeling Toolkit</p>
+          <p class="meta">2560 × 1440 JPG</p>
+        </li>
+        <li class="item">
+          <a class="thumb" href="assets/press/lila-cockpit.jpg" download><img src="assets/press/lila-cockpit.jpg" alt="Lila showing a starfighter cockpit model with 750,000 triangles in the viewport" loading="lazy" width="2560" height="1440"></a>
+          <p>A starfighter cockpit modelled in Lila</p>
+          <p class="meta">2560 × 1440 JPG</p>
+        </li>
+        <li class="item">
+          <a class="thumb" href="assets/press/lila-destruction.jpg" download><img src="assets/press/lila-destruction.jpg" alt="Lila showing a fractured floor in the viewport" loading="lazy" width="1920" height="1080"></a>
+          <p>A fractured floor in the destruction tools</p>
+          <p class="meta">1920 × 1080 JPG</p>
+        </li>
+      </ul>
+      <h3>Viewport only</h3>
+      <ul class="grid">
+        <li class="item">
+          <a class="thumb" href="assets/press/lila-cockpit-no-ui.jpg" download><img src="assets/press/lila-cockpit-no-ui.jpg" alt="Starfighter cockpit model in Lila's viewport" loading="lazy" width="1340" height="1048"></a>
+          <p>Starfighter cockpit</p>
+          <p class="meta">1340 × 1048 JPG</p>
+        </li>
+        <li class="item">
+          <a class="thumb" href="assets/press/lila-destruction-no-ui.jpg" download><img src="assets/press/lila-destruction-no-ui.jpg" alt="A floor broken into pieces in Lila's viewport" loading="lazy" width="1200" height="674"></a>
+          <p>Fractured floor</p>
+          <p class="meta">1200 × 674 JPG</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="logo">
+    <h2 id="logo">Logo</h2>
+    <div class="body">
+      <div class="logos">
+        <figure>
+          <a class="tile" href="assets/press/lila-icon-1024.png" download><img src="assets/press/lila-icon-512.png" alt="Lila logo on a dark background" width="512" height="512" loading="lazy"></a>
+          <figcaption><a href="assets/press/lila-icon-1024.png" download>1024 × 1024 PNG</a> <span class="meta">transparent background</span></figcaption>
+        </figure>
+        <figure>
+          <a class="tile light" href="assets/press/lila-icon-512.png" download><img src="assets/press/lila-icon-512.png" alt="Lila logo on a light background" width="512" height="512" loading="lazy"></a>
+          <figcaption><a href="assets/press/lila-icon-512.png" download>512 × 512 PNG</a> <span class="meta">transparent background</span></figcaption>
+        </figure>
+      </div>
+      <ul class="rules note">
+        <li>The logo is the Devanagari letter ल (la). Use it as it is, without recolouring, stretching or adding effects.</li>
+        <li>Don't use the logo in a way that suggests Lila endorses another product.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="developer">
+    <h2 id="developer">The developer</h2>
+    <div class="body">
+      <div class="copyable">
+        <h3>Bio</h3>
+        <p>Jared Taylor designs and builds Lila alone. Jared has used Maya for more than 14 years and Unreal Engine for more than 12, and has worked on full production pipelines in both film and games.</p>
+      </div>
+      <blockquote class="copyable">
+        <h3>Quote</h3>
+        <p>I adopted Maya's workflow because it's the best in the industry. Its technology isn't. The core is from another era, and so are the modeling, UV, rigging and animation tools. Lila uses the same workflow with new technology under it.</p>
+        <footer>Jared Taylor, creator of Lila</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <div class="body">
+      <p>For interviews, review builds and questions, contact Jared Taylor through <a href="https://vaei.github.io/">vaei.github.io</a> or send a message to <a href="https://x.com/Vaei00">@Vaei00 on X</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Source: <a href="https://github.com/lila-3d/Lila">github.com/lila-3d/Lila</a></p>
+  <p>Lila is not affiliated with Autodesk or Epic Games. Maya is a registered trademark of Autodesk, Inc. Unreal Engine is a trademark of Epic Games, Inc.</p>
+  <p>&copy; 2026 Jared Taylor</p>
+</footer>
+
+<div class="copied" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var toast = document.querySelector(".copied");
+  var timer;
+
+  function show(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove("show"); }, 1600);
+  }
+
+  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+
+  if (navigator.clipboard) document.querySelectorAll(".copyable").forEach(function (box) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy";
+    button.innerHTML = icon + "Copy";
+    button.setAttribute("aria-label", "Copy " + box.querySelector("h3").textContent.toLowerCase());
+    button.addEventListener("click", function () {
+      var text = Array.prototype.map.call(box.querySelectorAll("p, footer"), function (el) { return el.textContent.trim(); }).join("\n\n");
+      navigator.clipboard.writeText(text).then(function () { show("Copied"); });
+    });
+    box.appendChild(button);
+  });
+
+  if (window.fetch) fetch("download.json").then(function (r) { return r.json(); }).then(function (d) {
+    if (d.version) document.querySelectorAll("[data-version]").forEach(function (el) { el.textContent = d.version; });
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
