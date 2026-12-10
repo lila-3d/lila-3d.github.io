@@ -332,6 +332,19 @@ Auto Bevel is a live bevel that picks the edges for you. It bevels folds sharper
 
 ![Auto Bevel: the input, the edges it picks, and the result](images/essentials/auto-bevel.png)
 
+### Debevel
+
+**Mesh > Debevel** or **Modifiers > Debevel**
+
+Debevel removes the bevels baked into a mesh from another app, so you can bevel it again live. It adds a Debevel modifier at the bottom of the stack that collapses the bevel strips to sharp edges. An Auto Bevel above it bevels those edges again at the width and segments it measured.
+
+1. Select the mesh and run **Debevel**.
+2. Change the Auto Bevel's **Offset** or **Segments**, or turn it off to see the sharp mesh.
+
+**A bevel wasn't removed.** It's wider than **Max Width**, or it failed the angle and tolerance tests, and the modifier counts it as skipped. Raise **Max Width**, or use **Edit Strips** and **Select Skipped** to add it by hand, then **Apply**. Triangulated bevels aren't found.
+
+**A thin part collapsed.** **Max Width** is wider than the part. Lower it below the part's thickness, or remove its faces with **Edit Strips**.
+
 ### Split Rings
 
 **Model > Split Rings** or **Shift+RMB Marking Menu**
