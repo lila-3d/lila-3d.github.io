@@ -35,7 +35,9 @@ To edit a mesh you already have, such as a duplicate:
 | --- | --- |
 | Drag from a guide's end | Pencil: continue that guide |
 | **Ctrl**-drag | Pencil: erase guides |
-| **MMB**-drag | Pencil: move a guide |
+| Click a guide, then draw over it | Pencil: redraw that part. Start and end on the guide to replace the part between; end off it to replace the rest of the guide from where you started |
+| **MMB**-drag a guide | Pencil: bend it. The brush size sets how much of the guide follows |
+| **Ctrl+MMB**-drag a guide | Pencil: move the whole guide |
 | Drag inside a patch | Patch: pull its poles toward the cursor |
 | Double-click a patch | Patch: reset the pull |
 | **Shift**+scroll / **Ctrl+Shift**+scroll over a knot | Strip: width / twist there |
