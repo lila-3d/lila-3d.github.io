@@ -69,6 +69,7 @@
   - [Texture layers](texture-layers.md)
   - [Texture painting](texture-painting.md)
   - [Animated textures](animated-textures.md)
+  - [Texture states](texture-states.md)
   - [Displacement preview](displacement-preview.md)
   - [Path traced view](path-traced-view.md)
   - [Shading channels](shading-channels.md)
