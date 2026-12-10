@@ -41,6 +41,7 @@
   - [Duplicate and instance](duplicate.md)
   - [Slots](slots.md)
   - [Scene origin](scene-origin.md)
+  - [Large scenes](large-scenes.md)
   - [Large worlds](large-worlds.md)
   - [Point clouds](point-clouds.md)
   - [Gaussian splats](gaussian-splats.md)

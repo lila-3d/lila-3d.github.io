@@ -7040,6 +7040,16 @@ Counts and health of a mesh: points, edges, faces, triangles, tri/quad/ngon face
 
 Not undoable.
 
+### meshPaging
+
+Meshes left on disk when a scene opened (paging): how many there are, how many are read in, what those take, and how many reads ran. drop lets go of every read-in mesh nothing else holds.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `drop` |  | bool | `False` | Drop every read-in mesh nothing else holds back to disk. |
+
+Not undoable.
+
 ### meshRepair
 
 Find or fix broken geometry. mode='select' selects what each enabled check finds and reports the counts. mode='repair' fixes it. It welds coincident points, collapses zero-length edges, drops lamina copies, merges zero-area slivers into a neighbour and splits non-manifold edges and vertices apart. It also fills holes, joins triangles into quads, cuts n-gons and concave faces into quads and triangles, conforms winding, removes loose points and edges.
@@ -15717,7 +15727,7 @@ Not undoable.
 
 ### viewportStats
 
-The active viewport's last finished frame as the GPU measured it: {frames, gpuMs, aoMs, cpuMs, meshDrawCalls, meshUploads, pathSamples, renderer}. pathSamples is how many samples the path-traced view has added up (0 when it is off). The frames value counts frames drawn so far, so two calls apart give the frame rate. meshUploads counts GPU mesh copies the same way. Unlike measureView it times what the view really draws, components and highlights included. When an external renderer such as a Hydra delegate draws the view, rendererStats holds what it reports.
+The active viewport's last finished frame as the GPU measured it: {frames, gpuMs, aoMs, cpuMs, meshDrawCalls, meshUploads, streamedTextures, streamedMB, pathSamples, renderer}. pathSamples is how many samples the path-traced view has added up (0 when it is off). The frames value counts frames drawn so far, so two calls apart give the frame rate. meshUploads counts GPU mesh copies the same way. Unlike measureView it times what the view really draws, components and highlights included. When an external renderer such as a Hydra delegate draws the view, rendererStats holds what it reports.
 
 Not undoable.
 
