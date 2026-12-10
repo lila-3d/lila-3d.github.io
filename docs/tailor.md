@@ -80,7 +80,7 @@ Click a finding to see the panel or seam. `tailorCheck` returns the same list, a
 - **Auto-Sew** sews the unsewn edges that match in length and face each other where the panels are placed, plus edges that both open upwards over the body, like shoulders. It leaves hems, necklines and armholes open.
 - Clicking a panel selects its faces on the garment mesh, and selecting faces there picks their panel here. The **Tailor** layout docks the editor beside the viewport with the Tailor shelf.
 - **Tailor > Draw Panel on Body** draws a new panel straight onto the body. Click around it, then press Enter. M mirrors it across the body. The panel is flattened following the body's curve, so its lengths are true on the body, and it is sewn to the panels it meets.
-- **Tailor > Live Drape** runs the simulation continuously, and edits show as you make them. **Tailor > Grab Cloth** pulls it around in the viewport.
+- **Tailor > Live Drape** runs the simulation continuously, and edits show as you make them. **Tailor > Grab Cloth** pulls it around in the viewport. Scripts do the same with `tailorGrab('Garment', vertex=120, target=[0, 150, 40])`.
 
 ## Shape the drape
 
@@ -93,6 +93,17 @@ With a garment selected, paint on it in the viewport. **[** and **]** size the b
 
 **Tailor > Clear Brushes** removes what they painted.
 
+## Choose the solver
+
+Tailor has two cloth solvers. AVBD is the default. NeDO is a learned optimizer. It closes seams faster, keeps layered garments apart and copes with stiff trims at only a few iterations a step, and it recovers from flat or tangled starts. Pick it with **Tailor > Cloth Solver**, or set **solver** on the garment node:
+
+```python
+tailorSetSolver('Garment', solver='nedo', iterations=5)    # quick drapes and live
+tailorSetSolver('Garment', iterations=25)                   # a final drape
+```
+
+Set **creaseYield** on the garment, and folds that bend that many degrees past their rest set in, so a worn sleeve or a cloth thrown on a table remembers its creases. It works with either solver.
+
 ## Drape any mesh
 
 Select a mesh, such as a plane, above another object and pick **Tailor > Drape Mesh** (also in **Mesh**). It falls as cloth onto the visible meshes below it and keeps the settled shape. To choose what it drapes over, select those meshes after it. Undo puts it back.
@@ -101,6 +112,7 @@ A coarse mesh is subdivided for the drape until its edges are near `detail` (3 c
 
 ```python
 tailorDrapeMesh('Tablecloth', colliders=['Table'], fabric='Linen', keepDetail=True)
+tailorDrapeMesh('Tarp', solver='nedo', creases=15)     # the NeDO solver, and folds that stay
 ```
 
 ## Add details
@@ -181,6 +193,8 @@ To bake texture maps from the drape onto the game mesh, pass `maps` to `tailorBa
 
 **An animated garment lags or doesn't move.** Frames simulate when Lila is idle. `simulate('TailorGarment', frame=120)` runs them now.
 
+**The warning says the NeDO weights are missing.** The garment draped with AVBD instead. The weights ship in `resources/models/nedo.lilanet`. Reinstall Lila, or restore that file.
+
 **Retopo warns about folds.** Tight folds under the arms are hard to quad. Raise `retopo` or drape with a larger `particleDistance`.
 
 ## Options
@@ -198,6 +212,9 @@ Set these on the garment node in the Attribute Editor.
 | `fitMap` | off | Colours the drape red where the cloth stretches past its pattern and blue where it bunches. Show it with vertex colours. |
 | `animate`, `startFrame` | off, `0` | Simulates over the timeline from that frame. |
 | `live` | off | Simulates the garment in real time, continuously. |
+| `solver` | AVBD | AVBD or NeDO. |
+| `nedoIterations` | `5` | NeDO iterations per step. 4 or 5 to preview, 20 to 30 for a final drape. |
+| `creaseYield` | `0` degrees | Folds bent past this keep their shape. 0 keeps the fabric elastic. |
 
 A seam's `foldAngle` presses it at that angle (a hem, a collar). `shrink` below 1 gathers it like elastic. Set both with `tailorSew`.
 
