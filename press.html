@@ -270,6 +270,17 @@ blockquote.copyable footer { margin-top: 12px; color: var(--muted); font-size: .
   font-weight: 600;
 }
 
+.item .thumb.soon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--quiet);
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
 .item a.thumb {
   position: relative;
   display: block;
@@ -425,6 +436,7 @@ body > footer p { margin: 0 0 6px; }
         <dt>Engines</dt><dd>Lila links live to Unreal Engine, and exports FBX, glTF and USD for any other engine.</dd>
         <dt>Website</dt><dd><a href="https://lila-3d.github.io/">lila-3d.github.io</a></dd>
         <dt>Source</dt><dd><a href="https://github.com/lila-3d/Lila">github.com/lila-3d/Lila</a></dd>
+        <dt>Press contact</dt><dd><a href="mailto:lila3d.app@gmail.com">lila3d.app@gmail.com</a></dd>
         <dt>News</dt><dd><a href="https://x.com/Vaei00">@Vaei00 on X</a></dd>
       </dl>
     </div>
@@ -498,6 +510,12 @@ body > footer p { margin: 0 0 6px; }
   <section class="sec" aria-labelledby="images">
     <h2 id="images">Screenshots</h2>
     <div class="body">
+      <ul class="grid">
+        <li class="item">
+          <div class="thumb soon"><span>Coming soon</span></div>
+          <p>A finished asset for headers and thumbnails is on the way.</p>
+        </li>
+      </ul>
       <h3>With the interface</h3>
       <ul class="grid">
         <li class="item">
@@ -570,7 +588,7 @@ body > footer p { margin: 0 0 6px; }
   <section class="sec" aria-labelledby="contact">
     <h2 id="contact">Contact</h2>
     <div class="body">
-      <p>For interviews, review builds and questions, contact Jared Taylor through <a href="https://vaei.github.io/">vaei.github.io</a> or send a message to <a href="https://x.com/Vaei00">@Vaei00 on X</a>.</p>
+      <p>For interviews, review builds and questions, email <a href="mailto:lila3d.app@gmail.com">lila3d.app@gmail.com</a>. You can also send a message to <a href="https://x.com/Vaei00">@Vaei00 on X</a>.</p>
     </div>
   </section>
 </main>
