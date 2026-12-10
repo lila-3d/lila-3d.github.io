@@ -6698,6 +6698,7 @@ Weathers any instances as masonry: writes age, wet (near the ground and on expos
 | `wetHeight` | float | input | `0` | Damp band above the ground, cm. 0 is a fifth of the height. Range 0 to 1000000. |
 | `plaster` | float | input | `0` | How much render coat is left on the outer faces, 0 to 1. It peels high up and where damaged. Range 0 to 1. |
 | `plasterThickness` | float | input | `0` | Render coat thickness, cm. 0 is a third of a stone height. Range 0 to 10000. |
+| `plasterPatch` | float | input | `0` | Size of the coat's patches and holes, cm. 0 is five stone heights. Range 0 to 100000. |
 | `ivy` | float | input | `0` | How much ivy climbs from the ground, 0 to 1. Range 0 to 1. |
 | `ivyHeight` | float | input | `0.7` | How far up the ivy reaches, 0 to 1. Range 0 to 1. |
 | `leaf` | float | input | `0` | Ivy leaf size, cm. 0 is two thirds of a typical stone. Range 0 to 10000. |
@@ -6718,6 +6719,8 @@ Builds a masonry building from a JSON spec. It can have walls with openings, but
 | `detail` | int | input | `0` | 0 worn, 1 clean chamfer, 2 plain boxes (fast preview). Range 0 to 2. |
 | `tile` | float | input | `100` | Cm of stone per UV unit of the tiling texture. Range 1 to 10000000. |
 | `chips` | float | input | `0.3` | Chips knocked out of stone edges and corners, 0 to 1. There are more on old, wet and damaged stones. Range 0 to 1. |
+| `chipSize` | float | input | `0` | Chip size as a share of the stone's smallest side, 0 to 1. 0 sizes them by chips. Range 0 to 1. |
+| `roundness` | float | input | `0` | How rounded stone edges are, 0 to 1: 0 is the chamfer, 1 soft as clay, with rounded bites for chips. A stylised look. Range 0 to 1. |
 | `seed` | int | input | `1` | Another seed gives other wander, wear and cut positions. Range 0 to 2147483647. |
 | `left` | float | input | `1` | Share of the stone left standing, 0 to 1: 1 intact, 0.75, 0.5, 0.25 a stump. Range 0 to 1. |
 | `collapse` | float | input | `0` | Direction it fell toward, degrees about Y from +X. It stands lowest there and rubble lies that way. Range -360 to 360. |
@@ -6738,6 +6741,7 @@ Builds a masonry building from a JSON spec. It can have walls with openings, but
 | `wetHeight` | float | input | `0` | Damp band above the ground, cm. 0 is a fifth of the height. Range 0 to 1000000. |
 | `plaster` | float | input | `0` | How much render coat is left on the outer faces, 0 to 1. It peels high up and where damaged. Range 0 to 1. |
 | `plasterThickness` | float | input | `0` | Render coat thickness, cm. 0 is a third of a stone height. Range 0 to 10000. |
+| `plasterPatch` | float | input | `0` | Size of the coat's patches and holes, cm. 0 is five stone heights. Range 0 to 100000. |
 | `ivy` | float | input | `0` | How much ivy climbs from the ground, 0 to 1. Range 0 to 1. |
 | `ivyHeight` | float | input | `0.7` | How far up the ivy reaches, 0 to 1. Range 0 to 1. |
 | `leaf` | float | input | `0` | Ivy leaf size, cm. 0 is two thirds of a typical stone. Range 0 to 10000. |
@@ -6812,6 +6816,8 @@ Lays stones in courses along footprint lines and builds the mortar core around t
 | `detail` | int | input | `0` | 0 worn, 1 clean chamfer, 2 plain boxes (fast preview). Range 0 to 2. |
 | `tile` | float | input | `100` | Cm of stone per UV unit of the tiling texture. Range 1 to 10000000. |
 | `chips` | float | input | `0.3` | Chips knocked out of stone edges and corners, 0 to 1. There are more on old, wet and damaged stones. Range 0 to 1. |
+| `chipSize` | float | input | `0` | Chip size as a share of the stone's smallest side, 0 to 1. 0 sizes them by chips. Range 0 to 1. |
+| `roundness` | float | input | `0` | How rounded stone edges are, 0 to 1: 0 is the chamfer, 1 soft as clay, with rounded bites for chips. A stylised look. Range 0 to 1. |
 | `seed` | int | input | `1` | Another seed gives other wander, wear and cut positions. Range 0 to 2147483647. |
 | `left` | float | input | `1` | Share of the stone left standing, 0 to 1: 1 intact, 0.75, 0.5, 0.25 a stump. Range 0 to 1. |
 | `collapse` | float | input | `0` | Direction it fell toward, degrees about Y from +X. It stands lowest there and rubble lies that way. Range -360 to 360. |
@@ -6832,6 +6838,7 @@ Lays stones in courses along footprint lines and builds the mortar core around t
 | `wetHeight` | float | input | `0` | Damp band above the ground, cm. 0 is a fifth of the height. Range 0 to 1000000. |
 | `plaster` | float | input | `0` | How much render coat is left on the outer faces, 0 to 1. It peels high up and where damaged. Range 0 to 1. |
 | `plasterThickness` | float | input | `0` | Render coat thickness, cm. 0 is a third of a stone height. Range 0 to 10000. |
+| `plasterPatch` | float | input | `0` | Size of the coat's patches and holes, cm. 0 is five stone heights. Range 0 to 100000. |
 | `ivy` | float | input | `0` | How much ivy climbs from the ground, 0 to 1. Range 0 to 1. |
 | `ivyHeight` | float | input | `0.7` | How far up the ivy reaches, 0 to 1. Range 0 to 1. |
 | `leaf` | float | input | `0` | Ivy leaf size, cm. 0 is two thirds of a typical stone. Range 0 to 10000. |

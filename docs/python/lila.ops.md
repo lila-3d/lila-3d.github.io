@@ -14427,9 +14427,19 @@ Set how a node group's input presents: label, description, panel and number limi
 
 ### texSetLayer
 
-Change a layer. Pass props as a merge patch over its JSON (texLayerStack shows it). Its keys are name, enabled, channels {channel: {enabled, mode, opacity}}, material {channel: value, or null to drop it}, paint {channel or mask: image}, graph, source, filter, filterValues, anchor, heightBlend {enabled, sharpness, influence}, tiling {scale, rotation, offsetX, offsetY}, masks, kind. Use params {name: value} to set a procedural layer's exposed settings (its graph's param inputs and the node values they target). Returns the layer.
+Change a layer. Pass props as a merge patch over its JSON (texLayerStack shows it). Its keys are name, enabled, channels {channel: {enabled, mode, opacity}}, material {channel: value, or null to drop it}, paint {channel or mask: image}, graph, source, filter, filterValues, anchor, state, heightBlend {enabled, sharpness, influence}, tiling {scale, rotation, offsetX, offsetY}, masks, kind. Use params {name: value} to set a procedural layer's exposed settings (its graph's param inputs and the node values they target). Returns the layer.
 
 **Objects:** set layer props
+
+### texSetLayerState
+
+Make a layer a texture state: it blends in by the set's state_<name> weight (0 to 1) on every channel it writes, so a morph or any attribute can drive it. driver connects a plug to the weight; a morph target's weight names the state after the target, which Unreal then drives from the morph's curve. Exports keep states out of the base maps and write their changed regions into a states atlas. An empty state makes it a plain layer again. Returns {state, weight}.
+
+**Objects:** set layer [state]
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `driver` | `d` | str |  | A plug to drive the weight, such as a morph target's weight. |
 
 ### texSetMask
 
@@ -15191,6 +15201,7 @@ Import (or reimport) a file into the connected Unreal project. Connects first if
 | `normals` | `nm` | str |  | import \| compute |
 | `lodGroup` | `lg` | str |  | Static mesh LOD group, like LargeProp. |
 | `nanite` | `na` | bool |  | Build Nanite data (default off). |
+| `lumenCards` | `lmc` | int |  | Static: Max Lumen Mesh Cards on every LOD (Unreal's default is 12). 6 suits most props, 2 simple shapes, 0 turns cards off. |
 | `existing` | `ex` | str |  | reimport (default: keep the asset and its references) \| replace |
 | `reapplyOptions` | `ro` | bool |  | On reimport, apply these options instead of the asset's stored ones. |
 | `save` | `sv` | bool |  | Save the imported packages in Unreal afterwards. |
@@ -15230,6 +15241,7 @@ Map a node to an Unreal asset so saving the scene re-exports and reimports it. I
 | `normals` | `nm` | str |  | import \| compute |
 | `lodGroup` | `lg` | str |  | Static mesh LOD group, like LargeProp. |
 | `nanite` | `na` | bool |  | Build Nanite data (default off). |
+| `lumenCards` | `lmc` | int |  | Static: Max Lumen Mesh Cards on every LOD (Unreal's default is 12). 6 suits most props, 2 simple shapes, 0 turns cards off. |
 | `existing` | `ex` | str |  | reimport (default: keep the asset and its references) \| replace |
 | `reapplyOptions` | `ro` | bool |  | On reimport, apply these options instead of the asset's stored ones. |
 | `save` | `sv` | bool |  | Save the imported packages in Unreal afterwards. |
@@ -18413,6 +18425,7 @@ Weather masonry by setting the age inputs of a masonry wall or building (only th
 | `wetHeight` |  | float |  | Damp band above the ground, cm. 0 is a fifth of the height. |
 | `plaster` |  | float |  | How much render coat is left on the outer faces, 0 to 1. It peels high up and where damaged. |
 | `plasterThickness` |  | float |  | Render coat thickness, cm. 0 is a third of a stone height. |
+| `plasterPatch` |  | float |  | Size of the coat's patches and holes, cm. 0 is five stone heights. |
 | `ivy` |  | float |  | How much ivy climbs from the ground, 0 to 1. |
 | `ivyHeight` |  | float |  | How far up the ivy reaches, 0 to 1. |
 | `leaf` |  | float |  | Ivy leaf size, cm. 0 is two thirds of a typical stone. |
@@ -18459,6 +18472,8 @@ The building is a geometry-nodes modifier around a Masonry Building node holding
 | `detail` |  | int |  | 0 worn, 1 clean chamfer, 2 plain boxes (fast preview). |
 | `tile` |  | float |  | Cm of stone per UV unit of the tiling texture. |
 | `chips` |  | float |  | Chips knocked out of stone edges and corners, 0 to 1. There are more on old, wet and damaged stones. |
+| `chipSize` |  | float |  | Chip size as a share of the stone's smallest side, 0 to 1. 0 sizes them by chips. |
+| `roundness` |  | float |  | How rounded stone edges are, 0 to 1: 0 is the chamfer, 1 soft as clay, with rounded bites for chips. A stylised look. |
 | `seed` |  | int |  | Another seed gives other wander, wear and cut positions. |
 | `left` |  | float |  | Share of the stone left standing, 0 to 1: 1 intact, 0.75, 0.5, 0.25 a stump. |
 | `collapse` |  | float |  | Direction it fell toward, degrees about Y from +X. It stands lowest there and rubble lies that way. |
@@ -18479,6 +18494,7 @@ The building is a geometry-nodes modifier around a Masonry Building node holding
 | `wetHeight` |  | float |  | Damp band above the ground, cm. 0 is a fifth of the height. |
 | `plaster` |  | float |  | How much render coat is left on the outer faces, 0 to 1. It peels high up and where damaged. |
 | `plasterThickness` |  | float |  | Render coat thickness, cm. 0 is a third of a stone height. |
+| `plasterPatch` |  | float |  | Size of the coat's patches and holes, cm. 0 is five stone heights. |
 | `ivy` |  | float |  | How much ivy climbs from the ground, 0 to 1. |
 | `ivyHeight` |  | float |  | How far up the ivy reaches, 0 to 1. |
 | `leaf` |  | float |  | Ivy leaf size, cm. 0 is two thirds of a typical stone. |
@@ -18548,6 +18564,8 @@ Lay masonry walls over a blockout mesh. The mesh is sliced with level planes, ea
 | `detail` |  | int | `0` | 0 worn, 1 clean chamfer, 2 plain boxes (fast preview). |
 | `tile` |  | float | `100.0` | Cm of stone per UV unit of the tiling texture. |
 | `chips` |  | float | `0.3` | Chips knocked out of stone edges and corners, 0 to 1. There are more on old, wet and damaged stones. |
+| `chipSize` |  | float | `0.0` | Chip size as a share of the stone's smallest side, 0 to 1. 0 sizes them by chips. |
+| `roundness` |  | float | `0.0` | How rounded stone edges are, 0 to 1: 0 is the chamfer, 1 soft as clay, with rounded bites for chips. A stylised look. |
 | `seed` |  | int | `1` | Another seed gives other wander, wear and cut positions. |
 | `left` |  | float | `1.0` | Share of the stone left standing, 0 to 1: 1 intact, 0.75, 0.5, 0.25 a stump. |
 | `collapse` |  | float | `0.0` | Direction it fell toward, degrees about Y from +X. It stands lowest there and rubble lies that way. |
@@ -18568,6 +18586,7 @@ Lay masonry walls over a blockout mesh. The mesh is sliced with level planes, ea
 | `wetHeight` |  | float | `0.0` | Damp band above the ground, cm. 0 is a fifth of the height. |
 | `plaster` |  | float | `0.0` | How much render coat is left on the outer faces, 0 to 1. It peels high up and where damaged. |
 | `plasterThickness` |  | float | `0.0` | Render coat thickness, cm. 0 is a third of a stone height. |
+| `plasterPatch` |  | float | `0.0` | Size of the coat's patches and holes, cm. 0 is five stone heights. |
 | `ivy` |  | float | `0.0` | How much ivy climbs from the ground, 0 to 1. |
 | `ivyHeight` |  | float | `0.7` | How far up the ivy reaches, 0 to 1. |
 | `leaf` |  | float | `0.0` | Ivy leaf size, cm. 0 is two thirds of a typical stone. |
@@ -18590,6 +18609,41 @@ Not undoable.
 masonryInfo('MasonryWall')['checks']
 ```
 
+### masonryKit
+
+Make a modular kit in a masonry wall's or building's look (bond, stones, roundness, chips): a few generic pieces to combine by hand, each one mesh. Panels are stones with a broken outline and the mortar behind them, merged, so Nanite clusters and draw calls stay few. Bricks are single loose stones, each more broken than the last, and slabs are loose plaster with a thick rounded edge. The pieces stand in a row under a new group beside the wall, facing +Z. Merged pieces carry each stone's random and height in vertex colour set masonry, for tinting stones apart in the material.
+
+ship=True also imports them into Unreal as static meshes in <folder>/<name> (no placement), panels and bricks with three LODs, each with box UCX collision and Max Lumen Mesh Cards set (lumenCards, by default 6 for panels and 2 for bricks and slabs).
+
+**Objects:** masonry mesh or modifier whose look the kit takes (default the selection)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `panels` | `p` | int | `4` | Panels of stones. |
+| `bricks` | `b` | int | `3` | Loose single stones. |
+| `slabs` | `s` | int | `2` | Loose plaster slabs. |
+| `panelWidth` | `pw` | float | `0.0` | Widest panel, cm. 0 is six stone lengths. Each panel is 60 to 100% of it. |
+| `panelHeight` | `ph` | float | `0.0` | Tallest panel, cm. 0 is ten courses. |
+| `thickness` | `th` | float | `0.0` | Panel thickness, cm. 0 is one stone depth. |
+| `slabThickness` | `st` | float | `0.0` | Plaster slab thickness, cm. 0 is half a stone height. |
+| `core` | `co` | bool | `True` | Panels keep the mortar behind their stones, so nothing shows through the joints. |
+| `seed` | `sd` | int | `1` | Another seed gives other outlines and stones. |
+| `spacing` | `sp` | float | `0.0` | Gap between pieces in the row, cm. 0 is two stone lengths. |
+| `name` | `n` | str |  | Group name. Empty is the wall's name plus Kit. |
+| `ship` |  | bool | `False` | Also import the pieces into Unreal. |
+| `folder` | `f` | str | `'/Game/Lila/Masonry'` | ship: content folder; the pieces go in <folder>/<name>. |
+| `lumenCards` | `lmc` | int | `-1` | ship: Max Lumen Mesh Cards on every piece. -1 is 6 for panels and 2 for bricks and slabs. |
+| `nanite` | `na` | bool | `False` | ship: build Nanite data. |
+| `wait` | `w` | bool | `False` | ship: block until Unreal has imported everything. |
+
+```python
+masonryKit('MasonryWall')
+```
+
+```python
+masonryKit('MasonryWall', panels=6, seed=3, ship=True, wait=True)
+```
+
 ### masonryShip
 
 Send a masonry wall or building to Unreal's open level as it stands (ruin, rubble and age included), instanced. Each stone mesh is imported once as a static mesh with three LODs (worn, clean chamfer, plain box). The stones are placed as one instanced component (HISM by default) per stone mesh per ground chunk, so streaming and culling work per chunk. mode='merged' instead makes each chunk's stones one static mesh with the same three LODs. The core goes as its own mesh with the collision as convex UCX pieces, and stones have none. With mode='lowPoly' each chunk is sent as a box shell with the stones and core baked onto it (normal, AO, curvature) and its own UCX collision. Use it for background walls and HLOD (an intact wall's shape). Nanite is off by default. nanite=True builds Nanite data for the stone meshes, and mode='assembly' (UE 5.8 Nanite Assemblies) also writes the stones as one USD assembly of those meshes and places that instead of instanced components.
@@ -18606,6 +18660,8 @@ Returns stats (stones, assets, groups, chunks, average triangles per stone mesh 
 | `chunkSize` | `cs` | float | `400.0` | Ground cell per instanced component, cm. |
 | `mode` | `m` | str | `'hism'` | hism or ism: stones instanced per stone mesh per chunk. merged: each chunk's stones as one static mesh with three LODs. lowPoly: each chunk as a box shell with the stones baked onto it. assembly: a Nanite Assembly (UE 5.8) through USD. |
 | `nanite` | `na` | bool | `False` | Build Nanite data for the stone meshes (always on for assembly). |
+| `lumenCards` | `lmc` | int | `-1` | Max Lumen Mesh Cards on every mesh sent. -1 picks per mesh: 2 for single stones, 6 for the rest (Unreal's default is 12). |
+| `stoneLighting` | `sl` | bool | `False` | Instanced stones affect distance field and dynamic indirect lighting. Off, the core behind them carries the wall's lighting, which costs Lumen less. |
 | `textures` | `tx` | bool | `True` | Bake and send textures: the stone atlas (instanced and merged) or each shell's maps (lowPoly, which always bakes). |
 | `textureSize` | `ts` | int | `2048` | Atlas or shell texture size, texels. |
 | `backend` |  | str | `'auto'` | Bake backend: auto (gpu when there is one), gpu or cpu. |
@@ -18678,6 +18734,8 @@ Give points= (a new mesh stores them as edges) or a mesh whose loose edges are t
 | `detail` |  | int | `0` | 0 worn, 1 clean chamfer, 2 plain boxes (fast preview). |
 | `tile` |  | float | `100.0` | Cm of stone per UV unit of the tiling texture. |
 | `chips` |  | float | `0.3` | Chips knocked out of stone edges and corners, 0 to 1. There are more on old, wet and damaged stones. |
+| `chipSize` |  | float | `0.0` | Chip size as a share of the stone's smallest side, 0 to 1. 0 sizes them by chips. |
+| `roundness` |  | float | `0.0` | How rounded stone edges are, 0 to 1: 0 is the chamfer, 1 soft as clay, with rounded bites for chips. A stylised look. |
 | `seed` |  | int | `1` | Another seed gives other wander, wear and cut positions. |
 | `left` |  | float | `1.0` | Share of the stone left standing, 0 to 1: 1 intact, 0.75, 0.5, 0.25 a stump. |
 | `collapse` |  | float | `0.0` | Direction it fell toward, degrees about Y from +X. It stands lowest there and rubble lies that way. |
@@ -18698,6 +18756,7 @@ Give points= (a new mesh stores them as edges) or a mesh whose loose edges are t
 | `wetHeight` |  | float | `0.0` | Damp band above the ground, cm. 0 is a fifth of the height. |
 | `plaster` |  | float | `0.0` | How much render coat is left on the outer faces, 0 to 1. It peels high up and where damaged. |
 | `plasterThickness` |  | float | `0.0` | Render coat thickness, cm. 0 is a third of a stone height. |
+| `plasterPatch` |  | float | `0.0` | Size of the coat's patches and holes, cm. 0 is five stone heights. |
 | `ivy` |  | float | `0.0` | How much ivy climbs from the ground, 0 to 1. |
 | `ivyHeight` |  | float | `0.7` | How far up the ivy reaches, 0 to 1. |
 | `leaf` |  | float | `0.0` | Ivy leaf size, cm. 0 is two thirds of a typical stone. |
@@ -25310,7 +25369,7 @@ projection utm (default) or enu reprojects to metres. local flattens degrees. Co
 | `bareEarthHeight` | `beh` | float | `4000.0` | Tallest object removed, cm. |
 | `bareEarthMask` | `bem` | str |  | Only where this mask is. |
 | `amplify` | `am` | int | `1` | Refine with erosion: 2, 4 or 8 samples per data sample; 1 is off. |
-| `amplifyDetail` | `ad` | float | `0.5` | Strength of the added detail. |
+| `amplifyDetail` | `ad` | float | `0.35` | Strength of the added detail. |
 | `cache` | `ca` | str |  | Tile cache folder. The default is the workspace's terrain/dem_cache. |
 | `offline` | `off` | bool | `False` | Use cached tiles only. |
 | `name` | `n` | str | `'Terrain'` | Name of the mesh. |
