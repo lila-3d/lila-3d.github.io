@@ -1820,11 +1820,11 @@ Render several views offscreen and tile them into one PNG contact sheet (row by 
 | `pitch` |  | float |  | Perspective elevation, degrees (negative looks down). |
 | `width` | `w` | int |  | Pixels (512 for one view, 320 per tile). |
 | `height` | `h` | int |  | Pixels (512 for one view, 320 per tile). |
-| `display` | `d` | str | `'wireOnShaded'` | shaded, wireframe or wireOnShaded. |
+| `display` | `d` | str | `'wireOnShaded'` | shaded, wireframe, wireOnShaded, or viewport to draw as the active view does (view="active" only). Shaded shows no wire or selection. |
 | `isolate` |  | bool | `False` | Only the selected objects. |
 | `frameSelection` | `fs` | bool | `False` | Frame the selected objects or components instead of everything shown. |
 | `grid` |  | bool | `True` | Ground grid in perspective views. |
-| `showSelection` |  | bool | `True` | Tint selected components, and outline selected terrains drawn from their heights. |
+| `showSelection` |  | bool | `True` | With a wireframe display, tint selected components and outline selected terrains drawn from their heights. A shaded capture shows no selection. |
 | `samples` |  | int | `1` | Jittered frames averaged into the image: 16 or more gives a supersampled still. |
 | `label` |  | bool | `True` | Write the view's name in the top-left corner. |
 | `overlays` | `ov` | bool | `False` | Draw what the viewport draws over the scene too: locators, curves' draw overrides, Soft Net lines and knots, extension drawers. |
@@ -1848,11 +1848,11 @@ Render the scene offscreen from a named view or angle and save a PNG. Never move
 | `pitch` |  | float |  | Perspective elevation, degrees (negative looks down). |
 | `width` | `w` | int |  | Pixels (512 for one view, 320 per tile). |
 | `height` | `h` | int |  | Pixels (512 for one view, 320 per tile). |
-| `display` | `d` | str | `'wireOnShaded'` | shaded, wireframe or wireOnShaded. |
+| `display` | `d` | str | `'wireOnShaded'` | shaded, wireframe, wireOnShaded, or viewport to draw as the active view does (view="active" only). Shaded shows no wire or selection. |
 | `isolate` |  | bool | `False` | Only the selected objects. |
 | `frameSelection` | `fs` | bool | `False` | Frame the selected objects or components instead of everything shown. |
 | `grid` |  | bool | `True` | Ground grid in perspective views. |
-| `showSelection` |  | bool | `True` | Tint selected components, and outline selected terrains drawn from their heights. |
+| `showSelection` |  | bool | `True` | With a wireframe display, tint selected components and outline selected terrains drawn from their heights. A shaded capture shows no selection. |
 | `samples` |  | int | `1` | Jittered frames averaged into the image: 16 or more gives a supersampled still. |
 | `label` |  | bool | `True` | Write the view's name in the top-left corner. |
 | `overlays` | `ov` | bool | `False` | Draw what the viewport draws over the scene too: locators, curves' draw overrides, Soft Net lines and knots, extension drawers. |
@@ -6966,11 +6966,11 @@ Draw the scene offscreen several times like captureView and return the median GP
 | `pitch` |  | float |  | Perspective elevation, degrees (negative looks down). |
 | `width` | `w` | int |  | Pixels (512 for one view, 320 per tile). |
 | `height` | `h` | int |  | Pixels (512 for one view, 320 per tile). |
-| `display` | `d` | str | `'wireOnShaded'` | shaded, wireframe or wireOnShaded. |
+| `display` | `d` | str | `'wireOnShaded'` | shaded, wireframe, wireOnShaded, or viewport to draw as the active view does (view="active" only). Shaded shows no wire or selection. |
 | `isolate` |  | bool | `False` | Only the selected objects. |
 | `frameSelection` | `fs` | bool | `False` | Frame the selected objects or components instead of everything shown. |
 | `grid` |  | bool | `True` | Ground grid in perspective views. |
-| `showSelection` |  | bool | `True` | Tint selected components, and outline selected terrains drawn from their heights. |
+| `showSelection` |  | bool | `True` | With a wireframe display, tint selected components and outline selected terrains drawn from their heights. A shaded capture shows no selection. |
 | `samples` |  | int | `1` | Jittered frames averaged into the image: 16 or more gives a supersampled still. |
 | `label` |  | bool | `True` | Write the view's name in the top-left corner. |
 | `overlays` | `ov` | bool | `False` | Draw what the viewport draws over the scene too: locators, curves' draw overrides, Soft Net lines and knots, extension drawers. |
