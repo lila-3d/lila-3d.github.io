@@ -76,7 +76,24 @@ age("Chapel", age=0.8, moss=0.6)
 
 With **Level > Masonry > Ruin Brush**, drag over the selected wall or building to knock stones out. Shift holds them up, and `[` and `]` change the radius. From Python, use `ruinPaint("Chapel", points=[[x, y, z], ...], radius=120)`. `clear=True` removes the strokes. `structural=True` also drops what can't stand under the rigid-body solver, such as an arch without its keystone.
 
-`age` gives each stone age, wet (near the ground and on exposed tops) and moss (where wet and exposed). Damage comes from the ruin. `plaster=` leaves a render coat that peels high up and where damaged. `ivy=` climbs from the ground (**ivyHeight**, **leaf**).
+`age` gives each stone age, wet (near the ground and on exposed tops) and moss (where wet and exposed). Damage comes from the ruin. `plaster=` covers the stones and joints with a render coat that has peeled off high up and where the stones are damaged. Where it has broken away, its edge is thick and rounded. **plasterThickness** sets how thick it is and **plasterPatch** how big the patches and holes are. `ivy=` climbs from the ground (**ivyHeight**, **leaf**).
+
+### A stylised look
+
+```python
+masonryWall(points=[[0, 0, 0], [400, 0, 0]], height=150, stoneLength=24, stoneHeight=8, roundness=1, chips=0.6, chipSize=0.4)
+age("MasonryWall", plaster=0.5, plasterThickness=4)
+```
+
+**roundness** rounds the stone edges like soft clay, and chips become rounded bites. **chipSize** makes the chips bigger. Raise **jitter** and **protrude** for a looser, hand-laid wall.
+
+### Make a kit
+
+```python
+masonryKit("MasonryWall", panels=4, bricks=3, slabs=2)
+```
+
+`masonryKit` makes a few generic pieces in a wall's look, for you to place by hand. Panels are stones with a broken outline, merged with their mortar into one mesh each. Bricks are loose single stones, and slabs are loose plaster. The pieces stand in a row beside the wall, facing +Z. With `ship=True`, they're imported into `<folder>/<kit name>` in Unreal as static meshes with three LODs and box collision, but not placed. `seed=` gives other outlines.
 
 ### Variants and destruction
 
@@ -99,6 +116,8 @@ masonryShip(wall["mesh"], wait=True)["unreal"]   # {"imported": ..., "placed": .
 Lila sends the wall as it is, including its age and ruin, with the rubble. Plaster and ivy are sent as their own mesh. Each stone mesh is imported once into `/Game/Lila/Masonry/<mesh>` with three LODs (worn, clean, box), and the stones are placed as one HISM per stone mesh per 4 m ground chunk, under the **Lila** folder in the outliner. The core is its own static mesh. Sending again replaces the chunks in place and removes chunks it no longer has.
 
 The core has the collision as convex UCX pieces, plus boxes for column drums and steps. Other stones don't have collision.
+
+Instanced stones don't affect Lumen's distance field or indirect lighting, because the core behind them does that more cheaply. `stoneLighting=True` turns it back on. Each mesh gets 2 Lumen mesh cards for a single stone and 6 for anything bigger, where Unreal's default is 12. `lumenCards=` sets one number for all of them.
 
 Stones also get a baked atlas. Each stone's worn shape is baked onto its plain box as normal, AO and curvature maps, and the stones share one texture set in `<folder>/<mesh>/Textures`. All three LODs read it through uv0. The tiling projection for a stone surface texture is in uv1.
 
@@ -164,6 +183,8 @@ Other modes:
 
 **Baking is slow.** It runs on the GPU when there is one, else the CPU. `["bakeBackend"]` in the result says which. Lower `textureSize`, or send with `textures=False` to skip the atlas.
 
+**The result has `lumenUnset`.** The LilaLink plugin in the editor can't set Lumen cards or stone lighting. Rebuild it from Lila's `ue/LilaLink`.
+
 **"plugin in this editor is too old for masonry materials".** Rebuild LilaLink from Lila's `ue/LilaLink`, or send with `material="none"`.
 
 **Moss and wet don't show in Unreal.** Lila doesn't update an existing `M_LilaMasonry`. The reply's `["unreal"]["materials"]["warnings"]` says when it is older than the plugin. Send once with `regenerateMaster=True` to rebuild it (edits to it are lost, but instances keep their values).
@@ -177,16 +198,19 @@ Other modes:
 | stoneLength, stoneHeight, stoneDepth, joint | The nominal stone and mortar joint, cm. Defaults are a UK brick (21.5 x 6.5 x 10.25, 1 cm joint). Courses are fitted to the wall height. |
 | recess | How far the mortar sits behind the stone faces. |
 | bevel, tile | **bevel** is the stone edge chamfer. **tile** is cm of stone per UV unit of the tiling texture. |
+| roundness, chipSize | How rounded the stones are (0 to 1), and the chip size as a share of a stone's smallest side (0 sizes chips by **chips**). |
 | seed, ruinSeed | **seed** changes the wander, wear and cut positions. **ruinSeed** changes the break. |
 | slope, roughness, survivors, loose, tip, rubble | How the ruin breaks. In order: lower toward the collapse side, ragged top, stones that hang on, tipped tops, the most a stone tips, share of fallen stones kept as rubble. |
 | wetHeight | Damp band above the ground, cm (0 is a fifth of the height). |
-| plasterThickness | Render coat thickness, cm (0 is a third of a stone height). |
+| plasterThickness, plasterPatch | Render coat thickness, cm (0 is a third of a stone height), and the size of its patches and holes, cm (0 is five stone heights). |
 | masonryShip `chunkSize` | Ground cell per instanced component, cm (default 400). |
 | masonryShip `mode` | `hism` (default), `ism`, `merged`, `lowPoly` or `assembly`. |
 | masonryShip `nanite` | Build Nanite data for the stone meshes (default off). |
 | masonryShip `textures`, `textureSize`, `backend` | Bake the atlas or shell maps, their size, on `gpu` or `cpu`. |
 | masonryShip `material` | `generate` (default), `none`, or the path of your own master. |
 | masonryShip `folder` | Content folder. The assets go in `<folder>/<mesh name>`. |
+| masonryShip `lumenCards`, `stoneLighting` | Max Lumen Mesh Cards on every mesh (-1, the default, is 2 for stones and 6 for the rest), and whether instanced stones affect distance field and indirect lighting (default off). |
+| masonryKit `panelWidth`, `panelHeight`, `thickness` | Panel size, cm. 0 is six stones wide, ten courses tall and one stone deep. |
 
 Stones are instances of a few shared meshes. Geometry nodes can filter or shade by their attributes:
 
