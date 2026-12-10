@@ -2,6 +2,24 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.26.0 - 2026-12-11
+
+- NeDO: a learned cloth and soft-body solver, picked per garment in the Cloth Solver option box, on the CPU and GPU
+- Tailor: plastic creases that hold their shape, Grab Cloth for scripts, and Drape Mesh, Drape Sheet and Soft Bodies in the Tailor toolkit and menu
+- Soft Bodies extension: softBody, crushMesh and shatter, with plasticity, tearing and cracks that run between pre-fractured chunks
+- exportMLDeformer can bake a soft-body solve per pose into the training cache
+- Texture states: layers blended in by a driven weight, exported as a states atlas with MF_<Set>_States in Unreal
+- Masonry: masonryKit for panels, loose stones and plaster slabs, plaster as one coat with broken edges, rounded stones, and Lumen cards set by masonryShip
+- LilaLink: Max Lumen Mesh Cards on import, and distance field and indirect lighting flags on placements
+- Large scenes: binary scenes read meshes on demand with stand-ins and a page file, and the viewport streams them
+- Texture streaming: material maps compressed to a BC cache on the GPU, with mip levels read by on-screen size
+- Viewport per-frame passes skip unused work and keep caches across camera moves
+- Guide drawer: a goal-first tool guide at the foot of the tool box, with Show to point at each tool
+- The command palette offers the flags a value typed without a name could belong to
+- Show Modifier Edges draws only on the selection, and the Attribute Editor hides the Ink section until it is in use
+- Selecting a garment no longer bakes its history in the Vertex Color or Topology toolkits
+- Fixed a crash on exit after saving a large mesh made by an extension
+
 ## 0.25.0 - 2026-12-09
 
 - Ink: Line Sets, mesh strokes, inkBake to curves and SVG, an Ink panel, and MF_LilaInk for Unreal
