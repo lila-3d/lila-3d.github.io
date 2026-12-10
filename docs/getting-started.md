@@ -66,6 +66,7 @@ Hold **W**, **E** or **R** and left-click for that tool's marking menu, which ha
 
 ## Find the rest
 
+- The compass at the foot of the tool box opens the **Guide**. Pick or type what you want to make, such as terrain or a garment, and it lists the tools for it in order. **Show** points at each tool in the window.
 - **Ctrl+T** searches menu commands by name.
 - Hold **F1** to see all the hotkeys. You can change them in **Edit > Hotkey Editor**.
 - To bring your Maya hotkeys, use **Import from Maya** in the Hotkey Editor. It reads a hotkey set from `Documents/maya/<version>/prefs/hotkeys` (`.mhk`, or `userHotkeys.mel` from older Maya). Custom scripts and Maya-only commands are listed as skipped.

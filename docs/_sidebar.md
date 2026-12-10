@@ -124,16 +124,19 @@
 ---
 
 - <span class="nav-label">Extensions</span>
+  - [Blockwork](blockwork.md)
   - [Masonry](masonry.md)
   - [Open World](open-world.md)
   - [Terrain](terrain.md)
   - [Cliffs](terrain-cliffs.md)
   - [Coast and water](terrain-coast.md)
+  - [Ground tiles](ground-tiles.md)
   - [Seamwork](seamwork.md)
   - [Settlement](settlement.md)
   - [Buildings](buildings.md)
   - [Stagehand](stagehand.md)
   - [Tailor](tailor.md)
+  - [Trees and foliage](trees.md)
   - [Trim Sheets](trim-sheets.md)
   - [Weathering](weathering.md)
   - [ZBrush](zbrush.md)

@@ -208,3 +208,22 @@ LILA_EXTENSION_EXPORT int lilaExtensionInit(ext::Context& ctx)
 ```
 
 To make a component a USD API schema, give its attributes the schema's names and add the schema's name to the object's `usdApiSchemas` string array. USD export and live stages then apply it. See [USD components](formats.md#usd-components).
+
+### Guide goals
+
+The **Guide** lists the tools for a piece of work in order. To add your tools to it, put a `guide.json` in your package and load it from `lilaExtensionInit` with `ui::guide::loadFile(path, ctx.owner())` (`<lila/Guide.h>`), or add goals in code with `ui::guide::addGoal(ctx, goal)`. Goals added either way go when the extension unloads.
+
+```json
+{
+  "goals": [
+    {"id": "myext.roads", "area": "level", "title": "Roads", "summary": "Draw roads over a terrain and send them to Unreal.",
+     "keywords": ["road", "street", "path"], "layout": "Level", "panel": "levelToolkit", "docs": "terrain", "extension": "My Roads",
+     "steps": [
+       {"action": "myext.drawRoad", "why": "Draw the road along the ground."},
+       {"action": "myext.sendRoads", "why": "Send the roads to Unreal."}
+     ]}
+  ]
+}
+```
+
+`area` is one of `model`, `sculpt`, `uv`, `texture`, `clothing`, `hair`, `rig`, `animate`, `level`, `effects`, `render` or `unreal`, or an area you add under `"areas"` with an `id`, `title` and `order`. `panel` is the panel **Show** opens to find a step's button, and `layout` is the one it switches to when the button isn't in any open panel. A step without a button gets its menu row opened instead.
