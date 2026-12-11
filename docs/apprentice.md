@@ -13,6 +13,10 @@ Lessons you follow step by step in your own scene, and the tools to record your 
 3. Work in the viewport. Each check ticks when your scene matches it, and **Next** lights up when they all pass.
 4. Stuck? **Show Me** points at the button the step uses. **Do It for Me** does the step in your scene as one undo step.
 
+A light wireframe in the viewport shows what the step should end with. The ghost button in the panel's header hides it, and it goes once the step passes.
+
+To make your own version instead of a copy, tick **Make It Yours** in the panel's **...** menu. Only the checks that ask whether the work exists still run, such as having a mesh or UVs. A lesson can lock this.
+
 You can close Lila halfway. **Resume** opens your own scene at the step you left. **Chapters** in the panel's **...** menu skips straight to a chapter's starting scene.
 
 ## Record a lesson
