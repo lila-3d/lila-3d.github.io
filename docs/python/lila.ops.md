@@ -6477,6 +6477,8 @@ Edit the lesson draft. Flags named lesson... and the summary, minutes, author an
 | `targetAccepted` |  | bool |  | Whether Show me points at the target. |
 | `addTarget` |  | Any |  | {kind, id}: adds an accepted target. |
 | `trim` |  | list |  | Solution call indices to remove. Later checkpoints are replayed. |
+| `mergeStep` |  | bool | `False` | Fold the step into the one before it. |
+| `deleteStep` |  | bool | `False` | Drop the step. The steps after it are replayed from the one before. |
 | `splitChapter` |  | bool | `False` | Start a new chapter at the step. |
 | `mergeChapter` |  | bool | `False` | Merge the step's chapter into the one before it. |
 | `chapterTitle` |  | str |  | Rename the step's chapter. |
@@ -6488,6 +6490,7 @@ Edit the lesson draft. Flags named lesson... and the summary, minutes, author an
 | `author` |  | str |  | Who made it. |
 | `licence` |  | str |  | Its licence, such as CC-BY-4.0. |
 | `thumbnail` |  | str |  | An image file for the lesson's card. Saving copies it into the package. |
+| `presenter` |  | Any |  | How the lesson presents, merged in: autoAdvance, offerHints, offerShowMe, offerDoIt, showAccuracy (true or false), mode (follow or makeItYours), modeLocked. |
 
 Not undoable.
 
