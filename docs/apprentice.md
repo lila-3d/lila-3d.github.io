@@ -62,6 +62,8 @@ To leave a note on a take, move the **Watch** slider to the moment, type the not
 | Lesson id | Stays the same forever. Progress is saved against it, so changing it starts learners over. |
 | About N min | Shown on the lesson's card. |
 | **Auto-Chapter** | Regroups the steps into chapters by the kind of work: model, UVs or texture. A pause of two minutes or more also starts a chapter. |
+| **How It Presents** | In the editor's **...** menu. Whether a passed step moves on by itself, which help the panel offers, whether learners see how close a check is, and whether they can switch to **Make It Yours**. |
+| **Add Check** | Adds a check of any kind to the step, to tune in its fields. |
 | Chapter title | Double-click a chapter on the left to rename it. Right-click a step to start a chapter there or merge its chapter into the one before. |
 
 Lessons are folders with a `lesson.json`, its text in `strings/en.json` and a scene per step in `checkpoints`. Your lessons are in the `lessons` folder of your Lila settings, which the **Lessons Folder** button on the Learn panel opens.
