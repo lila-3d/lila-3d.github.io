@@ -54,7 +54,7 @@ validate()   # or File > Validate Scene, or Validate in the panel
 
 **Issues are gone after reopening the scene.** They're never saved. Run your validators again.
 
-**Info has no badge in the outliner.** It's off by default. Turn on **Preferences > Interface > Issues > Badge info in the outliner**.
+**Info has no badge in the outliner.** It's off by default. Turn on **Preferences > Interface > Outliner > Badge info issues**.
 
 ## Tune it
 
@@ -67,7 +67,7 @@ validate()   # or File > Validate Scene, or Validate in the panel
 | `addValidator(name, command=, doc=)`, `removeValidator(names)` | A validator's issues are cleared each time it runs, and when it's removed. |
 | `fixIssue(ids)` | Runs fixes, then that issue's validator again. |
 
-**Preferences > Interface > Issues** has two settings: **Badge info in the outliner** (`/issues/badgeInfo`, off by default) and **Color outliner names by their issues** (`/issues/tintRows`: `off`, `error`, `warning` or `info`). A studio can enforce either for everyone in its studio `general.json` (see [Studio setup](studio-setup.md)):
+**Preferences > Interface > Outliner** has two issue settings: **Badge info issues** (`/issues/badgeInfo`, off by default) and **Color names by their issues** (`/issues/tintRows`: `off`, `error`, `warning` or `info`). A studio can enforce either for everyone in its studio `general.json` (see [Studio setup](studio-setup.md)):
 
 ```json
 {

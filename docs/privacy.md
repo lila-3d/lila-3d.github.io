@@ -51,7 +51,7 @@ All of it is tied to a random ID made when Lila is installed, not to you, your a
 
 `lilabatch` doesn't send any data.
 
-Update checks are separate from telemetry. At startup Lila downloads `latest.json` from its newest GitHub release, without sending any data about you. Turn it off with **Check for Lila updates at startup** in **Preferences > General**, or `LILA_NO_UPDATE_CHECK=1`. Steam builds never check, because Steam updates them.
+Update checks are separate from telemetry. At startup Lila downloads `latest.json` from its newest GitHub release, without sending any data about you. Turn it off with **Check for Lila updates** in **Preferences > General > Updates**, or `LILA_NO_UPDATE_CHECK=1`. Steam builds never check, because Steam updates them.
 
 ## Your ID and your data
 

@@ -47,6 +47,6 @@ Get-FileHash .\Lila-0.1.0-Setup.exe
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| **Preferences > General > Check for Lila updates at startup** | On | Looks for a new version at startup. It doesn't send any information about you. |
+| **Preferences > General > Updates > Check for Lila updates** | On | Looks for a new version at startup. It doesn't send any information about you. |
 | **Skip This Version** on the update notice | | Stops the notice for that version. Later versions still show it. |
 | `LILA_NO_UPDATE_CHECK=1` | Unset | Environment variable that turns the startup check off, for studio machines. |

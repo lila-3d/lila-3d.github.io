@@ -77,7 +77,7 @@ Strokes are stored on the level you paint at. After a level change, they are mov
 
 **Auto Group by Name doesn't pair the low and high poly.** The high must be named `<low>_high` for the low poly's current name.
 
-**Undo jumps the view.** Undoing a stroke puts the tumble point back where it was before a large move. Turn it off in **Preferences > Viewport > Brushes**.
+**Undo jumps the view.** Undoing a stroke puts the tumble point back where it was before a large move. Turn it off in **Preferences > Viewport > Camera**.
 
 ## Options
 

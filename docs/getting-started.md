@@ -71,9 +71,9 @@ Hold **W**, **E** or **R** and left-click for that tool's marking menu, which ha
 - Hold **F1** to see all the hotkeys. You can change them in **Edit > Hotkey Editor**.
 - To bring your Maya hotkeys, use **Import from Maya** in the Hotkey Editor. It reads a hotkey set from `Documents/maya/<version>/prefs/hotkeys` (`.mhk`, or `userHotkeys.mel` from older Maya). Custom scripts and Maya-only commands are listed as skipped.
 - You can have several hotkey sets. Switch between them with the **Keymap** list at the top of the Hotkey Editor. Its **...** menu makes, renames, imports and exports them. To share one, send someone its `.lilakeys` file.
-- Hotkeys follow the letters printed on your keys, so **Z** undoes on any layout. To use their positions on a US keyboard instead, set **Preferences > Interface > Hotkeys follow** to **Key positions (US layout)**. The number keys always work by position, so AZERTY users press them unshifted.
+- Hotkeys follow the letters printed on your keys, so **Z** undoes on any layout. To use their positions on a US keyboard instead, set **Preferences > Interface > Input > Hotkeys follow** to **Key positions (US layout)**. The number keys always work by position, so AZERTY users press them unshifted.
 - Hold **Space** for the hotbox, which has every menu at the cursor.
-- The menu bar shows the menus for what you're doing. A sculpt tool shows **Sculpt**, the UV editor shows **UV** and a joint selection shows **Rig**. **F3** to **F7** pin the Model, Rig, Animate, Texture or Level menus until you press the key again. Turn on **Preferences > Interface > Show all menus** to always show all of them.
+- The menu bar shows the menus for what you're doing. A sculpt tool shows **Sculpt**, the UV editor shows **UV** and a joint selection shows **Rig**. **F3** to **F7** pin the Model, Rig, Animate, Texture or Level menus until you press the key again. Turn on **Preferences > Interface > Window > All menus** to always show all of them.
 - The tabs at the top (**Model**, **UV**, **Sculpt**, **Texture**, **Bake**, **Rig**, **Animate**, **Level**, more under **+**) arrange the panels for that work. All tools and menus work in any of them.
 - Right-click the row along the top of a viewport and choose **Customize Header...** to put any command on it, or a menu of your own commands.
 - A small triangle in the corner of a panel button means it has options. Click the corner, or right-click or **Shift**+click the button, to open them.
@@ -89,9 +89,9 @@ Hold **W**, **E** or **R** and left-click for that tool's marking menu, which ha
 
 **A menu is missing from the menu bar.** It belongs to other work. Find it by holding **Space** for the hotbox or pressing **Ctrl+T**.
 
-**Text and icons are too small on a 4K screen.** Set **Preferences > Interface > UI scale** and restart Lila.
+**Text and icons are too small on a 4K screen.** Set **Preferences > Interface > Window > UI scale** and restart Lila.
 
-**The shelf is gone.** It's hidden by default. **\`** opens the floating shelf, and **Preferences > Interface > Show shelf** docks it.
+**The shelf is gone.** It's hidden by default. **\`** opens the floating shelf, and **Preferences > Interface > Window > Shelf** docks it.
 
 ## Next
 

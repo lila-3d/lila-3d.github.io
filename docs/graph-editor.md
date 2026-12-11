@@ -24,7 +24,7 @@ Navigation is the same as Maya's. Alt+MMB pans and Alt+RMB zooms (sideways for t
 | E | Rotate | Sideways turns each picked key's tangents about its own key. |
 | R | Scale | Sideways scales time, up and down scales value, about the pivot. |
 
-Hold W, E or R and move the mouse to drag the selected keys with that tool without clicking. Release to place them. A quick tap only switches the tool. Turn this off in **Preferences > Graph Editor**.
+Hold W, E or R and move the mouse to drag the selected keys with that tool without clicking. Release to place them. A quick tap only switches the tool. Turn this off in **Preferences > Animation > Graph Editor**.
 
 The pivot button sets where Scale works from. Value pivots are per curve, so with **Selection Centre** each curve scales about the middle of its own picked keys.
 

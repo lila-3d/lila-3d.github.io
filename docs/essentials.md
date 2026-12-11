@@ -299,7 +299,7 @@ Click the lock on an outliner row to stop the viewport from picking that object 
 - Drag over the icons to change several rows at once.
 - Click the icon on a selected row to change the whole selection.
 - **Display > Unlock All** unlocks every object. Templates and display layers aren't changed.
-- **Preferences > Interface > Outliner Icons** picks which states have an icon. The rest are in the right-click menu.
+- **Preferences > Interface > Outliner** picks which states have an icon. The rest are in the right-click menu.
 
 **A child won't unlock.** Its group or display layer is locked. Hover its dimmed lock to see which one.
 

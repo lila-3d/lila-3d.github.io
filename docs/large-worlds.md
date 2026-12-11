@@ -93,7 +93,7 @@ The CadImport extension reads STEP, IGES and BREP through OpenCascade. Use **Fil
 
 **"PROJ doesn't know the CRS".** The code or WKT is misspelled, or the CRS isn't in PROJ's EPSG database. Search for it in **Scene Settings**.
 
-**Geometry shakes or snaps far from the origin.** **Preferences > Viewport > Camera-relative beyond 1 km** is off. Turn it back on.
+**Geometry shakes or snaps far from the origin.** **Preferences > Viewport > Large Scenes > Camera-relative beyond 1 km** is off. Turn it back on.
 
 **One huge mesh jitters as the camera moves, and the Outliner warns about it.** Its points reach too far from its own origin for the viewport's precision, as with a mesh tens of kilometres across or a sphere scaled to planet size. Select it and choose **Mesh > Split into Tiles** (`tileMesh()`). Each tile gets its own origin, and the tiles go in a new group with the mesh's transform baked in. A planet-sized mesh makes too many tiles, but you don't need one because the sky atmosphere already draws the planet's ground.
 
