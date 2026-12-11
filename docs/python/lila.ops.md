@@ -2129,6 +2129,16 @@ The scene's colour management node, created if it has none. With flags, sets the
 | `view` | `vw` | str |  | OCIO view. Empty for the display's default. |
 | `look` | `lk` | str |  | OCIO look. Empty for none. |
 
+### compatCheck
+
+Public names a release had that are gone now without an alias in resources/aliases.json, one line each. Empty when nothing was lost.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `dir` |  | str |  | The folder of release dumps. compat/releases in the source tree when left out. |
+
+Not undoable.
+
 ### componentExport
 
 Set how a component on objects reaches Unreal. The choices are actorTags, assetUserData (the default), component (an actor component of unrealClass with matching properties), dataAsset (of unrealClass), custom (a registered exporter named by unrealClass) or none. actorTags tags the actor "Component.attr=value", or with tags="value" the bare values. Then a string attr of whale-architecture tags whale-architecture, a list tags each element and a true bool tags its attr's name. With query=True, returns the setting.
@@ -6477,6 +6487,7 @@ Edit the lesson draft. Flags named lesson... and the summary, minutes, author an
 | `minutes` |  | int |  | About how long the lesson takes. |
 | `author` |  | str |  | Who made it. |
 | `licence` |  | str |  | Its licence, such as CC-BY-4.0. |
+| `thumbnail` |  | str |  | An image file for the lesson's card. Saving copies it into the package. |
 
 Not undoable.
 
@@ -6500,6 +6511,21 @@ Not undoable.
 One lesson in full (chapters, steps with text, checks and solutions) plus its health check.
 
 **Objects:** lessonId
+
+Not undoable.
+
+### lessonNote
+
+Notes on a recording's timeline, one layer per author, for reviewing a take or someone else's. Returns every author's notes by time.
+
+**Objects:** [recordingDir]
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `time` |  | float |  | Seconds into the recording. |
+| `text` |  | str |  | With time: add this note. |
+| `remove` |  | bool | `False` | With time: remove your note there. |
+| `author` |  | str |  | The layer to write. Your user name when left out. |
 
 Not undoable.
 
@@ -9538,6 +9564,16 @@ Make Explorer open Lila's scenes (.lila, .lilaa) and the given import formats wi
 | --- | --- | --- | --- | --- |
 | `scenes` |  | bool | `True` | Register .lila and .lilaa. |
 | `dryRun` |  | bool | `False` | Return {key: {name: value}} for HKCU\Software\Classes without writing. |
+
+Not undoable.
+
+### registryDump
+
+Lila's public names: built-in commands with their flags and node types with their attrs, plus actions and panels when the UI is loaded. A release commits it to compat/releases/<version>/registry.json.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `path` |  | str |  | Write it to this file as well as returning it. |
 
 Not undoable.
 

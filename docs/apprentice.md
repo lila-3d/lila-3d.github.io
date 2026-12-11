@@ -11,7 +11,7 @@ Lessons you follow step by step in your own scene, and the tools to record your 
 1. Open **Help > Apprentice > Learn** and press **Start** on a lesson.
 2. The **Lesson** panel shows the step, its checks and the keys to press. The keys are your own, so they follow your keymap.
 3. Work in the viewport. Each check ticks when your scene matches it, and **Next** lights up when they all pass.
-4. Stuck? **Show Me** points at the button the step uses. **Do It for Me** does the step in your scene as one undo step.
+4. Stuck? **Hint** gives a nudge, one at a time. **Show Me** points at the button the step uses. **Do It for Me** does the step in your scene as one undo step.
 
 A light wireframe in the viewport shows what the step should end with. The ghost button in the panel's header hides it, and it goes once the step passes.
 
@@ -31,10 +31,15 @@ You can close Lila halfway. **Resume** opens your own scene at the step you left
 1. Pick a step on the left. Give it a title and write what the learner does under **Instructions**.
 2. To name a key, type the tool's name in **Insert hotkey** and pick it. The learner sees their own binding for it.
 3. Under **Checks**, press **Use** on the checks you want. Lila suggests them from what the step changed, such as a new mesh or an unwrap. Widen a range if the step allows more than one good result.
-4. Under **Show Me points at**, tick what **Show Me** should point at.
+4. Under **Hints**, write a nudge per line for learners who get stuck. Under **Show Me points at**, tick what **Show Me** should point at.
 5. To cut a mistake, tick its commands under **Solution** and press **Trim Ticked**. The steps after it are replayed so their scenes still match. **Re-record Step** opens the step's starting scene and records it again. Press it again to use the new take.
 6. **Verify** replays the steps from their starting scenes and runs their checks.
-7. **Save** puts the lesson in your lessons folder, and **Learn** lists it.
+7. **Thumbnail From View** in the editor's **...** menu captures the active view for the lesson's card.
+8. **Save** puts the lesson in your lessons folder, and **Learn** lists it.
+
+Sculpt and paint strokes don't record as commands, so a step with them can't be replayed. The editor says so on the step. **Do It for Me** then opens the step's finished scene, and **Verify** runs the checks on that scene. To change such a step, use **Re-record Step**.
+
+To leave a note on a take, move the **Watch** slider to the moment, type the note and press Enter. Notes are kept per person, so someone reviewing your take adds their own beside yours.
 
 **Save as Built-in** writes the lesson into `resources/lessons` of the Lila source tree, so it ships with Lila. It only shows in a build made from source.
 
