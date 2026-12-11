@@ -107,6 +107,7 @@
   - [Sky Atmosphere](sky-atmosphere.md)
   - [Volumes](volumes.md)
   - [Plume](plume.md)
+  - [Particles](particles.md)
   - [Lighting Channels](lighting-channels.md)
   - [Ink](ink.md)
   - [Rendering](rendering.md)
