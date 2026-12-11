@@ -17,6 +17,8 @@ A light wireframe in the viewport shows what the step should end with. The ghost
 
 To make your own version instead of a copy, tick **Make It Yours** in the panel's **...** menu. Only the checks that ask whether the work exists still run, such as having a mesh or UVs. A lesson can lock this.
 
+Close the **Lesson** panel to keep the viewport clear. The step and its checks then show in the viewport's corner, and **Help > Apprentice** has Next, Hint, Show Me and Do It for Me to bind to keys.
+
 You can close Lila halfway. **Resume** opens your own scene at the step you left. **Chapters** in the panel's **...** menu skips straight to a chapter's starting scene.
 
 ## Record a lesson
@@ -30,7 +32,7 @@ You can close Lila halfway. **Resume** opens your own scene at the step you left
 
 1. Pick a step on the left. Give it a title and write what the learner does under **Instructions**.
 2. To name a key, type the tool's name in **Insert hotkey** and pick it. The learner sees their own binding for it.
-3. Under **Checks**, press **Use** on the checks you want. Lila suggests them from what the step changed, such as a new mesh or an unwrap. Widen a range if the step allows more than one good result.
+3. Under **Checks**, press **Use** on the checks you want. Lila suggests them from what the step changed, such as a new mesh, its shape, or an unwrap. A shape check compares the learner's mesh with yours, wherever they put it. Widen a range if the step allows more than one good result.
 4. Under **Hints**, write a nudge per line for learners who get stuck. Under **Show Me points at**, tick what **Show Me** should point at.
 5. To cut a mistake, tick its commands under **Solution** and press **Trim Ticked**. The steps after it are replayed so their scenes still match. **Re-record Step** opens the step's starting scene and records it again. Press it again to use the new take.
 6. **Verify** replays the steps from their starting scenes and runs their checks.
