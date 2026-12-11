@@ -25,14 +25,14 @@ You can close Lila halfway. **Resume** opens your own scene at the step you left
 
 1. Start from the scene the learner starts from, usually an empty one.
 2. **Help > Apprentice > Record Lesson** (Ctrl+Alt+R) starts recording. A badge in the corner of the viewport shows the time and the markers so far.
-3. Work as you normally would. After each step, press **Drop Lesson Marker** (Ctrl+Alt+M). Each marker ends a step.
-4. **Record Lesson** again stops. The take opens in the **Lesson Editor**, cut into steps at your markers and grouped into chapters by the kind of work. **Open a Take** on the **Learn** panel opens an earlier one.
+3. Work as you normally would. Each edit becomes a step: repeats of the same edit stay one step, a selection starts the step it's for, and framing or changing views is left out. Press **Drop Lesson Marker** (Ctrl+Alt+M) to end a step that spans several edits, or turn on **Steps From Markers Only** to make steps only where you drop markers.
+4. **Record Lesson** again stops. The take opens in the **Lesson Editor**, cut into steps and grouped into chapters by the kind of work, with the suggested checks already in use. **Open a Take** on the **Learn** panel opens an earlier one.
 
 ## Edit it into a lesson
 
 1. Pick a step on the left. Give it a title and write what the learner does under **Instructions**.
 2. To name a key, type the tool's name in **Insert hotkey** and pick it. The learner sees their own binding for it.
-3. Under **Checks**, press **Use** on the checks you want. Lila suggests them from what the step changed, such as a new mesh, its shape, or an unwrap. A shape check compares the learner's mesh with yours, wherever they put it. Widen a range if the step allows more than one good result.
+3. Under **Checks**, press **Skip** on any check you don't want. Lila suggests them from what the step changed, such as a new mesh, its shape, or an unwrap. A shape check compares the learner's mesh with yours, wherever they put it. Widen a range if the step allows more than one good result.
 4. Under **Hints**, write a nudge per line for learners who get stuck. Under **Show Me points at**, tick what **Show Me** should point at.
 5. To cut a mistake, tick its commands under **Solution** and press **Trim Ticked**. The steps after it are replayed so their scenes still match. **Re-record Step** opens the step's starting scene and records it again. Press it again to use the new take.
 6. **Verify** replays the steps from their starting scenes and runs their checks.
