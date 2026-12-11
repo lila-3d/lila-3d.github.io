@@ -8,7 +8,7 @@ Particles in Lila are point clouds that particle nodes move inside a Simulation 
 
 1. Select the mesh the particles come from, then choose **Create > Particles > Tears** (or any other preset). The same presets are under **Effects > Particles**.
 2. Play the timeline. Lila caches the frames it simulates, so scrubbing back is instant.
-3. Open the group in the Node Editor to change it. The particle nodes are in the **Particles** category.
+3. **Create > Particles > Particles** opens a panel with the selected simulation's main settings and its output. **Edit Graph** there opens its nodes in the Node Editor.
 
 For tears, paint a float attribute named `tearMask` on the eye corners so they only come from there, then key or drive the modifier's **Rate** to make the character cry. Without the attribute, tears come from the whole mesh.
 
@@ -28,6 +28,8 @@ unrealSendParticles("Face", start=1, end=120)
 **Stuck drops jitter on a deforming face.** Raise the Simulation zone's **Substeps**. Stick and Slide needs the mesh to keep the same faces from frame to frame, which skinning, morphs and Soft Net do and a remesh doesn't.
 
 **"needs a 20000 pixel wide texture".** The cache textures hold 8192 particles per block of frames, up to 16384 pixels wide. Send a shorter range, or fewer particles.
+
+**You want splashes from splashes.** Spawn on Event lets only emitted particles spawn by default. Raise its **Generations** to let their children spawn too.
 
 **Unreal says LilaLink predates particle caches.** Rebuild LilaLink from Lila's `ue/LilaLink`.
 
@@ -49,5 +51,3 @@ unrealSendParticles("Face", start=1, end=120)
 | Particle Display | Draws the particles as points or spheres, with velocity lines. |
 
 The particle attributes are `id`, `age`, `lifetime`, `v`, `mass`, `pscale`, `orient`, `w`, `Cd`, `Alpha` and `state`, and the USD and Alembic exports write them per frame.
-
-> **Note:** To keep a simulation on disk, put a Bake node set to **animation** after the Simulation zone and bake it.
