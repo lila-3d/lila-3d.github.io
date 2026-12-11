@@ -1,0 +1,69 @@
+# Apprentice
+
+Lessons you follow step by step in your own scene, and the tools to record your own. Open them from **Help > Apprentice > Learn**.
+
+> **Experimental:** Apprentice is subject to change. Lessons, recordings and progress may stop loading after an update until it is released. Feedback is welcome.
+
+<!-- TODO image: the Lesson panel beside the viewport, a step half done with one check ticked (images/apprentice/step-panel.png) -->
+
+## Follow a lesson
+
+1. Open **Help > Apprentice > Learn** and press **Start** on a lesson.
+2. The **Lesson** panel shows the step, its checks and the keys to press. The keys are your own, so they follow your keymap.
+3. Work in the viewport. Each check ticks when your scene matches it, and **Next** lights up when they all pass.
+4. Stuck? **Show Me** points at the button the step uses. **Do It for Me** does the step in your scene as one undo step.
+
+You can close Lila halfway. **Resume** opens your own scene at the step you left. **Chapters** in the panel's **...** menu skips straight to a chapter's starting scene.
+
+## Record a lesson
+
+1. Start from the scene the learner starts from, usually an empty one.
+2. **Help > Apprentice > Record Lesson** (Ctrl+Alt+R) starts recording. A badge in the corner of the viewport shows the time and the markers so far.
+3. Work as you normally would. After each step, press **Drop Lesson Marker** (Ctrl+Alt+M). Each marker ends a step.
+4. **Record Lesson** again stops. The take opens in the **Lesson Editor**, cut into steps at your markers and grouped into chapters by the kind of work.
+
+## Edit it into a lesson
+
+1. Pick a step on the left. Give it a title and write what the learner does under **Instructions**.
+2. To name a key, type the tool's name in **Insert hotkey** and pick it. The learner sees their own binding for it.
+3. Under **Checks**, press **Use** on the checks you want. Lila suggests them from what the step changed, such as a new mesh or an unwrap. Widen a range if the step allows more than one good result.
+4. Under **Show Me points at**, tick what **Show Me** should point at.
+5. To cut a mistake, tick its commands under **Solution** and press **Trim Ticked**. The steps after it are replayed so their scenes still match. **Re-record Step** opens the step's starting scene and records it again. Press it again to use the new take.
+6. **Verify** replays the steps from their starting scenes and runs their checks.
+7. **Save** puts the lesson in your lessons folder, and **Learn** lists it.
+
+**Save as Built-in** writes the lesson into `resources/lessons` of the Lila source tree, so it ships with Lila. It only shows in a build made from source.
+
+## Troubleshooting
+
+**A step says it no longer replays.** A command in it fails on the scene the step starts from, often after trimming the step before it. Re-record that step, or trim the command that fails.
+
+**A check never ticks for learners.** Its range is too tight. Open the lesson with **Edit Lesson** in its **...** menu on the Learn card, widen the numbers on the check, and save.
+
+**Show Me does nothing.** The step has nothing ticked under **Show Me points at**.
+
+**Verify reports a missing command or action.** The lesson was made with a Lila or extension that had it. Load the extension, or re-record the step.
+
+## Options
+
+| Where | What it does |
+| --- | --- |
+| Lesson id | Stays the same forever. Progress is saved against it, so changing it starts learners over. |
+| About N min | Shown on the lesson's card. |
+| **Auto-Chapter** | Regroups the steps into chapters by the kind of work: model, UVs or texture. A pause of two minutes or more also starts a chapter. |
+| Chapter title | Double-click a chapter on the left to rename it. Right-click a step to start a chapter there or merge its chapter into the one before. |
+
+Lessons are folders with a `lesson.json`, its text in `strings/en.json` and a scene per step in `checkpoints`. Your lessons are in the `lessons` folder of your Lila settings, which the **Lessons Folder** button on the Learn panel opens.
+
+From Python, `lila.lessons` does the same as the panels:
+
+```python
+import lila.lessons as lessons
+lessons.record()
+lessons.marker("Extrude the top")
+take = lessons.stop()
+lessons.from_recording(take, title="Teddy bear", id="teddy-bear")
+lessons.accept_checks()
+lessons.save()
+print(lessons.verify("teddy-bear"))
+```

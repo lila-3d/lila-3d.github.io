@@ -38,6 +38,7 @@
 
 - <span class="nav-label">Basics</span>
   - [Essentials](essentials.md)
+  - [Apprentice lessons](apprentice.md)
   - [Duplicate and instance](duplicate.md)
   - [Slots](slots.md)
   - [Scene origin](scene-origin.md)
