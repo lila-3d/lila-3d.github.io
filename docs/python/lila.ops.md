@@ -218,6 +218,7 @@ Kinds:
 - channel: A live channel carved along curves. It sweeps a U channel, V groove, half round or stepped profile along the path curves and cuts it into this mesh, open surfaces such as terrain included. Moving the curve or editing the profile recuts it.
 - curveArray: Repeats the mesh along a curve by count or spacing, fitted to its length, with optional start and end pieces. Copies are placed on the curve's frame or bent along it. They can have random turn, scale and offset. Follows curve edits.
 - curveDeform: Bends the mesh along a curve, its forward axis running along it (Curve Warp, Path Deform). It can offset, stretch to fit and roll, with twist and scale ramps, and uses the curve's tilt and radius. Editing or moving the curve updates it.
+- debevel: Finds bevels baked into its input (strips of narrow faces between two larger ones, and their corner patches) and collapses them back to sharp edges. Use it under an Auto Bevel to swap an imported mesh's baked bevels for live ones.
 - decimate: Reduces the triangle count while keeping the shape, silhouette, UVs and normals. Use it for LODs or to lighten scans and sculpts.
 - extrude: Extrudes faces, or grows strips off edges, as a live modifier. The faces or edges selected when it was added follow later edits under it, and you can still adjust its thickness and offset. Without a selection it extrudes every face.
 - hairUvs: Hair UVs: uv0 with V from root to tip along the locks of a groom shell and U around the up axis, so hair textures and the toon hair band follow the locks.
@@ -2953,6 +2954,58 @@ Remove keys (all, or those in time) and copy them for pasteKey. A curve left wit
 | `attribute` | `at` | Any |  | Attribute name or list of names (translate keys all three). |
 | `time` | `t` | Any |  | Seconds, or (start, end) with None for an open end. Default: all keys. |
 | `clear` | `cl` | bool | `False` | Don't copy to the clipboard. |
+
+### debevel
+
+Add a debevel modifier at the bottom of each mesh's stack, collapsing its baked bevels to sharp edges, and with rebevel an Auto Bevel right above it that bevels the restored edges at the measured width, segments and profile. Returns [{debevel, autoBevel, strips, skipped}].
+
+**Objects:** meshes
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `maxWidth` |  | float | `2.0` | Widest bevel to remove, cm. |
+| `minAngle` |  | float | `20.0` | Smallest fold to restore, degrees. |
+| `tolerance` |  | float | `0.5` | How much more a strip may turn than its fold, as a fraction. |
+| `hardEdges` |  | bool | `True` | Mark the restored edges hard. |
+| `rebevel` |  | bool | `True` | Add an Auto Bevel that bevels the restored edges. |
+
+### debevelApplyStrips
+
+Store the selected faces as the faces a debevel modifier removes (as overrides of its rules) and end Edit Strips. Returns {added, removed}.
+
+**Objects:** modifier or mesh
+
+### debevelCancelStrips
+
+End a debevel modifier's Edit Strips without changing its faces.
+
+**Objects:** modifier or mesh
+
+### debevelClearOverrides
+
+Drop a debevel modifier's hand-picked faces, going back to its rules.
+
+**Objects:** modifier or mesh
+
+### debevelEditStrips
+
+Show a debevel modifier's input mesh (it and later modifiers pass through) with the faces it removes selected, so they can be changed with the normal selection tools. Finish with debevelApplyStrips or debevelCancelStrips.
+
+**Objects:** modifier or mesh
+
+### debevelInfo
+
+What a debevel modifier found: {strips, skipped, faces, skippedFaces, edges, width, segments, profile, lost, editing}. faces and skippedFaces are ids on its input mesh, edges on its output.
+
+**Objects:** modifier or mesh
+
+Not undoable.
+
+### debevelSelectSkipped
+
+While editing a debevel modifier's strips, add the faces of the strips it skipped to the selection. Returns how many.
+
+**Objects:** modifier or mesh
 
 ### deformAlongCurve
 
@@ -24772,7 +24825,7 @@ projection utm (default) or enu reprojects to metres. local flattens degrees. Co
 | `bareEarthHeight` | `beh` | float | `4000.0` | Tallest object removed, cm. |
 | `bareEarthMask` | `bem` | str |  | Only where this mask is. |
 | `amplify` | `am` | int | `1` | Refine with erosion: 2, 4 or 8 samples per data sample; 1 is off. |
-| `amplifyDetail` | `ad` | float | `0.5` | Strength of the added detail. |
+| `amplifyDetail` | `ad` | float | `0.35` | Strength of the added detail. |
 | `cache` | `ca` | str |  | Tile cache folder. The default is the workspace's terrain/dem_cache. |
 | `offline` | `off` | bool | `False` | Use cached tiles only. |
 | `name` | `n` | str | `'Terrain'` | Name of the mesh. |
