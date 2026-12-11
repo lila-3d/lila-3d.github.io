@@ -39,3 +39,11 @@ unsubscribe(id)
 ```
 
 False when id is not subscribed.
+
+## when_ready
+
+```python
+when_ready(fn, owner=None)
+```
+
+Call fn() once the window, its layout and the extensions are ready, or at the next idle moment when they already are. The place for UI work from userSetup.py or an extension's initialize_extension(). Returns an id for unsubscribe.

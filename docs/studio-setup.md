@@ -43,11 +43,31 @@ A file in `shelves/` in the studio folder appears as a shelf for everyone. If yo
 
 If it's unlocked, each artist can rearrange it as their own.
 
-Hotkeys (`hotkeys.json`), keymaps (`keymaps/<name>.json`, listed in each artist's Hotkey Editor), naming rules (`naming.json`) and Lila's marking menus (`markingMenus/<name>.json`) work the same way. Layouts don't.
+Hotkeys (`hotkeys.json`), keymaps (`keymaps/<name>.json`, listed in each artist's Hotkey Editor), naming rules (`naming.json`) and Lila's marking menus (`markingMenus/<name>.json`) work the same way.
+
+A layout in `layouts/<name>.json` appears in everyone's **Layouts** menu. Save one in Lila with **Windows > Layouts > Save Current Layout As...** and copy it from `%APPDATA%/Lila/prefs/layouts`. Artists can't delete or overwrite a studio layout, but one they save under the same name replaces it for them.
 
 Sculpt [brush presets](sculpt-brushes.md#presets) in `brushes/` in the studio folder appear in everyone's Sculpt panel. Artists can't delete them from Lila.
 
 [Option box presets](essentials.md#save-option-box-presets) in `optionPresets/<command>/` in the studio folder, such as `optionPresets/quadRemesh/Crowd Character.json`, appear in that command's **Preset** menu for everyone. Save one in Lila and copy it from **Edit > Show Presets Folder**. An artist's preset of the same name replaces the studio's for them.
+
+## Studio scripts
+
+Lila runs two Python files at startup from `scripts/` in each studio folder, then from the artist's own `%APPDATA%/Lila/scripts`, then from the open folder's `.lila/scripts`:
+
+- `userSetup.py` runs first, before extensions load and before the window exists, like Maya's. Use it for paths, environment variables and imports.
+- `userReady.py` runs once the window, its layout and the extensions are ready. Use it for menus, buttons, panels and layouts.
+
+```python
+# \\server\lila\prefs\scripts\userReady.py
+from lila import ui
+import studio
+
+ui.add_action("studio.publish", studio.publish, label="Publish", icon="upload")
+ui.add_bar_item("topBar", action="studio.publish", icon="upload")
+```
+
+Code in `userSetup.py` that needs the window can wait for it with `lila.events.when_ready(fn)`. Maya tools' `maya.utils.executeDeferred` waits the same way.
 
 ## Updating
 
@@ -62,6 +82,8 @@ Edit the files in the studio folder. Running copies of Lila pick up the change w
 **An artist is off the network.** Lila keeps a copy of each studio file in `%APPDATA%/Lila/studioCache` and uses it while the folder can't be reached, so locks still apply. It catches up when the folder is back.
 
 **A setting won't change in Preferences.** It's locked by the studio. Take it out of `"$locked"`.
+
+**A studio script doesn't run, or fails.** Each script that runs logs `Running <path>`, and an error in it is logged with its traceback. No line means the file isn't in a `scripts` folder inside a studio folder.
 
 ## Options
 

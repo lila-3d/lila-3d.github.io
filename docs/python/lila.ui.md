@@ -153,18 +153,24 @@ actions()
 ## add_action
 
 ```python
-add_action(id, fn, label=None, category='Python', doc='', owner=None, icon='', checked=None)
+add_action(id, fn=None, label=None, category='Python', doc='', owner=None, icon='', checked=None, command='', args=None)
 ```
 
 Register fn as the UI action `id`, so menus, hotkeys, marking menus and shelves can run it. `icon` is a Tabler icon name or an .svg or .png path, for menu rows. Pass checked to make it a toggle. It is a function returning whether it is on, shown as a check in menus and icon bars. For a choice of several, add an action per option, each checked when its option is the current one.
 
+Instead of fn, pass command (a command's name, yours from extension.register_command or a built-in one) and args (the flags it always gets). The action then runs that command, and its menu rows get an option box for the command's other flags, which remembers what the user set:
+
+```
+add_action("studio.export", command="studioExport", args={"preset": "game"}, label="Export")
+```
+
 ## add_bar_item
 
 ```python
-add_bar_item(bar='toolBox', action=None, icon='', label='', kind=None, actions=None, id='', after='', before='', owner=None)
+add_bar_item(bar='toolBox', action=None, icon='', label='', kind=None, actions=None, id='', after='', before='', owner=None, icon_size=0)
 ```
 
-Add a button to an icon bar. The bars are "toolBox" (the left edge of the window), "outliner", "topBar" (the right of the menu bar, before the command search), "statusBar" (the right end of the status bar) or a bar of your own. The item comes back when Lila rebuilds its bar for a layout or mode change, and goes when its extension unloads. kind is "action" (a button running action), "menu" (a dropdown of the action ids in actions) or "separator". In actions, "" is a separator and "#Title" a section. A menu given an action too runs it on a click and opens its menu from the corner mark, when held or on a right-click. The icon is a Tabler icon name or the path of an .svg or .png file. Returns the item's id.
+Add a button to an icon bar. The bars are "toolBox" (the left edge of the window), "outliner", "topBar" (the right of the menu bar, before the command search), "statusBar" (the right end of the status bar) or a bar of your own. The item comes back when Lila rebuilds its bar for a layout or mode change, and goes when its extension unloads. kind is "action" (a button running action), "menu" (a dropdown of the action ids in actions) or "separator". In actions, "" is a separator and "#Title" a section. A menu given an action too runs it on a click and opens its menu from the corner mark, when held or on a right-click. The icon is a Tabler icon name or the path of an .svg or .png file. icon_size sets the icon's size in pixels; 0 keeps the bar's own (16 on the top bar and status bar). Returns the item's id.
 
 ## add_hotkey_layer
 
@@ -180,7 +186,7 @@ Default key bindings, {"global": {"Ctrl+K": "my.action"}}; with a mode, only whi
 add_layout(name, layout, owner=None)
 ```
 
-A read-only layout (shaped like a saved one, or {"preset": {...}}), with a layout.apply.<name> action.
+A read-only layout (shaped like a saved one, or {"preset": {...}}), with a layout.apply.<name> action. layout may also be the path of a .json file, such as one Layouts > Save Layout wrote and a studio keeps in its own repository.
 
 ## add_marking_menu
 
@@ -254,6 +260,12 @@ add_shelf(name, items, owner=None)
 
 A shelf of buttons [{"label", "icon", "target", "tooltip"}], as defaults the user can still edit.
 
+## API_VERSION
+
+```python
+API_VERSION = (1, 0)
+```
+
 ## bar_items
 
 ```python
@@ -293,6 +305,14 @@ panel(name, area='right')
 ```
 
 Decorator for a function that returns a layout (or a QWidget). show_panel(name) docks it in the main window.
+
+## panel_widget
+
+```python
+panel_widget(id)
+```
+
+The widget inside the panel `id` (one of yours from add_panel, or one of Lila's), or None while it has no dock. Look it up each time you need it rather than keeping it: Lila owns the widgets of its own panels and may rebuild what is inside them, which leaves a kept PySide object pointing at a deleted widget.
 
 ## remove_action
 

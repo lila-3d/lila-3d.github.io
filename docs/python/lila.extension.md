@@ -20,19 +20,21 @@ def initialize_extension():
 
 Commands registered while an extension loads belong to it and are removed when it unloads. The function is called with the positional args and the flags by long name. Flags not passed and without a default are left out, so Python defaults apply. Raise lila.CommandError to fail with a message.
 
-Extensions set to load at startup load before Lila's window exists. Build UI that needs the window (widgets you place yourself) from the "startupComplete" event, which runs once the window, its layout and the other extensions are ready. An extension subscribing after that (a reload, or one loaded later) is called straight away. Items added with lila.ui.add_bar_item, add_menu_item and add_panel need no waiting, because Lila places them when their bar, menu or dock appears.
+Extensions set to load at startup load before Lila's window exists. Actions, menus, menu items, bar items, panels and layouts from lila.ui need no waiting: Lila places them when their bar, menu or dock appears, keeps them through every rebuild, and removes them when the extension unloads. Code that needs the window itself (applying a layout, widgets you place yourself) goes in lila.events.when_ready(fn), which runs once the window, its layout and the other extensions are ready, or at once for a reload or a later load. Calls to applyLayout made earlier wait for that on their own.
 
 ```
 from lila import events, ui
 
-def build_window_ui(event):
+def build_window_ui():
     ...  # widgets of your own, placed with ui.main_window()
 
 def initialize_extension():
     ui.add_action("my.sync", sync, label="Sync")
     ui.add_bar_item("topBar", "my.sync", icon="refresh")
-    events.subscribe("startupComplete", build_window_ui)
+    events.when_ready(build_window_ui)
 ```
+
+Reloading an extension (reloadExtension, or a file watch) drops every module imported from its package folder, so the code on disk runs. A failed load logs the extension's name and the traceback, an event handler that raises logs the event and the extension, and an action that raises logs its label and the error.
 
 ## file_translators
 
