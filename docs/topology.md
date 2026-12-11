@@ -22,10 +22,11 @@ To edit a mesh you already have, such as a duplicate:
 | --- | --- |
 | **Shift**-drag | Live relax under the brush |
 | **Ctrl+Shift+MMB**-click a mesh | Make it the reference |
-| **Shift**+scroll | Brush size (over a strip knot: its width) |
+| **Shift**+scroll | Brush size, or a strip knot's width when over one. With the Pencil, the width of new guides (at 0 they are lines) |
 | **Shift**-click in a gap | Fill it with a face between the retopo vertices around the cursor |
-| **B**-drag | Brush size |
-| **Ctrl+Shift**-click | Delete the face, vertex, guide, knot or stroke under the cursor (**Ctrl+Alt**-click too) |
+| **B**-drag | Brush size, or with the Pencil the width of new guides |
+| **Ctrl+Shift**-click | Delete what is under the cursor (**Ctrl+Alt**-click too). A live strip, patch or other construct is deleted as one piece. After a freeze, only the clicked face or vertex is |
+| **Delete** | Delete the active construct, or the picked Pencil guide |
 | **Ctrl**+scroll over a live construct | Its main count (sides, quads along, points around) |
 | **Ctrl+Alt**+scroll over a live construct | Its second count (pattern, rows, row density) |
 | **Enter** | Freeze the active construct |
@@ -37,11 +38,12 @@ To edit a mesh you already have, such as a duplicate:
 | **Ctrl**-drag | Pencil: erase guides |
 | Click a guide, then draw over it | Pencil: redraw that part. Start and end on the guide to replace the part between; end off it to replace the rest of the guide from where you started |
 | **MMB**-drag a guide | Pencil: bend it. The brush size sets how much of the guide follows |
-| **Ctrl+MMB**-drag a guide | Pencil: move the whole guide |
+| **Ctrl+MMB**-drag a guide | Pencil: move all of it |
 | Drag inside a patch | Patch: pull its poles toward the cursor |
 | Double-click a patch | Patch: reset the pull |
 | **Shift**+scroll / **Ctrl+Shift**+scroll over a knot | Strip: width / twist there |
 | Double-click a knot | Strip: corner on or off |
+| Draw a closed line round an opening | Loops: rings of quads round a mouth, eye or nostril. Corners you draw line up through the rings. With symmetry, draw half of it, from the middle back to the middle. **Ctrl**+scroll over it for points round, **Ctrl+Alt**+scroll for more or fewer rings in the same band (Width in the toolkit widens it), **Shift**+scroll over a knot for more edges out of it, such as at a mouth corner |
 | Click an open border | Cap: fill it with a quad grid that follows the surface. **Ctrl**+scroll over it for the next layout |
 | Double-click inside a hole | Auto Region: mark the reference inside it |
 | **Ctrl**+scroll / **Ctrl+Alt**+scroll over a handle | Handles: scale / turn |
@@ -55,6 +57,8 @@ To edit a mesh you already have, such as a duplicate:
 **"The border has N edges; quads need an even count".** Add or remove one point on the border, or **Ctrl**+scroll over a free side.
 
 **"Edited by hand" in the constructs list.** The construct's faces changed outside its settings. The next setting change freezes it instead of regenerating it, so you don't lose your edits.
+
+**Loops made nothing.** The line has to close: end it near where you started.
 
 **A cylinder ring is missing.** The line has to cross the reference. The cut plane follows the line and your view direction, so draw across the limb instead of along it.
 

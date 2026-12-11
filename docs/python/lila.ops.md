@@ -9847,12 +9847,12 @@ Retopo Draw: move every point of the retopo mesh, borders included, to the close
 
 ### retopoConstruct
 
-Topology: make a live construct (patch, strip, stroke, bridge, sweep, cylinder or auto region) on the retopo mesh, or change one by id. Its faces are regenerated from the new spec and settled on the reference. A construct whose faces were edited by hand since is frozen instead (left as plain geometry). Returns {mesh, id, faces, variants, sideCounts, frozen}.
+Topology: make a live construct (patch, strip, stroke, bridge, sweep, cylinder, auto region or loops) on the retopo mesh, or change one by id. Its faces are regenerated from the new spec and settled on the reference. A construct whose faces were edited by hand since is frozen instead (left as plain geometry). Returns {mesh, id, faces, variants, sideCounts, frozen}.
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `mesh` |  | str |  | Retopo mesh. |
-| `kind` |  | str | `'patch'` | What to make: patch, strip, stroke, bridge, sweep, cylinder or region. |
+| `kind` |  | str | `'patch'` | What to make: patch, strip, stroke, bridge, sweep, cylinder, region or loops. |
 | `spec` |  | Any |  | The construct's inputs and settings, in world space. See the Topology docs per kind. |
 | `id` |  | int | `0` | The construct to change; 0 makes a new one. |
 | `edgeLength` |  | float | `0.0` | Edge length for counts left on auto, cm; 0 takes a fortieth of the reference's size. |
@@ -9988,7 +9988,7 @@ Topology: replace the retopo mesh's guides, the planning lines the Pencil draws.
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `mesh` |  | str |  | Retopo mesh. |
-| `guides` |  | list |  | Each a dict: points (world [x, y, z] list), color ([r, g, b] sRGB 0-1), closed. |
+| `guides` |  | list |  | Each a dict: points (world [x, y, z] list), color ([r, g, b] sRGB 0-1), closed, width (world units; 0 or missing draws a line). |
 | `reference` |  | str |  | Reference mesh, connected so the topology tools resume on this pair later. |
 | `create` |  | bool | `False` | Create the mesh if it doesn't exist (taking the reference's symmetry). |
 
