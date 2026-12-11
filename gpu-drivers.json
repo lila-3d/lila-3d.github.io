@@ -1,7 +1,7 @@
 {
  "format": "lila-gpu-drivers",
  "version": 1,
- "updated": "2026-12-05T09:05:58Z",
+ "updated": "2026-12-11T05:57:59Z",
  "vendors": {
   "0x10DE": {
    "name": "NVIDIA",
@@ -825,6 +825,11 @@
      "match": "\\bArc\\b",
      "download": "https://www.intel.com/content/www/us/en/download/785597/intel-arc-graphics-windows.html",
      "releases": [
+      {
+       "windows": "32.0.101.9261",
+       "name": "101.9261",
+       "date": "2026-12-11"
+      },
       {
        "windows": "32.0.101.9175",
        "name": "101.9175",

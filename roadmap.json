@@ -441,6 +441,15 @@
           "body": [
             "Break meshes apart and simulate them falling. The result is baked, so Unreal doesn't have to simulate it at runtime."
           ]
+        },
+        {
+          "id": "flurry",
+          "title": "Flurry",
+          "status": "dev",
+          "docs": "particles",
+          "body": [
+            "Build particle effects from nodes, such as tears that run down an animated face, sparks that bounce off a wall, or rain that splashes. Export them to USD or Alembic, or send them to Unreal as a Niagara system that plays in sync with the animation."
+          ]
         }
       ]
     },

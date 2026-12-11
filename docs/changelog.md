@@ -2,6 +2,25 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.27.0 - 2026-12-11
+
+- Debevel collapses baked bevels to sharp edges, and Auto Bevel can bevel them again live
+- Topology Loops mode draws rings of quads around a mouth, eye or nostril
+- Topology Pencil shows guide width bands and has a guide opacity setting
+- In Topology Pencil you can redraw part of a picked guide, and a middle-mouse drag bends a guide
+- Topology strips get narrower in tight turns so they don't fold over
+- Topology draws the symmetry plane as a red line along the reference mesh
+- Ctrl+Shift-click or Delete removes a whole live topology construct
+- Mirrored topology no longer makes far-side faces that only touch the symmetry plane
+- Extensions can run a userReady.py when Lila is ready, add command actions with option boxes and ship studio layouts, and they can check API_VERSION
+- Preferences are regrouped into fewer tabs, with new Tools and Animation tabs, and settings that depend on another one grey out when it is off
+- When you make something a Show toggle and hide it, the viewport tells you which key shows it again
+- Icon files take the theme colour at any size and reload when you edit them
+- Replies to your reports show as a status bar button until you read them in My Reports
+- The Guide drawer opens over the viewport
+- Fixed a crash when picking a retopo pair with its roles swapped
+- Top bar items no longer flicker when an extension adds a menu
+
 ## 0.26.0 - 2026-12-11
 
 - NeDO: a learned cloth and soft-body solver, picked per garment in the Cloth Solver option box, on the CPU and GPU

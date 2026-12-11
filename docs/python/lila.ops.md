@@ -349,18 +349,6 @@ Turn the object so aimVector points at its targets and upVector leans toward the
 | `offset` | `o` | tuple[float, float, float] |  | Rotation offset, degrees xyz. |
 | `skip` | `sk` | list |  | Axes left alone. |
 
-### aliases
-
-Old names of renamed public things, so saved calls and lessons keep working. With add, registers one: aliases(add=['command', 'oldName', 'newName', '0.28.0']).
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `kind` |  | str |  | Only aliases of this kind (command, flag, action, panel, nodeType, attr). |
-| `add` |  | list |  | [kind, old, new, since]: registers an alias for this session. |
-| `resolve` |  | list |  | [kind, name]: the current name, or None. |
-
-Not undoable.
-
 ### alignRetargetPose
 
 Set a retargeter's retarget poses: align the target's chains to point where the source's do, or capture either skeleton's current pose.
@@ -2128,16 +2116,6 @@ The scene's colour management node, created if it has none. With flags, sets the
 | `display` | `dsp` | str |  | OCIO display. Empty for the config's default. |
 | `view` | `vw` | str |  | OCIO view. Empty for the display's default. |
 | `look` | `lk` | str |  | OCIO look. Empty for none. |
-
-### compatCheck
-
-Public names a release had that are gone now without an alias in resources/aliases.json, one line each. Empty when nothing was lost.
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `dir` |  | str |  | The folder of release dumps. compat/releases in the source tree when left out. |
-
-Not undoable.
 
 ### componentExport
 
@@ -6448,197 +6426,6 @@ Set a post process's lens flare, streaks and dirt to a lens type. Spherical Prim
 | `node` | `n` | str |  | The post process. Defaults to the active one (created if needed). |
 | `camera` | `cam` | str |  | Also set this camera's anamorphicSqueeze and apertureBlades to match the lens. |
 
-### lessonDraft
-
-The lesson draft being edited, or open a saved lesson (by id or package folder) as the draft.
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `open` |  | str |  | A lesson id or package folder to edit. |
-| `close` |  | bool | `False` | Drop the draft. |
-
-Not undoable.
-
-### lessonEdit
-
-Edit the lesson draft. Flags named lesson... and the summary, minutes, author and licence apply to the whole lesson. The others apply to the step named by `step`.
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `step` |  | str |  | The step to edit. |
-| `title` |  | str |  | The step's title. |
-| `text` |  | str |  | The step's instruction text, with {action:...} and {attr:...} tokens. |
-| `hints` |  | list |  | The step's hints. |
-| `check` |  | str |  | A check id of the step. |
-| `checkState` |  | str |  | accepted, rejected or suggested. |
-| `checkParams` |  | Any |  | New params for the check (a dict). |
-| `addCheck` |  | Any |  | {type, params}: adds an accepted check to the step. |
-| `target` |  | str |  | A target id of the step. |
-| `targetAccepted` |  | bool |  | Whether Show me points at the target. |
-| `addTarget` |  | Any |  | {kind, id}: adds an accepted target. |
-| `trim` |  | list |  | Solution call indices to remove. Later checkpoints are replayed. |
-| `mergeStep` |  | bool | `False` | Fold the step into the one before it. |
-| `deleteStep` |  | bool | `False` | Drop the step. The steps after it are replayed from the one before. |
-| `splitChapter` |  | bool | `False` | Start a new chapter at the step. |
-| `mergeChapter` |  | bool | `False` | Merge the step's chapter into the one before it. |
-| `chapterTitle` |  | str |  | Rename the step's chapter. |
-| `autoChapter` |  | bool | `False` | Regroup every step into chapters. |
-| `lessonTitle` |  | str |  | The lesson's title. |
-| `lessonId` |  | str |  | The lesson's id. |
-| `summary` |  | str |  | The lesson's one-line summary. |
-| `minutes` |  | int |  | About how long the lesson takes. |
-| `author` |  | str |  | Who made it. |
-| `licence` |  | str |  | Its licence, such as CC-BY-4.0. |
-| `thumbnail` |  | str |  | An image file for the lesson's card. Saving copies it into the package. |
-| `presenter` |  | Any |  | How the lesson presents, merged in: autoAdvance, offerHints, offerShowMe, offerDoIt, showAccuracy (true or false), mode (follow or makeItYours), modeLocked. |
-
-Not undoable.
-
-### lessonFromRecording
-
-Cut a recording into a lesson draft: markers become steps, steps group into chapters, and checks are suggested from what each step changed. The draft is what lessonEdit and lessonSave work on.
-
-**Objects:** [recordingDir]
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `id` |  | str |  | Lesson id, made from the title when left out. |
-| `title` |  | str |  | Lesson title. |
-| `includeAgent` |  | bool | `False` | Keep commands an agent ran over MCP (labelled in the journal). |
-| `autoChapter` |  | bool | `True` | Group steps into chapters by the kind of work. |
-
-Not undoable.
-
-### lessonInfo
-
-One lesson in full (chapters, steps with text, checks and solutions) plus its health check.
-
-**Objects:** lessonId
-
-Not undoable.
-
-### lessonNote
-
-Notes on a recording's timeline, one layer per author, for reviewing a take or someone else's. Returns every author's notes by time.
-
-**Objects:** [recordingDir]
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `time` |  | float |  | Seconds into the recording. |
-| `text` |  | str |  | With time: add this note. |
-| `remove` |  | bool | `False` | With time: remove your note there. |
-| `author` |  | str |  | The layer to write. Your user name when left out. |
-
-Not undoable.
-
-### lessonProgress
-
-Your progress in a lesson: steps done (by step id), the current step and your saved scene.
-
-**Objects:** lessonId
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `reset` |  | bool | `False` | Forget the progress and start the lesson over next time. |
-
-Not undoable.
-
-### lessonRecord
-
-Record a lesson take: what you do, markers between steps, and checkpoint scenes. Returns the recorder's status.
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `start` |  | bool | `False` | Start recording. |
-| `stop` |  | bool | `False` | Stop and save the recording. |
-| `marker` |  | str |  | Drop a step boundary here, with this note (empty for none). |
-| `dir` |  | str |  | With start: the folder to record into. A new one under recordings when left out. |
-| `interval` |  | float | `180.0` | With start: seconds between periodic checkpoints. |
-
-Not undoable.
-
-### lessonReplay
-
-Read a recording back: its checkpoints and markers, or the scene as it was at a time or checkpoint (opens the checkpoint before it and replays the commands up to it).
-
-**Objects:** recordingDir
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `time` |  | float |  | Seconds into the recording to show. |
-| `checkpoint` |  | int |  | A checkpoint index to open. |
-
-Not undoable.
-
-### lessonRerecord
-
-Re-record one step of the draft. Start opens the step's start checkpoint and records. Stop puts the new take in place of the step and replays the steps after it.
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `step` |  | str |  | With start: the step to re-record. |
-| `start` |  | bool | `False` | Open the step's start and record. |
-| `stop` |  | bool | `False` | Stop and use the take. |
-| `cancel` |  | bool | `False` | Stop and throw the take away. |
-
-Not undoable.
-
-### lessonRun
-
-Follow a lesson as a learner. Each flag is one thing a learner does in the step panel. Returns where the lesson stands, with each check's result.
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `start` |  | str |  | Start (or resume) this lesson. |
-| `fresh` |  | bool | `False` | With start: from the beginning, not where you left off. |
-| `next` |  | bool | `False` | On to the next step (once the step passes). |
-| `back` |  | bool | `False` | Back a step. |
-| `closeEnough` |  | bool | `False` | Count the step as done and move on. |
-| `doIt` |  | bool | `False` | Do it for me: replay the step's solution. |
-| `chapter` |  | int |  | Skip to this chapter (0 based), opening its start. |
-| `step` |  | str |  | Go to this step. |
-| `check` |  | bool | `False` | Run the step's checks now. |
-| `mode` |  | str |  | follow runs every check. makeItYours runs only the structural ones. |
-| `pause` |  | bool | `False` | Pause (saves your scene). |
-| `resume` |  | bool | `False` | Resume after a pause. |
-| `stop` |  | bool | `False` | Stop the lesson (saves your scene). |
-
-Not undoable.
-
-### lessons
-
-Every Apprentice lesson Lila found: id, title, source, chapters, steps, minutes and the learner's progress.
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `rescan` |  | bool | `False` | Read the lesson folders again first. |
-
-Not undoable.
-
-### lessonSave
-
-Save the lesson draft as a package: in your lessons folder, or with builtin=True into resources/lessons/<id> of the source tree (and beside the binaries) so it ships with Lila. Returns the package folder.
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `builtin` |  | bool | `False` | Add it to Lila's built-in lessons. |
-| `dir` |  | str |  | A folder to save the package under instead. |
-
-Not undoable.
-
-### lessonVerify
-
-Check a lesson still works: every reference resolves, and each step's solution replayed from its start checkpoint passes its checks. Replaces the open scene unless healthOnly.
-
-**Objects:** lessonId or packageDir
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `healthOnly` |  | bool | `False` | Resolve references only; don't replay. |
-
-Not undoable.
-
 ### light
 
 Create a light. Returns its path. Flags left out keep the light's defaults.
@@ -9567,16 +9354,6 @@ Make Explorer open Lila's scenes (.lila, .lilaa) and the given import formats wi
 | --- | --- | --- | --- | --- |
 | `scenes` |  | bool | `True` | Register .lila and .lilaa. |
 | `dryRun` |  | bool | `False` | Return {key: {name: value}} for HKCU\Software\Classes without writing. |
-
-Not undoable.
-
-### registryDump
-
-Lila's public names: built-in commands with their flags and node types with their attrs, plus actions and panels when the UI is loaded. A release commits it to compat/releases/<version>/registry.json.
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `path` |  | str |  | Write it to this file as well as returning it. |
 
 Not undoable.
 
@@ -25048,7 +24825,7 @@ projection utm (default) or enu reprojects to metres. local flattens degrees. Co
 | `bareEarthHeight` | `beh` | float | `4000.0` | Tallest object removed, cm. |
 | `bareEarthMask` | `bem` | str |  | Only where this mask is. |
 | `amplify` | `am` | int | `1` | Refine with erosion: 2, 4 or 8 samples per data sample; 1 is off. |
-| `amplifyDetail` | `ad` | float | `0.5` | Strength of the added detail. |
+| `amplifyDetail` | `ad` | float | `0.35` | Strength of the added detail. |
 | `cache` | `ca` | str |  | Tile cache folder. The default is the workspace's terrain/dem_cache. |
 | `offline` | `off` | bool | `False` | Use cached tiles only. |
 | `name` | `n` | str | `'Terrain'` | Name of the mesh. |
