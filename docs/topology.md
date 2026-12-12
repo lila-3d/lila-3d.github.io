@@ -48,6 +48,10 @@ To edit a mesh you already have, such as a duplicate:
 | Double-click inside a hole | Auto Region: mark the reference inside it |
 | **Ctrl**+scroll / **Ctrl+Alt**+scroll over a handle | Handles: scale / turn |
 
+## Fill the rest
+
+When the parts you want to place by hand are built, click **Fill Rest** in the toolkit (or **Topology > Fill Rest**). Lila runs Quad Remesh over the reference and keeps your retopo faces. The remesh follows your Pencil guides and is welded to your faces along their borders. It takes Quad Remesh's settings and presets, so open its option box to set Target Faces. Target Faces counts the whole reference. First, **Grow Borders** adds rows round each piece you built, with the same number of points, until they reach the remesh's face size or meet another piece. Where two pieces meet, such as an eye ring and the mouth, the strip between them is joined with a row of faces. Your loops carry on outward before the remesh takes over. The inner border of a ring, such as an eye socket or the mouth, stays open.
+
 ## Quad Remesh
 
 **Topology > Quad Remesh** rebuilds the selected mesh as quads automatically. See [Quad Remesh](quad-remesh.md).
@@ -61,6 +65,10 @@ To edit a mesh you already have, such as a duplicate:
 **Loops made nothing.** The line has to close: end it near where you started.
 
 **A cylinder ring is missing.** The line has to cross the reference. The cut plane follows the line and your view direction, so draw across the limb instead of along it.
+
+**Fill Rest made triangles and five-sided faces round your rings.** The grown rows stopped before reaching the remesh's size, usually where two pieces meet, such as an eye ring and the mouth. Raise Target Faces so the two meet closer to one to one.
+
+**Fill Rest left a border open.** The log says when a border had no remesh close enough to join. Raise Target Faces and run it again.
 
 **Auto Region ran over most of the reference.** Double-click only inside a hole closed by retopo faces all round.
 

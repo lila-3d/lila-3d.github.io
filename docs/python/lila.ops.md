@@ -10000,6 +10000,42 @@ Retopo Draw: connect a different reference mesh to the retopo mesh, so drawing c
 | `reference` |  | str |  | The new reference mesh. |
 | `create` |  | bool | `False` | Create the mesh if it doesn't exist (taking the reference's symmetry). |
 
+### retopoFillRest
+
+Topology: Quad Remesh the reference while keeping the retopo faces already built. The remesh lays an edge loop on every open border of the retopo mesh and matches its density there, then the faces over existing retopo go and the rest is welded along those borders. Target Faces counts the whole reference, as in Quad Remesh. symmetry=auto follows the retopo mesh's symmetry. Returns {mesh, faces, borders, metrics}.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `preset` |  | str | `'none'` | Starting settings for what the mesh is for: gameCharacter, midPoly, hero, stylized, hardSurface, prop. Can also be the name of a preset saved from the option box. Flags set to other than their default win. |
+| `method` |  | str | `'flow'` | With flow, quads follow the shape and loops run unbroken between a few poles. grid is a straight grid over an open sheet seen from one side (terrain tiles, panels), flow otherwise. |
+| `targetFaces` |  | int | `3000` | Approximate face count. |
+| `countTolerance` |  | float | `0.1` | Retry at a corrected size until the face count is within this fraction of targetFaces; 0 takes the first try. |
+| `timeout` |  | float | `0.0` | Seconds before giving up with an error saying how far it got, leaving the scene as it was; 0 waits until done or aborted. |
+| `targetEdgeLength` |  | float | `0.0` | Edge length, cm. Overrides targetFaces when positive. |
+| `adaptivity` |  | float | `0.25` | 0 uniform, 1 much denser where curved. Painted point 'density' multiplies it. |
+| `useHardEdges` |  | bool | `True` | Follow edges marked hard. |
+| `sharpAngle` |  | float | `40.0` | Also follow creases sharper than this, degrees. Negative turns it off. |
+| `symmetry` |  | str | `'auto'` | auto follows the retopo mesh's symmetry; off, x, y or z remesh half and mirror. |
+| `middleSmoothing` |  | float | `0.0` | With symmetry, fills a groove along the middle edge loop (a sternum, a spine) so the rows cross it level: 0 follows the source, 1 smooths six faces either side. |
+| `guides` |  | list |  | Curves, or meshes whose edges trace lines, that the edge flow turns to follow. Draw them on the mesh with Curves > Pencil Curve (S draws on the surface). |
+| `guidePoints` |  | list |  | Guide polylines as lists of world [x, y, z]. |
+| `featureGuides` |  | list |  | Curves, or meshes whose edges trace lines, that get an edge loop laid exactly on them, like a hard edge. Draw them as for guides. |
+| `featureGuidePoints` |  | list |  | Feature guide polylines as lists of world [x, y, z]. |
+| `densityHandles` |  | list |  | Local face size as {position: world [x, y, z], radius, scale}: scale times the edge length at the centre (0.35 to 2.8), easing out to the radius. |
+| `pureQuads` |  | bool | `True` | All quads. False allows a few triangles and pentagons. |
+| `jointDensity` |  | float | `0.0` | Extra faces at joints, armpits and finger webs, where the mesh bends: 0 none, 1 about three times as dense there. |
+| `jointDensityReach` |  | float | `6.0` | How far Joint Density's extra faces reach from a fold, in faces. Lower keeps them tight to the joint. |
+| `jointPoleAvoidance` |  | float | `30.0` | Keeps poles out of joints, armpits and finger webs. Higher pushes them further onto flatter parts. 0 is off. |
+| `edgesAround` |  | int | `12` | Thin round parts of a closed shape, like fingers, get at least this many edges round them, at the cost of faces elsewhere; 0 off. |
+| `resolveGaps` |  | bool | `True` | Finer where the surface comes close to itself across a gap (a ball in a pocket), so the gap isn't bridged. It adds faces. |
+| `poles` |  | list |  | The poles the edge flow turns at, as {position: world [x, y, z], valence: 3 or 5}, and nowhere else. Start from retopoPoles. On a closed shell (4 - valence) must sum to what retopoPoles reports. |
+| `mesh` |  | str |  | Retopo mesh. |
+| `reference` |  | str |  | Reference mesh, connected so the topology tools resume on this pair later. |
+| `create` |  | bool | `False` | Create the retopo mesh if it doesn't exist. |
+| `relaxIterations` |  | int | `6` | Tangential relax passes on the surface. |
+| `growBorders` |  | bool | `True` | Grow rows out from each retopo border first, keeping its point count, until they reach the remesh's edge length or meet other faces. The hand-built loops carry on instead of stopping at a seam. |
+| `growRows` |  | int | `16` | Most rows grown from a border. |
+
 ### retopoPoles
 
 The poles quadRemesh's edge flow would turn at with these options, without remeshing: where each one is and its valence (3 or 5). Move, add or remove them and pass them back as quadRemesh(poles=...). Also returns, per closed shell, what (4 - valence) over its poles has to sum to.
