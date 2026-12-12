@@ -42,6 +42,41 @@ The full set that compiles to nodes:
 
 These compile to rig math nodes. They evaluate as fast as nodes, show in the node editor and run in Unreal. Anything else (other functions, lists, chained comparisons) runs as Python each time an input changes, with `time` and `frame` in scope. That's slower and only works in Lila.
 
+## Python nodes
+
+For more than one number, use a **pythonExpression** node. It reads and writes floats, ints, bools, vectors, matrices and strings, and one node can set several outputs. A port can be a type or a plug, and a plug is connected for you and decides the port's type:
+
+```python
+pythonExpression(name="aimer",
+    inputs={"target": "ctrl.worldMatrix", "gain": "float"},
+    outputs={"aim": "box.offsetParentMatrix", "tip": "vector"},
+    code="""
+pos = target.get_origin() * gain
+aim = Matrix.make_translation(pos)
+tip = pos + Vector(0, 10, 0)
+""")
+```
+
+Each input is a variable with the port's name, and assigning to an output's name sets it. Vectors and matrices arrive as `Vector` and `Matrix` from `lila.math`. `time`, `frame` and the `math` module's functions are in scope too. You can also add ports in the Attribute Editor with **Add Attribute**: tick **Output** for an output. `pythonExpression("aimer", query=True)` lists the ports, and `remove=["tip"]` deletes one.
+
+### Keeping state between frames
+
+Turn on **Stateful** and the code gets a `state` dict that is passed from one frame to the next. On the start frame `state` is empty and `first` is `True`. `dt` is the length of a frame in seconds. Use it for springs, counters and smoothing:
+
+```python
+pythonExpression(name="lag", stateful=True, startFrame=1,
+    inputs={"target": "ctrl.ty"}, outputs={"follow": "box.ty"},
+    code="""
+if first:
+    state["y"], state["v"] = target, 0.0
+state["v"] += ((target - state["y"]) * 120 - state["v"] * 8) * dt
+state["y"] += state["v"] * dt
+follow = state["y"]
+""")
+```
+
+Lila runs it like its other simulations. It starts at the start frame, caches each frame, and replays from the cache when you scrub, so a frame gives the same result however you reach it. Editing the code or an input recomputes it. If a frame doesn't set an output, the output has the previous frame's value.
+
 ## In Unreal
 
 Send the character (**Send to Unreal**, kind skeletal), select its root and choose **File > Send Expression Rig to Unreal**. Lila makes `CR_<name>_Expressions`, a Control Rig with one **Lila Expression** node per expression, and `ABP_<name>_Expressions`, a post-process Anim Blueprint that runs it on the mesh. The expressions then run in game, in Sequencer and in the editor, with the same results as in Lila. Run it again after changing expressions.
@@ -70,5 +105,11 @@ unrealExpressionRig("Char")
 **"the LilaLink plugin in Unreal predates expression rigs".** Rebuild LilaLink from Lila's `ue/LilaLink`.
 
 **The mesh already has a post-process Anim Blueprint.** Lila doesn't change yours, so add a **Control Rig** node running `CR_<name>_Expressions` to it.
+
+**A Python node's error.** The node's **Error** field shows the message, with the line number when the code raised it. "the code didn't set aim" means an output was never assigned.
+
+**"state holds something pickle can't store".** `state` is saved with each cached frame, so it can only contain values `pickle` can save: numbers, strings, lists, dicts, `Vector` and `Matrix`. Functions and open files can't go in it.
+
+**A Python node runs in Lila only.** It isn't part of the Unreal expression rig. Record the channels it drives as keys before you send them.
 
 **A bone reads differently in Unreal.** Unreal bones have no pivots, so a joint with rotate or scale pivots reads and writes as if they were zero.
