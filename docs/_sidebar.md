@@ -112,6 +112,7 @@
   - [Lighting Channels](lighting-channels.md)
   - [Ink](ink.md)
   - [Rendering](rendering.md)
+  - [Timelapse](timelapse.md)
   - [Viewport renderers and Hydra](viewport-renderers.md)
 - <span class="nav-label">Pipeline and scripting</span>
   - [Change stream](change-stream.md)

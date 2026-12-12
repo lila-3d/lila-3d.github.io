@@ -23,7 +23,7 @@ renderTurntable(video="turntable.mp4", frames=120, spin="object")
 - **Images** take `####` for the frame number. `.exr` keeps the scene's light before tonemapping, for compositing.
 - **Transparent** gives PNG, TIFF and EXR an alpha channel.
 - **Video** is an `.mp4`, H.264 or HEVC, encoded on the GPU where it can be.
-- `renderPass="wireframe"` draws all edges over the picture, for breakdowns. `renderPass="id"` gives each object a flat colour from its name, for mattes.
+- **Show** in the Render toolkit draws the edges over the model, or on their own. In a script that is `renderPass="wireframe"` or `renderPass="wireOnly"`. `renderPass="id"` gives each object a flat colour from its name, for mattes.
 - Settings save with the scene, but script flags override them for that call.
 - `passes="all"` writes depth, normals, motion and Cryptomatte beside the picture in one multilayer `.exr`. See [Compositing passes](compositing-passes.md).
 
