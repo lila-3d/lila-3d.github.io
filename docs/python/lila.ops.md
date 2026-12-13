@@ -50,6 +50,7 @@ Add an attribute to objects (Maya's addAttr). Use attributeType for a single val
 | `enumName` | `en` | str |  | Enum labels, 'low:medium:high'. |
 | `keyable` | `k` | bool | `False` | Show it in the channel box, where it can be keyed. |
 | `hidden` | `h` | bool | `False` | Hide it from editors. |
+| `output` |  | bool | `False` | An output the node's code sets, read-only in editors. Only node types that compute added outputs take one, such as pythonExpression. |
 | `usedAsColor` | `uac` | bool | `False` | A double3 holding a colour: editors show a swatch. |
 | `usedAsFilename` | `uaf` | bool | `False` | A string holding a file path: editors offer a file browser. |
 | `category` |  | str |  | A heading the Attribute Editor groups it under. |
@@ -348,6 +349,18 @@ Turn the object so aimVector points at its targets and upVector leans toward the
 | `worldUpObject` | `wuo` | str |  | Object for worldUpType object / objectRotation. |
 | `offset` | `o` | tuple[float, float, float] |  | Rotation offset, degrees xyz. |
 | `skip` | `sk` | list |  | Axes left alone. |
+
+### aliases
+
+Old names of renamed public things, so saved calls and lessons keep working. With add, registers one: aliases(add=['command', 'oldName', 'newName', '0.28.0']).
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `kind` |  | str |  | Only aliases of this kind (command, flag, action, panel, nodeType, attr). |
+| `add` |  | list |  | [kind, old, new, since]: registers an alias for this session. |
+| `resolve` |  | list |  | [kind, name]: the current name, or None. |
+
+Not undoable.
 
 ### alignRetargetPose
 
@@ -2116,6 +2129,16 @@ The scene's colour management node, created if it has none. With flags, sets the
 | `display` | `dsp` | str |  | OCIO display. Empty for the config's default. |
 | `view` | `vw` | str |  | OCIO view. Empty for the display's default. |
 | `look` | `lk` | str |  | OCIO look. Empty for none. |
+
+### compatCheck
+
+Public names a release had that are gone now without an alias in resources/aliases.json, one line each. Empty when nothing was lost.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `dir` |  | str |  | The folder of release dumps. compat/releases in the source tree when left out. |
+
+Not undoable.
 
 ### componentExport
 
@@ -6426,6 +6449,198 @@ Set a post process's lens flare, streaks and dirt to a lens type. Spherical Prim
 | `node` | `n` | str |  | The post process. Defaults to the active one (created if needed). |
 | `camera` | `cam` | str |  | Also set this camera's anamorphicSqueeze and apertureBlades to match the lens. |
 
+### lessonDraft
+
+The lesson draft being edited, or open a saved lesson (by id or package folder) as the draft.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `open` |  | str |  | A lesson id or package folder to edit. |
+| `close` |  | bool | `False` | Drop the draft. |
+
+Not undoable.
+
+### lessonEdit
+
+Edit the lesson draft. Flags named lesson... and the summary, minutes, author and licence apply to the whole lesson. The others apply to the step named by `step`.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `step` |  | str |  | The step to edit. |
+| `title` |  | str |  | The step's title. |
+| `text` |  | str |  | The step's instruction text, with {action:...} and {attr:...} tokens. |
+| `hints` |  | list |  | The step's hints. |
+| `check` |  | str |  | A check id of the step. |
+| `checkState` |  | str |  | accepted, rejected or suggested. |
+| `checkParams` |  | Any |  | New params for the check (a dict). |
+| `addCheck` |  | Any |  | {type, params}: adds an accepted check to the step. |
+| `target` |  | str |  | A target id of the step. |
+| `targetAccepted` |  | bool |  | Whether Show me points at the target. |
+| `addTarget` |  | Any |  | {kind, id}: adds an accepted target. |
+| `trim` |  | list |  | Solution call indices to remove. Later checkpoints are replayed. |
+| `mergeStep` |  | bool | `False` | Fold the step into the one before it. |
+| `deleteStep` |  | bool | `False` | Drop the step. The steps after it are replayed from the one before. |
+| `splitChapter` |  | bool | `False` | Start a new chapter at the step. |
+| `mergeChapter` |  | bool | `False` | Merge the step's chapter into the one before it. |
+| `chapterTitle` |  | str |  | Rename the step's chapter. |
+| `autoChapter` |  | bool | `False` | Regroup every step into chapters. |
+| `lessonTitle` |  | str |  | The lesson's title. |
+| `lessonId` |  | str |  | The lesson's id. |
+| `summary` |  | str |  | The lesson's one-line summary. |
+| `minutes` |  | int |  | About how long the lesson takes. |
+| `author` |  | str |  | Who made it. |
+| `licence` |  | str |  | Its licence, such as CC-BY-4.0. |
+| `thumbnail` |  | str |  | An image file for the lesson's card. Saving copies it into the package. |
+| `presenter` |  | Any |  | How the lesson presents, merged in: autoAdvance, offerHints, offerShowMe, offerDoIt, showAccuracy (true or false), mode (follow or makeItYours), modeLocked. |
+
+Not undoable.
+
+### lessonFromRecording
+
+Cut a recording into a lesson draft: markers become steps, steps group into chapters, and checks are suggested from what each step changed. The draft is what lessonEdit and lessonSave work on.
+
+**Objects:** [recordingDir]
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `id` |  | str |  | Lesson id, made from the title when left out. |
+| `title` |  | str |  | Lesson title. |
+| `includeAgent` |  | bool | `False` | Keep commands an agent ran over MCP (labelled in the journal). |
+| `autoChapter` |  | bool | `True` | Group steps into chapters by the kind of work. |
+
+Not undoable.
+
+### lessonInfo
+
+One lesson in full (chapters, steps with text, checks and solutions) plus its health check.
+
+**Objects:** lessonId
+
+Not undoable.
+
+### lessonNote
+
+Notes on a recording's timeline, one layer per author, for reviewing a take or someone else's. Returns every author's notes by time.
+
+**Objects:** [recordingDir]
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `time` |  | float |  | Seconds into the recording. |
+| `text` |  | str |  | With time: add this note. |
+| `remove` |  | bool | `False` | With time: remove your note there. |
+| `author` |  | str |  | The layer to write. Your user name when left out. |
+
+Not undoable.
+
+### lessonProgress
+
+Your progress in a lesson: steps done (by step id), the current step and your saved scene.
+
+**Objects:** lessonId
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `reset` |  | bool | `False` | Forget the progress and start the lesson over next time. |
+
+Not undoable.
+
+### lessonRecord
+
+Record a lesson take: what you do, markers between steps, and checkpoint scenes. Returns the recorder's status.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `start` |  | bool | `False` | Start recording. |
+| `stop` |  | bool | `False` | Stop and save the recording. |
+| `marker` |  | str |  | Drop a step boundary here, with this note (empty for none). |
+| `dir` |  | str |  | With start: the folder to record into. A new one under recordings when left out. |
+| `interval` |  | float | `180.0` | With start: seconds between periodic checkpoints. |
+| `auto` |  | bool |  | With start: each edit becomes a step by itself (markers still add boundaries). Off: only markers make steps. general.json /apprentice/autoSteps when left out (on). |
+
+Not undoable.
+
+### lessonReplay
+
+Read a recording back: its checkpoints and markers, or the scene as it was at a time or checkpoint (opens the checkpoint before it and replays the commands up to it).
+
+**Objects:** recordingDir
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `time` |  | float |  | Seconds into the recording to show. |
+| `checkpoint` |  | int |  | A checkpoint index to open. |
+
+Not undoable.
+
+### lessonRerecord
+
+Re-record one step of the draft. Start opens the step's start checkpoint and records. Stop puts the new take in place of the step and replays the steps after it.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `step` |  | str |  | With start: the step to re-record. |
+| `start` |  | bool | `False` | Open the step's start and record. |
+| `stop` |  | bool | `False` | Stop and use the take. |
+| `cancel` |  | bool | `False` | Stop and throw the take away. |
+
+Not undoable.
+
+### lessonRun
+
+Follow a lesson as a learner. Each flag is one thing a learner does in the step panel. Returns where the lesson stands, with each check's result.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `start` |  | str |  | Start (or resume) this lesson. |
+| `fresh` |  | bool | `False` | With start: from the beginning, not where you left off. |
+| `next` |  | bool | `False` | On to the next step (once the step passes). |
+| `back` |  | bool | `False` | Back a step. |
+| `closeEnough` |  | bool | `False` | Count the step as done and move on. |
+| `doIt` |  | bool | `False` | Do it for me: replay the step's solution. |
+| `chapter` |  | int |  | Skip to this chapter (0 based), opening its start. |
+| `step` |  | str |  | Go to this step. |
+| `check` |  | bool | `False` | Run the step's checks now. |
+| `mode` |  | str |  | follow runs every check. makeItYours runs only the structural ones. |
+| `pause` |  | bool | `False` | Pause (saves your scene). |
+| `resume` |  | bool | `False` | Resume after a pause. |
+| `stop` |  | bool | `False` | Stop the lesson (saves your scene). |
+
+Not undoable.
+
+### lessons
+
+Every Apprentice lesson Lila found: id, title, source, chapters, steps, minutes and the learner's progress.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `rescan` |  | bool | `False` | Read the lesson folders again first. |
+
+Not undoable.
+
+### lessonSave
+
+Save the lesson draft as a package: in your lessons folder, or with builtin=True into resources/lessons/<id> of the source tree (and beside the binaries) so it ships with Lila. Returns the package folder.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `builtin` |  | bool | `False` | Add it to Lila's built-in lessons. |
+| `dir` |  | str |  | A folder to save the package under instead. |
+
+Not undoable.
+
+### lessonVerify
+
+Check a lesson still works: every reference resolves, and each step's solution replayed from its start checkpoint passes its checks. Replaces the open scene unless healthOnly.
+
+**Objects:** lessonId or packageDir
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `healthOnly` |  | bool | `False` | Resolve references only; don't replay. |
+
+Not undoable.
+
 ### light
 
 Create a light. Returns its path. Flags left out keep the light's defaults.
@@ -7623,7 +7838,8 @@ Set how objects draw and whether the viewport can pick them. Its children take e
 | `castsShadows` | `csh` | bool |  | Cast shadows. |
 | `receiveShadows` | `rcsh` | bool |  | Have shadows fall on it. |
 | `renderable` | `rnd` | bool |  | Draw in renders. |
-| `toggle` | `tg` | str |  | Flip this state. Every object ends up the same: changed from the default unless they all were already. One of `lock`, `template`, `boundingBox`, `castsShadows`, `receiveShadows`, `renderable`. |
+| `alwaysInTimelapse` | `ait` | bool |  | Show in every frame of a timelapse, as it is now. |
+| `toggle` | `tg` | str |  | Flip this state. Every object ends up the same: changed from the default unless they all were already. One of `lock`, `template`, `boundingBox`, `castsShadows`, `receiveShadows`, `renderable`, `alwaysInTimelapse`. |
 
 ### objExists
 
@@ -8023,6 +8239,98 @@ Make the object follow the weighted blend of its targets' translation and rotati
 | `name` | `n` | str |  | Name for a new constraint. |
 | `skipTranslate` | `st` | list |  | Axes left alone, e.g. ["y"]. |
 | `skipRotate` | `sr` | list |  | Axes left alone. |
+
+### particleAddDisplay
+
+Give a particle simulation a Particle Display node after its Simulation zone, for its viewport drawing settings. Returns the node.
+
+**Objects:** mesh
+
+### particleBakeTextures
+
+Bake a particle simulation into cache textures: one row per particle, one column per frame, for playback in Unreal.
+
+Writes T_<name>_Pos, T_<name>_Rot and T_<name>_Col as float EXR, and <name>.particles.json with the counts, frame rate, bounds and each row's id and frames alive. Returns the files written.
+
+**Objects:** mesh
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `start` |  | int |  | First frame. Defaults to the playback range's. |
+| `end` |  | int |  | Last frame. Defaults to the playback range's. |
+| `folder` |  | str |  | Folder for the textures and layout. Defaults to the Unreal link's cache folder. |
+| `name` |  | str |  | Base name of the files. Defaults to the mesh's. |
+| `unrealAxes` |  | bool | `True` | Write positions and rotations in Unreal's axes (Z up). |
+
+Not undoable.
+
+### particleCache
+
+Save a particle simulation to disk, one file per frame, and play it from there. Edits upstream no longer change it until particleClearCache. Returns the folder.
+
+**Objects:** mesh
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `start` |  | int |  | First frame. Defaults to the playback range's. |
+| `end` |  | int |  | Last frame. Defaults to the playback range's. |
+
+Not undoable.
+
+### particleClearCache
+
+Drop a particle simulation's disk cache, so it simulates again.
+
+**Objects:** mesh
+
+Not undoable.
+
+### particleCreate
+
+Make a particle simulation from a preset: a Simulation zone of particle nodes applied to the emitter mesh.
+
+Presets: tears, sweatFlick, sparks, dustKick, rain, snow, confetti, spray. The emitter is the first selected mesh (a new one when none is), and a second selected mesh is the collider for presets that collide (the emitter itself otherwise). Rate is exposed on the modifier, to key or drive. Returns the group, modifier and emitter.
+
+**Objects:** emitter [collider]
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `preset` | `p` | str | `'tears'` | Which preset. |
+
+### particleExportAlembic
+
+Write a particle simulation to Alembic: an OPoints with positions, ids, velocities and widths per frame, and Cd, Alpha, age and orient as arbitrary parameters. Returns the file.
+
+**Objects:** mesh
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `start` |  | int |  | First frame. Defaults to the playback range's. |
+| `end` |  | int |  | Last frame. Defaults to the playback range's. |
+| `file` | `f` | str |  | The .abc to write. |
+
+Not undoable.
+
+### particleExportUsd
+
+Write a particle simulation to USD: a Points prim (or a PointInstancer) with points, ids, velocities, widths and primvars per frame, in Lila's axes (Y up, cm). Returns the file.
+
+**Objects:** mesh
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `start` |  | int |  | First frame. Defaults to the playback range's. |
+| `end` |  | int |  | Last frame. Defaults to the playback range's. |
+| `file` | `f` | str |  | The .usda to write. |
+| `instancer` |  | bool | `False` | Write a PointInstancer of a unit sphere instead of Points. |
+
+Not undoable.
+
+### particleSetCollider
+
+Make a particle simulation collide with another mesh instead of its emitter. Collide and Stick and Slide read it.
+
+**Objects:** mesh collider
 
 ### pasteKey
 
@@ -9165,6 +9473,23 @@ Put objects (the selection by default) on a turntable: the selected turntable, o
 
 **Objects:** objects
 
+### pythonExpression
+
+Make a pythonExpression node, or edit the one given: Python computing outputs from typed inputs. pythonExpression(code='aim = Matrix(...)', inputs={'target': 'ctrl.worldMatrix', 'gain': 'float'}, outputs={'aim': 'box.offsetParentMatrix'}). A port is a type (float, int, bool, vector, matrix, string) or a plug to connect, which gives the type. stateful=True keeps state from frame to frame. Returns the node, or with query its code, ports and settings.
+
+**Objects:** node
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `name` | `n` | str |  | Name for a new node. |
+| `code` | `c` | str |  | The Python. |
+| `inputs` | `i` | Any |  | Inputs to add: {name: type or 'node.attr'}. Plugs are connected into them. |
+| `outputs` | `o` | Any |  | Outputs to add: {name: type or 'node.attr'}. They are connected to the plugs. |
+| `remove` | `rm` | list |  | Ports to delete, by name. |
+| `stateful` | `st` | bool |  | Keep state from frame to frame (state, first and dt in the code). |
+| `startFrame` | `sf` | int |  | Stateful: the frame state starts empty. Defaults to the playback start. |
+| `query` | `q` | bool | `False` | Return {node, code, inputs, outputs, stateful, startFrame, error}. |
+
 ### quadRemesh
 
 Auto quad remesh. Makes a new all-quad mesh whose edge flow follows curvature, hard edges and guide curves, at about the target face count, optionally with UVs and normals transferred from the source. Open borders, sharp creases and their corners and cone tips are kept. Where the layout folds at a part too thin or tight for the requested size (a strip narrower than the edge length) it retries finer. The face count can then be higher. The kept source is hidden. Runs off the UI thread with a cancellable progress bar, and gives up after timeout= seconds with an error saying how far it got, changing nothing. Returns {name, metrics, layout, attempts: [{layout, faces, defects, irregular}] for every layout tried, notes: where the result departs from what was asked}. With poles= it also returns where each pole ended up, {point, position, valence, valenceMatched}, or null where none came out near it.
@@ -9354,6 +9679,16 @@ Make Explorer open Lila's scenes (.lila, .lilaa) and the given import formats wi
 | --- | --- | --- | --- | --- |
 | `scenes` |  | bool | `True` | Register .lila and .lilaa. |
 | `dryRun` |  | bool | `False` | Return {key: {name: value}} for HKCU\Software\Classes without writing. |
+
+Not undoable.
+
+### registryDump
+
+Lila's public names: built-in commands with their flags and node types with their attrs, plus actions and panels when the UI is loaded. A release commits it to compat/releases/<version>/registry.json.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `path` |  | str |  | Write it to this file as well as returning it. |
 
 Not undoable.
 
@@ -9658,7 +9993,8 @@ Render one frame of the scene through a camera, with the post process and lens, 
 | `samples` | `s` | int |  | Jittered frames averaged per picture: antialiasing, depth of field and motion blur; 64 by default. |
 | `motionBlur` | `mb` | bool |  | Blur what moves across the camera's shutter. |
 | `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, exr, psd). |
-| `renderPass` | `rp` | str | `'beauty'` | beauty; wireframe (beauty with every edge drawn, for breakdowns); or id (each object a flat colour from its path, for compositing mattes). |
+| `renderPass` | `rp` | str |  | beauty, wireframe (beauty with every edge drawn, for breakdowns), wireOnly (the edges alone, seen through), or id (each object a flat colour from its path, for compositing mattes). The Render panel's choice by default. |
+| `wireColor` | `wc` | list |  | Edge colour for wireframe and wireOnly, linear [r, g, b]. Near black by default. |
 | `passes` | `ps` | str |  | Compositing passes beside the beauty in a multilayer EXR, comma separated: depth, normal, motion, cryptoObject, cryptoMaterial, or all. |
 | `path` | `p` | str |  | Image to write: png, jpg, tga, tif, exr (linear light) or psd. The Render panel's images, numbered, when left out. |
 | `frame` | `f` | float |  | Frame to render. Default is the current one. |
@@ -9695,7 +10031,8 @@ Render a frame range through a camera into an image sequence, an .mp4, or both. 
 | `samples` | `s` | int |  | Jittered frames averaged per picture: antialiasing, depth of field and motion blur; 64 by default. |
 | `motionBlur` | `mb` | bool |  | Blur what moves across the camera's shutter. |
 | `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, exr, psd). |
-| `renderPass` | `rp` | str | `'beauty'` | beauty; wireframe (beauty with every edge drawn, for breakdowns); or id (each object a flat colour from its path, for compositing mattes). |
+| `renderPass` | `rp` | str |  | beauty, wireframe (beauty with every edge drawn, for breakdowns), wireOnly (the edges alone, seen through), or id (each object a flat colour from its path, for compositing mattes). The Render panel's choice by default. |
+| `wireColor` | `wc` | list |  | Edge colour for wireframe and wireOnly, linear [r, g, b]. Near black by default. |
 | `passes` | `ps` | str |  | Compositing passes beside the beauty in a multilayer EXR, comma separated: depth, normal, motion, cryptoObject, cryptoMaterial, or all. |
 | `path` | `p` | str |  | Images to write, #### standing for the frame number (added when missing). |
 | `video` | `v` | str |  | An .mp4 to encode the frames into. |
@@ -9705,6 +10042,42 @@ Render a frame range through a camera into an image sequence, an .mp4, or both. 
 | `start` | `st` | float |  | First frame. Default is the playback range's. |
 | `end` | `en` | float |  | Last frame. Default is the playback range's. |
 | `step` | `by` | float |  | Frames between renders (1 by default). |
+
+Not undoable.
+
+### renderTimelapse
+
+Render the scene's recorded undo history as a timelapse of the work, into images, an .mp4, or both, with the scene's lights, post process and render settings. Needs a recording (undoHistoryRecord). The scene is put back as it was afterwards. Returns {frames, rendered, states, path, video}. rendered is lower than frames where the picture doesn't change.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `camera` | `c` | str |  | Camera to render through. Default is the active view's camera. |
+| `width` | `w` | int |  | Pixels. Default is the scene's render resolution. |
+| `height` | `h` | int |  | Pixels. Default is the scene's render resolution. |
+| `scale` |  | float |  | Percent of the resolution (screen percentage); 100 by default. |
+| `samples` | `s` | int |  | Jittered frames averaged per picture: antialiasing, depth of field and motion blur; 64 by default. |
+| `motionBlur` | `mb` | bool |  | Blur what moves across the camera's shutter. |
+| `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, exr, psd). |
+| `renderPass` | `rp` | str |  | beauty, wireframe (beauty with every edge drawn, for breakdowns), wireOnly (the edges alone, seen through), or id (each object a flat colour from its path, for compositing mattes). The Render panel's choice by default. |
+| `wireColor` | `wc` | list |  | Edge colour for wireframe and wireOnly, linear [r, g, b]. Near black by default. |
+| `passes` | `ps` | str |  | Compositing passes beside the beauty in a multilayer EXR, comma separated: depth, normal, motion, cryptoObject, cryptoMaterial, or all. |
+| `path` | `p` | str |  | Images to write, #### standing for the frame number. |
+| `video` | `v` | str |  | An .mp4 to encode the timelapse into. |
+| `write` | `wr` | str |  | With path and video left out: images, video or both, at the Render panel's paths. The Render panel's choice by default, else video. |
+| `codec` |  | str |  | Video codec: h264 (default) or hevc. |
+| `quality` | `q` | float |  | Video quality, 0 to 1 (0.6 by default). |
+| `framesPerStep` | `fs` | int |  | Frames each recorded state shows for, 2 by default. Ignored with duration. |
+| `duration` | `du` | float |  | Seconds the build takes in the video, skipping or holding states to fit. 0 (the default) uses framesPerStep. |
+| `undone` |  | bool |  | Show work that was later undone too, as it happened. Off by default, so the video builds straight to the result. |
+| `look` |  | str |  | final (default) keeps lights, post processes and render settings as they are now for the whole video. recorded uses each state's own. Cameras and turntables always stay as they are now. |
+| `spin` |  | str |  | none (default) renders through the camera. object, camera and lights circle the finished model's bounds as renderTurntable does. turntable turns a turntable node through the view's camera. |
+| `turns` |  | float |  | Turns over the build with spin, 1 by default. |
+| `turntable` | `tt` | str |  | The turntable for spin=turntable. Default is the selected one or the first. |
+| `pitch` |  | float |  | Orbit elevation in degrees (negative looks down), -15 by default. |
+| `yaw` |  | float |  | Starting orbit angle around the up axis in degrees, 35 by default. |
+| `hold` |  | float |  | Seconds the finished model holds at the end, 1 by default. |
+| `finale` |  | float |  | Seconds of one closing turn around the finished model after the hold, 0 (the default) for none. Uses spin, or object with spin=none. |
+| `finaleWireframe` |  | bool |  | Draw the model's edges over it during the closing turn, to show its topology. Off by default. |
 
 Not undoable.
 
@@ -9721,7 +10094,8 @@ Render a loop turning around the selection (or everything shown), framed to fit,
 | `samples` | `s` | int |  | Jittered frames averaged per picture: antialiasing, depth of field and motion blur; 64 by default. |
 | `motionBlur` | `mb` | bool |  | Blur what moves across the camera's shutter. |
 | `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, exr, psd). |
-| `renderPass` | `rp` | str | `'beauty'` | beauty; wireframe (beauty with every edge drawn, for breakdowns); or id (each object a flat colour from its path, for compositing mattes). |
+| `renderPass` | `rp` | str |  | beauty, wireframe (beauty with every edge drawn, for breakdowns), wireOnly (the edges alone, seen through), or id (each object a flat colour from its path, for compositing mattes). The Render panel's choice by default. |
+| `wireColor` | `wc` | list |  | Edge colour for wireframe and wireOnly, linear [r, g, b]. Near black by default. |
 | `passes` | `ps` | str |  | Compositing passes beside the beauty in a multilayer EXR, comma separated: depth, normal, motion, cryptoObject, cryptoMaterial, or all. |
 | `path` | `p` | str |  | Images to write, #### standing for the frame number. |
 | `video` | `v` | str |  | An .mp4 to encode the turntable into. |
@@ -14559,6 +14933,50 @@ Undo the last command.
 
 Not undoable.
 
+### undoHistoryBringBack
+
+Copy an object out of the recorded undo history into the scene as it is now, with its children, generators and any of its materials the scene lacks. An object still in the scene stays, and the copy gets a name of its own. Returns the copy.
+
+**Objects:** path
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `entry` | `e` | int |  | The step to take it from, from undoHistoryObjects. Default is the newest that has it. |
+
+Not undoable.
+
+### undoHistoryDelete
+
+Stop recording the open scene's undo history and delete its history file.
+
+Not undoable.
+
+### undoHistoryInfo
+
+The open scene's recorded undo history: {recording, path, bytes, states, entries, progression} (progression is how many states a timelapse shows without undone work).
+
+Not undoable.
+
+### undoHistoryObjects
+
+Objects the recorded undo history holds that the scene no longer has, newest first: [{path, type, missing, versions: [{entry, time, label}]}]. entry is for undoHistoryBringBack.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `all` |  | bool | `False` | List the scene's own top-level objects too, for going back to an earlier version of one. |
+
+Not undoable.
+
+### undoHistoryRecord
+
+Record the open scene's undo history: every state an undo step leaves, saved with the scene into its history file, so the steps come back when it opens again and renderTimelapse can replay the work. Kept with the scene. Returns {recording, path}.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `on` |  | bool | `True` | False stops recording. The file stays until undoHistoryDelete. |
+
+Not undoable.
+
 ### undoInfo
 
 Query or control the undo queue. openChunk/closeChunk group everything in between into one undo step.
@@ -14936,6 +15354,24 @@ Not undoable.
 ### unrealSendInk
 
 Send the scene's Line Sets to Unreal's open level as post process lines: each becomes an instance of M_LilaInk (built on MF_LilaInk, which your own post process materials can use) on an unbound post process volume labelled LilaInk. Objects a Line Set includes by name, and objects with ink off, get a custom stencil the lines read; send them first with unrealPlaceInstances. Unreal draws outlines, contours and creases; strokes and the other line types stay in Lila. Returns what was set.
+
+Not undoable.
+
+### unrealSendParticles
+
+Send a particle simulation to Unreal as a baked Niagara system that plays it back in sync.
+
+Bakes the cache textures, then LilaLink imports them and makes MF_LilaParticleCache (if missing), a material on it, a card mesh with one camera-facing quad per particle and NS_<name>, whose user parameters Time, Play Rate and Loop drive it. Returns what Unreal made.
+
+**Objects:** mesh
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `start` |  | int |  | First frame. Defaults to the playback range's. |
+| `end` |  | int |  | Last frame. Defaults to the playback range's. |
+| `folder` |  | str | `'/Game/Lila/Particles'` | Content folder for the assets. |
+| `name` |  | str |  | Asset base name. Defaults to the mesh's. |
+| `place` |  | bool | `True` | Place the system in the level at the mesh's position. |
 
 Not undoable.
 

@@ -4696,6 +4696,310 @@ Previews geometry at this point of the graph in the viewport, coloured by the va
 | `dataType` | `float`, `int`, `vector`, `color`, `bool` | `float` |  |
 | `domain` | `auto`, `point`, `edge`, `face`, `corner`, `instance` | `auto` |  |
 
+## Particles
+
+### Age and Kill Particles
+
+Type `ParticleAgeKill`.
+
+Ages particles by the step and removes those past their lifetime, those below a ground plane, those inside a kill mesh, and those where Kill is true. Removed particles are kept for one step as death events, which Spawn on Event reads.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `killMesh` | geometry | input |  | A closed mesh: particles inside it are removed. |
+| `kill` | bool | input, field | `false` | Particles to remove (an attribute test, for example). |
+| `useGround` | bool | input | `false` | Remove particles below the ground plane. |
+| `groundPoint` | vector | input | `[0, 0, 0]` |  |
+| `groundNormal` | vector | input | `[0, 1, 0]` |  |
+| `ageByStep` | bool | input | `true` | Advance age by the step. Off for a second Age and Kill in the same step. |
+| `geometry` | geometry | output |  |  |
+
+### Attract Force
+
+Type `ParticleAttract`.
+
+Pulls particles toward the nearest point of a target (points, a mesh's points or curves), or pushes them away with a negative strength. Forces add up in the force attribute, which Particle Solver turns into motion.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `selection` | bool | input, field | `true` | Elements to affect. |
+| `target` | geometry | input |  | Points, mesh points or curves to pull toward. |
+| `strength` | float | input, field | `300` | Acceleration toward the target; negative repels. |
+| `radius` | float | input | `0` | Distance past which the target has no effect (0: everywhere). At least 0. |
+| `geometry` | geometry | output |  |  |
+
+### Collide Particles
+
+Type `ParticleCollide`.
+
+Bounces particles off a mesh, which may move, deform or be skinned. Each particle's path over the step is traced against the mesh as it is now, starting from where the surface carried it, so fast particles never pass through. A share of hits stick, and Stick and Slide moves those on. Hits are written as the attributes hit, hitP, hitN, hitTime and hitCount.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `collider` | geometry | input |  | The mesh to collide with, usually from Object Info. |
+| `selection` | bool | input, field | `true` | Elements to affect. |
+| `bounce` | float | input | `0.3` | Share of the speed into the surface kept after the hit. Range 0 to 1. |
+| `friction` | float | input | `0.2` | Share of the speed along the surface lost in a hit. Range 0 to 1. |
+| `stick` | float | input | `0` | Chance a hit sticks the particle to the surface. Range 0 to 1. |
+| `thickness` | float | input | `0.05` | Distance particles are kept off the surface. At least 0. |
+| `seed` | int | input | `0` |  |
+| `geometry` | geometry | output |  |  |
+
+### Drag Force
+
+Type `ParticleDrag`.
+
+Slows particles in proportion to their speed (air resistance). Forces add up in the force attribute, which Particle Solver turns into motion.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `selection` | bool | input, field | `true` | Elements to affect. |
+| `drag` | float | input, field | `0.5` | Share of the velocity lost per second. |
+| `geometry` | geometry | output |  |  |
+
+### Emit Particles
+
+Type `ParticleEmit`.
+
+Adds particles from a source: its points, faces (area weighted), inside its volume, or along its curves. Rate is per second and can be driven (a morph weight, a cry attribute). A burst adds a number at one frame. New particles are spread through the step between where the source was and where it is, so fast emitters leave an even stream, and can take on the source's own motion. Density weights where they come from (an attribute, a vertex colour, a texture). Place it inside a Simulation zone.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  | The particles so far. |
+| `emitter` | geometry | input |  | Where particles come from. |
+| `rate` | float | input | `50` | Particles per second. Drive it to gate emission. At least 0. |
+| `burst` | int | input | `0` | Particles added at once on Burst Frame. Range 0 to 10000000. |
+| `burstFrame` | int | input | `2` | Frame the burst happens on. A Simulation zone's start frame is its first state, so a burst there never steps. |
+| `density` | float | input, field | `1` | Weight per source point or face: emission follows it, none where it is 0. |
+| `lifetime` | float | input | `2` | Seconds a particle lives. At least 0. |
+| `lifetimeRandom` | float | input | `0` | Fraction of Lifetime taken off at random. Range 0 to 1. |
+| `speed` | float | input | `10` | Initial speed along the direction. |
+| `speedRandom` | float | input | `0` | Fraction of Speed varied at random. Range 0 to 1. |
+| `directionVector` | vector | input | `[0, 1, 0]` | Direction, when Direction is set to direction. |
+| `spread` | float | input | `0` | Cone half-angle around the direction, degrees. Range 0 to 180. |
+| `inherit` | float | input | `0` | Share of the emitter's own velocity the particle takes (1 = all). |
+| `size` | float | input | `1` | Radius (pscale). At least 0. |
+| `sizeRandom` | float | input | `0` | Fraction of Size varied at random. Range 0 to 1. |
+| `mass` | float | input | `1` | At least 1e-09. |
+| `color` | color | input | `[1, 1, 1, 1]` |  |
+| `colorRandom` | float | input | `0` | How far each particle's colour moves toward a random one. Range 0 to 1. |
+| `spin` | float | input | `0` | Largest angular velocity, radians per second, around a random axis. At least 0. |
+| `maskAttribute` | string | input |  | A point or face attribute of the emitter that weights emission like Density, when it has one: paint it where particles should come from (eye corners). Ignored when missing. |
+| `maxParticles` | int | input | `1000000` | Emission stops while this many are alive. Range 0 to 100000000. |
+| `seed` | int | input | `0` |  |
+| `geometry` | geometry | output |  |  |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `source` | `faces`, `points`, `volume`, `curve` | `faces` | faces: anywhere on the surface, by area. points: at the source's points. volume: inside the closed mesh. curve: along the curves. |
+| `direction` | `normal`, `direction` | `normal` | normal: along the surface normal (or a point's normal attribute). direction: along Direction. |
+
+### Gravity Force
+
+Type `ParticleGravity`.
+
+Pulls particles with a constant acceleration, whatever their mass. Forces add up in the force attribute, which Particle Solver turns into motion.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `selection` | bool | input, field | `true` | Elements to affect. |
+| `gravity` | vector | input, field | `[0, -980, 0]` | Acceleration in units per second squared (cm: -980 is Earth's). |
+| `geometry` | geometry | output |  |  |
+
+### Over Life
+
+Type `ParticleOverLife`.
+
+Sets an attribute from a ramp over each particle's life (age over lifetime, 0 to 1). Use it to shrink drops, fade alpha, shift colour or raise drag. Multiply scales the value the particle was born with. Keys are "position:value" pairs separated by semicolons, with colours written r,g,b.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `selection` | bool | input, field | `true` | Elements to affect. |
+| `name` | string | input | `pscale` | Attribute to drive: pscale, Alpha, Cd, mass or any float or vector. |
+| `ramp` | string | input | `0:1; 1:0` | Keys over life. |
+| `geometry` | geometry | output |  |  |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `multiply`, `set` | `multiply` | multiply: the born value times the ramp. set: the ramp's value. |
+
+### Particle Display
+
+Sets how the viewport draws the point cloud: as points of a fixed size in pixels, as spheres sized by pscale, or not at all. Points are coloured by Cd. Velocity lines draw a short tail behind each particle, Velocity Scale seconds of its motion long. For instanced meshes use Instance on Points, and for ribbons Particle Trails.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `pointSize` | float | input | `3` | Dot size in pixels. Range 0.5 to 64. |
+| `velocityScale` | float | input | `0` | Velocity line length in seconds of motion (0: none). At least 0. |
+| `geometry` | geometry | output |  |  |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `points`, `spheres`, `hidden` | `points` | points: a dot per particle, cheapest for millions. spheres: a small sphere per particle, sized by pscale. hidden: nothing. |
+
+### Particle Solver
+
+Moves particles by their forces over the step (semi-implicit Euler: velocity first, then position), turns them by their angular velocity, and clears the forces for the next step. Stuck particles are left to Stick and Slide.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `maxSpeed` | float | input | `0` | Speed limit, units per second (0: none). At least 0. |
+| `spin` | bool | input | `true` | Turn orient by the angular velocity w. |
+| `geometry` | geometry | output |  |  |
+
+### Particle Trails
+
+Draws a curve behind each particle through its last positions, for tear streams and spark streaks. Trails taper from Width at the particle to nothing at the tail. The curves replace the geometry's curves and carry radius, id and trailAge (0 at the particle, 1 at the tail).
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `length` | int | input | `8` | Positions kept per trail. Range 2 to 1024. |
+| `width` | float | input | `0` | Radius at the particle (0: its pscale). At least 0. |
+| `geometry` | geometry | output |  |  |
+
+### Particle Wetness
+
+Writes the wetness Stick and Slide left on a surface onto that mesh as a 0 to 1 point attribute: a wet streak for a material, a mask or Texture States. Particles is the simulation's output, and the mesh must be its collider.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  | The collider mesh. |
+| `particles` | geometry | input |  | The particle simulation's output. |
+| `name` | string | input | `wet` | Attribute to write. |
+| `geometry` | geometry | output |  |  |
+
+### Separate Particles
+
+Type `ParticleSeparate`.
+
+Pushes overlapping particles apart by their radii in a few position-based passes, can pull closest ones together, and can merge deep overlaps into one bigger drop that keeps the volume and momentum of both. It isn't a fluid solver: drops clump and merge, they don't flow.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `iterations` | int | input | `2` | Range 1 to 32. |
+| `stiffness` | float | input | `1` | Share of each overlap removed per pass. Range 0 to 1. |
+| `cohesion` | float | input | `0` | Pull between particles that are just apart. Range 0 to 1. |
+| `cohesionRange` | float | input | `1.5` | Cohesion reaches this many times the touching distance. At least 1. |
+| `merge` | bool | input | `false` | Merge particles overlapping by more than Merge Overlap into one. |
+| `mergeOverlap` | float | input | `0.5` | Overlap, as a share of the smaller radius, that merges. Range 0 to 1. |
+| `geometry` | geometry | output |  |  |
+
+### Spawn on Event
+
+Type `ParticleSpawnOnEvent`.
+
+Adds particles where an event happened this step: a collision (splashes, sparks off a hit), a death (bursts at the end of a life) or a particle reaching an age. Children start at the event, fan out in a cone and take on the parent's colour and part of its size and velocity. Place it after the node that makes the event.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `count` | int | input | `5` | Children per event. Range 0 to 10000. |
+| `countRandom` | float | input | `0` | Share of Count dropped at random. Range 0 to 1. |
+| `speed` | float | input | `50` |  |
+| `spread` | float | input | `60` | Cone half-angle, degrees. Range 0 to 180. |
+| `inherit` | float | input | `0.2` | Share of the parent's velocity added. |
+| `sizeScale` | float | input | `0.4` | Child radius as a share of the parent's. At least 0. |
+| `lifetime` | float | input | `0.6` | At least 0. |
+| `lifetimeRandom` | float | input | `0.3` | Range 0 to 1. |
+| `age` | float | input | `1` | Age event: seconds. At least 0. |
+| `generations` | int | input | `1` | How many generations spawn: 1 lets only emitted particles spawn, 2 their children as well. Range 1 to 8. |
+| `seed` | int | input | `0` |  |
+| `geometry` | geometry | output |  |  |
+
+| Property | Options | Default | Description |
+| --- | --- | --- | --- |
+| `event` | `collision`, `death`, `age` | `collision` | collision: particles Collide hit this step. death: particles Age and Kill removed this step. age: particles passing Age this step. |
+
+### Stick and Slide
+
+Type `ParticleStickSlide`.
+
+Keeps stuck particles on the surface they hit, by triangle and position within it, so they ride a deforming or skinned mesh. They slide downhill under gravity, slowed by friction, and fall off where the surface turns past Detach Angle from upright (a drop leaving a chin). Where they pass, the surface gets wetter, and Particle Wetness writes that onto the mesh. The collider must be the one Collide used.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `collider` | geometry | input |  | The same mesh Collide used. |
+| `gravity` | vector | input | `[0, -980, 0]` | Pull along the surface. |
+| `slide` | float | input | `0.3` | Share of gravity that drags stuck particles along the surface. At least 0. |
+| `friction` | float | input | `3` | Share of the sliding speed lost per second. At least 0. |
+| `detachAngle` | float | input | `110` | Particles fall where the surface normal is this many degrees or more from straight up. Range 0 to 180. |
+| `thickness` | float | input | `0.05` | Distance kept off the surface. At least 0. |
+| `wetDecay` | float | input | `0.2` | Share of the wetness lost per second. At least 0. |
+| `geometry` | geometry | output |  |  |
+
+### Turbulence Force
+
+Type `ParticleTurbulence`.
+
+Swirls particles with animated curl noise, which never bunches them up. Forces add up in the force attribute, which Particle Solver turns into motion.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `selection` | bool | input, field | `true` | Elements to affect. |
+| `strength` | float | input, field | `200` | Acceleration at full noise. |
+| `scale` | float | input | `20` | Size of the swirls in scene units. At least 1e-06. |
+| `speed` | float | input | `1` | How fast the noise changes, per second. |
+| `seed` | int | input | `0` |  |
+| `geometry` | geometry | output |  |  |
+
+### Volume Force
+
+Type `ParticleVolumeForce`.
+
+Pushes particles along a vector volume such as a Plume velocity grid: as wind (particles take on the volume's velocity) or as acceleration. Forces add up in the force attribute, which Particle Solver turns into motion.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `selection` | bool | input, field | `true` | Elements to affect. |
+| `volume` | geometry | input |  | A geometry holding a vector volume. |
+| `strength` | float | input, field | `1` | Wind: how quickly particles match the volume, per second. Acceleration: scale. |
+| `asWind` | bool | input | `true` | Treat the vectors as a velocity to match rather than an acceleration. |
+| `geometry` | geometry | output |  |  |
+
+### Vortex Force
+
+Type `ParticleVortex`.
+
+Spins particles around an axis, pulling them in or pushing them out as well. Forces add up in the force attribute, which Particle Solver turns into motion.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `selection` | bool | input, field | `true` | Elements to affect. |
+| `center` | vector | input | `[0, 0, 0]` |  |
+| `axis` | vector | input | `[0, 1, 0]` |  |
+| `strength` | float | input, field | `500` | Tangential acceleration. |
+| `pull` | float | input, field | `0` | Acceleration toward the axis (negative pushes out). |
+| `falloff` | float | input | `0` | Distance past which the vortex fades (0: none). At least 0. |
+| `geometry` | geometry | output |  |  |
+
+### Wind Force
+
+Type `ParticleWind`.
+
+Pushes particles toward the wind's velocity, harder the more they differ from it. Forces add up in the force attribute, which Particle Solver turns into motion.
+
+| Socket | Type | Kind | Default | Description |
+| --- | --- | --- | --- | --- |
+| `geometry` | geometry | input |  |  |
+| `selection` | bool | input, field | `true` | Elements to affect. |
+| `wind` | vector | input, field | `[100, 0, 0]` | Wind velocity, units per second. |
+| `strength` | float | input, field | `1` | How quickly particles take on the wind's speed, per second. |
+| `geometry` | geometry | output |  |  |
+
 ## Point
 
 ### Cluster Points
