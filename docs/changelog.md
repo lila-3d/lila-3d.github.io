@@ -2,6 +2,32 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.28.0 - 2026-12-13
+
+- Flurry: build particle effects from nodes, with presets such as Tears under Create > Particles. Export them to USD or Alembic, or send them to Unreal as a Niagara system that plays in sync with the animation
+- Apprentice (experimental): follow lessons step by step in your own scene, or record your own, from Help > Apprentice
+- Undo history can be saved with the scene. Turn it on with Edit > Record History
+- Render Timelapse makes a video of your model building up from its recorded history, and Bring Back from History copies an object back from an earlier step
+- Fill Rest in Topology remeshes what you haven't retopologized by hand and welds it to the faces you have
+- Topology Loops can add wedges at the corners, with a setting for how far they are subdivided
+- In Retopo Draw, points dragged to the symmetry line weld to their mirror, Ctrl+Shift double-click deletes a patch, and points behind the mesh can't be picked
+- Python expression nodes have typed inputs and outputs, can keep state between frames, and have a code editor
+- Translate Maya Script in the Script Editor rewrites a Maya script for Lila and reports what is left to do by hand
+- Maya Compatibility scripts follow scene, time and parenting changes made in Lila
+- Texture painting updates only the area under the brush, so strokes show up sooner
+- Maps bake on the CPU on Intel GPUs without ray tracing
+- Texture set graphs, generated node groups and Painter imports open with their nodes laid out without overlaps
+- Floating panels dock only while you hold Ctrl
+- Reload Scene asks before it discards your changes
+- Wireframe can be turned on in the Render toolkit
+- Old names of renamed commands, flags and nodes still work in scripts
+- Crash reports remove your user name and computer name from file paths
+- Esc after an extrude finishes it and hides its handles
+- Dissolve Edges joins faces that share more than one edge
+- Fixed a crash when starting Texture Paint
+- Fixed a crash when switching layouts just after Lila opens maximized
+- Fixed objects getting invalid transforms when parented under an object scaled to zero
+
 ## 0.27.0 - 2026-12-11
 
 - Debevel collapses baked bevels to sharp edges, and Auto Bevel can bevel them again live
