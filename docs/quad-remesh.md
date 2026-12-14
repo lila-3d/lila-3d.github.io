@@ -8,7 +8,7 @@ Rebuild a mesh (such as a sculpt, scan or boolean result) as evenly sized quads 
 
 1. Select the mesh.
 2. **Topology > Quad Remesh** with the option box (Shift-click the menu item, or click its square).
-3. Pick a **Preset** for what the mesh is for, or set **Target Faces**. **Symmetry**, right under it, is X by default.
+3. Pick a **Preset** for what the mesh is for, or set **Target Faces**. **Symmetry**, right under it, is Auto by default: Lila mirrors the result when the mesh is symmetric about its origin, and remeshes it without mirroring when it isn't.
 4. Click **Apply**. The source is hidden, and the new mesh is `<source>_remesh`.
 
 ```python
@@ -27,11 +27,13 @@ To stop it, press **Esc** and confirm with **Abort** on the progress card. The s
 
 **Too few faces at the groin, armpits or hands to deform.** Raise **Joint Density**.
 
-**The two sides don't match.** Set **Symmetry** to the mirror axis. The mesh has to be symmetric about the origin.
+**The two sides don't match.** Auto only mirrors a mesh that is symmetric about its origin, and the status line says when it didn't mirror. Set **Symmetry** to the mirror axis to mirror it anyway.
 
 **Rows dip into a V down the middle (sternum, spine).** The source has a groove there. Raise **Middle Smoothing** to fill it.
 
-**The status line says the mesh isn't symmetric.** The result mirrors one half over the other. Set **Symmetry** to Off for meshes that aren't symmetric about their origin, like props and posed characters.
+**The status line says the mesh isn't symmetric.** With an axis set, the result mirrors one half over the other. Set **Symmetry** to Auto or Off for meshes that aren't symmetric about their origin, like props and posed characters.
+
+**The status line says some parts couldn't be laid out as flowing quads.** Those parts are too small or too creased for the face size. Lila leaves them as evenly sized triangles, paired into quads with **Pure Quads** on. Raise **Target Faces**, or remesh those parts separately.
 
 **Method Grid gave Flow instead.** Grid needs an open sheet that never turns back on itself seen from one side. It doesn't work with symmetry, guides or poles.
 
@@ -72,7 +74,7 @@ A preset fills in the options below, and you can change any of them afterwards. 
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| Symmetry | X | Remeshes one half and mirrors it, exactly symmetric. Off for meshes that aren't symmetric about their origin. |
+| Symmetry | Auto | Auto mirrors across X, Y or Z when the mesh is symmetric about its origin across that axis, and remeshes it without mirroring otherwise. X, Y or Z always remeshes one half and mirrors it, exactly symmetric. Off never mirrors. |
 | Middle Smoothing | 0 | With Symmetry, fills a groove along the middle edge loop so rows cross it level. The faces beside the middle no longer match the source there. A ridge such as a nose is kept. |
 | Method | Flow | In Flow, quads follow the shape, loops run unbroken between a few poles and the symmetry line is one loop. Use it for characters, props and other meshes you deform, bake or edit by hand. Grid makes straight rows over an open sheet seen from one side (terrain tiles, panels). |
 | Use Hard Edges | off | Lays an edge loop along edges marked hard. |
