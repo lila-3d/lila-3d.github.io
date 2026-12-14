@@ -9507,7 +9507,7 @@ Auto quad remesh. Makes a new all-quad mesh whose edge flow follows curvature, h
 | `adaptivity` |  | float | `0.25` | 0 uniform, 1 much denser where curved. Painted point 'density' multiplies it. |
 | `useHardEdges` |  | bool | `True` | Follow edges marked hard. |
 | `sharpAngle` |  | float | `40.0` | Also follow creases sharper than this, degrees. Negative turns it off. |
-| `symmetry` |  | str | `'x'` | off, x, y or z: remesh half and mirror, exactly symmetric. The mesh has to be symmetric across that plane through its origin. |
+| `symmetry` |  | str | `'auto'` | auto mirrors across the axis the mesh is symmetric across through its origin, and remeshes it whole when there is none. x, y or z: remesh half and mirror across that plane, exactly symmetric. off: no mirroring. |
 | `middleSmoothing` |  | float | `0.0` | With symmetry, fills a groove along the middle edge loop (a sternum, a spine) so the rows cross it level: 0 follows the source, 1 smooths six faces either side. |
 | `guides` |  | list |  | Curves, or meshes whose edges trace lines, that the edge flow turns to follow. Draw them on the mesh with Curves > Pencil Curve (S draws on the surface). |
 | `guidePoints` |  | list |  | Guide polylines as lists of world [x, y, z]. |
@@ -13497,7 +13497,7 @@ CPU kernel cache counters: compiles, cache hits and failures since start (or the
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `clear` |  | bool | `False` | Empty the cache and reset the counters. |
+| `clear` |  | bool | `False` | Empty the cache, free the idle shader compiler sessions and reset the counters. |
 
 Not undoable.
 
@@ -14979,7 +14979,7 @@ Not undoable.
 
 ### undoInfo
 
-Query or control the undo queue. openChunk/closeChunk group everything in between into one undo step.
+Query or control the undo queue. openChunk/closeChunk group everything in between into one undo step. Returns undo, redo, state, memory (bytes), limit (steps, 0 infinite) and memoryBudget (MB, 0 unlimited).
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -15186,6 +15186,19 @@ Import (or reimport) a file into the connected Unreal project. Connects first if
 | `save` | `sv` | bool |  | Save the imported packages in Unreal afterwards. |
 | `file` | `f` | str |  | File to import. You can also pass it positionally. |
 | `wait` | `w` | bool | `False` | Block until Unreal finishes and return its reply. |
+
+Not undoable.
+
+### unrealInstallPlugin
+
+Build the LilaLink plugin that comes with this Lila for an Unreal project's engine, then put it in the project's Plugins folder, replacing an older copy, and enable it in the .uproject. The project then opens without a rebuild prompt. Builds are kept per engine and LilaLink version. The project's editor must be closed, and building needs the C++ tools unrealToolchain reports. Returns {project, uproject, plugin, version, previousVersion, enabled, built, cached, log}.
+
+**Objects:** projectDir
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `project` | `p` | str |  | The project folder or its .uproject. |
+| `build` | `b` | bool | `True` | Build it here. Off, only the source goes in and Unreal offers to compile it. |
 
 Not undoable.
 
@@ -15516,6 +15529,18 @@ Export and reimport every mapped node now, as saving does, or only the given nod
 | --- | --- | --- | --- | --- |
 | `unrealCheck` | `uc` | bool | `True` | Refuse skeletons that fail unrealCheck (sampled over the range). False sends anyway. |
 | `validate` | `va` | bool | `True` | Run the validators first. An issue blocking unrealSync, "unreal" or "*" on a mapped node stops the sync. Others are logged. |
+
+Not undoable.
+
+### unrealToolchain
+
+Checks what building LilaLink for a project's engine needs against what this computer has. Returns {engine, engineVersion, runUat, toolsets, toolset, sdks, sdk, missing, ready, installArgs, url}. installArgs are the Visual Studio Build Tools installer's arguments for the components the engine asks for.
+
+**Objects:** projectDir
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `project` | `p` | str |  | The project folder or its .uproject. |
 
 Not undoable.
 

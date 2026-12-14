@@ -75,6 +75,14 @@ info(message)
 
 Writes an info line to the log and the script editor output.
 
+## set_workspace
+
+```python
+set_workspace(path)
+```
+
+Opens the folder as the workspace, as File > Open Folder does; None closes it. The scene stays open.
+
 ## undo_chunk
 
 ```python

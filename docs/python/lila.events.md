@@ -14,7 +14,7 @@ sub = events.subscribe("sceneSaved", saved)
 events.unsubscribe(sub)
 ```
 
-The handler gets a dict {"event", "path", "paths", "name", "node", "time"}; which fields mean something depends on the event. Subscriptions made while an extension loads belong to it and go when it unloads. "startupComplete" is sent once, when the window is shown, its layout restored and the extensions loaded. A subscriber arriving after that is called at once.
+The handler gets a dict {"event", "path", "paths", "name", "node", "time", "key"}; which fields mean something depends on the event. "workspaceChanged" gives the new folder in "path" (empty when closed) and the old one in "paths"; "prefChanged" gives the pref file in "name" and the key in "key" (empty when the whole file may have changed). Subscriptions made while an extension loads belong to it and go when it unloads. "startupComplete" is sent once, when the window is shown, its layout restored and the extensions loaded. A subscriber arriving after that is called at once.
 
 ## names
 

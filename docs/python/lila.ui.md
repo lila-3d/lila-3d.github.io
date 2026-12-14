@@ -263,7 +263,7 @@ A shelf of buttons [{"label", "icon", "target", "tooltip"}], as defaults the use
 ## API_VERSION
 
 ```python
-API_VERSION = (1, 0)
+API_VERSION = (1, 1)
 ```
 
 ## bar_items
