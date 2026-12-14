@@ -11141,10 +11141,6 @@ Not undoable.
 
 Subdivide the sculpt once more and sculpt the new level (from a lower level, the finest is subdivided). Returns {level, levels, points, faces}.
 
-### sculptCancel
-
-Leave sculpt mode without changing the mesh or its stored levels, discarding this session's sculpting.
-
 ### sculptColor
 
 Fill the sculpt's polypaint with a color (masked points keep theirs) or clear it back to white.
@@ -11186,7 +11182,7 @@ Copy the mesh at a sculpt level as a new mesh beside it in the outliner, with it
 
 ### sculptEnter
 
-Enter sculpt mode on a mesh. Strokes sculpt the mesh itself. Levels stored by an earlier sculptExit come back, at the level the mesh is at. Edits made to the mesh since that keep its topology apply to them too. levels adds that many subdivision levels to a mesh without any. Returns {mesh, level, levels, points, faces}.
+Enter sculpt mode on a mesh. Strokes sculpt the mesh itself. Levels stored by an earlier sculpt come back, at the level the mesh is at. Edits made to the mesh since that keep its topology apply to them too. levels adds that many subdivision levels to a mesh without any. Returns {mesh, level, levels, points, faces}.
 
 **Objects:** mesh
 
@@ -11196,7 +11192,7 @@ Enter sculpt mode on a mesh. Strokes sculpt the mesh itself. Levels stored by an
 
 ### sculptExit
 
-Leave sculpt mode. The mesh stays at the level being sculpted, and every level is stored on it for the next sculptEnter (sculptDeleteLevels removes them). Polypaint goes to the mesh's polypaint color set. Returns {mesh, level, levels}.
+Leave sculpt mode. Strokes are in the mesh as they are made, at the level being sculpted, with every level stored on it for the next sculptEnter (sculptDeleteLevels removes them) and polypaint in its polypaint color set. Returns {mesh, level, levels}.
 
 ### sculptLevel
 
