@@ -11,6 +11,8 @@ Play a numbered image sequence on your mesh over the timeline and key its speed.
 
 To key the speed, right-click **Speed** in the node's panel and choose **Make Keyable**. The texture set gains a **Seq Speed** channel (named after the node) that you key in the Channel Box and shape in the Graph Editor like any other. Any number parameter of any texture node takes **Make Keyable** the same way.
 
+Slowed down, a sequence steps from file to file. Set **Interpolation** to **Motion** and Lila works out how the image moves between each pair of files, then moves it partway for the frames in between, instead of fading. Open `resources/examples/ImageSequenceMotion/ImageSequenceMotion.lila` in Lila's folder to try it.
+
 To place frames by hand instead, set **Timing** to **Frame** and key **Frame**. The node shows the file **Frame** names, counting the first file as 0, and ignores **Start Frame** and **Speed**.
 
 ```python
@@ -37,7 +39,11 @@ setKeyframe("FireTex.Seq_speed", time=2.0, value=0.25)
 
 **The sequence jumps when the speed changes.** Key **Speed**, not **Offset**. A keyed speed adds up over the frames since **Start Frame**, so the sequence continues from where it was. A speed typed into the field without **Make Keyable** applies to the full shot.
 
-**Slowed down, it steps.** Set **Interpolation** to **Blend** to crossfade between neighbouring frames. In Unreal, set **Blend** to 1.
+**Slowed down, it steps.** Set **Interpolation** to **Motion** to move the image between files, or **Blend** to crossfade. In Unreal, set **Blend** to 1. Unreal's flipbook only crossfades.
+
+**Motion smears or ghosts.** Motion matches each part of one file to where it went in the next, and some things have no match. Parts that move far between files, things that pass in front of each other, and see-through effects such as smoke over a background come out smeared. Turn on **Show Motion** to see what Lila found: red is motion to the right, green upwards, and mid grey is still. Where it's wrong, try **Motion Quality** on **Accurate**, render the sequence at more frames, or use **Blend**.
+
+**Playback stutters the first time through.** Lila works out the motion for each pair of files the first time it shows them, and keeps it in a `.lilaflow` folder beside the files, or in Lila's cache folder when that folder can't be written. Later passes read it from there. Delete the folder to work it out again.
 
 **Export Maps writes a still.** It writes the current frame. Use **Export Flipbook** for the animation.
 
@@ -56,7 +62,9 @@ Image Sequence node:
 | **Frames** | `0` | How many files play before **After End** applies. 0 plays them all. |
 | **Speed** | `1` | Files per scene frame. Negative plays backwards. |
 | **After End** | Loop | Loop, Hold on the end frame, or Ping Pong. |
-| **Interpolation** | Hold | Hold shows one file at a time. Blend crossfades into the next. |
+| **Interpolation** | Hold | Hold shows one file at a time. Blend crossfades into the next. Motion moves the image towards the next. |
+| **Motion Quality** | Fast | With Motion, Fast works the motion out at up to 256 texels across. Accurate goes up to 640 and takes several times longer. |
+| **Show Motion** | Off | With Motion, shows the motion instead of the image. |
 
 `texExportFlipbook`:
 
