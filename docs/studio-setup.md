@@ -69,6 +69,8 @@ ui.add_bar_item("topBar", action="studio.publish", icon="upload")
 
 Code in `userSetup.py` that needs the window can wait for it with `lila.events.when_ready(fn)`. Maya tools' `maya.utils.executeDeferred` waits the same way.
 
+A pipeline script can open a project folder with `lila.set_workspace(path)`. To set things up again when the folder or a setting changes, subscribe to the `workspaceChanged` and `prefChanged` events. A launcher can start Lila in a folder with `lila.exe --workspace <folder> [scene]`.
+
 ## Updating
 
 Edit the files in the studio folder. Running copies of Lila pick up the change within about 5 seconds, including new or removed shelves.
