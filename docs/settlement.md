@@ -245,7 +245,7 @@ You can read a road kit's cross-section to make streets match it. `settlementRoa
 
 **"could not add a Splines edit layer".** The landscape can't take edit layers, so the roads neither shape nor paint it.
 
-**`resentAll` after remaking a level.** The level at that path is a new one, so everything was sent again. `levelUnchecked` means LilaLink is too old to tell. Rebuild it from Lila's `ue/LilaLink`, or send with `resend=True`.
+**`resentAll` after remaking a level.** The level at that path is a new one, so everything was sent again. `levelUnchecked` means LilaLink is too old to tell. Update it with **File > Install LilaLink in Project...**, or send with `resend=True`.
 
 **`settlementRoadProfileFromUnreal` lists `unknown` slots.** Their names don't say lane, median, parking, sidewalk or verge, so they were counted as verge. Rename the slots, or edit the profile under `roadProfiles` in the **edits** input.
 

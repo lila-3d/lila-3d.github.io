@@ -102,7 +102,7 @@ unrealExpressionRig("Char")
 
 **An expression is missing from the Unreal rig.** `unrealExpressionRig` lists it under `skipped` with the reason. Either it runs as Python, or its target isn't under the root.
 
-**"the LilaLink plugin in Unreal predates expression rigs".** Rebuild LilaLink from Lila's `ue/LilaLink`.
+**"the LilaLink plugin in Unreal predates expression rigs".** Update LilaLink with **File > Install LilaLink in Project...**.
 
 **The mesh already has a post-process Anim Blueprint.** Lila doesn't change yours, so add a **Control Rig** node running `CR_<name>_Expressions` to it.
 

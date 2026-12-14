@@ -74,7 +74,7 @@ Lila makes caves, tunnels, overhangs and arches from mesh pieces over holes in t
 
 **Line traces in the editor still hit the holes.** The editor keeps a hole-less copy of the landscape collision on the Visibility channel, for sculpting. Traces on other channels, and in Play, pass through.
 
-**Unreal shows no paint layers.** Rebuild LilaLink from Lila's `ue/LilaLink`. With your own `material=`, its Landscape Layer Sample names must match the layer names in the send's result.
+**Unreal shows no paint layers.** Update LilaLink with **File > Install LilaLink in Project...**. With your own `material=`, its Landscape Layer Sample names must match the layer names in the send's result.
 
 **Roads in a World Partition level are gone after reopening it.** A road send loads the landscape regions the road reaches and redraws them, unsaved. **Save All** in Unreal after the send.
 

@@ -100,4 +100,4 @@ Volume nodes make a voxel grid (signed distance or density) that SDF Boolean, Of
 
 **Wave Function Collapse outputs `solved` false.** The tiles' labels or profiles can't fill the grid. Add a tile that fits the failing sides, allow rotations, or raise Attempts.
 
-**Send to Unreal says the LilaLink plugin predates imposters.** Copy Lila's `ue/LilaLink` into the engine or project plugins and rebuild the editor.
+**Send to Unreal says the LilaLink plugin predates imposters.** Update it with **File > Install LilaLink in Project...**

@@ -120,7 +120,7 @@ The bake adds an opacity mask (where the relief stands off the flat surround) an
 
 **Unreal shows the plain procedural paint, not the textured sheet.** Send again after **Texture**, because the instance's **UsePaintedMaps** switch turns on only when the sheet has a texture set.
 
-**"the LilaLink plugin in this editor is too old for trim sheets" (or "for decals").** Rebuild LilaLink from Lila's `ue/LilaLink`.
+**"the LilaLink plugin in this editor is too old for trim sheets" (or "for decals").** Update LilaLink with **File > Install LilaLink in Project...**.
 
 **`trimSheetSend(meshes="mapped")` fails listing meshes.** Those meshes use the sheet but Unreal doesn't have them. Leave `meshes` at `send`, or send them first with `unrealMap` and `unrealSync`.
 

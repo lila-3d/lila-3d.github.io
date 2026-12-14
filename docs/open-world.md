@@ -167,11 +167,11 @@ Building again sends only what changed. Whatever the spec no longer makes is rem
 
 **Furniture placements skipped for missing meshes.** The project lacks the settlement's furniture meshes. Add them, or [name your own](settlement.md#troubleshooting).
 
-**The landscape renders as a grid.** Its material failed to compile with an older LilaLink. Rebuild LilaLink from Lila's `ue/LilaLink`.
+**The landscape renders as a grid.** Its material failed to compile with an older LilaLink. Update LilaLink with **File > Install LilaLink in Project...**.
 
 **`levelsKept`, or "another level holds zone volumes".** Another level of the project still uses that interior or zone data, so it isn't deleted. Remove it from that level too.
 
-**`recordIgnored` after remaking a level.** The level at that path is a new one, so Lila removed nothing from it and sent the world again. `levelNote` means LilaLink is too old to tell. Rebuild it from Lila's `ue/LilaLink`.
+**`recordIgnored` after remaking a level.** The level at that path is a new one, so Lila removed nothing from it and sent the world again. `levelNote` means LilaLink is too old to tell. Update it with **File > Install LilaLink in Project...**.
 
 **A settlement taken out of the spec is still in the level.** Lila's record of what it sent there was cleared. `settlementRemoveFromUnreal(key='Puerto')` removes it by its name. `zoneRemoveFromUnreal(id=..., label=...)` removes a zone set by the id and label its send returned.
 
@@ -331,7 +331,7 @@ Each zone set draws the outlines and names of one layer, either the one picked i
 
 **Zones stay in Unreal after the set is deleted.** Use **Remove Zones from Unreal** (Zones panel menu) before deleting the set. For a set already deleted, use `zoneRemoveFromUnreal(id=..., label=...)` with the id and label its send returned.
 
-**Unreal says the plugin predates zones.** Rebuild LilaLink from Lila's `ue/LilaLink`. Data layers are skipped in levels without World Partition.
+**Unreal says the plugin predates zones.** Update LilaLink with **File > Install LilaLink in Project...**. Data layers are skipped in levels without World Partition.
 
 ### Tune it
 

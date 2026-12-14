@@ -54,7 +54,7 @@ terrainCliffKit('Terrain', region='cliff_1', kit=['Rock_A', 'Rock_B'], saveAssem
 
 ## Unreal
 
-Rebuild LilaLink from Lila's `ue/LilaLink` once. Then:
+Update LilaLink with **File > Install LilaLink in Project...** once. Then:
 
 - **Send Cliffs** cuts the cliffs on the World Partition grid (12800 cm cells by default, matching Unreal's grid origin). Tiles share exact border vertices at all LODs, and each actor's pivot is its tile's centre, which puts it in its own cell.
 - Only changed tiles are re-sent, plus any whose asset or actor Unreal lost (an editor closed without saving, a deleted actor). A lost actor is placed again without reimporting. A stopped or cancelled send continues next time, and tiles that no longer exist are removed in Unreal.

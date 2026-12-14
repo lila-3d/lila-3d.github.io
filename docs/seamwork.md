@@ -51,7 +51,7 @@ The skirt is a mesh over the join, one per object. Its borders are on the wall a
 
 ## Unreal
 
-Rebuild LilaLink from Lila's `ue/LilaLink` once. For PCG data, also copy `ue/LilaLinkPCG` next to it and enable it.
+Update LilaLink with **File > Install LilaLink in Project...** once. For PCG data, also copy `ue/LilaLinkPCG` next to it and enable it.
 
 `seamSend` builds a material function and a material for each feature. Drop the function into your own material, or use the generated one:
 

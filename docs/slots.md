@@ -51,9 +51,9 @@ In Unreal, meshes sent with no Lila material get `M_LilaInstanceColor`. In your 
 
 **A part keeps its own colour.** Its material has **Instance Color** off in the Material Editor, the viewport shows **Grey Base Color**, or a rule swapped its mesh without giving a colour.
 
-**"this LilaLink has no instanceColor".** Colours went to Unreal without the material. Rebuild LilaLink from Lila's `ue/LilaLink`.
+**"this LilaLink has no instanceColor".** Colours went to Unreal without the material. Update LilaLink with **File > Install LilaLink in Project...**.
 
-**`secondToneNote` in the send result.** LilaLink is too old to read second tones, so those parts show their first colour. Rebuild LilaLink from Lila's `ue/LilaLink`.
+**`secondToneNote` in the send result.** LilaLink is too old to read second tones, so those parts show their first colour. Update LilaLink with **File > Install LilaLink in Project...**.
 
 **The panel's banner counts orphaned overrides.** An override's slot no longer exists, because the generator stopped making that part. **Check** lists each in the [Validation](validation.md) panel with the nearest slot of its type. Reassign it there, or with `slotSet(id='old/id', reassign='new/id')`.
 

@@ -74,7 +74,7 @@ The materials use `MF_LilaBuildingVariation`, with a generated `M_LilaBuilding` 
 
 Sending again skips what's unchanged in the level.
 
-**"the LilaLink plugin predates Custom HLOD actors".** Rebuild LilaLink from Lila's `ue/LilaLink`.
+**"the LilaLink plugin predates Custom HLOD actors".** Update LilaLink with **File > Install LilaLink in Project...**.
 
 **"custom HLOD actors need a World Partition level".** Open a World Partition level, or `buildingSend(proxies=False)`.
 

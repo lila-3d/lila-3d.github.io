@@ -31,7 +31,7 @@ unrealSendParticles("Face", start=1, end=120)
 
 **You want splashes from splashes.** Spawn on Event lets only emitted particles spawn by default. Raise its **Generations** to let their children spawn too.
 
-**Unreal says LilaLink predates particle caches.** Rebuild LilaLink from Lila's `ue/LilaLink`.
+**Unreal says LilaLink predates particle caches.** Update LilaLink with **File > Install LilaLink in Project...**.
 
 ## Options
 

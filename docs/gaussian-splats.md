@@ -34,7 +34,7 @@ Most captures have blurry sky and stray blobs around the edges. Raise the splat'
 
 **Lots of small boxes around the edges.** Make Collision already drops blobs that float, blobs below a floor, and blobs much fainter than the walls. Raise the splat's **floaters** or cut the rest off with a clip box, then make the collision again. `splatCollision` returns **coverage** and **freeSpace** to compare runs: how much of the capture's surface the boxes reach, and how much room to stand they leave.
 
-**"predates Gaussian splats" when sending.** The LilaLink plugin in that editor is older than Lila. Rebuild it from Lila's `ue/LilaLink`.
+**"predates Gaussian splats" when sending.** The LilaLink plugin in that editor is older than Lila. Update it with **File > Install LilaLink in Project...**.
 
 **Colours in Unreal differ from Lila.** The material undoes Unreal's exposure and default tonemapper, so the splats show the colours they were captured with. If your Post Process Volume changes the film curve or picks the Standard ACES tonemapper, set **MatchCapture** to 0 on `M_LilaGaussianSplat` and grade the splats like any emissive.
 

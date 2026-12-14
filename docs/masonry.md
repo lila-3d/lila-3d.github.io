@@ -179,13 +179,13 @@ Other modes:
 
 **Stones in Unreal but nothing in the level after a resend.** Errors from the editor go to Lila's log as `masonryShip <wall>: ...`, and `wait=True` returns them in `["unreal"]["errors"]`.
 
-**`recordIgnored` after remaking a level.** The level at that path is a new one, so no chunks were removed from it and the whole wall was sent. `levelUnchecked` means LilaLink is too old to tell levels apart, so rebuild it from Lila's `ue/LilaLink`.
+**`recordIgnored` after remaking a level.** The level at that path is a new one, so no chunks were removed from it and the whole wall was sent. `levelUnchecked` means LilaLink is too old to tell levels apart, so update it with **File > Install LilaLink in Project...**.
 
 **Baking is slow.** It runs on the GPU when there is one, else the CPU. `["bakeBackend"]` in the result says which. Lower `textureSize`, or send with `textures=False` to skip the atlas.
 
-**The result has `lumenUnset`.** The LilaLink plugin in the editor can't set Lumen cards or stone lighting. Rebuild it from Lila's `ue/LilaLink`.
+**The result has `lumenUnset`.** The LilaLink plugin in the editor can't set Lumen cards or stone lighting. Update it with **File > Install LilaLink in Project...**.
 
-**"plugin in this editor is too old for masonry materials".** Rebuild LilaLink from Lila's `ue/LilaLink`, or send with `material="none"`.
+**"plugin in this editor is too old for masonry materials".** Update LilaLink with **File > Install LilaLink in Project...**, or send with `material="none"`.
 
 **Moss and wet don't show in Unreal.** Lila doesn't update an existing `M_LilaMasonry`. The reply's `["unreal"]["materials"]["warnings"]` says when it is older than the plugin. Send once with `regenerateMaster=True` to rebuild it (edits to it are lost, but instances keep their values).
 
