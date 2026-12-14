@@ -2,6 +2,24 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.29.0 - 2026-12-14
+
+- Sculpt strokes go into the mesh as you make them, so saving, autosaving or exporting while you sculpt keeps your work. Cancel Sculpt is gone: undo the strokes instead
+- Export Graph Image in the node editor's right-click menu saves or copies a PNG of the graph, the selected nodes or the view, at up to 4x scale
+- Image Sequence nodes can blend between frames with motion interpolation
+- Install LilaLink in Project builds LilaLink with your project's engine and installs missing build tools. Lila warns when the LilaLink in Unreal is a different version
+- Python scripts can switch workspace and listen for workspace and preference changes
+- Maya Compatibility runs more Maya tools: Maya modules and userSetup scripts load at startup, Python plug-ins load, and many commands give Maya's errors and results
+- Quad Remesh no longer hangs on parts it can't lay out. Those parts are left as triangles with a note, Cancel always works, and symmetry defaults to Auto
+- Quad Remesh follows painted density on smooth shapes and gives small parts more faces
+- Long paint layer stacks and many duplicated layers no longer use huge amounts of memory
+- The Sculpt panel fits narrow columns: brushes wrap onto more rows instead of being cut off
+- Layers and Quick Select Sets panels can be made narrower than their toolbars
+- Outliner Always Show Icons shows the state icons on all rows
+- The updater asks for administrator rights when Lila's folder isn't writable
+- Moving a few points or editing a few skin weights on large meshes is much faster
+- The GPU driver check no longer calls a newer driver out of date
+
 ## 0.28.0 - 2026-12-13
 
 - Flurry: build particle effects from nodes, with presets such as Tears under Create > Particles. Export them to USD or Alembic, or send them to Unreal as a Niagara system that plays in sync with the animation
