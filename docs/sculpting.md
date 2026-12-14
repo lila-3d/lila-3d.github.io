@@ -7,9 +7,9 @@ Sculpt directly on a mesh. Its subdivision levels are stored on the mesh between
 1. Select a mesh and pick **Sculpt > Sculpt**. The Sculpt panel opens and you sculpt the mesh itself, at level 0.
 2. Press Ctrl+D (**Add Level** in the panel) for each subdivision level you want to sculpt detail on.
 3. Pick a brush in the panel and drag on the mesh.
-4. Pick **Sculpt > Exit Sculpt**. The mesh stays at the level you were sculpting, and its levels are saved.
+4. Pick **Sculpt > Exit Sculpt** when you're done. Each stroke goes into the mesh as you make it, so saving while you sculpt saves your work. The mesh is left at the level you were sculpting, with its levels stored on it.
 
-To sculpt again, select the mesh and pick **Sculpt > Sculpt**. All the levels come back, and you start on the level you left from. **Sculpt > Cancel Sculpt** leaves without changing the mesh.
+To sculpt again, select the mesh and pick **Sculpt > Sculpt**. All the levels come back, and you start on the level you left from. To throw away strokes, undo them.
 
 | Key | Does |
 | --- | --- |
@@ -56,7 +56,7 @@ To bake, name the high poly `<low>_high` and pick **Auto Group by Name** in **Ba
 ## Polypaint
 
 1. Pick the **Paint** brush, or tick **Paint While Sculpting** to color as you shape. The mask shields points from paint. Add **Only Where It Digs** and the color goes only where a stroke cuts in, so Dam Standard lines come out painted along their grooves.
-2. Exit. The mesh gets a `polypaint` color set at its current level.
+2. The mesh gets a `polypaint` color set at its current level as you paint.
 3. To bake it, set the Base Colour map's **Source** to `vertexColor` in the baker.
 
 ## Texture painting
