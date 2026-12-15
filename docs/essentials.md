@@ -570,3 +570,22 @@ Lila supports Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, Junie, Ope
 **The `lila` tools are missing.** Lila isn't running, its MCP server is off (the MCP button in the status bar), or the agent hasn't loaded the server. In Claude Code, run `/mcp`. In Codex, check that the project is trusted.
 
 **The agent says Lila's helper can't be found.** Agents other than Claude Code and Codex start `lila-mcp` from Lila's install folder. If you moved or reinstalled Lila somewhere else, run **Help > Set Up Agent Integration...** again.
+
+### Agents without a window
+
+An agent can have a Lila of its own that has no window. Set the agent's `lila` server to start `lila-mcp` with `--headless`. Each agent session then starts its own windowless Lila and closes it when the session ends, so several agents can work at once and none of them touches your scene. For Claude Code, the project's `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "lila": {
+      "command": "C:/Users/<you>/AppData/Local/Programs/Lila/lila-mcp.exe",
+      "args": ["--headless", "--extensions", "none"]
+    }
+  }
+}
+```
+
+`--extensions none` starts Lila in about half the time. The agent can load one later with `loadExtension("Masonry")`, or you can name the ones to load: `--extensions Masonry,Terrain`. Its first viewport capture takes about a second while the renderer starts.
+
+For your own scripts, `lilabatch --mcp 0` serves MCP without a window until you press Ctrl+C. It prints `mcp: listening on <url>` with the port it took.
