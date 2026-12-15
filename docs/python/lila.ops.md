@@ -427,6 +427,21 @@ animProxyFromMesh("Body", remesh="decimate", ratio=0.1, trueJoints=["head"])
 animProxyFromMesh("Body", lodLevel=1, resolution=16)
 ```
 
+### annotate
+
+A text note in the viewport with an arrow to the annotated point, drawn as a locator. On an object (the target flag or the first selected object) the point is parented to it at its origin, so it follows the object. Move the node to move the point; drag the text, or set textOffset, to move the text. Returns the annotation node.
+
+**Objects:** objects
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | `tx` | str |  | The note. |
+| `target` | `t` | str |  | Object to annotate. |
+| `position` | `p` | list |  | World position of the annotated point, [x, y, z]. Default: the target's origin. |
+| `textOffset` | `to` | list |  | Where the text sits from the point, [x, y, z] cm. Default: 20 cm up. |
+| `name` | `n` | str |  | Name for the annotation node. |
+| `skipSelect` | `ss` | bool | `False` | Don't select the new node. |
+
 ### applyAllModifiers
 
 Bake every modifier of a mesh into its base mesh, leaving an empty stack over an editable source.
@@ -1836,6 +1851,7 @@ Render several views offscreen and tile them into one PNG contact sheet (row by 
 | `height` | `h` | int |  | Pixels (512 for one view, 320 per tile). |
 | `display` | `d` | str | `'wireOnShaded'` | shaded, wireframe, wireOnShaded, or viewport to draw as the active view does (view="active" only). Shaded shows no wire or selection. |
 | `isolate` |  | bool | `False` | Only the selected objects. |
+| `objects` |  | list |  | Only these objects and their children, framed. |
 | `frameSelection` | `fs` | bool | `False` | Frame the selected objects or components instead of everything shown. |
 | `grid` |  | bool | `True` | Ground grid in perspective views. |
 | `showSelection` |  | bool | `True` | With a wireframe display, tint selected components and outline selected terrains drawn from their heights. A shaded capture shows no selection. |
@@ -1864,6 +1880,7 @@ Render the scene offscreen from a named view or angle and save a PNG. Never move
 | `height` | `h` | int |  | Pixels (512 for one view, 320 per tile). |
 | `display` | `d` | str | `'wireOnShaded'` | shaded, wireframe, wireOnShaded, or viewport to draw as the active view does (view="active" only). Shaded shows no wire or selection. |
 | `isolate` |  | bool | `False` | Only the selected objects. |
+| `objects` |  | list |  | Only these objects and their children, framed. |
 | `frameSelection` | `fs` | bool | `False` | Frame the selected objects or components instead of everything shown. |
 | `grid` |  | bool | `True` | Ground grid in perspective views. |
 | `showSelection` |  | bool | `True` | With a wireframe display, tint selected components and outline selected terrains drawn from their heights. A shaded capture shows no selection. |
@@ -1998,6 +2015,12 @@ Find what each part of a skeleton is for retargeting, as it is posed now: the pe
 characterize('pelvis')
 ```
 
+### checkTargets
+
+Every target set with expect, each with ok and what is off.
+
+Not undoable.
+
 ### circle
 
 Create an exact circle (a rational NURBS). Returns its name.
@@ -2088,6 +2111,14 @@ Not undoable.
 Throw away simulation caches, so the next simulate starts from the start frame.
 
 **Objects:** simulation nodes (default all)
+
+Not undoable.
+
+### clearTargets
+
+Remove the named targets, or all of them.
+
+**Objects:** [names...]
 
 Not undoable.
 
@@ -2244,6 +2275,26 @@ Make deformers read a field: their weights become the painted map times the fiel
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `mode` |  | str | `'multiply'` | multiply \| replace |
+
+### contactCheck
+
+Pairs of meshes that cross each other, sit one inside the other, touch, or stand less than gap= apart. Pairs further apart are left out. Named or selected meshes are checked against every visible mesh, and with none given every visible mesh is checked against the others. Changes nothing.
+
+Distance is measured from each mesh's points to the other's surface. Closed meshes cross when a point, face centre or edge of one runs inside the other.
+
+**Objects:** [mesh...]
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `gap` |  | float | `1.0` | Pairs apart by up to this many cm are reported as a gap. |
+| `tolerance` | `t` | float | `0.01` | Pairs apart by up to this many cm count as touching. |
+| `only` |  | bool | `False` | Check the named or selected meshes against each other only. |
+
+Not undoable.
+
+```python
+contactCheck(gap=0.5)  # props floating up to 5 mm off the floor or a table
+```
 
 ### contour
 
@@ -3688,6 +3739,31 @@ The example scenes shipped with Lila: {name, description, path}.
 
 Not undoable.
 
+### expect
+
+State a target for an object once, and every later agent call reports the targets that are off. Sizes and heights are world cm, within tolerance=. on= and apart= name other objects. Setting the same name again replaces it. Returns the target's current check.
+
+**Objects:** object
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `name` | `n` | str |  | Target name (default the object's). |
+| `size` |  | list |  | [x, y, z] world size in cm; None skips an axis. |
+| `bottom` |  | float |  | World height of the lowest point, cm. |
+| `top` |  | float |  | World height of the highest point, cm. |
+| `tolerance` | `t` | float | `1.0` | Allowed difference for sizes, heights and contacts, cm. |
+| `shells` |  | int |  | Connected parts, summed over the meshes under it. |
+| `maxTriangles` |  | int |  | Triangle budget, summed over the meshes under it. |
+| `closed` |  | bool |  | No open borders or non-manifold edges. |
+| `on` |  | list |  | Objects it must rest on (touching within tolerance). |
+| `apart` |  | list |  | Objects it must not touch, cross or sit inside. |
+
+Not undoable.
+
+```python
+expect('Crate', size=[60, 60, 60], bottom=0, closed=True, shells=1, on=['Floor'])
+```
+
 ### exportAlembic
 
 Write animated meshes to one Alembic (.abc, Ogawa) file: a sample per frame with points, faces (topology may change), normals, UVs and vertex colors, ready for an Unreal Geometry Cache or another DCC. Returns the file.
@@ -4395,6 +4471,8 @@ Ids of a mesh's vertices, edges or faces matching every predicate given (normal 
 | `extreme` | `x` | str |  | '+y', '-z', ...: keep the count components furthest along that world direction (the top face is extreme='+y'). |
 | `count` | `c` | int | `1` | How many to keep for extreme= or near= without radius. |
 | `border` |  | bool |  | True keeps only components on an open border, False only interior ones. |
+| `outline` |  | bool | `False` | Edges only: the other flags pick faces, and the result is the edges around them, so normal=(0, 1, 0), outline=True is the rim of the top. direction= and sharp= then filter those edges. |
+| `sharp` |  | float |  | Edges only: keep edges whose two faces meet at more than this many degrees (hard edges; 30 finds a box's corners, not a smooth cylinder's sides). |
 | `shell` |  | int |  | Keep components of one connected shell: 0 is the largest, numbered as meshCheck lists them. |
 | `fromSelection` | `fs` | bool | `False` | Only consider the currently selected components of that kind. |
 | `tolerance` | `t` | float |  | Distance counted as on a plane for side=, cm (default scales with the mesh). |
@@ -4489,7 +4567,7 @@ The weight moved goes to (or comes from) the receiver, else the one other unlock
 | `mode` | `m` | str | `'replace'` | add \| replace \| scale |
 | `value` | `val` | float | `1.0` | The weight Replace paints toward, Add adds, Scale multiplies by. |
 | `strength` | `st` | float | `1.0` | How far toward the value each vertex goes. |
-| `invert` | `inv` | bool | `False` | Add subtracts instead. |
+| `invert` | `inv` | bool | `False` | Add subtracts instead, and Replace paints 0 (1 when value is 0). |
 | `strict` | `sc` | bool |  | Refuse vertices whose weight would be split. Uses the Strict preference when left out. |
 | `vertices` | `v` | list |  | Point ids. Defaults to the selected vertices, else all. |
 
@@ -7240,6 +7318,7 @@ Draw the scene offscreen several times like captureView and return the median GP
 | `height` | `h` | int |  | Pixels (512 for one view, 320 per tile). |
 | `display` | `d` | str | `'wireOnShaded'` | shaded, wireframe, wireOnShaded, or viewport to draw as the active view does (view="active" only). Shaded shows no wire or selection. |
 | `isolate` |  | bool | `False` | Only the selected objects. |
+| `objects` |  | list |  | Only these objects and their children, framed. |
 | `frameSelection` | `fs` | bool | `False` | Frame the selected objects or components instead of everything shown. |
 | `grid` |  | bool | `True` | Ground grid in perspective views. |
 | `showSelection` |  | bool | `True` | With a wireframe display, tint selected components and outline selected terrains drawn from their heights. A shaded capture shows no selection. |
@@ -7711,6 +7790,33 @@ Change bound joints' layout without deforming the mesh or losing animation, in o
 | `rotatePivot` | `rp` | tuple[float, float, float] |  | rotatePivot. |
 | `scalePivot` | `sp` | tuple[float, float, float] |  | scalePivot. |
 | `preserve` | `pr` | str | `'worldPose'` | What to keep: worldPose or channels. |
+
+### moveToContact
+
+Slide an object until it touches another: on= sets it down on one object, drop=True lets it fall onto whatever is below, against= pushes it along direction= into one. gap= stops short by that many cm. Returns how far it moved and what it touches. One undo step.
+
+**Objects:** object
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `on` |  | str |  | Object to rest on. It is lifted above that object first, then lowered. |
+| `drop` |  | bool | `False` | Fall onto the first visible mesh below. |
+| `against` |  | str |  | Object to push against along direction=. |
+| `direction` | `dir` | tuple[float, float, float] |  | World direction to move (default down, (0, -1, 0)). |
+| `gap` |  | float | `0.0` | Distance to stop short, cm. |
+| `center` |  | bool | `False` | First centre it over the on= or against= object, across the direction of travel. |
+
+```python
+moveToContact('Crate', on='Floor', center=True)
+```
+
+```python
+moveToContact('Lamp', drop=True)
+```
+
+```python
+moveToContact('Shelf', against='Wall', direction=(0, 0, -1), gap=0.5)
+```
 
 ### multiBoxBounds
 
@@ -9721,7 +9827,7 @@ With keepAuthored, vertices whose weights are all set by you hold still and the 
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `iterations` | `i` | int | `30` | Passes. More spreads further. |
+| `iterations` | `i` | int | `1` | Passes. More spreads further. |
 | `strength` | `st` | float | `1.0` | How far each pass moves toward the neighbours. |
 | `keepAuthored` | `ka` | bool | `True` | Hold vertices with no automatic weights still. |
 | `vertices` | `v` | list |  | Point ids. Defaults to the selected vertices, else all. |
@@ -11361,6 +11467,8 @@ Select a mesh's components by predicates (the flags of findComponents) and switc
 | `extreme` | `x` | str |  | '+y', '-z', ...: keep the count components furthest along that world direction (the top face is extreme='+y'). |
 | `count` | `c` | int | `1` | How many to keep for extreme= or near= without radius. |
 | `border` |  | bool |  | True keeps only components on an open border, False only interior ones. |
+| `outline` |  | bool | `False` | Edges only: the other flags pick faces, and the result is the edges around them, so normal=(0, 1, 0), outline=True is the rim of the top. direction= and sharp= then filter those edges. |
+| `sharp` |  | float |  | Edges only: keep edges whose two faces meet at more than this many degrees (hard edges; 30 finds a box's corners, not a smooth cylinder's sides). |
 | `shell` |  | int |  | Keep components of one connected shell: 0 is the largest, numbered as meshCheck lists them. |
 | `fromSelection` | `fs` | bool | `False` | Only consider the currently selected components of that kind. |
 | `tolerance` | `t` | float |  | Distance counted as on a plane for side=, cm (default scales with the mesh). |
@@ -15318,6 +15426,35 @@ Save assets in Unreal: the given paths, the open level, or every unsaved package
 | `dirty` | `d` | bool | `False` | Save every unsaved level and asset. |
 
 Not undoable.
+
+### unrealSend
+
+Send to Unreal: maps every given node (or the selection) that has no mapping yet, then exports and reimports them all. New assets are named after their node with an SM_ or SK_ prefix in the send folders, and a name in use gets _2, _3... Skinned meshes go as one skeletal mesh per node. Unset options read the unreal prefs under /send (folder, skeletalFolder, separate, nanite, collision, importMaterials), which Send to Unreal Options edits. Mapped nodes keep their mapping. Returns {mapped: [{node, contentPath, kind}], queued}.
+
+**Objects:** nodes (default the selection)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `folder` | `fo` | str |  | Content folder for new static meshes (default the unreal pref /send/folder, /Game/Meshes). |
+| `skeletalFolder` | `skf` | str |  | Content folder for new skeletal meshes (default the unreal pref /send/skeletalFolder, /Game/Characters). |
+| `separate` | `sep` | bool |  | A group goes as a static mesh per mesh under it; False merges it into one (default the unreal pref /send/separate, True). |
+| `skeleton` | `sk` | str |  | Skeleton asset to reuse, like /Game/Chars/SK_Hero_Skeleton. |
+| `facing` | `fc` | str |  | skeletal and animation: x keeps the character facing +X as modelled, and y turns it to face +Y, Epic's mannequin convention (default the unreal pref /facing, x). Mesh and animations of one skeleton need the same value. |
+| `importMaterials` | `im` | bool |  | Create the materials Unreal does not have yet (default on). |
+| `materialFolder` | `mf` | str |  | Where materials are looked up first and created: /Game/... or relative to the asset's folder (default Materials). |
+| `keepMaterials` | `km` | bool |  | On reimport, keep materials reassigned in Unreal on slots that still exist (default on). |
+| `importTextures` | `it` | bool |  | Import textures the materials use (default on). |
+| `combineMeshes` | `cm` | bool |  | Merge every mesh into one static mesh (default on). |
+| `autoCollision` | `ac` | bool |  | Generate simple collision when there is no UCX_ mesh (default off). |
+| `collision` | `col` | str |  | For static, the asset's collision, replacing what the import made: none, box, convex (auto convex decomposition), complexAsSimple (the render mesh) or ucx (only the file's UCX_ meshes). Unset, autoCollision decides. |
+| `generateLightmapUVs` | `glu` | bool |  | Let Unreal build a lightmap UV channel (default off). |
+| `normals` | `nm` | str |  | import \| compute |
+| `lodGroup` | `lg` | str |  | Static mesh LOD group, like LargeProp. |
+| `nanite` | `na` | bool |  | Build Nanite data (default off). |
+| `lumenCards` | `lmc` | int |  | Static: Max Lumen Mesh Cards on every LOD (Unreal's default is 12). 6 suits most props, 2 simple shapes, 0 turns cards off. |
+| `existing` | `ex` | str |  | reimport (default: keep the asset and its references) \| replace |
+| `reapplyOptions` | `ro` | bool |  | On reimport, apply these options instead of the asset's stored ones. |
+| `save` | `sv` | bool |  | Save the imported packages in Unreal afterwards. |
 
 ### unrealSendCurve
 
