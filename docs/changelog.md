@@ -2,6 +2,28 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.30.0 - 2026-12-16
+
+- Annotations put a note on a point with a locator and text you can drag. Maya distance and angle dimensions and annotations import too
+- Send to Unreal asks once for the whole selection and sends meshes in a group separately
+- Drone Camera edits while you fly: click selects, W, E and R pick tools, and right drag flies. The Keys option switches back to Fly
+- Overlap has separate force and torque scales, an alpha per joint, and named states that blend over time
+- The Channel Box shows the world centre of the selected components, and typing or dragging it moves them
+- Weight painting has a wireframe toggle and opacity, middle-click resets them, and Relax Weights does 1 pass by default
+- Ctrl while painting a value paints 0, or 1 when the value is 0. A Painting preference switches to Maya's 1 minus the value
+- Weight painting, vertex painting and deformed meshes draw much faster on large meshes
+- Deleting edges can also remove the vertices left joining two edges, set in Preferences
+- Quad Remesh rounds hard-surface shapes more gradually and sizes faces along creases more evenly
+- Agents connected over MCP can run Lila without a window, and a script that fails is rolled back
+- Agents can try up to six versions of a script side by side and keep whichever looks best
+- Agents can check whether meshes touch or overlap and slide one until it touches another
+- Script completion shows each flag's type, range and default
+- Maya Compatibility runs more Maya rigs: math and quaternion nodes, default cameras, follicles on meshes, and joints parented under the mesh they skin
+- Morph targets whose names have characters a node name can't use, like blendShape1.smile from FBX, import
+- Lila starts faster
+- Sample scenes set up again when their setup script changes, and the Bistro sample shows its cutout materials
+- Fixed a crash on exit after a video was shown, and a crash in Open as Nodes
+
 ## 0.29.0 - 2026-12-14
 
 - Sculpt strokes go into the mesh as you make them, so saving, autosaving or exporting while you sculpt keeps your work. Cancel Sculpt is gone: undo the strokes instead
