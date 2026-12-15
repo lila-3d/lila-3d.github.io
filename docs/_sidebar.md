@@ -103,6 +103,7 @@
   - [Rigid bind](rigid-bind.md)
   - [Destruction](destruction.md)
   - [Soft bodies](soft-bodies.md)
+  - [Overlap](overlap.md)
 - <span class="nav-label">Lighting and rendering</span>
   - [Lights](lights.md)
   - [Sky Atmosphere](sky-atmosphere.md)
