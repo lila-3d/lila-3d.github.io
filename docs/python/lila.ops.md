@@ -3209,7 +3209,7 @@ Not undoable.
 
 ### deleteComponents
 
-Delete the selected faces, or the selected edges, joining the faces around them into one. Selected vertices go only where two edges meet, joining those edges; Dissolve (polyDissolve) removes the others.
+Delete the selected faces, or the selected edges, joining the faces around them into one. Selected vertices go only where two edges meet, joining those edges; Dissolve (polyDissolve) removes the others. Deleted edges keep their vertices unless Preferences > Tools > Delete removes edge vertices is on.
 
 ### deleteCurvePoints
 
