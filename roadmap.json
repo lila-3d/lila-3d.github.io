@@ -205,6 +205,7 @@
           "id": "panels",
           "title": "Panels",
           "status": "dev",
+          "note": "Please don't try it yet, not even to experiment.",
           "docs": "panels",
           "body": [
             "Draw panel lines on a mesh and Lila turns them into grooves or plates. You can add rivets, bolts and surface patterns. It all updates when you redraw the lines."
