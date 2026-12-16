@@ -97,6 +97,7 @@
   - [Retargeting](retargeting.md)
   - [Rig a character](rigging.md)
   - [Weight painting](weight-painting.md)
+  - [Skinning for Unreal](skinning.md)
   - [Creature rigging](creature-rigging.md)
   - [Bend Bones](bend-bones.md)
   - [Soft Net](soft-net.md)
