@@ -62,6 +62,7 @@
   - [Sculpting](sculpting.md)
     - [Brushes, presets and alphas](sculpt-brushes.md)
   - [Reference images](reference-images.md)
+  - [Pieces](pieces.md)
   - [Topology](topology.md)
     - [Quad Remesh](quad-remesh.md)
   - [UVs](uvs.md)
