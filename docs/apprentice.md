@@ -24,9 +24,9 @@ You can close Lila halfway. **Resume** opens your own scene at the step you left
 ## Record a lesson
 
 1. Start from the scene the learner starts from, usually an empty one.
-2. **Help > Apprentice > Record Lesson** (Ctrl+Alt+R) starts recording. The **Recording** panel opens and lists the steps as you make them.
+2. **Help > Apprentice > Record Lesson** starts recording. The **Recording** panel opens and lists the steps as you make them.
 3. Work as you normally would. Each edit becomes a step: repeats of the same edit stay one step, a selection starts the step it's for, and framing or changing views is left out. Press **Drop Lesson Marker** (Ctrl+Alt+M) to end a step that spans several edits, or turn on **Steps From Markers Only** to make steps only where you drop markers.
-4. **Stop Recording** in the panel (or Ctrl+Alt+R) stops. The take opens in the **Lesson Editor**, cut into steps and grouped into chapters by the kind of work, with the suggested checks already in use. **Open a Take** on the **Learn** panel opens an earlier one.
+4. **Stop Recording** in the panel stops. The take opens in the **Lesson Editor**, cut into steps and grouped into chapters by the kind of work, with the suggested checks already in use. **Open a Take** on the **Learn** panel opens an earlier one.
 
 ## Edit it into a lesson
 
