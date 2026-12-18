@@ -292,6 +292,14 @@ The box at the top of the outliner filters what it shows.
 - **Esc** clears it.
 - With the regex toggle on, an invalid pattern shows everything.
 
+## Add a note to an object
+
+Right-click an object in the outliner, pick **Note...** and type a short note, such as `weapon`. The note appears dimmed beside the name and is saved with the scene. The outliner filter finds it too.
+
+- With several objects selected, they all get the same note.
+- To remove a note, clear its text.
+- Referenced objects can't take a note. Add it in the file they come from.
+
 ## Lock objects
 
 Click the lock on an outliner row to stop the viewport from picking that object and its children. The icon appears when the cursor is over the row. You can still select a locked object in the outliner.
