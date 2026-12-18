@@ -27,7 +27,7 @@ To sculpt again, select the mesh and pick **Sculpt > Sculpt**. All the levels co
 | Shift+right-click | Brushes, masks, levels and the hard-surface tools ([Panels](panels.md)) |
 | Esc | Leaves the tool. Sculpt mode is still on until Exit Sculpt |
 
-For lighting that shows surface form, turn on **Sculpt Lighting** in the panel's **Display** section.
+For lighting that shows surface form, turn on **Form Lighting** in the panel's **Display** section.
 
 The level keys work while the sculpt tool is active. Each stroke and each level change is one undo step. Tumbling orbits round your last stroke.
 

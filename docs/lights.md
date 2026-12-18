@@ -28,7 +28,7 @@ Lights keep their original units and any settings Lila has no field for, so they
 
 **The light's dots and swatch don't show.** They appear in object mode with no tool active (Select, Move, Rotate or Scale). Directional and dome lights have only the swatch and intensity.
 
-**Lights don't work in Flat lighting.** Flat shows base colours only. Switch to Environment or Studio lighting.
+**Lights don't work in Flat lighting.** Flat shows base colours only. Switch to Environment, Form or Studio lighting.
 
 **A light draws as a crosshair and lights nothing.** The Lights extension is off. Turn it on in **Windows > Extension Manager**.
 
