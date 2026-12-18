@@ -85,7 +85,7 @@ No, I don't take pull requests, patches or outside code, and that includes forks
 
 ### How do I get a fix or feature in?
 
-Ask for it with **Help > Request a Feature** (see [Support](support.md)). A diff or fork that shows the idea is welcome as a pointer, and I'll write the change.
+Ask for it with **Help > Request Feature** (see [Support](support.md)). A diff or fork that shows the idea is welcome as a pointer, and I'll write the change.
 
 ### What if Lila stops being developed?
 

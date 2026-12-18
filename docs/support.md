@@ -9,9 +9,9 @@ How to get help with Lila, report bugs and request features.
 1. Check the [FAQ](faq.md), [System requirements](requirements.md) and the page for the tool you're using.
 2. Ask in the [Lila discussions on Steam](https://steamcommunity.com/app/5520720/discussions/). Other users can often answer faster than I can.
 
-## Report a bug
+## Report an issue
 
-**Help > Report a Bug** sends it to the [Lila issue tracker](https://github.com/lila-3d/issues), and **Help > Request a Feature** sends a feature request the same way. You don't need a GitHub account.
+**Help > Report Issue** sends it to the [Lila issue tracker](https://github.com/lila-3d/issues), and **Help > Request Feature** sends a feature request the same way. You don't need a GitHub account.
 
 1. Pick a **Type**: Bug, Crash, Performance, Feature Request or Question. Each asks its own questions.
 2. Answer them. If you know the **Steps to reproduce**, the shortest steps that make it happen every time are the most useful thing you can send.
@@ -24,11 +24,11 @@ Replies show in **Help > My Reports**, and Lila tells you when a new one arrives
 
 **If Lila crashed**, click **Report Crash...** in the window Lila shows when it starts again. The report opens as a Crash with that crash's report attached.
 
-**Already on GitHub?** You can [open an issue there](https://github.com/lila-3d/issues/issues/new/choose) instead. Anything attached there is public, so leave the support bundle out and use **Help > Report a Bug** when you need to send one.
+**Already on GitHub?** You can [open an issue there](https://github.com/lila-3d/issues/issues/new/choose) instead. Anything attached there is public, so leave the support bundle out and use **Help > Report Issue** when you need to send one.
 
 ## Report a slow viewport
 
-1. Open the scene where it's slow, then **Help > Report a Bug** and set **Type** to **Performance**.
+1. Open the scene where it's slow, then **Help > Report Issue** and set **Type** to **Performance**.
 2. Click **Record Trace...**, then **Record**, and do the slow thing (orbit, select, scrub) until it stops. 10 seconds is plenty. The trace attaches to the report by itself. The dialog records up to 2 minutes. For a long scripted run, `perfTraceRecord(seconds=...)` records up to 3 hours.
 3. Fill in the rest and click **Send**.
 
@@ -46,9 +46,9 @@ The trace includes timings, Lila's function names, your system and GPU and this 
 
 **Memory stays high after closing a big scene.** It comes back within seconds of a new or opened scene. Undo still has what a rebuild replaced (`flushUndo()` frees it), and Buildings caches generated buildings for reuse (`buildingCache(clearMemory=True)` frees them). `memoryReport(heaps=True, drain=True)` shows allocated against committed memory, and `memoryReport(types=20)` lists what is still alive. Paste the output into your bug report.
 
-**Report a Bug says a file or the support bundle is over 25 MB.** Untick **Include the open scene** if it's ticked. For a file that has to be bigger, send the report without it and email the file to lila3d.app@gmail.com with the report number.
+**Report Issue says a file or the support bundle is over 25 MB.** Untick **Include the open scene** if it's ticked. For a file that has to be bigger, send the report without it and email the file to lila3d.app@gmail.com with the report number.
 
-**Report a Bug says it can't reach the report service.** Check your connection and click **Send** again. What you typed is still in the dialog. If it keeps failing, save a support bundle and try later.
+**Report Issue says it can't reach the report service.** Check your connection and click **Send** again. What you typed is still in the dialog. If it keeps failing, save a support bundle and try later.
 
 **Steam says "No internet connection" when installing.** Steam has signed you out without saying so. Sign out of Steam and back in, then install again.
 
