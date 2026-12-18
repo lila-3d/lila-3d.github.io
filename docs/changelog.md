@@ -4,6 +4,8 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 
 ## 0.30.0 - 2026-12-16
 
+### Updates
+
 - Annotations put a note on a point with a locator and text you can drag. Maya distance and angle dimensions and annotations import too
 - Send to Unreal asks once for the whole selection and sends meshes in a group separately
 - Drone Camera edits while you fly: click selects, W, E and R pick tools, and right drag flies. The Keys option switches back to Fly
@@ -19,12 +21,17 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Agents can check whether meshes touch or overlap and slide one until it touches another
 - Script completion shows each flag's type, range and default
 - Maya Compatibility runs more Maya rigs: math and quaternion nodes, default cameras, follicles on meshes, and joints parented under the mesh they skin
-- Morph targets whose names have characters a node name can't use, like blendShape1.smile from FBX, import
 - Lila starts faster
+
+### Fixes
+
+- Morph targets whose names have characters a node name can't use, like blendShape1.smile from FBX, import
 - Sample scenes set up again when their setup script changes, and the Bistro sample shows its cutout materials
 - Fixed a crash on exit after a video was shown, and a crash in Open as Nodes
 
 ## 0.29.0 - 2026-12-14
+
+### Updates
 
 - Sculpt strokes go into the mesh as you make them, so saving, autosaving or exporting while you sculpt keeps your work. Cancel Sculpt is gone: undo the strokes instead
 - Export Graph Image in the node editor's right-click menu saves or copies a PNG of the graph, the selected nodes or the view, at up to 4x scale
@@ -32,17 +39,22 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Install LilaLink in Project builds LilaLink with your project's engine and installs missing build tools. Lila warns when the LilaLink in Unreal is a different version
 - Python scripts can switch workspace and listen for workspace and preference changes
 - Maya Compatibility runs more Maya tools: Maya modules and userSetup scripts load at startup, Python plug-ins load, and many commands give Maya's errors and results
-- Quad Remesh no longer hangs on parts it can't lay out. Those parts are left as triangles with a note, Cancel always works, and symmetry defaults to Auto
 - Quad Remesh follows painted density on smooth shapes and gives small parts more faces
+- Layers and Quick Select Sets panels can be made narrower than their toolbars
+- Moving a few points or editing a few skin weights on large meshes is much faster
+
+### Fixes
+
+- Quad Remesh no longer hangs on parts it can't lay out. Those parts are left as triangles with a note, Cancel always works, and symmetry defaults to Auto
 - Long paint layer stacks and many duplicated layers no longer use huge amounts of memory
 - The Sculpt panel fits narrow columns: brushes wrap onto more rows instead of being cut off
-- Layers and Quick Select Sets panels can be made narrower than their toolbars
 - Outliner Always Show Icons shows the state icons on all rows
 - The updater asks for administrator rights when Lila's folder isn't writable
-- Moving a few points or editing a few skin weights on large meshes is much faster
 - The GPU driver check no longer calls a newer driver out of date
 
 ## 0.28.0 - 2026-12-13
+
+### Updates
 
 - Flurry: build particle effects from nodes, with presets such as Tears under Create > Particles. Export them to USD or Alembic, or send them to Unreal as a Niagara system that plays in sync with the animation
 - Apprentice (experimental): follow lessons step by step in your own scene, or record your own, from Help > Apprentice
@@ -55,20 +67,25 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Translate Maya Script in the Script Editor rewrites a Maya script for Lila and reports what is left to do by hand
 - Maya Compatibility scripts follow scene, time and parenting changes made in Lila
 - Texture painting updates only the area under the brush, so strokes show up sooner
-- Maps bake on the CPU on Intel GPUs without ray tracing
-- Texture set graphs, generated node groups and Painter imports open with their nodes laid out without overlaps
 - Floating panels dock only while you hold Ctrl
-- Reload Scene asks before it discards your changes
 - Wireframe can be turned on in the Render toolkit
 - Old names of renamed commands, flags and nodes still work in scripts
 - Crash reports remove your user name and computer name from file paths
 - Esc after an extrude finishes it and hides its handles
+
+### Fixes
+
+- Maps bake on the CPU on Intel GPUs without ray tracing
+- Texture set graphs, generated node groups and Painter imports open with their nodes laid out without overlaps
+- Reload Scene asks before it discards your changes
 - Dissolve Edges joins faces that share more than one edge
 - Fixed a crash when starting Texture Paint
 - Fixed a crash when switching layouts just after Lila opens maximized
 - Fixed objects getting invalid transforms when parented under an object scaled to zero
 
 ## 0.27.0 - 2026-12-11
+
+### Updates
 
 - Debevel collapses baked bevels to sharp edges, and Auto Bevel can bevel them again live
 - Topology Loops mode draws rings of quads around a mouth, eye or nostril
@@ -77,17 +94,22 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Topology strips get narrower in tight turns so they don't fold over
 - Topology draws the symmetry plane as a red line along the reference mesh
 - Ctrl+Shift-click or Delete removes a whole live topology construct
-- Mirrored topology no longer makes far-side faces that only touch the symmetry plane
 - Extensions can run a userReady.py when Lila is ready, add command actions with option boxes and ship studio layouts, and they can check API_VERSION
 - Preferences are regrouped into fewer tabs, with new Tools and Animation tabs, and settings that depend on another one grey out when it is off
 - When you make something a Show toggle and hide it, the viewport tells you which key shows it again
 - Icon files take the theme colour at any size and reload when you edit them
 - Replies to your reports show as a status bar button until you read them in My Reports
 - The Guide drawer opens over the viewport
+
+### Fixes
+
+- Mirrored topology no longer makes far-side faces that only touch the symmetry plane
 - Fixed a crash when picking a retopo pair with its roles swapped
 - Top bar items no longer flicker when an extension adds a menu
 
 ## 0.26.0 - 2026-12-11
+
+### Updates
 
 - NeDO: a learned cloth and soft-body solver, picked per garment in the Cloth Solver option box, on the CPU and GPU
 - Tailor: plastic creases that hold their shape, Grab Cloth for scripts, and Drape Mesh, Drape Sheet and Soft Bodies in the Tailor toolkit and menu
@@ -102,10 +124,15 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Guide drawer: a goal-first tool guide at the foot of the tool box, with Show to point at each tool
 - The command palette offers the flags a value typed without a name could belong to
 - Show Modifier Edges draws only on the selection, and the Attribute Editor hides the Ink section until it is in use
+
+### Fixes
+
 - Selecting a garment no longer bakes its history in the Vertex Color or Topology toolkits
 - Fixed a crash on exit after saving a large mesh made by an extension
 
 ## 0.25.0 - 2026-12-09
+
+### Updates
 
 - Ink: Line Sets, mesh strokes, inkBake to curves and SVG, an Ink panel, and MF_LilaInk for Unreal
 - Stylized hair meshes: shell tip blend and sharp tips, proxy normals, an inverted hull outline and a toon hair band
@@ -121,14 +148,21 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - LilaLink: a TintBaseColorMap switch on the material core
 - Extensions can add top bar and status bar items and use icons from files, and the log says which extensions did not load
 - The updater says why the last update did not install and keeps the installer log
+
+### Fixes
+
 - Menu search leaves out status labels and ignores clicks on disabled rows
 - Fixed crashes in Channel Box drags, the Vertex Color toolkit and the Texture Set panel
 
 ## 0.24.1 - 2026-12-06
 
+### Fixes
+
 - Retopo Draw picks large faces across their whole area on curved references
 
 ## 0.24.0 - 2026-12-06
+
+### Updates
 
 - Gaussian splats: import .ply, .sog, .spz and .splat files, level and clip them, make collision, and send them to Unreal as tiles with LODs and collision
 - Apartment splat capture sample in the welcome screen's Examples, now in collapsible Features, Scenes, Captures and Assets groups
@@ -142,6 +176,8 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 
 ## 0.23.0 - 2026-12-05
 
+### Updates
+
 - Skin Toolkit: skeleton, bind, weights and display in one panel, opened by the Rig layout
 - Vertex Color Toolkit: color sets, painting with blur and sharpen, levels and curves with a live preview, and bakes from material channels
 - The path traced view keeps adding samples while it converges, and shows vertex colours
@@ -149,9 +185,14 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Menu search ignores hyphens, so xray finds X-Ray
 - Send to Unreal sends trees and plants as foliage, one foliage type per group
 - Japanese towns: kawara roofs, utility poles and wires, vending machines, phone boxes, bus stops and mountain road signs
+
+### Fixes
+
 - Combine keeps the shading of meshes without stored normals, and Reduce keeps each face's material
 
 ## 0.22.1 - 2026-12-04
+
+### Fixes
 
 - GPU bake no longer crashes on GPUs without ray query
 - Material thumbnails no longer rebuild pipelines on every edit
@@ -159,47 +200,69 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 
 ## 0.22.0 - 2026-12-03
 
+### Updates
+
 - Maya HumanIK characters import as Puppeteer characters with arm and leg IK, reverse feet and a retarget characterization
 - The Material Editor preview renders the material as the viewport draws it, on a ball, a primitive or the selected mesh
 - Shelf Grid panel docks a shelf as a grid of buttons
 - Shift-drag on a gizmo handle clones and extrudes
 - A second Outliner opens from a button in the filter row
 - Deleting vertices removes only those on two edges and points you to Dissolve for the rest
+
+### Fixes
+
 - Assigning a material to a generated mesh keeps its generator
 
 ## 0.21.0 - 2026-12-03
+
+### Updates
 
 - Copy and paste modifier stacks from the Modifiers panel
 - Remove Number Suffix strips trailing numbers from the selected names
 - The viewport header's Snap button lights while snapping is on and shows each active step and target
 - Frame Selected zooms 3x by default, and J toggles rotate snapping
 - Menus too tall for the screen open in columns, and torn-off menus lay their rows out in columns
+
+### Fixes
+
 - Shader fixes for Intel's shader compiler
 - Gizmo drags on objects with a driven transform no longer crash
 
 ## 0.20.0 - 2026-12-02
+
+### Updates
 
 - Material instances follow a parent material in every input they don't override, and LilaLink sends them as Material Instance Constants
 - Retopo any existing mesh with Edit Selected, Conform and Smart Conform; Retopo Draw deletes edges and loops
 - Lock, template, bounding box, shadow and renderable states per object, as Outliner icons or right-click items
 - Plume sends a ray-marched box volume to forward-shaded Unreal projects, and six-way lit flipbooks
 - Settlement streets build road meshes from the settlement's own streets, with crosswalks and curbs
-- Menus taller than the screen scroll
-- Compute shaders that crash the GPU driver stay off on later launches
 - Set as Workspace in the file dialog's right-click menu
 
+### Fixes
+
+- Menus taller than the screen scroll
+- Compute shaders that crash the GPU driver stay off on later launches
+
 ## 0.19.0 - 2026-12-01
+
+### Updates
 
 - Maya Compatibility: Maya Python and MEL scripts run in Lila
 - Basic renderer, picked in first-run setup, after a crash, from the status bar, the Renderer menu or Preferences
 - Create Reference takes glTF, FBX, OBJ, Blender, COLLADA, STL and PLY files, and referenced meshes keep their materials
 - Quadrangulate works in object mode and follows edge flow and symmetry
-- F frames everything with nothing selected, and works in more cases
 - Morph paths are off by default, with a Show Morph Paths toggle
-- Lila no longer hangs on exit when an MCP call is waiting
 - Plainer help, tooltips and messages
 
+### Fixes
+
+- F frames everything with nothing selected, and works in more cases
+- Lila no longer hangs on exit when an MCP call is waiting
+
 ## 0.18.0 - 2026-11-30
+
+### Updates
 
 - Plume: smoke, fire and explosion simulation with a toolkit, VDB sequences, flipbooks and Niagara send
 - Insert Loop has Relative and Equal Distance modes
@@ -209,40 +272,62 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 
 ## 0.17.1 - 2026-11-29
 
+### Fixes
+
 - Deleting vertices joins the faces around them instead of deleting those faces
 
 ## 0.17.0 - 2026-11-29
+
+### Updates
 
 - Edit > Array makes the array at once, with handles and a ring Radius and Center
 - Mirror through the pivot or bounding box centre
 - Delete All in the modifier stack menu
 - The Adjust Last Op popup follows the option box's labels and order and sizes to its fields
 - Tab+RMB Locator and Joint place on the selected components or the surface under the cursor
+
+### Fixes
+
 - Path Traced turns itself off on a GPU driver that crashed building it, until the driver changes
 
 ## 0.16.0 - 2026-11-28
+
+### Updates
+
 - Slide tool: edge and vertex slide along the surface, in the Model menu, toolkit and Shift+RMB menu
 - Split Rings on edges: Along adds loops beside the selected edges, Across cuts through their ring
 - Live Grip: hands keep gripping a target as it or the hand moves
 - Image planes show in chosen views, with per-view toggles in the menus
 - Hideout site kits; sites clear settlement lots and zoneFromSites keeps site zones in step
+
+### Fixes
+
 - V and C snapping: templated meshes and faces being dragged no longer hide targets
 
 ## 0.15.0 - 2026-11-27
+
+### Updates
+
 - Image Sequence: texture previews and the 2D View follow sequence frames and keyed values over time; Frame timing mode shows a keyable sequence frame
 - Hotkey Editor binds and edits Python hotkeys
 - Manipulator Space actions (World, Object, Parent, Cycle) set move, rotate and scale together
 - Box and lasso select take a mesh they overlap, not only one with a vertex inside
 - Settlements: streets off the edge end in dirt tracks, dead ends get turning heads, raised and planted islands between carriageways, ground cut on the terrain grid so it never dips under
 - worldBuild replace removes everything an earlier build of the world made
+
+### Fixes
+
 - Combine keeps stored normals and tangents
 - Soft select no longer drags the base of a fresh extrude along with it; the Soft Select HUD shows while it is on
-- Fix: crash moving texture graph nodes
-- Fix: crash double-clicking a gradient stop after its colour popup closed
-- Fix: folder picker keeps a stale typed name when navigating
-- Fix: crash placing a Blockwork prefab with entity properties
+- Fixed a crash when moving texture graph nodes
+- Fixed a crash when double-clicking a gradient stop after its colour popup closed
+- The folder picker no longer keeps a stale typed name when you go to another folder
+- Fixed a crash when placing a Blockwork prefab with entity properties
 
 ## 0.14.0 - 2026-11-26
+
+### Updates
+
 - Open World: World Remix of real terrain and OpenStreetMap data with fictional names, World spec with worldBuild sending a whole world to Unreal
 - Buildings: procedural building generator with styles, enterable interiors, Edit Rooms and Paint Bays tools, two-tone modules, building level of detail and HLOD proxies
 - Settlements: towns from OpenStreetMap, streets with sidewalks, curb returns and patched junctions, draped ground, parks and yard trees
@@ -254,10 +339,16 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Fetch Missing Data downloads a world's real data with sizes shown first; downloads show progress with Abort
 - Faster scene opening, frame building and freeing of large worlds; memoryReport
 - Updates install with a progress window
-- Fix: node editor crash on mouse move after a rebuild
-- Fix: crash on quit after an extension unloaded
+
+### Fixes
+
+- Fixed a node editor crash when the mouse moved after a rebuild
+- Fixed a crash on quit after an extension unloaded
 
 ## 0.13.0 - 2026-11-24
+
+### Updates
+
 - Dozens of new texture graph nodes, every blend mode and the full Math set
 - Texture graph parameters with presets, expressions and a seed re-roll
 - Repeat zones and a Text node in texture graphs
@@ -268,15 +359,24 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - V and C snapping skip points hidden behind meshes
 - Channel Box Size row: type a size to scale the object to it
 - Save Group to Library; group interface rows rename and reorder
-- Fix: opening a scene with a saved layout could crash
+
+### Fixes
+
+- Fixed a crash when opening a scene with a saved layout
 
 ## 0.12.0 - 2026-11-23
+
+### Updates
+
 - Grouping in every node editor
 - Shift extends the node selection
 - Choice attributes edit directly on nodes
 - Sky atmosphere sizes with its node's scale, so a scaled-down planet keeps its air
 
 ## 0.11.0 - 2026-11-23
+
+### Updates
+
 - Bake Masks writes a 0/1 mask per object or material into vertex colour sets
 - Masks bake maps pack a 0/1 mask per material, object or group into RGBA
 - Add Layers per ID makes a fill layer masked to each entry of the baked ID map
@@ -286,11 +386,16 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Pref to keep the whole move, rotate or scale gizmo drawn while dragging a handle
 - Scale tool draws and picks plane handles like Move
 - Shift+double-click on a second object's edge adds its loop
+
+### Fixes
+
 - Bevel faces take the material of the faces beside them
 - Header menu rows show their option box on the menu's first open
 - Geometry-nodes groups built by an extension keep their modifiers when it reloads
 
 ## 0.10.0 - 2026-11-22
+
+### Updates
 
 - Sky Atmosphere and volumes: physical sky lighting from ground to orbit, and volumes ray marched in the viewport and path traced, sent to Unreal as SkyAtmosphere, height fog and Heterogeneous Volumes
 - Blender import brings Principled Volume, Volume Scatter and Volume Absorption materials in as volumes
@@ -298,20 +403,35 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - The path traced view keeps adding samples under a sky atmosphere or volumes, and draws scenes of only volumes
 
 ## 0.9.0 - 2026-11-22
+
+### Updates
+
 - Scene lights off is now visible: viewport badge, header icon, popover toggle, key toast and a chip on light handles that turns them back on
 - Number fields share one drag: left-drag changes the value, click types, middle-drag up or down opens the Step Ladder
 - TIFF reads greyscale, signed, 32-bit, tiled and planar images, keeping data values as stored
 - B tap bridges a bridgeable edge selection only when the opt-in preference is on
+
+### Fixes
+
 - A failing Python menu action reports its error instead of crashing
 
 ## 0.8.1 - 2026-11-20
+
+### Updates
+
+- Crash reports name the task and shutdown step that was running
+
+### Fixes
+
 - Fixed a crash on quit when a settings change was still queued
 - Fixed a GPU bake crash on material maps for a group with no high meshes
 - The sculpt cursor no longer vanishes after undo or redo
 - Vulkan pipeline cache is checked on load and cleared after a crash that used it, so a bad cache no longer crashes every launch
-- Crash reports name the task and shutdown step that was running
 
 ## 0.8.0 - 2026-11-20
+
+### Updates
+
 - Weathering (in development): grunge, edge wear and chipping, edge decals, ivy, ground scatter and tint, and roofing, window, wire and rooftop clutter generators. Drag presets from the Library's Presets tab onto meshes. Sends to Unreal with MF_LilaGrunge, MF_LilaGroundTint, MF_LilaFoliageWind and MF_LilaInterior
 - Masonry buildings can be aged with a weathering preset; Masonry ivy grows through Weathering
 - Image Sequence texture node, keyable texture node parameters, flipbook export with MF_LilaFlipbook
@@ -320,37 +440,67 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Manipulators: a preference swaps clone drag (Y) and fine control (Shift)
 - Scenes reopen with the viewport tool they were saved in
 - Library thumbnails draw in the background
+
+### Fixes
+
 - Long undo and redo steps notify once, so undoing a big edit no longer rebuilds the scene per step
 - Fixed a crash placing the dock drawer button while a tab bar closes
 
 ## 0.7.1 - 2026-11-20
+
+### Updates
+
 - Preferences opens with Ctrl+Alt+P; the status bar button shows the hotkey
 - Crash reports: asked once with Send automatically preselected; the crash dialog leads with Send
+
+### Fixes
+
 - Fixed an intermittent crash evaluating a Twist after another Twist in GroomLab
 - Tailor GPU drapes give the same result every run
 
 ## 0.7.0 - 2026-11-19
+
+### Updates
+
 - Texture sets handle huge images: image files larger than the GPU allows are fitted to it with a warning, outputs too large for one GPU buffer evaluate page by page, and PNGs over 2 GB load
 - Linking or setting a Material Output input adds the channel it needs to the texture set
 - LilaLink warns when Unreal caps a texture over 16384 to 16384
 
 ## 0.6.0 - 2026-11-18
+
+### Updates
+
 - Bevel Blocks in the Blockwork toolkit: rounded bevels shade smooth through their corners, and an edge stays square only where another block covers it
 - Blockwork Carve cuts straight through the block it is drawn on
 - Blockwork shapes on 1-3 and Ctrl+1-3, leaving 4 to wireframe
 - Hotspot walls round a corner take one trim and run on round it
 - Hold Y and drag faces or edges to extrude them, with a pref to make Shift-drag do it
 - Subversion source control provider, with shelving
+
+### Fixes
+
 - Displacement Preview works on paged texture sets
-- Fixes: crash applying a layout preset while work runs in the background; scrubbing an Adjust Last Op field re-runs the op; file types no longer refresh the desktop on every start; a failed pipeline build is logged and never saved to the pipeline cache
+- Fixed a crash when applying a layout preset while work runs in the background
+- Scrubbing an Adjust Last Op field re-runs the op
+- File types no longer refresh the desktop on every start
+- A failed pipeline build is logged and never saved to the pipeline cache
 
 ## 0.5.0 - 2026-11-18
+
+### Updates
+
 - Blockwork edits while the Drone Camera flies, with a Drone camera option; its keys and status sit clear of the Drone Camera banner
 - Texture edits on hotspotted Blockwork faces take them off the live hotspot
+
+### Fixes
+
 - Scenes resolve relative paths against their own folder while loading
-- Fixes: crash applying a layout while a scene loads
+- Fixed a crash when applying a layout while a scene loads
 
 ## 0.4.0 - 2026-11-18
+
+### Updates
+
 - Blockwork: draw, carve, clip, extend, hollow and join blocks on a grid for level blockouts, with arch doorways, live bevel, mode and shape keys, and grid snapping
 - Blockwork face texturing: shift, scale, fit, justify, wrap round corners, align to edge, strips, hotspots and texture lock, from the Block Textures panel
 - Blockwork entities, visgroups, prefabs and collision hulls; entities send to Unreal as actors; Saltmarket example scene
@@ -362,9 +512,15 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Retopo Draw moves edges, faces and edge loops; inserted loops snap to the reference
 - Attribute Editor shows long arrays as a scrolling table, so huge USD primvars open instantly
 - New panels join their side's tab group
-- Fixes: grid and wireframe flicker with temporal AA, buried Retopo Draw points, colour maps read as sRGB, 16-bit position and height bakes, frame cap timing, Plane cut on concave faces, Hotspot layout of flat islands
+
+### Fixes
+
+- Grid and wireframe flicker with temporal AA, buried Retopo Draw points, colour maps read as sRGB, 16-bit position and height bakes, frame cap timing, Plane cut on concave faces, Hotspot layout of flat islands
 
 ## 0.3.0 - 2026-11-17
+
+### Updates
+
 - Materials pick texture sets, whole or one map at a time; rename and delete sets from the Node Editor, Texture Set panel and Texture menu
 - New Texture Set comes with a paint layer; New Texture Set per Material makes one for each material
 - Paint strokes reach every selected mesh they cross, in the viewport and the 2D View
@@ -378,9 +534,15 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Topology tools hide the reference's wireframe, with a Reference Wireframe toggle
 - Quick Select Sets: Select button for the highlighted set
 - Command palette reopens on text left unrun and pastes as one line
-- Fixes: Select Users with several materials, one undo step per field-label drag, F over the Outliner, viewport overflow menu toggle state, texture layer ids after undo
+
+### Fixes
+
+- Select Users with several materials, one undo step per field-label drag, F over the Outliner, viewport overflow menu toggle state, texture layer ids after undo
 
 ## 0.2.0 - 2026-11-17
+
+### Updates
+
 - Updater: visible resumable downloads, Install Now, patch installers, Reinstall Lila
 - Node editor: path bar, Parent Group (U, mouse back), Open Group (I), group items in the right-click menu
 - Texture nodes: Vector Math, Separate/Combine RGB and XYZ, Remap bounds take links
@@ -389,12 +551,18 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Maya import replays separate, extract, combine, delete faces and merge vertices, flags meshes it can't, and handles hundreds of history steps
 - A toast when an import, export or open logs warnings or errors
 - Merge Vertices welds exactly two vertices at their centre
+- Faster extension loading
+
+### Fixes
+
 - Bridge no longer welds ends to a border bulging past the sides
 - Texture Set panel fixes: library shelf builds when shown, Channels and Resolution keeps its height
-- Faster extension loading
 - Fixed a crash when an extension unloads or reloads with work still queued
 
 ## 0.1.2 - 2026-11-16
+
+### Updates
+
 - Menus, marking menus and the status line show each command's hotkey; menu search lists each command once
 - Knife: undo outside pending points, Ctrl+Shift+click deletes an edge, Ctrl+Alt+click its loop
 - Ctrl+Delete and Ctrl+Backspace dissolve; Alt+LMB+MMB dollies the view
@@ -403,14 +571,21 @@ What changed in each Lila release, newest first. The welcome screen shows the la
 - Material order: middle-drag materials in the Material Editor and slots in Material Slots; Edit Material in the object marking menu
 - Texture nodes: Image UV input, Mapping and Projection, per-axis Transform scale
 - Trim Sheets import ZenUV trims (JSON, preset .py, pasted Arcbrush data); UV Toolkit and UV menu have the Trim Sheets mapping tools
-- Texture Paint: paint batches no longer block the viewport, back faces skipped, a warning when textures are off, fields reset to defaults
 - 2D view redraws faster
 
+### Fixes
+
+- Texture Paint: paint batches no longer block the viewport, back faces skipped, a warning when textures are off, fields reset to defaults
+
 ## 0.1.1 - 2026-11-16
+
+### Fixes
 
 - Lila opens after installing when **Launch Lila** is ticked, and after an update installs
 
 ## 0.1.0 - 2026-11-16
+
+### Updates
 
 - First alpha release, with a Windows installer on the [releases page](https://github.com/lila-3d/Lila/releases)
 - Lila updates itself: when a new version is out it offers **Install When Lila Closes**, downloads it and installs it once you close Lila

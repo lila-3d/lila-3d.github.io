@@ -710,3 +710,101 @@ body:not(.in-api) .sidebar-nav a[href="#/python/"] + ul { display: none; }
 .markdown-section .snapshot-bar a:hover { color: var(--snap-text); }
 
 .markdown-section:has(.snapshot-bar) table { filter: saturate(.4); }
+
+/* Changelog page (changelog-view.js adds these classes). Same hues as Lila's Release Notes window. */
+.markdown-section.changelog h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 40px 0 20px;
+  padding: 32px 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  font-size: 1.4rem;
+}
+
+.markdown-section.changelog h2 time {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.changelog .change-run {
+  --tag: #5ea4e8;
+  --tag-soft: rgba(94, 164, 232, .18);
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 0 20px;
+  margin: 0 0 20px;
+}
+
+.changelog .change-run.fix {
+  --tag: #f2c14e;
+  --tag-soft: rgba(242, 193, 78, .18);
+}
+
+.markdown-section.changelog .change-run h3 {
+  justify-self: start;
+  align-self: start;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--tag-soft);
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.markdown-section.changelog .change-run h3 a,
+.markdown-section.changelog .change-run h3 span { color: var(--tag); }
+
+.markdown-section.changelog .change-run ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.markdown-section.changelog .change-run li {
+  position: relative;
+  max-width: 70ch;
+  margin: 0;
+  padding: 0 0 12px 26px;
+  line-height: 24px;
+}
+
+.changelog .change-run li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 0;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tag);
+}
+
+/* Fixes are rings, so the two also read apart without colour. */
+.changelog .change-run.fix li::before {
+  border: 2px solid var(--tag);
+  background: var(--ground);
+}
+
+.changelog .change-run li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: -12px;
+  left: 3.5px;
+  width: 1px;
+  background: var(--line);
+}
+
+@media (max-width: 600px) {
+  .changelog .change-run {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
