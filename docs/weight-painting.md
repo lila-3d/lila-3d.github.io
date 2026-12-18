@@ -2,6 +2,8 @@
 
 You can paint skin weights and choose which joint takes the weight you remove. Lila shows you where it split weight for you, and you can relax or settle weights with a solver instead of averaging them.
 
+Binding is covered in [Rig a character](rigging.md), and the skinning method in [Skinning for Unreal](skinning.md).
+
 <!-- media: Skin Toolkit's Paint section beside a bent elbow, Strict refusing a stroke, then Settle smoothing the elbow -->
 
 ## Get it working
