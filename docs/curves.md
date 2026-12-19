@@ -250,14 +250,25 @@ Select the meshes (or faces, to strap only those), start the **Strap Tool** and 
 | Key | In the Strap Tool |
 | --- | --- |
 | Drag | Slash across what to strap |
-| **P** | Cycle presets: strap, rope, tape, metal band, zip tie |
-| **Ctrl+scroll** | Width (rope: diameter) |
+| **P** | Cycle presets: strap, rope, tape, metal band, zip tie, beads, prayer beads |
+| **Ctrl+scroll** | Width (rope and beads: diameter) |
 | **Shift+scroll** | Bridge (hollows narrower than twice this are spanned straight) |
 | **T** | Pulled taut (span all hollows) |
+| **S** | Smooth: curve through the facets of a round low-poly mesh |
 
-> The strap goes over anything under its full width, not only its centre. Set the width on the path node, and the strap's width follows it.
+> The strap goes over anything under its full width, not only its centre.
 
 > The strap follows the mesh when it moves or changes. The path is a curve (**StrapPath**) you can edit after deleting its history.
+
+Smooth leaves bends sharper than **cornerAngle** (50 degrees) as corners. Raise it on the path node if a round mesh with few sides still gives you a faceted strap.
+
+### Beads
+
+<!-- TODO image: prayer beads with a large bead round a wrist (images/curves/beads.png) -->
+
+Press **P** in the Strap Tool until it says beads or prayer beads, or run **Curves > Strap Preset: Beads** on a strap you already have. The strap's **Beads** attributes set the shape, size and spacing. **buckle** adds one large bead and **accentEvery** changes the size of every Nth bead.
+
+To use your own bead, select the strap and your bead mesh, then run **Curves > Use Mesh as Bead**. If you select several bead meshes, they repeat along the strap in the order you selected them. Lila scales each one to the strap's width. If a bead points the wrong way, change **beadAxis**.
 
 ## Sketch constraints
 
