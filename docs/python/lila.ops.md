@@ -226,6 +226,7 @@ Kinds:
 - mirror: Adds a mirrored copy across a plane and welds the seam. Model one half of a symmetrical object and let this build the other.
 - outline: Outline: turns the mesh into an inverted hull outline, pushed out along smooth normals that never split, faces inside out. Give it an unlit material; in Unreal M_LilaOutline can widen it further.
 - panelLayout: Panel Layout: lines drawn on the mesh's surface with the Layout Pencil. Line sets render as grooves cut into the mesh (Geometry), grooves displaced into a dense mesh (Sculpt), or only feed other systems (Texture, Decal, None). Closed loops of lines bound panels that plates, texture masks and nodes read.
+- pieces: Splits the mesh into pieces a game hides on their own, such as a door's top half or a character's head. The modifiers below it run on the whole mesh, so the pieces bevel, subdivide and shade as one. Always last in the stack. Exports write each piece as its own mesh, or as one mesh with a material slot per piece.
 - proxyNormals: Proxy Normals: shading normals from a soft stand-in for the mesh (its blurred hull, a sphere, a capsule or another mesh), so stylized hair, faces and foliage shade as one simple volume. Live: follows the mesh and the source.
 - solidify: Gives a surface thickness: an inner shell offset along the normals, joined to the outer one at open borders. Use it to turn planes and open shells into solid panels.
 - splitRings: Subdivides one way as a live modifier. It adds loops across the rings of the edges or faces selected when it was added, curved to the surface. Without a selection it splits the whole mesh.
@@ -252,6 +253,18 @@ Add targets to a morph (or the morph on a mesh, made if missing): the first argu
 | --- | --- | --- | --- | --- |
 | `live` |  | bool | `False` | Keep the targets connected so editing them updates the morphs. |
 | `name` | `n` | str |  | Export name for a single or empty target. Default: the target mesh's name. |
+
+### addPieceModifier
+
+Add a modifier that works on one piece, or only its cap, such as an extrude raising a pillar's top or a bevel on a door's cut edge. It goes above Pieces, where the pieces and caps exist, so the split stays live. Returns the modifier.
+
+**Objects:** mesh
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `kind` | `k` | str | `'extrude'` | The modifier kind, as addModifier takes it (extrude, bevel, subdivision...). |
+| `piece` | `p` | Any | `0` | The piece, by name or id. |
+| `faces` | `f` | str | `'cap'` | cap: only the faces the piece's cap made. wholePiece: every face of the piece. |
 
 ### addPlantChannel
 
@@ -665,6 +678,16 @@ Assign a material to whole objects, to faces= of one object, or (with no objects
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `faces` | `f` | list |  | Face ids of the one object given. |
+
+### assignSplitPlane
+
+Assign meshes to a split plane, so its +Y side becomes a piece of each, live. Name the plane first, or select it with the meshes. With remove, the meshes stop following it and their faces go back to the pieces they had.
+
+**Objects:** plane, then meshes
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `remove` | `r` | bool | `False` | Unassign the meshes instead. |
 
 ### assignTexture
 
@@ -2161,6 +2184,16 @@ The scene's colour management node, created if it has none. With flags, sets the
 | `view` | `vw` | str |  | OCIO view. Empty for the display's default. |
 | `look` | `lk` | str |  | OCIO look. Empty for none. |
 
+### combineAsPieces
+
+Join meshes that were split by hand (a door's halves, a head and a body) into one mesh with a piece per source, so they share one modifier stack and shade as one across the seam. Points that touch are welded, and faces closing a seam inside the other mesh are removed and turned into that piece's cap. Skin weights and morph targets are merged, and the first mesh's stack is kept. Returns what was welded and capped.
+
+**Objects:** meshes
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `tolerance` | `t` | float | `0.01` | Points this close weld, cm. |
+
 ### compatCheck
 
 Public names a release had that are gone now without an alias in resources/aliases.json, one line each. Empty when nothing was lost.
@@ -2428,13 +2461,17 @@ Not undoable.
 
 ### copySkinWeights
 
-Copy weights from one skinned mesh to another by closest surface point (or point id). Influences match by joint name, and missing ones are added to the destination.
+Copy weights from the first skinned mesh to the others. surfaceAssociation pairs points: auto uses point id when the meshes have the same points and faces, else closest point. Closest point is measured in the world or in each mesh's own space (space), the latter for a copy that was moved or rotated. Joints pair up by name (also without namespace or path) within each destination's skeleton, falling back to the nearest joint. In a component mode with no arguments, only the selected components' points receive weights, from the one selected mesh with none picked. Returns, per mesh, the points written and how they matched.
 
-**Objects:** source, destination
+**Objects:** source, destinations...
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `surfaceAssociation` | `sa` | str | `'closestPoint'` | closestPoint \| pointIndex |
+| `surfaceAssociation` | `sa` | str | `'auto'` | How points pair up: auto (point id when the meshes match, else closest point), closest point, point id or UV. One of `auto`, `closestPoint`, `pointIndex`, `uv`. |
+| `space` | `sp` | str | `'world'` | Where closest points are measured: in the world, or in each mesh's own space. One of `world`, `object`. |
+| `joints` | `j` | str | `'name'` | How joints pair up: by name falling back to the nearest, or always the nearest. One of `name`, `closestJoint`. |
+| `uvSet` | `uvs` | str | `'uv0'` | UV set for surfaceAssociation=uv. |
+| `vertices` |  | list |  | Point ids of the destination that receive weights. Default: all of them. |
 
 ### correction
 
@@ -2671,6 +2708,7 @@ Create a material (Unreal default lit inputs). Faces use it through a slot of th
 | `inkWidth` |  | float |  | Ink: scales the width of lines on this material. |
 | `inkColor` |  | tuple[float, float, float] |  | Ink: line colour on this material, linear, mixed in by inkColorMix. |
 | `inkColorMix` |  | float |  | Ink: how much inkColor replaces the Line Set's colour, 0 to 1. |
+| `exportName` |  | str |  | The name exported files give this material. Empty uses the node's name. Imports set it when the file's name has characters a node name can't. |
 
 ### createMaterialInstance
 
@@ -2787,15 +2825,16 @@ Make a take for a character root or the whole scene. The first one adopts the an
 
 ### createWeightProxy
 
-Make a light, single-sided mesh to paint weights on in place of the render meshes (a coat with its lining, buttons and cuffs). It has edge loops at the joints with loopsPerBone more between each pair. It is bound to the same joints and takes their weights, and it goes beside the first mesh. Push its weights back with pushProxyWeights. Returns the proxy.
+Make a light mesh to paint weights on in place of the render meshes (a coat with its lining, buttons and cuffs). It has a ring of quads round each limb at every joint, loopsPerBone rings between, and more where a span would leave long faces. It is bound to the same joints, takes their weights, and goes at the top of the outliner, apart from the character. Push its weights back with pushProxyWeights. Returns the proxy.
 
 **Objects:** meshes...
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `loopsPerBone` | `lpb` | int | `3` | Edge loops between each joint's loop and the next, at least. |
-| `edgesAround` | `ea` | int | `8` | Edges around a limb, at least. More makes the loops closer too. |
-| `resolution` | `res` | int | `128` | Voxels along the longest side when fusing the meshes. Lower fills more detail. |
+| `loopsPerBone` | `lpb` | int | `1` | Rings between each joint's ring and the next. |
+| `edgesAround` | `ea` | int | `8` | Edges round the median limb. Thicker limbs get more, at the same edge length. |
+| `maxAspect` | `ma` | float | `3.0` | Longest a face may run along a limb, in widths. Longer spans get more rings. |
+| `resolution` | `res` | int | `128` | Voxels along the longest side when fusing the meshes. Lower fills more detail. Fingers follow the meshes themselves, whatever this is. |
 | `joints` | `j` | list |  | Joints to bind to when the meshes aren't skinned. |
 | `name` | `n` | str |  | Name of the proxy. |
 
@@ -3613,6 +3652,22 @@ Edit a scene picker. Operations run in this order: rename/character/namespace, p
 | `distribute` | `di` | str |  | horizontal or vertical. |
 | `snapGrid` | `sg` | float |  | Snap the items' positions and sizes to this grid. |
 
+### editPiece
+
+Change one piece of a mesh: its name, whether its seam border is capped, whether it takes the mesh's collision, and whether the viewport hides it to preview the game hiding it.
+
+**Objects:** mesh or piecesModifier
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `piece` | `p` | Any | `0` | The piece, by name or id. |
+| `name` | `n` | str |  | New name. |
+| `cap` |  | bool |  | Close its border along seams with a face. |
+| `capInset` |  | float |  | Inset the cap from its border, cm. With capHeight it makes a raised or sunk panel. |
+| `capHeight` |  | float |  | Raise the cap along its normal, cm. Negative sinks it. |
+| `collision` |  | bool |  | Give it the mesh's simple collision on export. |
+| `hidden` |  | bool |  | Hide it in the viewport. Exports keep it. |
+
 ### editRetargeter
 
 Edit or query a retargeter's settings, which mirror Unreal's IK Retargeter. Objects are merged into what is there (set a key to null to reset it). Returns the settings.
@@ -3879,7 +3934,7 @@ Export the evaluated meshes and transforms to a binary FBX 7.4 file. Objects def
 | `end` | `et` | float |  | Last frame. The default is the playback end. |
 | `take` |  | str |  | Take (AnimStack) name. The default is the active take's, else Take 001. |
 | `takes` |  | Any |  | Scene takes to write, one AnimStack each: 'all' or a list of names. |
-| `triangulate` |  | bool | `True` | Write triangles exactly as the viewport splits faces. |
+| `triangulate` |  | str | `'off'` | off writes the faces as they are, on writes triangles as the viewport splits them, auto does that only for meshes whose materials have a normal map, so Unreal shades the triangles the bake used. |
 | `tangents` |  | bool | `True` | Write MikkTSpace tangents and binormals from uv0. |
 | `worldSpace` | `ws` | bool | `False` | Bake world transforms into the meshes and flatten the hierarchy. |
 | `atOrigin` |  | bool | `False` | Drop the exported roots' own transforms, keeping their children relative. |
@@ -4026,10 +4081,12 @@ Training data for an Unreal ML Deformer. It uses a range-of-motion take (or the 
 | `contentPath` | `cp` | str |  | Unreal folder for the assets, like /Game/Characters/Hero/MLDeformer. |
 | `send` |  | bool | `True` | Import into the connected Unreal editor and create the ML Deformer asset. |
 | `save` |  | bool | `True` | Save the Unreal assets afterwards. |
-| `simulate` | `sim` | str | `'none'` | none trains on the deformer stack as it is. softBody adds a NeDO soft-body solve over the skinning per pose, so the cache carries the volume and the bulges at folded joints (baked as a meshCache on the mesh). |
-| `stiffness` |  | float | `20000.0` | With softBody: the flesh's stiffness, Pa. |
+| `simulate` | `sim` | str | `'none'` | none trains on the deformer stack as it is. softBody settles soft flesh over the skinning per pose, so the cache carries the volume and the bulges at folded joints (baked as a meshCache on the mesh). |
+| `stiffness` |  | float | `20000.0` | No effect: flesh settles until nothing pulls on it, and stiffness cancels out of that. |
 | `depth` |  | float | `2.0` | With softBody: how far under the surface the flesh follows the skinning exactly, cm. |
-| `settle` |  | int | `3` | With softBody: solver frames per pose. |
+| `settle` |  | int | `3` | With softBody: how long each pose settles. Raise it if bulges look unfinished. |
+| `cell` |  | float | `0.0` | With softBody: spacing of the simulated lattice, cm. 0 picks it per shell from its size. |
+| `skip` |  | list |  | With softBody: joints whose skin, and that of the joints below them, stays as skinned, such as hands whose fingers touch. |
 
 ### exportObj
 
@@ -4097,6 +4154,19 @@ Write a point cloud to LAS or LAZ (by extension), cut by its clip boxes and thin
 | --- | --- | --- | --- | --- |
 | `spacing` | `s` | float | `0.0` | Keep one point per cube this many cm across; 0 keeps every point. |
 | `clip` |  | bool | `True` | Apply the cloud's clip boxes. |
+
+Not undoable.
+
+### exportSkinWeights
+
+Write a skinned mesh's weights as JSON, with its bind shape in world space and its UVs, so importSkinWeights can put them back by point id, closest point or UV. With file it writes the file and returns the points written. Without file it returns the JSON, which the Skin Toolkit puts on the clipboard.
+
+**Objects:** mesh
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `file` | `f` | str |  | The .json file to write. |
+| `uvSet` | `uvs` | str | `'uv0'` | UV set for match=uv. |
 
 Not undoable.
 
@@ -4690,7 +4760,7 @@ Export everything, the selection or object sets to FBX or OBJ. It writes one fil
 | `separate` | `sep` | str |  | none writes one file, perSet a file per set named after it, perMember a file per object named after it. |
 | `moveToOrigin` | `mo` | bool |  | Drop the exported roots' own transforms so they are at the origin. |
 | `profile` |  | str |  | FBX axes: ue5 (Z up), ue6 (Y up) or generic (the scene's own). |
-| `triangulate` |  | bool |  | Write triangles exactly as the viewport splits faces. |
+| `triangulate` |  | str |  | off writes the faces as they are, on writes triangles as the viewport splits them, auto does that only for meshes whose materials have a normal map. |
 | `smoothingGroups` | `sg` | bool |  | Write edge smoothing (hard and soft edges). |
 | `tangents` |  | bool |  | Write MikkTSpace tangents and binormals from uv0. |
 | `units` | `u` | str |  | File units: cm, m, mm, in or ft. Lengths are scaled to them. |
@@ -4732,7 +4802,7 @@ Save game exporter settings under a name, in the prefs or (scene=True) in the sc
 | `separate` | `sep` | str |  | none writes one file, perSet a file per set named after it, perMember a file per object named after it. |
 | `moveToOrigin` | `mo` | bool |  | Drop the exported roots' own transforms so they are at the origin. |
 | `profile` |  | str |  | FBX axes: ue5 (Z up), ue6 (Y up) or generic (the scene's own). |
-| `triangulate` |  | bool |  | Write triangles exactly as the viewport splits faces. |
+| `triangulate` |  | str |  | off writes the faces as they are, on writes triangles as the viewport splits them, auto does that only for meshes whose materials have a normal map. |
 | `smoothingGroups` | `sg` | bool |  | Write edge smoothing (hard and soft edges). |
 | `tangents` |  | bool |  | Write MikkTSpace tangents and binormals from uv0. |
 | `units` | `u` | str |  | File units: cm, m, mm, in or ft. Lengths are scaled to them. |
@@ -5273,9 +5343,9 @@ Replace a Group node with the nodes of the group it runs, rewired in place. Retu
 
 ### goToBindPose
 
-Put a skinned mesh's joints back where they were bound.
+Put joints back where they were bound. Give skinned meshes, or joints to reset every skin bound to their skeletons.
 
-**Objects:** mesh
+**Objects:** objects...
 
 ### grappleAim
 
@@ -6203,6 +6273,20 @@ Turn a reference's nodes into ordinary scene nodes and drop the link to the file
 
 Not undoable.
 
+### importSkinWeights
+
+Read weights written by exportSkinWeights onto a skinned mesh, from file or from data (the JSON text). Joints match by name, and a joint the skin lacks is added when the scene has it. match picks how points pair up: pointIndex, closestPoint (to the exported bind shape) or uv. Returns the points written.
+
+**Objects:** mesh
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `file` | `f` | str |  | The .json file to read. |
+| `data` | `d` | str |  | The JSON itself, as exportSkinWeights returned it. |
+| `match` | `m` | str | `'auto'` | How points pair up: auto (point id when the meshes match, else closest point), point id, closest point to the exported shape, or UV. One of `auto`, `pointIndex`, `closestPoint`, `uv`. |
+| `joints` | `j` | str | `'name'` | How joints pair up: by name falling back to the nearest, or always the nearest. One of `name`, `closestJoint`. |
+| `uvSet` | `uvs` | str | `'uv0'` | UV set for match=uv. |
+
 ### importStl
 
 Import an STL file, binary or ASCII: one mesh per solid. Triangles sharing positions weld into a connected mesh, edges bent past hardAngle are hard, and binary per-triangle colors (VisCAM and Materialise) become a color set. Returns the new mesh names.
@@ -6512,7 +6596,7 @@ Add an ffd deformer to the meshes with a new lattice around them. Edit the latti
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `divisions` |  | tuple[float, float, float] | `[4, 4, 4]` | Lattice points along x, y and z, each 2 to 32. |
+| `divisions` |  | tuple[float, float, float] | `[1, 1, 1]` | Lattice cells along x, y and z, each 1 to 31. The lattice's divisionsX, Y and Z change them later. |
 | `interpolation` |  | str | `'bernstein'` | trilinear \| bernstein \| bspline |
 | `name` |  | str |  | Name for the lattice. |
 
@@ -7930,6 +8014,16 @@ Make each point's weights sum to 1 (locked influences keep their values). Defaul
 | --- | --- | --- | --- | --- |
 | `vertices` | `v` | list |  | Point ids. Defaults to the selected vertices, else all. |
 
+### note
+
+Set or read the note on objects, shown beside their names in the outliner and saved with the scene. Without text, returns each object's note. An empty text removes it. Referenced objects can't take one.
+
+**Objects:** objects
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | `t` | str |  | The note. Example: `note("root", text="weapon")` |
+
 ### objectDisplay
 
 Set how objects draw and whether the viewport can pick them. Its children take each state too. Defaults to the selection. Returns the objects.
@@ -8504,6 +8598,23 @@ Walk the selection through the hierarchy like the arrow keys: up to the parent, 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `direction` |  | str | `'down'` | up, down, left or right. |
+
+### pieces
+
+A mesh's pieces: {mesh, modifier, layout, plane, pieces: [{id, name, faces, cap, capInset, capHeight, collision, hidden}], seamEdges}.
+
+**Objects:** mesh or piecesModifier
+
+Not undoable.
+
+### piecesFromSelection
+
+Make the selected faces a piece of their own, such as a character's head, or move them into an existing piece. The mesh keeps one modifier stack, so the pieces shade as one where they meet. Split Pieces does the same with by=selection. Returns the piece per mesh.
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `name` | `n` | str |  | The new piece's name. Default: Top. |
+| `piece` | `p` | Any |  | An existing piece (name or id) to move the faces into instead. |
 
 ### pin
 
@@ -9605,7 +9716,7 @@ Auto quad remesh. Makes a new all-quad mesh whose edge flow follows curvature, h
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `preset` |  | str | `'none'` | Starting settings for what the mesh is for: gameCharacter, midPoly, hero, stylized, hardSurface, prop. Can also be the name of a preset saved from the option box. Flags set to other than their default win. |
-| `method` |  | str | `'flow'` | With flow, quads follow the shape and loops run unbroken between a few poles. grid is a straight grid over an open sheet seen from one side (terrain tiles, panels), flow otherwise. |
+| `method` |  | str | `'auto'` | With flow, quads follow the shape and loops run unbroken between a few poles. patches splits a closed mesh along its creases and fills each patch with rows, for hard surfaces. auto tries both on hard-surface meshes and uses the better one for each part, and uses flow otherwise. grid is a straight grid over an open sheet seen from one side (terrain tiles, panels), flow otherwise. |
 | `targetFaces` |  | int | `3000` | Approximate face count. |
 | `countTolerance` |  | float | `0.1` | Retry at a corrected size until the face count is within this fraction of targetFaces; 0 takes the first try. |
 | `timeout` |  | float | `0.0` | Seconds before giving up with an error saying how far it got, leaving the scene as it was; 0 waits until done or aborted. |
@@ -9722,7 +9833,8 @@ Rebuild curves with even spans (poly, Bezier or NURBS), corners kept. Returns th
 | `kind` |  | str |  | What it rebuilds them as. One of `poly`, `bezier`, `nurbs`. |
 | `spans` |  | int |  | Spans. |
 | `degree` |  | int |  | NURBS degree. |
-| `keepCorners` |  | bool |  | Keep tangent breaks sharp. |
+| `keepCorners` |  | bool |  | Keep corners sharp. |
+| `cornerAngle` |  | float |  | With keepCorners, bends of this many degrees or more are corners. 0 keeps every bend. |
 | `keepPointCount` |  | bool |  | Even spacing: keep the kind and point count and spread the points evenly along the curve (kind, spans and degree are ignored). |
 | `pointPercent` |  | float |  | With keepPointCount: the point count as a percentage of the curve's own, so 50 halves it. |
 | `constructionHistory` | `ch` | bool | `True` | Keep the history node so you can edit its settings. |
@@ -10487,7 +10599,7 @@ Topology: Quad Remesh the reference while keeping the retopo faces already built
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `preset` |  | str | `'none'` | Starting settings for what the mesh is for: gameCharacter, midPoly, hero, stylized, hardSurface, prop. Can also be the name of a preset saved from the option box. Flags set to other than their default win. |
-| `method` |  | str | `'flow'` | With flow, quads follow the shape and loops run unbroken between a few poles. grid is a straight grid over an open sheet seen from one side (terrain tiles, panels), flow otherwise. |
+| `method` |  | str | `'flow'` | With flow, quads follow the shape and loops run unbroken between a few poles. patches splits a closed mesh along its creases and fills each patch with rows, for hard surfaces. auto tries both on hard-surface meshes and uses the better one for each part, and uses flow otherwise. grid is a straight grid over an open sheet seen from one side (terrain tiles, panels), flow otherwise. |
 | `targetFaces` |  | int | `3000` | Approximate face count. |
 | `countTolerance` |  | float | `0.1` | Retry at a corrected size until the face count is within this fraction of targetFaces; 0 takes the first try. |
 | `timeout` |  | float | `0.0` | Seconds before giving up with an error saying how far it got, leaving the scene as it was; 0 waits until done or aborted. |
@@ -10525,7 +10637,7 @@ The poles quadRemesh's edge flow would turn at with these options, without remes
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `preset` |  | str | `'none'` | Starting settings for what the mesh is for: gameCharacter, midPoly, hero, stylized, hardSurface, prop. Can also be the name of a preset saved from the option box. Flags set to other than their default win. |
-| `method` |  | str | `'flow'` | With flow, quads follow the shape and loops run unbroken between a few poles. grid is a straight grid over an open sheet seen from one side (terrain tiles, panels), flow otherwise. |
+| `method` |  | str | `'flow'` | With flow, quads follow the shape and loops run unbroken between a few poles. patches splits a closed mesh along its creases and fills each patch with rows, for hard surfaces. auto tries both on hard-surface meshes and uses the better one for each part, and uses flow otherwise. grid is a straight grid over an open sheet seen from one side (terrain tiles, panels), flow otherwise. |
 | `targetFaces` |  | int | `3000` | Approximate face count. |
 | `countTolerance` |  | float | `0.1` | Retry at a corrected size until the face count is within this fraction of targetFaces; 0 takes the first try. |
 | `timeout` |  | float | `0.0` | Seconds before giving up with an error saying how far it got, leaving the scene as it was; 0 waits until done or aborted. |
@@ -11596,6 +11708,12 @@ Switch between object, vertex, edge and face selection. With no argument, return
 
 Not undoable.
 
+### selectModeOn
+
+Add a mesh to the selection and switch to vertex, edge or face selection on it alone. The objects already selected stay as they are: whole when coming from object mode, or still editable in a component mode. A command can then work from the whole ones to the picked components (copySkinWeights). Returning to object mode ends it.
+
+**Objects:** mesh, mode
+
 ### selectPathBetween
 
 Select the components between two of a mesh's vertices, edges or faces: the shorter way along a loop or ring they share, else the shortest path across the surface. Neighbours (vertices on one edge, edges along a loop or across a quad on no loop they share, faces sharing an edge) select the whole loop or ring through both instead, unless deselecting. Adds to the selection unless replace or deselect. Returns the ids in order.
@@ -12113,7 +12231,7 @@ Add a shear deformer driven by a new handle sized to the meshes: X and Z offset 
 
 ### show
 
-Show objects. all=True shows every hidden object.
+Show objects and any hidden ancestors. all=True shows every hidden object.
 
 **Objects:** objects
 
@@ -13050,6 +13168,33 @@ splitMesh("Body", planes=[{"origin": [0, 140, 0], "normal": [0, 1, 0]}])
 splitMesh("Body", suggest=True, remesh="voxelRemesh", pieceSettings={"0": {"remesh": "none"}})
 ```
 
+### splitPieces
+
+Split meshes into pieces a game hides on their own, such as the top half of a door or a character's head. by=selection makes the selected faces a piece. by=height and by=plane cut along a plane and give the faces above it a piece, cutting faces that cross it unless an edge loop already lies on it. The modifiers keep running on the whole mesh, so the pieces shade as one. Returns each mesh's new pieces.
+
+**Objects:** meshes
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `by` | `b` | str | `'selection'` | selection: the selected faces. height: a level cut at a world height. plane: a cut through origin along normal. |
+| `height` | `h` | float | `0.0` | by=height: the cut's world height along the scene's up axis, cm. |
+| `origin` | `o` | tuple[float, float, float] | `[0.0, 0.0, 0.0]` | by=plane: a point on the plane, world space. |
+| `normal` | `n` | tuple[float, float, float] | `[0.0, 1.0, 0.0]` | by=plane: the plane's normal, world space. Faces on its side get the new piece. |
+| `names` |  | str |  | Piece names, comma separated: below and above a cut, or the rest and the selection. Default: Bottom,Top. |
+| `tolerance` |  | float | `0.01` | Points this close to the plane count as on it, cm. |
+| `planes` |  | list |  | by=plane: discs as the Split Pieces tool places them, [{origin, normal, radius}] in world space, instead of origin and normal. A radius of 0 cuts within the cross-section loop around the origin, and -1 cuts everywhere. |
+
+### splitPlane
+
+Make a split plane: an object whose +Y side splits the meshes assigned to it into a piece of their own, live, as a top-down game hides the upper half of walls and doors. Move or turn it and the meshes split again. The selected meshes are assigned to it. Returns its name.
+
+**Objects:** meshes
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `name` | `n` | str | `'SplitPlane'` | The plane's name. |
+| `height` | `h` | float |  | World height along the scene's up axis, cm. Default: the middle of the meshes. |
+
 ### splitRingsApplySelection
 
 Store the selected edges or faces (with their mirror images under symmetry) as what a splitRings modifier splits, and end Edit Selection. Returns how many it stored.
@@ -13120,23 +13265,35 @@ Not undoable.
 
 ### strap
 
-Strap meshes. The slash from start to end, seen along view, cuts them in its plane. A band or rope goes round the loops it crosses (several are bundled into one) and rests on the surface. The path curve and the strap update while history is on. Returns [mesh, curve, curveStrap, curveStrapPath].
+Strap meshes. The slash from start to end, seen along view, cuts them in its plane. A band, rope or beads go round the loops it crosses (several are bundled into one) and rest on the surface. The path curve and the strap update while history is on. Returns [mesh, curve, curveStrap, curveStrapPath].
 
 **Objects:** meshes (default: the selected meshes or components, else every visible mesh)
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `style` |  | str |  | A flat band, or rope of twisted strands. |
-| `width` |  | float |  | Width across, cm (rope: its diameter). |
+| `style` |  | str |  | A flat band, rope of twisted strands, or beads in a row. |
+| `width` |  | float |  | Width across, cm. For rope and beads it is the diameter. |
 | `thickness` |  | float |  | Band thickness off the surface, cm. |
 | `bevel` |  | float |  | Band corners cut back this far, cm. |
 | `strands` |  | int |  | Rope strands. |
 | `strandSides` |  | int |  | Sides around each strand. |
 | `lay` |  | float |  | Rope length per turn of the strands, cm. Loops round it to whole turns. |
-| `buckle` |  | bool |  | A buckle on a band, a whipping on rope. |
+| `buckle` |  | bool |  | A buckle on a band, a whipping on rope, one large bead among beads. |
 | `buckleAt` |  | float |  | Where the buckle sits, as a fraction of the length. |
 | `buckleLength` |  | float |  | Buckle length along the strap, cm. |
 | `buckleScale` |  | float |  | Buckle width over the strap's. |
+| `beadShape` |  | str |  | The bead. custom uses the meshes strapBead connected. One of `round`, `bicone`, `cylinder`, `custom`. |
+| `beadLength` |  | float |  | Bead length along the strap over its width. |
+| `beadRounding` |  | float |  | Softens the ridge of a bicone and the rims of a cylinder. |
+| `beadGap` |  | float |  | Least space between beads, cm. What is left over along the strap is shared between them. |
+| `beadSides` |  | int |  | Sides around each bead. |
+| `beadRings` |  | int |  | Segments along each bead. Odd counts round up. |
+| `beadVariation` |  | float |  | Bead size varies by up to this fraction either way. |
+| `beadSeed` |  | int |  | Changes which beads come out larger or smaller. |
+| `accentEvery` |  | int |  | One bead in this many takes the accent size. 0 is none. |
+| `accentScale` |  | float |  | Accent bead size over the others. Below 1 makes them smaller. |
+| `cordWidth` |  | float |  | Cord diameter over the beads'. 0 is no cord. |
+| `beadAxis` |  | str |  | World axis of a custom bead that runs along the strap. One of `x`, `y`, `z`. |
 | `flip` |  | bool |  | Put the strap on the other side of the path. |
 | `uvLayout` |  | str |  | around: U around the profile, V along the path. along: U along the path, V around it (a trim strip). |
 | `texelDensity` |  | float |  | UV units per cm along the path. 0 fits each part to the rectangle. |
@@ -13151,8 +13308,10 @@ Strap meshes. The slash from start to end, seen along view, cuts them in its pla
 | `gap` |  | float |  | cm between the surface and the strap. |
 | `bridge` |  | float |  | Span hollows narrower than twice this many cm, as a stiff strap would. 0 follows every dip. |
 | `taut` |  | bool |  | Pulled tight: span every hollow (the convex hull of what the strap goes around). |
+| `smooth` |  | bool |  | Curve through the facets of a round low-poly surface instead of following each one. |
+| `cornerAngle` |  | float |  | With smooth, bends sharper than this many degrees stay corners. |
 | `tolerance` |  | float |  | Simplify the path within this many cm. 0 keeps every crossing. |
-| `preset` |  | str |  | Starting settings: strap, rope, tape, metalBand or zipTie (flags given as well win). |
+| `preset` |  | str |  | Starting settings: strap, rope, tape, metalBand, zipTie, beads or prayerBeads (flags given as well win). |
 | `faces` |  | list |  | Per mesh given, the face ids that count, or null for all of it. |
 | `start` |  | tuple[float, float, float] |  | World point where the slash starts. |
 | `end` |  | tuple[float, float, float] |  | World point where the slash ends. |
@@ -13162,15 +13321,29 @@ Strap meshes. The slash from start to end, seen along view, cuts them in its pla
 | `constructionHistory` | `ch` | bool | `True` | Keep the strap nodes so the strap follows the meshes and settings. |
 | `name` | `n` | str |  | Mesh name; made unique. |
 
+### strapBead
+
+Use meshes as the beads of straps: the straps among the given or selected meshes take the others, repeating in the order given. Each bead is scaled to the strap's width, keeps its proportions and follows edits to its mesh. Returns the strap nodes.
+
+**Objects:** straps and bead meshes
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `axis` | `a` | str |  | World axis of the beads that runs along the strap. One of `x`, `y`, `z`. |
+
+```python
+lila.ops.strapBead("Strap", "Bead", "Charm")
+```
+
 ### strapPreset
 
-Apply a strap preset to strap nodes, or the straps feeding the given or selected meshes. Presets are strap, rope, tape, metalBand and zipTie.
+Apply a strap preset to strap nodes, or the straps feeding the given or selected meshes.
 
 **Objects:** straps
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `preset` |  | str | `'strap'` | strap, rope, tape, metalBand or zipTie. |
+| `preset` |  | str | `'strap'` | The preset: strap, rope, tape, metalBand, zipTie, beads or prayerBeads. |
 
 ### studioRestrictions
 
@@ -20402,100 +20575,6 @@ The zone layer types: built in (district, police, military, territory, pedSpawn,
 
 ```python
 zoneTypes(define={'id': 'gangTurf', 'label': 'Gang Turf', 'defaults': {'gang': '', 'respect': 0}})
-```
-
-## Panels extension
-
-Available when the Panels extension is loaded.
-
-### fasteners
-
-Set rivets, bolts, screws or washers along each mesh's Panel Layout. They go on the lines, beside them or in panel corners, and are seated on plates when there are some. They update live. Returns the fasteners modifiers.
-
-**Objects:** meshes
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `kind` |  | str |  | rivet, hexBolt, screw or washer. |
-| `placement` |  | str |  | onLines, bothSides or corners. |
-| `size` |  | float |  | Head diameter, cm. |
-| `height` |  | float |  | Head height, cm. |
-| `spacing` |  | float |  | Distance between fasteners, cm. |
-| `inset` |  | float |  | Distance from the line or corner, cm. |
-| `set` |  | str |  | Only lines in this line set. |
-
-```python
-fasteners("Hull", kind="rivet", placement="bothSides", spacing=2.5)
-```
-
-### fastenersToInstances
-
-Turn a mesh's fasteners into instances of one fastener mesh, grouped under the mesh: they export to Unreal as one mesh placed many times (instanced static meshes). The fasteners modifier is turned off, not removed, so turning it back on and deleting the group undoes it. Returns the group.
-
-**Objects:** mesh
-
-### plates
-
-Turn each mesh's Panel Layout into plates. Every panel becomes a thick, bevelled plate with a gap along the lines, and the plates update as the layout changes. The lines that divide plates are best in a line set whose output is None. Returns the plates modifiers.
-
-**Objects:** meshes
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `gap` |  | float |  | Gap between plates, cm. |
-| `thickness` |  | float |  | Plate thickness, cm. |
-| `elevation` |  | float |  | Base offset along the surface, cm. |
-| `heightVariation` |  | float |  | Random extra thickness per plate, up to this, cm. |
-| `bevel` |  | float |  | Top edge bevel, cm. |
-| `lipWidth` |  | float |  | Rim width, cm. |
-| `keepBase` |  | bool |  | Keep the mesh under the plates. |
-
-```python
-plates("Chestplate", gap=0.4, thickness=1.5, bevel=0.2)
-```
-
-### platesInfo
-
-A mesh's plates: how many, their settings and warnings.
-
-**Objects:** mesh
-
-Not undoable.
-
-### platesPanel
-
-Give the panel at a point its own plate values: hide it (a hole), raise or sink it (elevation), or change its thickness. clear drops its own values. Panels are found again by that point as the layout changes.
-
-**Objects:** mesh
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `point` | `p` | tuple[float, float, float] |  | A world-space point inside the panel. |
-| `hidden` |  | bool |  | Leave the panel out. |
-| `elevation` |  | float |  | The panel's own elevation, cm. |
-| `thickness` |  | float |  | The panel's own thickness, cm. |
-| `pattern` |  | bool |  | Pick the panel for surface patterns that only cover picked panels. |
-| `clear` |  | bool | `False` | Drop the panel's own values. |
-
-### surfacePattern
-
-Press a pattern (hex, squares, diamond plate, slots, dots or grille) into the panels of each mesh's Panel Layout, following each panel. The result is live. Returns the pattern modifiers.
-
-**Objects:** meshes
-
-| Flag | Short | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `pattern` |  | str |  | hex, squares, diamondPlate, slots, dots or grille. |
-| `projection` |  | str |  | panel or triplanar. |
-| `scale` |  | float |  | Cell size, cm. |
-| `depth` |  | float |  | How far it presses in, cm. Negative raises it. |
-| `width` |  | float |  | Line width or feature size, fraction of a cell. |
-| `rotation` |  | float |  | Degrees. |
-| `margin` |  | float |  | Fade distance from the lines, cm. |
-| `pickedOnly` |  | bool |  | Only panels picked for a pattern. |
-
-```python
-surfacePattern("Hull", pattern="hex", scale=1.5, depth=0.08)
 ```
 
 ## Plume extension
