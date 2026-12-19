@@ -7940,15 +7940,19 @@ Mute animated channels: each holds its value at the current time until unmuted (
 
 ### namingConvention
 
-Naming rules for this workspace (.lila/naming.json). Query with no flags. check lists violations and fix renames them, even when enforcement is off. check and fix cover the given objects and their descendants, or the whole scene. Referenced nodes keep their names.
+Naming rules: your preferences, which the workspace (.lila/naming.json) and then the scene can override one setting at a time. Query with no flags. check lists violations and fix renames them, even when enforcement is off. check and fix cover the given objects and their descendants, or the whole scene. Referenced nodes keep their names.
 
 **Objects:** [objects]
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `enable` | `e` | bool |  | Turn enforcement on or off for the workspace (user prefs if none open). |
+| `enable` | `e` | bool |  | Turn enforcement on or off, where it is set now (scene, else the open workspace, else your preferences). |
 | `mode` | `m` | str |  | fix \| warn \| block |
-| `uniqueNames` | `un` | bool |  | Make names unique across the whole scene, not just among siblings (workspace, else user prefs). |
+| `uniqueNames` | `un` | bool |  | Make names unique across the whole scene, not just among siblings. |
+| `settings` | `set` | Any |  | Settings to change, shaped like the query's result: {'rules': {'joint': 'camelCase'}}. None goes back to what it overrides. |
+| `reset` |  | bool | `False` | Drop everything the workspace (or with scene or user, that one) sets. |
+| `scene` | `s` | bool | `False` | Change or query the scene's own overrides, saved with it. |
+| `user` | `u` | bool | `False` | Change or query your preferences rather than the workspace's overrides. |
 | `check` | `c` | bool | `False` | Return [[node, expectedName], ...] for names that break the rules. |
 | `fix` | `f` | bool | `False` | Rename every node that breaks the rules. |
 
