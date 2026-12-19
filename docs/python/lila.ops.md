@@ -3665,6 +3665,7 @@ Change one piece of a mesh: its name, whether its seam border is capped, whether
 | `cap` |  | bool |  | Close its border along seams with a face. |
 | `capInset` |  | float |  | Inset the cap from its border, cm. With capHeight it makes a raised or sunk panel. |
 | `capHeight` |  | float |  | Raise the cap along its normal, cm. Negative sinks it. |
+| `capSides` |  | str |  | Where the inset applies. long: only along the two long sides of a wall, so the raised panel runs out flush through both ends and the piece across the seam is notched to fit over it. |
 | `collision` |  | bool |  | Give it the mesh's simple collision on export. |
 | `hidden` |  | bool |  | Hide it in the viewport. Exports keep it. |
 
@@ -8601,7 +8602,7 @@ Walk the selection through the hierarchy like the arrow keys: up to the parent, 
 
 ### pieces
 
-A mesh's pieces: {mesh, modifier, layout, plane, pieces: [{id, name, faces, cap, capInset, capHeight, collision, hidden}], seamEdges}.
+A mesh's pieces: {mesh, modifier, layout, plane, pieces: [{id, name, faces, cap, capInset, capHeight, capSides, capSidesFailed, collision, hidden}], seamEdges}.
 
 **Objects:** mesh or piecesModifier
 

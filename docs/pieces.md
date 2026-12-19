@@ -33,6 +33,22 @@ A skinned mesh isn't cut by a split plane on export, because new points would ha
 
 If your meshes are already split by hand, select them and run **Mesh > Combine as Pieces**. Lila welds the points that touch and gives each source mesh its own piece. It removes a face that closed a half from the inside and turns on **Cap** for that piece instead. Lila uses the first mesh's modifier stack and drops the others' stacks. Skin weights and morph targets are merged.
 
+## Shape a cap
+
+Tick **Cap** on a piece and two fields appear under its row. **Inset** moves the cap in from its border, and **Height** raises it, so a pillar's top gets a raised panel. Negative Height sinks it. The cap goes through the modifiers under Pieces: Auto Bevel and Subdivision shape it like the rest of the mesh. Its rim stays sharp and meets the piece beside it.
+
+On a wall, tick **Long Sides Only** under the fields. The raised panel is then inset from the wall's front and back but runs out flush through both ends, and the piece above is notched to fit over it. Bevels skip the panel's edges, so the two halves fit. The joint's edge lines are added to the mesh before the modifiers run.
+
+Each cap gets its own UV island in every UV set. It has the texel density of the faces along its border, is cut only at sharp corners, and goes into free space in the mesh's layout. Your own UVs don't move.
+
+For anything else, use the **+** on the piece's row. **On Cap** adds a modifier that works on that cap only, such as an Extrude or a Bevel. **On Piece** adds one for the rest of that piece, such as a Subdivision on the head alone. These modifiers sit above Pieces in the stack, so you can still move the cut, and exports include them.
+
+```python
+editPiece("Pillar", piece="Bottom", cap=True, capInset=10.0, capHeight=5.0)
+editPiece("Wall", piece="Bottom", cap=True, capInset=5.0, capHeight=4.0, capSides="long")
+addPieceModifier("Pillar", piece="Bottom", kind="extrude", faces="cap")
+```
+
 ## Morph targets
 
 Each morph target has a scope in the Morph Targets panel (the **Scope** column, or right-click a target). Set a facial shape to the head piece and it only moves the head. The points on the neck seam stay still, and the shape fades in over the next two edge rings. It is also exported on the head mesh only. Leave a shape on **All Pieces** when it should change both, such as a thicker neck for character customisation. It is then exported on each piece it moves, under the same name.
@@ -58,12 +74,16 @@ Pieces are picked on the base mesh, before any modifier runs. The selection you 
 
 **Apply on the Pieces card commits the split.** The base mesh becomes the split result, with caps and a split plane's cut built in, and all pieces kept. Pieces stays in the stack with its names and settings, so exports still write the pieces. Apply All and Bake Modifier Stack do the same.
 
+**The Pieces card says the seam isn't one straight outline.** **Long Sides Only** needs a level cut through a wall with two ends, wider than twice the **Inset**. An L-shaped wall or a round post has no such outline, so its cap is inset from all sides instead.
+
+**The Pieces card says cap UVs don't fit in the mesh's UV layout.** There is no free space big enough for the cap, so its island sits to the right of the layout. A tiling material still works on it. For baked, painted or lightmapped textures, pack the mesh's UVs smaller to leave room. Moving the cut can also move the cap's island, so bake after you've settled on it.
+
 ## Options
 
 | Option | Where | What it does |
 | --- | --- | --- |
 | Export As | Pieces card | **Separate Meshes** writes one mesh per piece. **Sections** writes one mesh with a material slot per piece, named `<material>_<piece>`. |
-| Cap | Pieces card | Closes the piece's border along seams with a flat face. Its UVs are projected at the texel density of the faces around it. |
+| Cap | Pieces card | Closes the piece's border along seams with a flat face. |
 | Collision | Pieces card | Gives that piece the mesh's simple collision on export. On for new pieces. |
 | Eye | Pieces card | Hides the piece in the viewport only. Exports and bakes keep it. |
 | Lock Seam | Morph Targets scope menu | Stops a scoped shape from moving the seam points. On by default. |
