@@ -2,6 +2,58 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.31.0 - 2026-12-19
+
+### Updates
+
+- Pieces split a mesh into parts a game can hide, such as a head and body or cutaway sections. The cuts can be capped, shaped and joined with a tongue, and the caps get their own UVs
+- Quad Remesh has a Patches method that follows the creases of hard-surface parts. The new default, Auto, picks the method for you
+- Skin weights can be copied between meshes, or exported and imported. They match by point, closest point or UV
+- Alt+click picks a joint while painting weights, and locked joints can be painted
+- The weight proxy has loops around the joints and includes fingers
+- The Strap Tool makes beads, including from your own meshes. Straps curve round low-poly meshes and you can edit their width on the strap
+- With Component Mode Per Object on, right-click component modes apply to the object under the cursor and leave the other selected objects whole
+- Mesh commands act on the meshes under a selected group
+- Delete All, Apply All and Bake in the Modifiers panel act on all the selected meshes, and the Add Modifier menu is grouped into sections
+- Lila warns when a modifier gets non-manifold input, and the HUD shows non-manifold counts
+- Lattice divisions can be changed at any time and default to 1
+- Right-click an object in the Outliner and choose Note to add a note beside its name. You can also drag rows between the two outliners
+- Middle-click a number field in a toolkit, panel or option box to reset it
+- The Channel Box shows the skinning method, the skin clusters a joint is bound to and the objects a deformer handle controls. You can rename a node from its heading
+- Dragging a channel stops at its slider range, and you can type a value past it
+- Collision meshes draw as orange wireframes that you can click and snap through
+- Export Selection shows the options and presets for each format
+- FBX export no longer triangulates by default. An automatic mode triangulates only meshes with normal maps
+- Workspaces and scenes can override your naming settings one at a time
+- The Reference Editor has clearer rows and a right-click menu, and Delete removes a reference
+- In the Blockwork Block Tool, Ctrl swaps between Block and Carve, Shift keeps the plane and R angles the edge
+- Rebuild Curve rounds off low-poly curves but leaves sharp bends as corners
+- Frame Selected includes a joint's bones
+- Picking Select, Move, Rotate or Scale finishes the last operation. You can turn this off in Preferences
+- ML Deformer export can settle each pose as a soft body
+- Help > Release Notes lists the changes in each version
+- The Sculpt lighting mode is called Form
+
+### Fixes
+
+- Unloading or removing a large reference no longer hangs Lila
+- Component mode on a mesh no longer edits the meshes parented under it
+- Extrude and Split Rings modifiers follow their picked faces and edges when the modifiers below them change
+- Objects hidden by the Show filter no longer block snapping
+- Edges just under a bevelled or subdivided surface can be clicked where their wireframe shows
+- Show reveals an object whose parents are hidden
+- Quick Ctrl shortcuts such as Ctrl+B and Ctrl+E are no longer missed, and Ctrl+` opens the command palette when an input method is on
+- Dragging a number field past the edge of the screen no longer makes its value jump
+- Closing or floating a panel no longer resizes the other panels
+- The file dialog no longer starts drags by accident, and you can undo a move
+- FBX export writes the right UV set and material names, and doesn't write an animation take when nothing moves
+- Alembic exports and LilaLink geometry caches have the same triangles and vertex order on each frame
+- Maya scenes that use Z up import facing the right way
+- Go to Bind Pose works with a joint selected
+- Snake case naming no longer removes the underscore before a number, as in spine_01
+- Outliner rows left out of Isolate Select no longer look hidden
+- Updating Lila removes old bundled extensions
+
 ## 0.30.0 - 2026-12-16
 
 ### Updates

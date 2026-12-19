@@ -1,7 +1,7 @@
 {
  "format": "lila-gpu-drivers",
  "version": 1,
- "updated": "2026-12-11T05:57:59Z",
+ "updated": "2026-12-19T10:10:25Z",
  "vendors": {
   "0x10DE": {
    "name": "NVIDIA",
@@ -1804,6 +1804,11 @@
      "download": "https://www.amd.com/en/support/download/drivers.html",
      "releases": [
       {
+       "windows": "32.0.32029.2010",
+       "name": "26.11.2",
+       "date": "2026-11-18"
+      },
+      {
        "windows": "32.0.32015.16001",
        "name": "26.11.1",
        "date": "2026-11-12"
@@ -2044,6 +2049,11 @@
      "match": "Radeon(\\(TM\\)|\u2122)? RX [56]\\d{3}",
      "download": "https://www.amd.com/en/support/download/drivers.html",
      "releases": [
+      {
+       "windows": "32.0.21045.29003",
+       "name": "26.11.2",
+       "date": "2026-11-18"
+      },
       {
        "windows": "32.0.21045.26001",
        "name": "26.11.1",
