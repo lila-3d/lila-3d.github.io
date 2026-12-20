@@ -1493,7 +1493,10 @@ Turn closed planar curves into a solid mesh with live history (Maya's Bevel Plus
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `extrudeDepth` |  | float | `2.0` | Length of the straight sides along the normal, cm. Negative extrudes the other way. |
-| `extrudeDivisions` |  | int | `1` | Rows of faces along the sides. |
+| `extrudeDivisions` |  | int | `1` | Rows of faces along flat sides. |
+| `sideProfile` |  | str | `'flat'` | Shape of the sides: flat, or curved from the outline at the middle in to each end. matchEnds uses the front and back profiles and segments. One of `flat`, `matchEnds`, `straight`, `convex`, `concave`, `step`, `custom`. |
+| `sideWidth` |  | float | `0.3` | How far curved sides come in from the outline by the time they reach each end, cm. |
+| `sideSegments` |  | int | `6` | Segments from the middle to each end on curved sides. matchEnds uses the front's and back's. |
 | `frontBevel` |  | bool | `True` | Bevel the front. |
 | `frontWidth` |  | float | `0.3` | How far in from the outline the front bevel reaches, cm. |
 | `frontDepth` |  | float | `0.5` | How far the front bevel rises past the sides, cm. |
@@ -2038,6 +2041,31 @@ Find what each part of a skeleton is for retargeting, as it is posed now: the pe
 characterize('pelvis')
 ```
 
+### checkMeshes
+
+Check every mesh in the scene for broken geometry, or only the objects given. Changes nothing. What it finds is listed in the Validation panel, where clicking an issue selects the bad components and Fix repairs them. Returns the counts per check for each mesh with issues.
+
+**Objects:** objects
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `nonManifold` |  | bool | `True` | Edges with three or more faces, and points where parts touch at a single vertex. |
+| `lamina` |  | bool | `True` | Faces built on exactly the points of another face. |
+| `zeroAreaFaces` |  | bool | `True` | Faces with no area. |
+| `zeroLengthEdges` |  | bool | `True` | Edges with no length. |
+| `flippedNormals` |  | bool | `True` | Faces wound against the rest of their shell, or closed shells facing inward. |
+| `ngons` |  | bool | `True` | Faces with more than four sides. Listed as info: they are often meant to be there. |
+
+Not undoable.
+
+```python
+checkMeshes()
+```
+
+```python
+checkMeshes(ngons=False)
+```
+
 ### checkTargets
 
 Every target set with expect, each with ok and what is off.
@@ -2110,6 +2138,12 @@ Turn the loop key off on curves (nodes, plugs or curves, default the selection):
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `attribute` | `at` | Any |  | Attribute name or list of names. |
+
+### clearLostPicks
+
+Drop the hand-picked edges and faces modifiers (auto bevel, extrude, split rings, debevel) no longer find on their input mesh. Picks that still match stay. Returns how many were dropped.
+
+**Objects:** modifiers or meshes
 
 ### clearMaterialTextures
 
@@ -4719,7 +4753,7 @@ Move one of reverse feet's pivots (heel, ball, toe, inner or outer edge) to a wo
 
 ### freezeTransforms
 
-Bake translate/rotate/scale into mesh or curve points, leaving identity values. World positions don't change. With hierarchy (the default, like Maya) everything parented under the objects is frozen too. Without it the children's transforms absorb what their parent gives up. Joints keep their translate and take their rotation into jointOrient, or with jointOrient line up with the world.
+Bake translate/rotate/scale into mesh or curve points, leaving identity values. World positions don't change. With hierarchy (the default, like Maya) everything parented under the objects is frozen too. Without it the children's transforms absorb what their parent gives up. Joints keep their translate and take their rotation into jointOrient, or with jointOrient line up with the world. Instances stay instances when all of them are frozen and bake alike (the same rotation and scale, with translate off); otherwise each gets a mesh of its own.
 
 **Objects:** objects
 
@@ -5947,6 +5981,9 @@ Create an image plane for modelling from reference images, or edit the image pla
 | `views` | `vw` | str |  | Views it shows in, space separated (persp front ...). Empty for the default. |
 | `locked` | `lk` | bool |  | Not pickable in the viewport (reference mode). |
 | `drawOrder` | `do` | int |  | Higher draws in front of lower among planes with the same placement. |
+| `faceCamera` | `fc` | bool |  | Turn a free plane to face whichever view draws it. |
+| `recolor` | `rc` | bool |  | Draw every visible pixel in color, keeping the image's alpha. |
+| `color` | `col` | list |  | The color recolor draws in, linear [r, g, b]. |
 | `keyBackground` | `kb` | bool |  | Clear the picture's background (its top left corner's color). |
 | `keyTolerance` | `kt` | float |  | How far from the background color still clears, 0 to 1. |
 
@@ -6478,7 +6515,7 @@ instance("Panel", reference=True)
 
 ### instanceInfo
 
-How a mesh shares data: {kind: none | source | instance | reference, source, members}.
+How a mesh shares data: {kind: none | source | instance | reference, source, members, separateInEngine}.
 
 **Objects:** mesh
 
@@ -7138,7 +7175,7 @@ Make a looker: the joint aims at it (aimAxis at the looker, upAxis toward upVect
 
 ### ls
 
-List nodes, optionally filtered by type or the selection.
+List nodes, optionally filtered by name, type or the selection. Names take wildcards, ignoring case: * any characters, ? one, [a-c] one of a range. A pattern with a | matches the full path.
 
 **Objects:** names
 
@@ -9965,6 +10002,14 @@ Re-read a reference's file, keeping local edits. Clears undo.
 
 Not undoable.
 
+### reloadSvg
+
+Read the files of curveSvg nodes again. Lila's window does this by itself when a file changes. Returns the nodes.
+
+**Objects:** curveSvg nodes (omit for all of them)
+
+Not undoable.
+
 ### relocateScene
 
 Move the whole scene (or chosen hierarchies) so a point becomes the world origin, keeping every rig, deformer and animation working.
@@ -11237,6 +11282,23 @@ Remove the node group a group node stands for, showing its nodes in its place. T
 
 **Objects:** view node
 
+### sceneIcon
+
+Place a flat icon in the scene: an SVG or image file, or one of Lila's own icons by name ("map-pin", "alert-triangle"). It is an image plane that faces the camera and is hidden by geometry in front of it. It moves, parents, hides and saves like any object, and makes no mesh. Returns its name.
+
+**Objects:** file or icon name
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `position` | `p` | list |  | World position, [x, y, z]. Default: the origin. |
+| `size` | `s` | float | `20.0` | Width, cm. |
+| `color` | `col` | list |  | Linear [r, g, b] to draw it in. By default a file keeps its own colors, and a one-color icon (Lila's, or an SVG using currentColor) is white. |
+| `faceCamera` | `fc` | bool | `True` | Turn to face whichever view draws it. |
+| `onTop` | `ot` | bool | `False` | Draw over all geometry. |
+| `parent` |  | str |  | Object to parent it under. |
+| `name` | `n` | str |  | Name; made unique. Default: the icon's. |
+| `skipSelect` | `ss` | bool | `False` | Don't select the new icon. |
+
 ### sceneInfo
 
 Current scene file and whether it has unsaved changes.
@@ -11493,7 +11555,7 @@ Cut meshes with one plane into curves (Rhino's Section): the plane through point
 
 ### select
 
-Select objects. Replaces the selection unless add/deselect/toggle.
+Select objects. Replaces the selection unless add/deselect/toggle. Names take wildcards, ignoring case, and pick every object that matches: select("UCX_*").
 
 **Objects:** objects
 
@@ -11743,6 +11805,24 @@ Select what sets hold: their objects, and their components in component mode. Re
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `add` |  | bool | `False` | Add them to the selection instead of replacing it. |
+
+### separateInEngine
+
+Send the instances of these meshes to game engines as separate objects that share the mesh, never merged into one instanced draw (Unreal's ISM and foliage, Godot's MultiMesh), so each can be painted or edited there. It is set for the whole instance group, and for what the mesh's geometry nodes instance. Nothing changes in Lila. Returns the sources it was set on.
+
+**Objects:** meshes
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `on` |  | bool | `True` | False lets engines merge them again. |
+
+```python
+separateInEngine("RoofRod")
+```
+
+```python
+separateInEngine("RoofRod", on=False)
+```
 
 ### setActiveAnimLayer
 
@@ -13423,6 +13503,46 @@ Pin objects or joints to a mesh's final surface (after its whole stack). Each ge
 | `position` |  | tuple[float, float, float] |  | With no objects: where the pin goes, world space. |
 | `name` |  | str |  | Name for the pin locator. |
 
+### svgMesh
+
+Make an SVG file as a solid mesh in one step. A curveSvg node reads the file and feeds a bevelPlus, both live: saving the file again rebuilds the mesh, and the scale, depth and bevels stay editable. Strokes become outlines of their width, unpainted shapes are left out and overlapping ones join. Takes every curveSvg and bevelPlus setting. Returns [mesh, curveSvg, bevelPlus].
+
+**Objects:** file
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `file` |  | str |  | SVG file. Relative paths resolve from the workspace root, then the scene folder. |
+| `scale` |  | float | `0.1` | cm per SVG unit (px). |
+| `plane` |  | str | `'xy'` | Plane the drawing lies on: xy (front), xz (ground) or yz (side). |
+| `center` |  | bool | `True` | Centre the drawing on the origin. When off, its top left corner goes there. |
+| `extrudeDepth` |  | float | `0.5` | Length of the straight sides along the normal, cm. Negative extrudes the other way. |
+| `extrudeDivisions` |  | int | `1` | Rows of faces along flat sides. |
+| `sideProfile` |  | str | `'flat'` | Shape of the sides: flat, or curved from the outline at the middle in to each end. matchEnds uses the front and back profiles and segments. One of `flat`, `matchEnds`, `straight`, `convex`, `concave`, `step`, `custom`. |
+| `sideWidth` |  | float | `0.3` | How far curved sides come in from the outline by the time they reach each end, cm. |
+| `sideSegments` |  | int | `6` | Segments from the middle to each end on curved sides. matchEnds uses the front's and back's. |
+| `frontBevel` |  | bool | `False` | Bevel the front. |
+| `frontWidth` |  | float | `0.3` | How far in from the outline the front bevel reaches, cm. |
+| `frontDepth` |  | float | `0.5` | How far the front bevel rises past the sides, cm. |
+| `frontProfile` |  | str | `'straight'` | Shape across the front bevel: straight, convex round, concave cove, steps or custom. |
+| `frontSegments` |  | int | `1` | Segments across the front bevel (steps for step). |
+| `backBevel` |  | bool | `False` | Bevel the back. |
+| `backWidth` |  | float | `0.3` | How far in from the outline the back bevel reaches, cm. |
+| `backDepth` |  | float | `0.5` | How far the back bevel reaches past the sides, cm. |
+| `backProfile` |  | str | `'straight'` | Shape across the back bevel. One of `straight`, `convex`, `concave`, `step`, `custom`. |
+| `backSegments` |  | int | `1` | Segments across the back bevel. |
+| `customProfile` |  | str |  | Custom profile points "inset:rise ..." from the side to the cap, e.g. "0:0 0.2:0.7 1:1". |
+| `frontCap` |  | bool | `True` | Close the front. |
+| `backCap` |  | bool | `False` | Close the back. |
+| `capSpacing` |  | float | `0.0` | Quad size on the caps and longest side edge, cm. 0 picks it from the outline. |
+| `capQuads` |  | bool | `True` | Caps as quads where they fit. When off, they are triangles. |
+| `smoothingAngle` |  | float | `30.0` | Edges where faces meet sharper than this (degrees) are hard. |
+| `uvScale` |  | float | `0.0` | cm per UV unit. 0 fits the caps into 0..1 with the sides to match. |
+| `normal` |  | tuple[float, float, float] | `[0.0, 0.0, 0.0]` | Extrusion direction. Zero fits the plane to the curves (facing up or out). |
+| `tolerance` |  | float | `0.01` | Largest gap between the curves and the outline, cm. |
+| `maxAngle` |  | float | `8.0` | Largest turn between outline segments, degrees. |
+| `constructionHistory` | `ch` | bool | `True` | Keep the history node so you can edit its settings. |
+| `name` | `n` | str |  | Mesh name; made unique. Default: the file name. |
+
 ### switchSpace
 
 Switch nodes to another space keeping their world pose: keys the space channel (stepped) and re-keys translate, rotate and scale in the new frame at the time, on the active layer. With range, every key in it (every frame with bake) keeps its pose, and the frames either side keep theirs. An unanimated node just changes. Returns the space index.
@@ -14829,7 +14949,10 @@ Make text as a solid mesh in one step. A curveText node feeds a bevelPlus and bo
 | `kerning` |  | bool | `True` | Use the font's kerning. |
 | `mergeOverlaps` |  | bool | `True` | Join a glyph's overlapping contours so each area fills once (variable fonts overlap them). |
 | `extrudeDepth` |  | float | `0.5` | Length of the straight sides along the normal, cm. Negative extrudes the other way. |
-| `extrudeDivisions` |  | int | `1` | Rows of faces along the sides. |
+| `extrudeDivisions` |  | int | `1` | Rows of faces along flat sides. |
+| `sideProfile` |  | str | `'flat'` | Shape of the sides: flat, or curved from the outline at the middle in to each end. matchEnds uses the front and back profiles and segments. One of `flat`, `matchEnds`, `straight`, `convex`, `concave`, `step`, `custom`. |
+| `sideWidth` |  | float | `0.3` | How far curved sides come in from the outline by the time they reach each end, cm. |
+| `sideSegments` |  | int | `6` | Segments from the middle to each end on curved sides. matchEnds uses the front's and back's. |
 | `frontBevel` |  | bool | `False` | Bevel the front. |
 | `frontWidth` |  | float | `0.3` | How far in from the outline the front bevel reaches, cm. |
 | `frontDepth` |  | float | `0.5` | How far the front bevel rises past the sides, cm. |
@@ -15560,7 +15683,7 @@ Send meshes to Unreal as one static mesh asset per instance source and place it 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `folder` | `f` | str | `'/Game/Lila/Instances'` | Content folder the assets go in. Each is SM_<source name>, with part of the source's link id appended when another mesh in the scene has the same name. The name is saved on the source, so it never changes. |
-| `mode` | `m` | str | `'auto'` | How members are placed: actors, ism, hism, foliage (instances of the level's foliage, one foliage type per mesh, paintable with the Foliage tool), auto (foliage for trees and plants, otherwise actors up to threshold members, then hism), or customHlod (World Partition Custom HLOD actors in hlodLayer, shown while their cell is unloaded: HLOD proxies). |
+| `mode` | `m` | str | `'auto'` | How members are placed: actors, ism, hism, foliage (instances of the level's foliage, one foliage type per mesh, paintable with the Foliage tool), auto (foliage for trees and plants, otherwise actors up to threshold members, then hism), or customHlod (World Partition Custom HLOD actors in hlodLayer, shown while their cell is unloaded: HLOD proxies). Meshes set to Separate in Engine (separateInEngine) always go as actors, except with customHlod. |
 | `threshold` | `t` | int |  | auto switches to hism above this many members (default the unreal pref /instanceThreshold, 50). |
 | `lightingChannels` | `lc` | bool | `True` | Set the actors' and lights' Lighting Channels from Lila's channels. The plan's lightingChannels lists the channels, lights and objects, the Unreal slot of each channel and any dropped. |
 | `collision` | `col` | str | `'auto'` | Collision the assets get. With auto it is ucx for a source with UCX_ children or a Stagehand body's hulls, else complexAsSimple. With none, the placed actors and instances don't collide either. The others are box, convex (Unreal's auto convex decomposition), complexAsSimple (the render mesh) and ucx (the hulls only). With ucx, a source's UCX_ child meshes go with it, and its other children into the asset too. |
