@@ -287,7 +287,8 @@ The box at the top of the outliner filters what it shows.
 | `type:mesh` | Show only that type. |
 | `root\|spine` | Match against the full path. Any term containing `\|` does this. |
 
-- Parents of matching items still show, but dimmed.
+- **Enter** selects everything that matches. **Shift+Enter** adds the matches to the selection and **Ctrl+Enter** toggles them. While objects are isolated, only isolated ones are selected.
+- Parents of matching items still show, but dimmed. They aren't selected.
 - Clearing the filter restores whatever you had expanded before.
 - **Esc** clears it.
 - With the regex toggle on, an invalid pattern shows everything.
