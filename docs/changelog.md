@@ -2,6 +2,35 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.32.0 - 2026-12-21
+
+### Updates
+
+- SVG Mesh makes a solid mesh from an SVG file and rebuilds it when you save the file again. Import SVG is in the Curves menu too
+- Scene Icon places an SVG or image in the scene as a flat icon that faces the camera
+- Bevel Plus has a Side Profile that curves the sides of a solid, such as a logo or text
+- Check All Meshes looks for broken geometry across the scene and lists it in the Validation panel, where you can select or fix it
+- The HUD's Mesh Issues readout replaces Non-Manifold. It also finds problems such as flipped faces and n-gons, and you can switch each check off
+- Separate in Engine sends instances to Unreal as their own actors, so you can paint or edit each one there
+- Edges and faces you picked for a modifier follow edits to the mesh, including when you split or delete them. Clear Lost drops picks that no longer match anything
+- Press Enter in the Outliner filter to select the matches. The select and ls commands take wildcards
+- Text uses another installed font for characters its own font doesn't have, and tells you which one
+- Drag the bar under the Material Editor's list to resize it, and hover a material to see its full name
+- Opening another workspace loads its extensions and unloads the ones from the last workspace
+- Python extensions can add a section to the Level Toolkit, and Python viewport tools can find the surface under the cursor and cast rays at the scene
+- Debug drawing from Python can show icons
+
+### Fixes
+
+- Freeze Transformations no longer loses modifiers' picked edges and faces or locked normals, and instances that are frozen together are still instances
+- Duplicates keep their modifiers' split planes and cutters
+- Unwrap no longer turns an island at an odd angle when its old UVs had folds. New and packed islands are turned upright
+- Collision meshes are made without UVs and are left out of their parent's UV layout
+- Island stays on in the UV Editor when you select another mesh
+- Long indented names in the Material Editor can be scrolled all the way
+- lila.set_workspace accepts a path again
+- Amplifying imported terrain heights uses its own default settings
+
 ## 0.31.0 - 2026-12-19
 
 ### Updates
