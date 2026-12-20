@@ -174,8 +174,9 @@ You can draw the curve in plan, and **followSurface** drops it onto the mesh. Th
 
 - **Booleans**: select the target first. Loops fill even-odd, so a letter's counter is still a hole. The result updates when you edit the inputs. **Hide Inputs** hides them.
 - **Bevel Plus** extrudes toward the curves' plane normal, which is up for ground curves and toward you for curves drawn in the front view. Crossing curves are bevelled as their even-odd union, with a warning.
+- **Side Profile** curves the sides. They are widest at the outline, halfway along **Extrude Depth**, and come in by **Side Width** towards each end. **Match Ends** gives them the same curve as the front and back bevels.
+- **Editing the mesh**: Modifiers you add to it still follow the curves, text or SVG file. Moving points or other direct edits bake the mesh, so it no longer follows them. Undo the edit to get the link back.
 - **Custom bevel profile**: Draw it in the front view, with x as inset and y as rise. It is stretched to fit width and depth.
-- **SVG import** scale is cm per px after the viewBox. `<text>`, `<use>` and `<image>` are skipped with a warning. Stroke-only shapes come in as open curves.
 - In **Roof** gables, gable edge *i* runs from footprint point *i* to *i*+1.
 - **Inset Region** (Model menu) needs flat, connected faces.
 
@@ -184,9 +185,26 @@ You can draw the curve in plan, and **followSurface** drops it onto the mesh. Th
 ### Text
 
 - **Text** lies in the XY plane, first baseline at the origin (**Anchor** moves the top, middle or bottom there instead). Edit it in the **Text** section of the Attribute Editor with the text curve, or a node built from it (a Bevel Plus), selected. Bold and italic use the family's own styles. When it has none, they fall back to **Weight** and **Slant**. An unknown font falls back to Inter with a warning.
+- **Symbols and other scripts**: You can type or paste characters like ・ω・. When your font doesn't have one, Lila takes it from another installed font and the log names the font it used.
 - **Fonts**: With a workspace open, starred fonts are saved in `.lila/fonts.json`.
 - **Text Mesh** (Curves menu) makes the text and its Bevel Plus in one step.
 - **Stretched or pulled vertices**: Lower **Front Width** (and **Back Width**) first. A bevel wider than the thinnest strokes meets itself in a ridge and pulls the faces across the letter.
+
+### SVG
+
+Pick a file in **Curves > Planar > SVG Mesh...** to get a solid mesh of the drawing. When you save the file again in your drawing app, the mesh updates. Its scale, depth and bevels are in the Attribute Editor.
+
+```python
+svgMesh("logo.svg", extrudeDepth=2, frontBevel=True)
+```
+
+Strokes become solid at their own width, and overlapping shapes join into one. Colors are ignored, so a white shape on top of a black one fills in instead of cutting a hole. If the file goes missing, the mesh uses the copy saved with the scene.
+
+- **Import SVG...** brings the paths in as curves you can edit, one per shape. They don't update with the file, and strokes come in as open curves.
+- Scale is cm per px after the viewBox.
+- `<text>`, `<use>` and `<image>` are skipped with a warning. Convert text to paths in your drawing app first.
+
+To show an SVG in the scene without a mesh, use a [scene icon](reference-images.md#scene-icons).
 
 ## Blend and trim
 

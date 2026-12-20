@@ -1,6 +1,6 @@
 # Debug drawing
 
-Draw lines, boxes, spheres, arrows and text in all viewports from a script or extension, like Unreal's `DrawDebugHelpers`.
+Draw lines, boxes, spheres, arrows, icons and text in all viewports from a script or extension, like Unreal's `DrawDebugHelpers`.
 
 > Available for Python (`lila.debug_draw`, the Kismet argument order in snake_case) and C++ (`#include <lila/DebugDraw.h>`, `lila::debugDraw`).
 
@@ -16,11 +16,14 @@ dd.draw_debug_line((0, 0, 0), (0, 100, 0), LinearColor.RED, thickness=2)
 dd.draw_debug_box(Vector(0, 50, 0), Vector(50, 50, 50), LinearColor.YELLOW, rotation=Rotator(yaw=45))
 dd.draw_debug_sphere((100, 50, 0), 40)
 dd.draw_debug_string((0, 120, 0), "spawn")
+dd.draw_debug_icon((0, 150, 0), "map-pin", size=32)
 ```
 
 2. They show in all views and expire after 5 s.
 
 ![A circle and its 8 points drawn from the script editor](images/debug-drawing/circle-points.png)
+
+Icons take the name of a [Tabler icon](https://tabler.io/icons) or the path of an SVG or image file. For icons that save with the scene, use [scene icons](reference-images.md#scene-icons).
 
 Each draw has a `duration` in seconds. Pass `0` to draw it for the next redraw only, if your code redraws on each change.
 

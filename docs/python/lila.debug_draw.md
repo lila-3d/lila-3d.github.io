@@ -82,7 +82,7 @@ primitive_count: int
 
 Read only.
 
-Lines, triangles, points and texts it holds now.
+Lines, triangles, points, texts and icons it holds now.
 
 ### Channel.clear
 
@@ -189,6 +189,14 @@ draw_debug_frustum(transform: lila.math.Transform, fov: float = 90.0, aspect: fl
 ```
 
 A camera's view volume. transform places the camera looking along its forward vector. fov is horizontal, in degrees.
+
+## draw_debug_icon
+
+```python
+draw_debug_icon(location: lila.math.Vector, icon: str, size: float = 24.0, color: lila.math.LinearColor | None = None, duration: float | None = None, *, on_top: bool = True, persistent: bool = False, channel: lila.debug_draw.Channel | None = None) -> None
+```
+
+A flat icon facing the screen, size pixels wide: a name from Lila's icon set ("map-pin") or an SVG or image file. A file keeps its own colors unless color is given. Lila's icons are white by default. For icons that save with the scene use lila.ops.sceneIcon.
 
 ## draw_debug_line
 

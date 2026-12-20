@@ -33,6 +33,17 @@ For likeness work, match the camera to each photo once and come back to it later
 2. Click **Duplicate** in the overlay toolbar and crop the copy to the side view. Do the same for the back.
 3. Bind each one to its view, as above, so each shows only from its own side.
 
+## Scene icons
+
+You can mark places in a scene with flat icons that face the camera. Pick an SVG or image in **Create > Scene Icon...**, or use the name of a [Tabler icon](https://tabler.io/icons) from Python:
+
+```python
+sceneIcon("map-pin", position=(0, 100, 0), size=20, color=(1, 0.2, 0.1))
+sceneIcon("icons/spawn.svg", position=(200, 100, 0), onTop=True)
+```
+
+An icon is an image plane, so you can move, parent and hide it like any object. It has no mesh, and geometry in front of it hides it unless **Placement** is In Front.
+
 ## Show an image plane in some views only
 
 Select the image planes and tick the views they should show in under **Create > Reference Images > Image Plane Views**, for example **Persp** and **Front** only. **All Views** puts them back everywhere. Each view's **Show > Image Planes** menu (the eye in the view's header) also lists your image planes and ticks the ones that show in that view.
