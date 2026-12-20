@@ -188,6 +188,14 @@ add_layout(name, layout, owner=None)
 
 A read-only layout (shaped like a saved one, or {"preset": {...}}), with a layout.apply.<name> action. layout may also be the path of a .json file, such as one Layouts > Save Layout wrote and a studio keeps in its own repository.
 
+## add_level_section
+
+```python
+add_level_section(id, title, items, order=100, docs='', owner=None)
+```
+
+A section of the Level Toolkit, the panel of level building tools. Each item is a registered action's id or {"action", "icon", "text", "shelf", "group", "rare"}. text shortens the action's label and icon replaces its icon. shelf is a label that makes it a daily tool: a tile at the top of the section and a button on the Level shelf. group puts it with others under that title. rare keeps it in the section's overflow menu. Lower order comes first. docs names a docs page for a button on the section's header.
+
 ## add_marking_menu
 
 ```python
@@ -336,6 +344,12 @@ remove_hotkey_layer(id)
 
 ```python
 remove_layout(name)
+```
+
+## remove_level_section
+
+```python
+remove_level_section(id)
 ```
 
 ## remove_marking_menu
