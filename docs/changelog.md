@@ -2,6 +2,22 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.33.0 - 2026-12-22
+
+### Updates
+
+- Quad Remesh gives cleaner rows of quads on hard-surface parts, follows more of their creases and runs faster
+- The grid in orthographic views gets finer as you zoom in and coarser as you zoom out, and grid snapping uses the spacing you see. You can turn this on for all views, or off, with Adaptive grid in Preferences
+- Random Colors has a Group by instance option that gives a mesh and its instances the same colour
+
+### Fixes
+
+- Duplicated skinned meshes are still bound to their joints
+- The automatic weights warning goes away when you delete the skinCluster
+- The wireframe of a subdivided mesh follows its smoothed edges
+- The grid's Spacing preference changes the grid you see as well as grid snapping
+- Searching Preferences no longer crashes while the Naming page is refreshing
+
 ## 0.32.0 - 2026-12-21
 
 ### Updates
