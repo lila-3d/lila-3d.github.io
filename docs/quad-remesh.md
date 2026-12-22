@@ -35,7 +35,7 @@ To stop it, press **Esc** and confirm with **Abort** on the progress card. The s
 
 **The status line says some parts couldn't be laid out as flowing quads.** Those parts are too small or too creased for the face size. Lila leaves them as evenly sized triangles, paired into quads with **Pure Quads** on. Raise **Target Faces**, or remesh those parts separately.
 
-**Method Patches gave Flow instead.** Patches needs a closed mesh and doesn't work with guides or poles, or with Symmetry set to an axis. The status line says which. On a mesh with several parts it also says how many parts got Flow.
+**Method Patches gave Flow instead.** Patches needs a closed mesh and doesn't work with guides or poles. With Symmetry on, it also fails when the mesh touches itself on the mirror plane. The status line says which. On a mesh with several parts it also says how many parts got Flow.
 
 **Method Grid gave Flow instead.** Grid needs an open sheet that never turns back on itself seen from one side. It doesn't work with symmetry, guides or poles.
 
@@ -78,7 +78,7 @@ A preset fills in the options below, and you can change any of them afterwards. 
 | --- | --- | --- |
 | Symmetry | Auto | Auto mirrors across X, Y or Z when the mesh is symmetric about its origin across that axis, and remeshes it without mirroring otherwise. X, Y or Z always remeshes one half and mirrors it, exactly symmetric. Off never mirrors. |
 | Middle Smoothing | 0 | With Symmetry, fills a groove along the middle edge loop so rows cross it level. The faces beside the middle no longer match the source there. A ridge such as a nose is kept. |
-| Method | Auto | Auto tries Flow and Patches on hard-surface meshes and uses the better one for each separate part. Other meshes and mirrored results get Flow. In Flow, quads follow the shape, loops run unbroken between a few poles and the symmetry line is one loop. Use it for characters and other meshes you deform. Patches splits a closed mesh along its creases and fills each patch with rows, for machines and props. Grid makes straight rows over an open sheet seen from one side (terrain tiles, panels). |
+| Method | Auto | Auto tries Flow and Patches on hard-surface meshes and uses the better one for each separate part. Other meshes get Flow. In Flow, quads follow the shape, loops run unbroken between a few poles and the symmetry line is one loop. Use it for characters and other meshes you deform. Patches splits a closed mesh along its creases and fills each patch with rows, for machines and props. Grid makes straight rows over an open sheet seen from one side (terrain tiles, panels). |
 | Use Hard Edges | off | Lays an edge loop along edges marked hard. |
 | Sharp Angle | 40 | Also follows creases sharper than this. Negative turns it off. |
 | Joint Pole Avoidance | 30 | Moves poles out of joints, armpits and finger webs, onto flatter parts nearby. 0 turns it off. |
