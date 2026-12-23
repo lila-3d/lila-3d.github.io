@@ -1,6 +1,6 @@
 # Progress
 
-Where each area of Lila stands before release. Updated 20 November 2026. What comes when is on the [roadmap](https://lila-3d.github.io/roadmap.html ':ignore').
+Where each area of Lila stands before release. Updated 24 December 2026. What comes when is on the [roadmap](https://lila-3d.github.io/roadmap.html ':ignore').
 
 | Area | Done | Status |
 |---|---|---|
@@ -18,6 +18,7 @@ Where each area of Lila stands before release. Updated 20 November 2026. What co
 | Lighting | 95% | Ready for user feedback |
 | Python scripting | 95% | Ready for user feedback |
 | C++ extensions | 95% | Ready for user feedback |
+| Weight painting | 95% | Ready for user feedback |
 | File formats | 95% | Ready for user feedback, uncommon formats need further testing |
 | Rendering | 90% | Ready for user feedback |
 | Material nodes | 90% | Ready for user feedback |
@@ -27,7 +28,6 @@ Where each area of Lila stands before release. Updated 20 November 2026. What co
 | Rigging | 80% | Pending further testing |
 | Animation | 80% | Pending further testing |
 | Sound and video | 80% | Pending further testing |
-| Weight painting | 80% | Pending further testing |
 | Level Toolkit | 80% | Pending further testing |
 | Panels toolkit | 70% | Pending further testing |
 | Grooms | 70% | Pending further testing |

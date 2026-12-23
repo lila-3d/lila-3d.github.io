@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-24",
   "sections": [
     {
       "id": "alpha",
@@ -250,7 +250,7 @@
         {
           "id": "weight-painting",
           "title": "Weight painting",
-          "status": "dev",
+          "status": "ready",
           "docs": "weight-painting",
           "body": [
             "Paint skin weights and choose where the weight you remove goes. Lila shows you where it split weight on your behalf. A solver can relax and settle weights when they need cleaning up."
