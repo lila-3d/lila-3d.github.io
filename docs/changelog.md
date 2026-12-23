@@ -2,6 +2,26 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.34.0 - 2026-12-24
+
+### Updates
+
+- Add Influences and Remove Influences change which joints affect the selected skinned meshes. New joints can start with no weight or take some from the joints near them
+- Accept, Select, Relax, Settle, Normalize, Prune and Mirror weights work on all the skinned meshes you have selected
+- Subdivide splits only the faces you have selected, and Smooth rounds the surface inside the selection. With no faces selected it subdivides the whole mesh as before
+- Quad Remesh mirrors hard-surface parts exactly when Symmetry is on, with one edge loop down the middle
+- Quad Remesh gives cleaner quads on small bolts and other round parts
+- Shift+double-click a second edge in the same ring to select the ring between the two edges
+- Paint Skin Weights is on the marking menu when a skinned mesh is selected, even if the cursor isn't over it
+
+### Fixes
+
+- Quad Remesh no longer leaves folded quads on thin grooves
+- Edge Ring stops after one trip round a mesh whose quads spiral
+- Joints, IK handles and rig controls outside Isolate Select are hidden
+- F over the Outliner shows the selected object there while a brush tool is active
+- LilaLink's smoke and fire no longer look on disk for their lighting collection in a running game
+
 ## 0.33.0 - 2026-12-22
 
 ### Updates
