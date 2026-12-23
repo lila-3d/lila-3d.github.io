@@ -19,6 +19,17 @@ A locked joint can still be painted. Locking only stops other joints' painting f
 floodSkinWeights("Body", influence="elbow_l", receiver="upperarm_l", value=0.0, vertices=[812, 813, 840])
 ```
 
+### Give each piece to a joint
+
+For a mesh made of separate pieces, such as rings on a staff, you can select and flood them one after another while you paint.
+
+1. While painting, press Q or click **Select** at the top of the **Paint** section. The left button then selects vertices.
+2. Double-click a vertex to select its piece.
+3. Click the joint in the viewport or in the influence list.
+4. Press Enter to flood the selected vertices. With nothing selected, it floods the entire mesh.
+
+Repeat steps 2 to 4 for the other pieces, then press Q to paint again.
+
 ## Troubleshooting
 
 **The stroke does nothing and the ring is amber.** Several unlocked joints share those vertices and **Strict** won't pick between them. Ctrl+click a receiver, or Alt+click a lock in the influence list to lock all other joints.
