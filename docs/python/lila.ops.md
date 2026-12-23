@@ -10,7 +10,7 @@ Every command, by bare name or as `lila.ops.<name>`. Flags are keyword arguments
 
 Mark automatic weights as set by you, so they no longer warn. Returns how many vertices changed.
 
-**Objects:** mesh
+**Objects:** meshes...
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -203,9 +203,17 @@ Add an in-between shape to a target, reached at weight (say 0.5) on the way to t
 
 ### addInfluence
 
-Add joints to a skinCluster with zero weight. Their current pose becomes their bind pose.
+Add joints to skinned meshes. Give the joints and the meshes in any order (or select them). Their current pose becomes their bind pose. Returns the joints added to each mesh, without those it already had.
 
-**Objects:** mesh, joints...
+**Objects:** meshes..., joints...
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `weights` | `w` | str | `'zero'` | zero \| closest. zero leaves the mesh's weights as they are. closest gives the new joints weight by distance, taken from unlocked joints. |
+
+```python
+addInfluence("Body", "upperarm_twist_l", weights="closest")
+```
 
 ### addModifier
 
@@ -7620,7 +7628,7 @@ With a pose name, store its mirror image as a new pose (newName, default <name>_
 
 Mirror weights across a world plane through the origin: points on the source side copy to their mirror partners, with influences swapped by searchReplace (an influence with no partner maps to itself).
 
-**Objects:** mesh
+**Objects:** meshes...
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -8050,7 +8058,7 @@ Add a nonlinear deformer to the meshes: bend, twist, taper, squash, sine or wave
 
 Make each point's weights sum to 1 (locked influences keep their values). Defaults to every point.
 
-**Objects:** mesh
+**Objects:** meshes...
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -9533,13 +9541,15 @@ Straighten the selected edge chains (or chains of selected vertices) into lines 
 
 ### polySubdivide
 
-Catmull-Clark subdivide whole meshes (crease-aware).
+Split the selected faces into quads, or Catmull-Clark subdivide whole meshes (crease-aware) when objects are given or no faces are selected. Selected faces keep the shape of the surface unless smooth is on, and the faces beside them gain points along the shared edges.
 
 **Objects:** objects
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `levels` |  | int | `1` | Subdivision levels. |
+| `smooth` |  | bool | `False` | Selected faces: round the surface inside the selection. Its border stays in place. |
+| `wholeMesh` |  | bool | `False` | Subdivide the whole mesh even when faces are selected. |
 | `keepHardEdges` |  | bool | `False` | Keep normals split along hard edges. Off smooths the shading across them. |
 | `uvs` |  | str | `'fitSurface'` | Island interior uvs: fitSurface spreads them evenly over the smoothed surface. blend smooths them like the points. |
 | `uvCorners` |  | str | `'keep'` | Island corner uvs: keep or smooth. |
@@ -9707,7 +9717,7 @@ Not undoable.
 
 Drop weights below a threshold and beyond the skin's maxInfluences, then renormalize.
 
-**Objects:** mesh
+**Objects:** meshes...
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -9977,7 +9987,7 @@ Relax weights over the surface, edge-length weighted so dense and sparse areas s
 
 With keepAuthored, vertices whose weights are all set by you hold still and the automatic ones settle between them: paint the key areas, then relax the rest into place. Locked joints keep their weights.
 
-**Objects:** mesh
+**Objects:** meshes...
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -10123,9 +10133,9 @@ Remove a target's in-between at weight.
 
 ### removeInfluence
 
-Remove joints from a skinCluster. Their weight goes to the remaining influences.
+Remove joints from skinned meshes. Give the joints and the meshes in any order (or select them). Their weight goes to each point's other influences, or to the closest parent joint left in the skin where a point has no others. Returns the joints removed from each mesh.
 
-**Objects:** mesh, joints...
+**Objects:** meshes..., joints...
 
 ### removeModifier
 
@@ -11583,9 +11593,9 @@ Set or clear where a mesh click on joints lands instead of them (a twist bone se
 
 ### selectAutomaticWeights
 
-Select the vertices of a skinned mesh whose weights are automatic. Returns how many.
+Select the vertices of skinned meshes whose weights are automatic. Returns how many.
 
-**Objects:** mesh
+**Objects:** meshes...
 
 ### selectBorder
 
@@ -11749,7 +11759,7 @@ Extend the selection to full loops (or rings with ring=True): edges along their 
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `ring` |  | bool | `False` | Select rings instead of loops. Faces have no ring and take their loops. |
+| `ring` |  | bool | `False` | Select rings instead of loops. A ring that spirals stops after one trip round the mesh. Faces have no ring and take their loops. |
 
 ### selectLoopThrough
 
@@ -11760,7 +11770,7 @@ Select the edge loop (or ring) through one edge of a mesh, or with faces=True th
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `edge` |  | int |  | The edge the loop runs through. |
-| `ring` |  | bool | `False` | The edge ring instead of the loop. |
+| `ring` |  | bool | `False` | The edge ring instead of the loop. A ring that spirals stops after one trip round the mesh. |
 | `faces` |  | bool | `False` | The faces of the edge's ring: the face loop crossing the edge. |
 | `add` |  | bool | `False` | Add to the selection. |
 | `deselect` |  | bool | `False` | Remove from the selection. |
@@ -12275,7 +12285,7 @@ Fit weights so the skin bends into a settled shape. Pinches, collapses and candy
 
 target=pose aims each vertex at a delta mush of the posed mesh (smoothed, with the rest detail put back). target=simulate relaxes the posed mesh toward its rest edge lengths, keeping folds from passing through themselves. Give start and end to fit over that frame range instead of the current pose. Locked joints keep their weights, and the fit stays within maxInfluences.
 
-**Objects:** mesh
+**Objects:** meshes...
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
