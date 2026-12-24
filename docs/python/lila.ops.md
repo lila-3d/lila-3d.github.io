@@ -217,7 +217,7 @@ addInfluence("Body", "upperarm_twist_l", weights="closest")
 
 ### addModifier
 
-Add a modifier to the top of a mesh's stack. params sets its parameters. Returns its name. modifierKinds(docs=True) also lists kinds extensions add later.
+Add a modifier to the top of each mesh's stack. params sets its parameters. Returns its name, or a list for several meshes. modifierKinds(docs=True) also lists kinds extensions add later.
 
 Kinds:
 - array: Repeats the mesh in a row, around a circle or in a grid, each copy stepped from the last. Use it for railings, stairs, tiles, gear teeth and bolts round a flange. Radial with weld on turns one modelled wedge into an exact N-fold whole.
@@ -244,7 +244,7 @@ Kinds:
 - triangulate: Splits every face into triangles. Use it to see, or lock in, the triangulation an engine will get.
 - weightedNormals: Weights vertex normals by face area so big flat faces shade flat and the bevels take the curvature. Use it on bevelled hard-surface game meshes.
 
-**Objects:** mesh
+**Objects:** meshes
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -883,9 +883,9 @@ Auto paint a bake group's cage in one step. It paints bakeOffset on its lows so 
 
 ### bakeBendBones
 
-Bake a bendBones deformer to plain joints for Unreal. Each bone gets segment joints along its curve, keyed on every sampled frame. The mesh is skinned to them with weights fitted (SSDR) to the bend bones' result over the animation and random poses. The deformer is turned off so the viewport shows what Unreal gets. Returns {joints, skinCluster, rmse, maxError, frames, poses, unrealCheck}, with the fit error in cm and the Unreal round-trip check. A mesh skinned to spline chain or hose joints is already joints, so it gets the Unreal check alone.
+Bake a bendBones deformer to plain joints for Unreal. Each bone gets segment joints along its curve, keyed on every sampled frame. The mesh is skinned to them with weights fitted (SSDR) to the bend bones' result over the animation and random poses. The deformer is turned off so the viewport shows what Unreal gets. Returns {joints, skinCluster, rmse, maxError, frames, poses, unrealCheck}, with the fit error in cm and the Unreal round-trip check. A mesh skinned to spline chain or hose joints is already joints, so it gets the Unreal check alone. Several return a list.
 
-**Objects:** deformer or mesh
+**Objects:** deformers or meshes
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -932,9 +932,9 @@ Not undoable.
 
 ### bakeCorrectiveMorphs
 
-Bake what the stack adds on top of linear skinning into corrective morph targets. Each joint is turned about each local axis both ways. The difference between the stack and linear skinning is taken back through the skin. A pose driver reading the joint drives the target (1 at the pose, 0 at rest). The skin goes linear and the deformers it replaces are turned off. Returns {targets, drivers, disabled, residual}.
+Bake what the stack adds on top of linear skinning into corrective morph targets. Each joint is turned about each local axis both ways. The difference between the stack and linear skinning is taken back through the skin. A pose driver reading the joint drives the target (1 at the pose, 0 at rest). The skin goes linear and the deformers it replaces are turned off. Returns {targets, drivers, disabled}, or a list for several meshes.
 
-**Objects:** mesh
+**Objects:** meshes
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -1163,9 +1163,9 @@ Turn the objects onto their pivots' axes, counter-rotating their points, so the 
 
 ### bakeSkinWeights
 
-Fit linear skin weights (SSDR, Dem Bones) to everything the mesh's stack does: centres of rotation and direct delta mush skinning, delta mush, wrap and other deformers after the skin. The skin goes linear and the deformers it replaces are turned off, so the viewport shows what Unreal will get. keep=true stores the weights for export instead. Returns {rmse, maxError, linearRmse, frames, helpers, disabled}.
+Fit linear skin weights (SSDR, Dem Bones) to everything the mesh's stack does: centres of rotation and direct delta mush skinning, delta mush, wrap and other deformers after the skin. The skin goes linear and the deformers it replaces are turned off, so the viewport shows what Unreal will get. keep=true stores the weights for export instead. Returns {rmse, maxError, linearRmse, frames, helpers, disabled}, or a list for several meshes.
 
-**Objects:** mesh
+**Objects:** meshes
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2391,9 +2391,9 @@ Slice meshes into curves at evenly spaced parallel planes (Rhino's Contour). The
 
 ### convertClayToMesh
 
-Bake a clay object into a plain mesh at the surface's finalVoxelSize, optionally quad remeshed. The clay object stays, hidden, unless keepSource is off. Returns the new mesh.
+Bake a clay object into a plain mesh at the surface's finalVoxelSize, optionally quad remeshed. The clay object stays, hidden, unless keepSource is off. Returns the new mesh, or a list for several objects.
 
-**Objects:** clay object
+**Objects:** clay objects
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2503,7 +2503,7 @@ Not undoable.
 
 ### copySkinWeights
 
-Copy weights from the first skinned mesh to the others. surfaceAssociation pairs points: auto uses point id when the meshes have the same points and faces, else closest point. Closest point is measured in the world or in each mesh's own space (space), the latter for a copy that was moved or rotated. Joints pair up by name (also without namespace or path) within each destination's skeleton, falling back to the nearest joint. In a component mode with no arguments, only the selected components' points receive weights, from the one selected mesh with none picked. Returns, per mesh, the points written and how they matched.
+Copy weights from the first skinned mesh to the others. surfaceAssociation pairs points: auto uses point id when the meshes have the same points and faces, else closest point. Closest point is measured in the world or in each mesh's own space (space), the latter for a copy that was moved or rotated. Joints pair up by name (also without namespace or path) within each destination's skeleton, falling back to the nearest joint. In a component mode with no arguments, only the selected components' points receive weights, from the one selected mesh with none picked. Weights are automatic where the source's are, or where the influence limit re-splits them. Returns, per mesh, the points written and how they matched.
 
 **Objects:** source, destinations...
 
@@ -2828,7 +2828,7 @@ createProxySet("Body", lodLevel=0)
 
 ### createReference
 
-Reference a file into this scene under a namespace: a Lila or Maya scene, or a .blend, .fbx, .gltf, .glb, .dae, .obj, .stl or .ply file. Reloading reads the file again and keeps local edits. Returns the namespace. Clears undo.
+Reference a file into this scene under a namespace: a Lila or Maya scene, or a .blend, .fbx, .gltf, .glb, .dae, .abc, .obj, .stl or .ply file. Reloading reads the file again and keeps local edits. Returns the namespace. Clears undo.
 
 **Objects:** path
 
@@ -3361,6 +3361,12 @@ Delete a saved theme. Built-ins can't be deleted. Deleting the current theme swi
 | `name` | `n` | str |  | Theme name |
 
 Not undoable.
+
+### deleteUnusedMaterials
+
+Delete the materials nothing in the scene uses, of those given or of all. Keeps materials on a mesh, named by another node or with an instance that stays, and those from references. Returns the names deleted.
+
+**Objects:** [material...]
 
 ### deltaMush
 
@@ -5590,9 +5596,9 @@ Not undoable.
 
 ### groomGuides
 
-Grow guide curves out of a mesh along its normals, spread evenly by area (and a density map), as a new curve with the mesh as its groom surface. Returns the curve.
+Grow guide curves out of a mesh along its normals, spread evenly by area (and a density map), as a new curve with the mesh as its groom surface. Returns the curve, or a list for several meshes.
 
-**Objects:** mesh
+**Objects:** meshes
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -6476,14 +6482,14 @@ Insert a point into a curve at parameter (span units) without changing its shape
 
 ### insertJoint
 
-Split a bone: insert count joints evenly between a joint and its child. Returns the new joints.
+Split bones: insert count joints evenly between each joint and its child. Returns the new joints.
 
-**Objects:** joint
+**Objects:** joints
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `count` | `c` | int | `1` | Joints to insert. |
-| `child` | `ch` | str |  | Which child bone to split. Defaults to the first child joint. |
+| `child` | `ch` | str |  | Which child bone to split, for a single joint. Defaults to the first child joint. |
 
 ### insetCurve
 
@@ -7167,9 +7173,9 @@ Loft a quad mesh through section curves, in order, with live history. Use rails=
 
 ### looker
 
-Make a looker: the joint aims at it (aimAxis at the looker, upAxis toward upVector), blended by its keyable weight. Returns it.
+Make a looker: the joint aims at it (aimAxis at the looker, upAxis toward upVector), blended by its keyable weight. Returns it, or a list for several joints.
 
-**Objects:** joint
+**Objects:** joints
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -7350,7 +7356,7 @@ Convert Maya files to Lila scenes. Takes a file to a .lila / .lilaa, or every .m
 | `morphs` |  | bool | `True` | Rebuild blendShapes as morphs, with their weight curves and set driven keys. |
 | `animation` | `anim` | bool | `True` | Import animation curves on translate, rotate and scale. |
 | `materials` |  | bool | `True` | Create materials from shading groups and assign them per face. |
-| `references` |  | Any | `'reference'` | With reference, referenced Maya / FBX / OBJ files become Lila references (Maya and FBX ones converted to a .lila beside them) with the scene's reference edits as overrides. import makes their nodes ordinary scene nodes. none skips them. |
+| `references` |  | Any | `'reference'` | With reference, referenced Maya / FBX / OBJ / Alembic files become Lila references (converted to a .lila beside them) with the scene's reference edits as overrides. import makes their nodes ordinary scene nodes. none skips them. |
 | `history` |  | bool | `True` | Keep a lone primitive creator (polyCube ...) as a live generator node. |
 | `setPlayback` |  | bool | `True` | Set the scene fps and playback range from the file. |
 | `lightingChannels` | `lc` | bool | `True` | Bake light linking (lights linked to or broken from objects) into lighting channels, one per distinct set of objects. |
@@ -7373,7 +7379,7 @@ Import a Maya .ma or .mb file into the scene, without Maya. It imports transform
 | `morphs` |  | bool | `True` | Rebuild blendShapes as morphs, with their weight curves and set driven keys. |
 | `animation` | `anim` | bool | `True` | Import animation curves on translate, rotate and scale. |
 | `materials` |  | bool | `True` | Create materials from shading groups and assign them per face. |
-| `references` |  | Any | `'reference'` | With reference, referenced Maya / FBX / OBJ files become Lila references (Maya and FBX ones converted to a .lila beside them) with the scene's reference edits as overrides. import makes their nodes ordinary scene nodes. none skips them. |
+| `references` |  | Any | `'reference'` | With reference, referenced Maya / FBX / OBJ / Alembic files become Lila references (converted to a .lila beside them) with the scene's reference edits as overrides. import makes their nodes ordinary scene nodes. none skips them. |
 | `history` |  | bool | `True` | Keep a lone primitive creator (polyCube ...) as a live generator node. |
 | `setPlayback` |  | bool | `True` | Set the scene fps and playback range from the file. |
 | `lightingChannels` | `lc` | bool | `True` | Bake light linking (lights linked to or broken from objects) into lighting channels, one per distinct set of objects. |
@@ -7408,7 +7414,7 @@ Open a Maya .ma or .mb file as a new, untitled scene (save it to keep it as .lil
 | `morphs` |  | bool | `True` | Rebuild blendShapes as morphs, with their weight curves and set driven keys. |
 | `animation` | `anim` | bool | `True` | Import animation curves on translate, rotate and scale. |
 | `materials` |  | bool | `True` | Create materials from shading groups and assign them per face. |
-| `references` |  | Any | `'reference'` | With reference, referenced Maya / FBX / OBJ files become Lila references (Maya and FBX ones converted to a .lila beside them) with the scene's reference edits as overrides. import makes their nodes ordinary scene nodes. none skips them. |
+| `references` |  | Any | `'reference'` | With reference, referenced Maya / FBX / OBJ / Alembic files become Lila references (converted to a .lila beside them) with the scene's reference edits as overrides. import makes their nodes ordinary scene nodes. none skips them. |
 | `history` |  | bool | `True` | Keep a lone primitive creator (polyCube ...) as a live generator node. |
 | `setPlayback` |  | bool | `True` | Set the scene fps and playback range from the file. |
 | `lightingChannels` | `lc` | bool | `True` | Bake light linking (lights linked to or broken from objects) into lighting channels, one per distinct set of objects. |
@@ -7586,9 +7592,9 @@ Mirror a deformer's weight map (or a field's painted layer) across a world plane
 
 ### mirrorJoints
 
-Mirror a joint hierarchy across a plane through the world origin. behavior=True mirrors the axes so equal rotations make mirrored poses; False keeps world orientation. Names swap searchReplace, and side labels swap left/right. Returns the new joints.
+Mirror joint hierarchies across a plane through the world origin. behavior=True mirrors the axes so equal rotations make mirrored poses; False keeps world orientation. Names swap searchReplace, and side labels swap left/right. Returns the new joints.
 
-**Objects:** root
+**Objects:** roots
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -9314,7 +9320,7 @@ Knife / multi-cut: cut a mesh along a path of points, splitting the faces betwee
 | `mesh` |  | str |  | Mesh to cut. Default is the selected or hilited mesh. |
 | `points` |  | list |  | Path points: {"vertex": id}, {"edge": id, "t": 0..1 from its first point}, or {"face": id, "position": [x, y, z] world}. |
 | `closed` |  | bool | `False` | Also cut from the last point back to the first. |
-| `through` |  | bool | `False` | Cut every face under the line, hidden faces too. |
+| `through` |  | bool | `False` | Cut every face under the line, back faces too. Faces the active view isolates away are left alone. |
 | `eye` |  | tuple[float, float, float] |  | World eye of a perspective view. |
 | `direction` |  | tuple[float, float, float] |  | World view direction of an orthographic view. |
 | `loopEdge` |  | int | `-1` | Insert an edge loop across this edge's ring instead of cutting a path. |
@@ -9626,9 +9632,9 @@ Face-weighted normals on the selected faces (whole meshes in object mode): each 
 
 ### poseDriver
 
-Make a pose driver reading a joint (or any transform) against its rest: output is 1 at the joint's pose now and falls to 0 over radius degrees. Connect its output with connectAttr or driveChannel. Returns the driver.
+Make a pose driver reading a joint (or any transform) against its rest: output is 1 at the joint's pose now and falls to 0 over radius degrees. Connect its output with connectAttr or driveChannel. Returns the driver, or a list for several joints.
 
-**Objects:** joint
+**Objects:** joints
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -9763,7 +9769,7 @@ Make a pythonExpression node, or edit the one given: Python computing outputs fr
 
 Auto quad remesh. Makes a new all-quad mesh whose edge flow follows curvature, hard edges and guide curves, at about the target face count, optionally with UVs and normals transferred from the source. Open borders, sharp creases and their corners and cone tips are kept. Where the layout folds at a part too thin or tight for the requested size (a strip narrower than the edge length) it retries finer. The face count can then be higher. The kept source is hidden. Runs off the UI thread with a cancellable progress bar, and gives up after timeout= seconds with an error saying how far it got, changing nothing. Returns {name, metrics, layout, attempts: [{layout, faces, defects, irregular}] for every layout tried, notes: where the result departs from what was asked}. With poles= it also returns where each pole ended up, {point, position, valence, valenceMatched}, or null where none came out near it.
 
-**Objects:** source
+**Objects:** sources
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -11449,7 +11455,7 @@ Fill the sculpt's polypaint with a color (masked points keep theirs) or clear it
 
 Start a corrective: pose the rig, then this copies the mesh as it looks now into <mesh>_corrective, in place, and hides the mesh. Sculpt the fix on the copy, then run addCorrective. Returns the sculpt mesh.
 
-**Objects:** mesh
+**Objects:** meshes
 
 ### sculptDeleteHigher
 
@@ -12532,9 +12538,9 @@ Solve a curve's sketch again (after editing points by other means). Returns {ok,
 
 ### skinCluster
 
-Bind a mesh to joints. Give the joints and the mesh in any order (or select them). With bindTo="hierarchy" every joint below the given ones is an influence too. Weights start from closest-bone distance. method="heatmap" also ignores bones hidden behind the surface and smooths. Returns the skinCluster.
+Bind meshes to joints. Give the joints and the meshes in any order (or select them); a group stands for the meshes under it, and meshes already skinned are left as they are. With bindTo="hierarchy" every joint below the given ones is an influence too. Weights start from closest-bone distance. method="heatmap" also ignores bones hidden behind the surface and smooths. Returns the skinCluster, or a list for several meshes.
 
-**Objects:** joints..., mesh
+**Objects:** joints..., meshes...
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -15103,7 +15109,7 @@ Toggle visibility (the H key). Defaults to the selection. Every object ends up t
 
 ### transferAttributes
 
-Copy UVs, normals, color sets, positions or named attributes from the first object to the others, sampling in world, object, component (same topology) or uv space, by closest point or along normals. Guided is for similar but different pieces anywhere in the scene. Each target is fitted onto the source and its UVs are rebuilt from the source's islands (seams copied over, each island unwrapped and fitted onto its source island). Use live=True to add a transferAttributes modifier to each target instead of baking, so the targets follow the source.
+Copy UVs, normals, color sets, positions or named attributes from the first object to the others, sampling in world, object, component (same topology) or uv space, by closest point or along normals. In world and object space, a copy of the source lying away from it is matched by shape instead of position. Guided is for similar but different pieces anywhere in the scene. Each target is fitted onto the source and its UVs are rebuilt from the source's islands (seams copied over, each island unwrapped and fitted onto its source island). Use live=True to add a transferAttributes modifier to each target instead of baking, so the targets follow the source.
 
 **Objects:** source targets...
 
@@ -16018,18 +16024,18 @@ Automatic uvs: seams, low-stretch unwrap and pack, in one step.
 | `uvSet` |  | str |  | UV set. Defaults to the current one (uvSetCurrent). |
 | `iterations` |  | int | `12` | SLIM iterations. |
 | `finalMesh` | `fm` | bool | `True` | Measure and solve on the mesh as exported, after modifiers that move its surface (bevel, subdivision); False works on the base mesh alone. |
-| `hardAngle` |  | float | `60.0` | Edges sharper than this always get a seam, degrees. |
+| `hardAngle` |  | float | `60.0` | Edges sharper than this get a seam, degrees. With merge on, a thin strip such as a rim keeps one along one side only. |
 | `useHardEdges` |  | bool | `False` | Edges marked hard always get a seam, unless a Weighted Normals modifier smooths them over. |
 | `keepSeams` |  | bool | `False` | Keep the seams already there. |
 | `maxDistortion` |  | float | `0.08` | Split islands that stretch more than this when flattened. |
 | `visibility` |  | bool | `True` | Hide cuts where they are least visible. |
-| `merge` |  | bool | `True` | Merge islands back while they still flatten well. |
+| `merge` |  | bool | `True` | Merge islands back while they still flatten well, and fold thin strips into the island beside them. |
 | `darts` |  | bool | `False` | Before splitting an island that stretches, try short cuts in from where it caps over (fingertips, a nose). |
 | `method` |  | str | `'split'` | split (hard edges, open to disks, split where stretched) or optcuts (Auto Seams 2: seams and distortion optimised together). |
 | `distortionBound` |  | float | `0.05` | optcuts: stretch (symmetric Dirichlet excess, all islands) to get under. |
 | `seamWeight` |  | float | `0.5` | optcuts: price of seam length against stretch. Higher keeps seams shorter. |
 | `useViews` |  | bool | `True` | Keep seams out of sight of the seam views (uvSeamView). |
-| `views` |  | list |  | Cameras, locators or planes seams hide from. Uses every seam view in the scene when not given. A plane (any mesh) sees along its normal, like an orthographic camera. |
+| `views` |  | list |  | Cameras, locators or planes seams hide from. Uses every seam view in the scene when not given. A plane (any mesh) sees along its normal, like an orthographic camera. The built-in views (persp, top, front, ...) work too, by name. |
 | `resolution` |  | int | `1024` | Target texture size, px. Padding and margin are in its texels. |
 | `padding` |  | float | `4.0` | Texels between islands, held exactly (the search never lets two islands closer). |
 | `margin` |  | float | `-1.0` | Texels from the tile (or region) border. Negative is half the padding. |
@@ -16058,18 +16064,18 @@ Place seams for game assets on the selected faces: hard edges, then cuts that op
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `hardAngle` |  | float | `60.0` | Edges sharper than this always get a seam, degrees. |
+| `hardAngle` |  | float | `60.0` | Edges sharper than this get a seam, degrees. With merge on, a thin strip such as a rim keeps one along one side only. |
 | `useHardEdges` |  | bool | `False` | Edges marked hard always get a seam, unless a Weighted Normals modifier smooths them over. |
 | `keepSeams` |  | bool | `False` | Keep the seams already there. |
 | `maxDistortion` |  | float | `0.08` | Split islands that stretch more than this when flattened. |
 | `visibility` |  | bool | `True` | Hide cuts where they are least visible. |
-| `merge` |  | bool | `True` | Merge islands back while they still flatten well. |
+| `merge` |  | bool | `True` | Merge islands back while they still flatten well, and fold thin strips into the island beside them. |
 | `darts` |  | bool | `False` | Before splitting an island that stretches, try short cuts in from where it caps over (fingertips, a nose). |
 | `method` |  | str | `'split'` | split (hard edges, open to disks, split where stretched) or optcuts (Auto Seams 2: seams and distortion optimised together). |
 | `distortionBound` |  | float | `0.05` | optcuts: stretch (symmetric Dirichlet excess, all islands) to get under. |
 | `seamWeight` |  | float | `0.5` | optcuts: price of seam length against stretch. Higher keeps seams shorter. |
 | `useViews` |  | bool | `True` | Keep seams out of sight of the seam views (uvSeamView). |
-| `views` |  | list |  | Cameras, locators or planes seams hide from. Uses every seam view in the scene when not given. A plane (any mesh) sees along its normal, like an orthographic camera. |
+| `views` |  | list |  | Cameras, locators or planes seams hide from. Uses every seam view in the scene when not given. A plane (any mesh) sees along its normal, like an orthographic camera. The built-in views (persp, top, front, ...) work too, by name. |
 
 ### uvBff
 
@@ -16135,7 +16141,7 @@ Uvs for pipes, hoses, cables and rings: each tube is cut once along its least se
 | `visibility` |  | bool | `True` | Hide cuts where they are least visible: occluded, concave and downward facing. |
 | `keepSeams` |  | bool | `False` | Keep the seams already there. |
 | `useViews` |  | bool | `True` | Keep seams out of sight of the views. |
-| `views` |  | list |  | Cameras, locators or planes seams hide from. Uses every seam view in the scene when not given. A plane (any mesh) sees along its normal, like an orthographic camera. |
+| `views` |  | list |  | Cameras, locators or planes seams hide from. Uses every seam view in the scene when not given. A plane (any mesh) sees along its normal, like an orthographic camera. The built-in views (persp, top, front, ...) work too, by name. |
 | `pack` |  | bool | `True` | Pack the islands into 0-1 afterwards. |
 | `finalMesh` | `fm` | bool | `True` | Measure and solve on the mesh as exported, after modifiers that move its surface (bevel, subdivision); False works on the base mesh alone. |
 | `resolution` |  | int | `1024` | Target texture size, px. Padding and margin are in its texels. |
@@ -16331,12 +16337,20 @@ Create a seam view, a locator that uvAuto, uvAutoSeams and uvHose keep seams out
 
 ### uvSeamViewOverride
 
-Make a camera, locator or plane the seam view override: uvAuto, uvAutoSeams and uvHose then hide seams from it alone, whatever seam views their options or flags name, and say so in their result and a toast. A perspective camera sees from its eye, an orthographic one along its axis. With no node, clears the override. Returns the override's name, or an empty string when cleared.
+Make a camera, locator, plane or built-in view the seam view override: uvAuto, uvAutoSeams and uvHose then hide seams from it alone, whatever seam views their options or flags name, and say so in their result and a toast. A perspective camera sees from its eye, an orthographic one along its axis. With no node, clears the override. Returns the override's name, or an empty string when cleared.
 
 **Objects:** node
 
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `view` | `v` | str |  | A built-in view instead of a node. persp is where the viewport camera is when a seam command runs. One of `persp`, `top`, `bottom`, `front`, `back`, `left`, `right`. |
+
 ```python
 uvSeamViewOverride("camera1")
+```
+
+```python
+uvSeamViewOverride(view="top")
 ```
 
 ```python
@@ -23852,7 +23866,7 @@ tailorAddZip('Jacket', seam=4, open=0.3)
 
 Sew the unsewn edges that meet. These are outline edges (corner to corner) whose lengths match within 15% and that face each other within maxGap as placed, closest first. With a collider, edges that both open upwards over the body (shoulders, a hood's crown) are sewn too. Hems, necklines and armholes stay open. Returns the seams as {a, b, reversed} in tailorSew's panel:from:to form, each with its index when applied.
 
-**Objects:** garment
+**Objects:** garments
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -23873,7 +23887,7 @@ Turn a draped garment into a plain mesh for the game. It is the drape as it stan
 
 When the collider is skinned, the new mesh is bound to the same joints and takes its weights by closest point, ready to export with the character. Returns the new mesh.
 
-**Objects:** garment
+**Objects:** garments
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -24255,7 +24269,7 @@ tailorInsertPoint('Garment', panel='Front', index=2, position=[10, 40])
 
 Keep a garment simulating in real time (on) or stop it where it got to (off). Live garments answer pattern edits as they happen and can be pulled with the Grab Cloth tool. Returns whether it is live.
 
-**Objects:** garment
+**Objects:** garments
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -24405,7 +24419,7 @@ Set the fabric of a garment, or of some of its panels.
 
 Without panels it sets the garment's fabric preset. With them, those panels get the preset as their own fabric.
 
-**Objects:** garment
+**Objects:** garments
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -24475,7 +24489,7 @@ Drape a garment: run the solver for a number of frames from its placed panels an
 
 Returns the draped mesh's vertex and triangle counts and any warning.
 
-**Objects:** garment
+**Objects:** garments
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |

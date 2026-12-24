@@ -6371,12 +6371,12 @@ Marks uv seams on edges: sharp edges first, then each island is cut open along s
 | --- | --- | --- | --- | --- |
 | `mesh` | geometry | input |  |  |
 | `selection` | bool | input, field | `true` | Faces to cut. |
-| `hardAngle` | float | input | `60` | Edges sharper than this many degrees are always seams. Range 0 to 180. |
+| `hardAngle` | float | input | `60` | Edges sharper than this many degrees are seams. With merge on, a thin strip such as a rim keeps one along one side only. Range 0 to 180. |
 | `useHardEdges` | bool | input | `false` | Edges marked hard are seams too. |
 | `keepSeams` | bool | input | `false` | Existing seams stay. |
 | `maxDistortion` | float | input | `0.08` | Islands stretching more than this are split. At least 0. |
 | `hideSeams` | bool | input | `true` | Prefer occluded, concave and downward-facing edges. |
-| `merge` | bool | input | `true` | Join neighbouring islands back while they stay under the distortion. |
+| `merge` | bool | input | `true` | Join neighbouring islands back while they stay under the distortion, and fold thin strips into the island beside them. |
 | `mesh` | geometry | output |  |  |
 | `seam` | bool | output, field |  |  |
 | `islands` | int | output |  |  |
