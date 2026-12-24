@@ -11799,7 +11799,7 @@ Add a mesh to the selection and switch to vertex, edge or face selection on it a
 
 ### selectPathBetween
 
-Select the components between two of a mesh's vertices, edges or faces: the shorter way along a loop or ring they share, else the shortest path across the surface. Neighbours (vertices on one edge, edges along a loop or across a quad on no loop they share, faces sharing an edge) select the whole loop or ring through both instead, unless deselecting. Adds to the selection unless replace or deselect. Returns the ids in order.
+Select the components between two of a mesh's vertices, edges or faces: the shorter way along a loop or ring they share, else the shortest path across the surface. Neighbours (vertices on one edge, edges along a loop or across a quad on no loop they share, faces sharing an edge) select the whole loop or ring through both instead; when deselecting, only with loop. Adds to the selection unless replace or deselect. Returns the ids in order.
 
 **Objects:** mesh
 
@@ -11810,6 +11810,7 @@ Select the components between two of a mesh's vertices, edges or faces: the shor
 | `to` |  | int |  | Id the path ends at. |
 | `replace` |  | bool | `False` | Replace the selection of that kind. |
 | `deselect` |  | bool | `False` | Remove the path from the selection. |
+| `loop` |  | bool | `False` | With deselect, neighbours remove the whole loop or ring through both. |
 | `symmetric` |  | bool | `False` | Also the mirror images, when the mesh's symmetry is on. |
 
 ### selectSetMembers
