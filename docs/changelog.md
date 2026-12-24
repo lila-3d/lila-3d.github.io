@@ -2,6 +2,37 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.35.0 - 2026-12-25
+
+### Updates
+
+- You can reference Alembic files, on their own or from a Maya scene. They come in with their hierarchy, pivots, animation and reference edits
+- Auto UV makes fewer islands. It folds thin strips into the island beside them and closes seams that don't help the unwrap
+- Pick a Seam View in the options of Auto UV, Auto Seams and Hose UVs to hide the seams from one view. The list includes built-in views such as Top and Front
+- You can select vertices while painting weights and press Enter to flood them. Press Q to switch between selecting and painting
+- Bind Skin binds all the meshes you have selected, including the ones under selected groups
+- Transfer Attributes, Copy Skin Weights and Transfer Shape work on the meshes under selected groups
+- Mirror Joints, Insert Joint, Add Modifier, Quad Remesh and other commands that used one object work on everything you have selected
+- Channel Box edits to modifiers, skin clusters and generators apply to all the selected objects
+- In the Channel Box's list of selected objects, double-click a name to move it first, or right-click it for Move to First and Move to Last
+- Hover a Mesh Issues line in the HUD to highlight the problem in the viewport, and click it to select the faces, edges or vertices
+- Show Limits on Auto Bevel colours the edges that stop the bevel getting wider
+- Delete Unused Materials in the Texture menu removes the materials nothing in the scene uses. You can also right-click materials in the Material Editor and choose Delete If Unused
+- Scroll the Outliner with the mouse wheel while you drag rows. You can turn this off in Preferences
+
+### Fixes
+
+- Binding skin with the heatmap method no longer crashes at random
+- Auto UV on a group no longer causes a crash
+- Edited meshes on references no longer come back empty when you open a binary scene
+- Transfer Attributes no longer collapses the UVs of a copy that was moved away from the source
+- Copied and imported skin weights are marked automatic only where the source's weights were
+- Weight painting can move a vertex from one joint to another when Max Influences is 1
+- Knife and Target Weld ignore faces hidden by Isolate Select
+- The Skin Toolkit stays in front when you select another mesh in the Model layout
+- Piece settings show on modifiers and morph targets only when the mesh has a Pieces modifier
+- The mouse wheel no longer switches tabs when the cursor is over a tab bar
+
 ## 0.34.0 - 2026-12-24
 
 ### Updates
