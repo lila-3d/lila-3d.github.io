@@ -38,7 +38,7 @@ Repeat steps 2 to 4 for the other pieces, then press Q to paint again.
 
 **"Influence limit reached".** The vertex already has `maxInfluences` joints and the receiver isn't one of them. Lock or remove a joint there, or raise `maxInfluences` on the skinCluster.
 
-**A warning badge on the mesh: "vertices have automatic weights".** Lila chose those weights, through binding, a split with **Strict** off, normalize, prune, copy or remove influence. Turn on **Show Automatic** to dot them, or run **Rig > Select Automatic Weights**. Paint, relax or settle them, or accept them as they are with **Rig > Accept Automatic Weights**.
+**A warning badge on the mesh: "vertices have automatic weights".** Lila chose those weights, through binding, a split with **Strict** off, normalize, prune or remove influence. A mesh you copy weights to also gets the badge if the source has automatic weights, or if **Max Influences** drops a joint. Turn on **Show Automatic** to dot them, or run **Rig > Select Automatic Weights**. Paint, relax or settle them, or accept them as they are with **Rig > Accept Automatic Weights**.
 
 **The proxy is too coarse, or a limb has no rings.** Raise **Edges Around** or **Loops Per Bone** in the option box and create it again. **Resolution** doesn't change fingers. A limb shorter than it is thick, such as a clavicle whose arm is a separate mesh, is left to the torso.
 
