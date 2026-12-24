@@ -29,6 +29,8 @@ Which formats Lila reads and writes, and what to pick for each job.
 
 FBX, glTF and USD all store the hierarchy, animation and cameras. Meshes have all their UV and color sets, material slots and morph targets, and skeletons have their skin weights. glTF and USD include full PBR materials and their textures, unlit materials, and each texture's wrap and filter. Animated points in USD and Alembic files come in as a `meshCache` deformer that plays the samples back at the scene time. DXF brings each layer in as one curve and one mesh, with arcs, circles, ellipses and splines exact and blocks expanded where they are inserted. A morph target with an Arc or Pivot path exports as its full shape plus shapes fitted to the path (`Smile_p2`, `Smile_p3`), and animation exports weight them per frame. In Unreal, the expression rig or the **Lila Morph Paths** anim node drives them from the `Smile` curve (see [Expressions](expressions.md)). Maya blendShapes come in as morphs, whether their targets are stored in the file or still connected as meshes. In-betweens, keyed weights, and painted target and base weights come in with them, and set driven keys become driven channels. Maya's distance and angle dimensions come in as live measurements, and annotations as notes with their arrows, so they still update when you move what they point at. A HumanIK character becomes a Puppeteer character on its skeleton, with IK on its arms and legs and a reverse foot on each leg. Puppeteer is experimental and off by default, so turn it on in **Windows > Extension Manager** before importing.
 
+You can also reference an Alembic file with **File > Create Reference**. A referenced file keeps its hierarchy, pivots and transform animation, while an imported one has its transforms baked into the points. Alembic references in a Maya scene come in with their reference edits.
+
 Blender collections come in as groups and collection instances as instances. Armatures come in as joints, vertex groups as skins and shape keys as morphs, with their keyframed animation. Materials come from the Principled BSDF, inside node groups too, and packed images are written to a `<file>.textures` folder beside the `.blend`. These modifiers come in as live Lila modifiers:
 
 - Mirror
@@ -209,6 +211,8 @@ addAttr("Crate", longName="health:max", attributeType="double", defaultValue=100
 **A Blender material is flat grey or missing its textures.** Lila only reads the Principled BSDF (or a Diffuse or Emission shader). It approximates procedural textures, shader math and mix shaders, and the import report names each material. Image paths that pointed outside the `.blend` must still exist where the file says, and the report lists any that don't.
 
 **Grease pencil, hair curves, metaballs or text from Blender are empty groups.** These don't convert, and the import report lists each one.
+
+**A referenced Alembic file is turned the wrong way.** References read an Alembic file as Y up and facing +Z, unless Lila exported it. For other axes, use **File > Import** and set `profile`.
 
 **An Alembic or USD mesh stops animating partway.** A mesh whose point count or faces change over time only imports its first sample, and the import warns. Mesh caches need the same topology in all samples.
 
