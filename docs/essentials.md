@@ -417,13 +417,13 @@ To hide seams, such as from a first person camera or on a character's face, use 
 
 For a fixed side or top view, use **UV > Add Seam Plane** instead. It adds a plane facing the camera that sees along its axis from its own side, like an orthographic camera. An orthographic camera works the same way when picked as a view.
 
-To use one view and ignore the others, pick it in the **Seam View** row at the top of the UV Toolkit (or use **UV > Override Seam Views with Selected**). Auto UV, Auto Seams and Hose UVs then hide seams from that view alone, whatever their options say. While an override is set, the row turns into a warning naming it. Their option boxes show the same warning with **Use Views** and **Views** disabled, and each run shows a toast. Click the row's **x** or use **UV > Clear Seam View Override** to go back to the options.
+To use one view and ignore the others, pick it in **Seam View** at the top of the UV Toolkit or in the options of Auto UV, Auto Seams and Hose UVs. The list has the scene's cameras and seam views, and the built-in views such as **Top** and **Front**. **Perspective** uses the viewport camera's position when you run the command. The scene saves your choice. Click the **x** beside it to go back to using all the seam views.
 
 ## Hose UVs
 
 Select pipes, hoses, cables or rings and click **Hose** in the UV Editor's **Project** section (or **UV > Hose UVs**). Each tube becomes one straight strip with its seam along the least seen side, round ends become circles, and ring fittings get one cut across and one along. It reads the quad topology, so it works on meshes swept from a curve whatever tool made them.
 
-To say where the object is seen from, open the options and pick **Views**. A view can be a camera, a seam view locator or a plane (any mesh, seen along its normal like an orthographic camera). Seams along the tubes and cuts across long runs both move where the views can't see them. With none picked, all the seam views in the scene count.
+To say where the object is seen from, pick a **Seam View** in the options. The seams along the tubes and the cuts across long runs move to where that view can't see them. If you don't pick one, all the seam views in the scene count.
 
 - **Max Aspect** cuts runs longer than this many times their circumference, at the least seen place. 0 never cuts.
 - **Max Length** cuts by length in cm instead.
