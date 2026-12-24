@@ -337,7 +337,7 @@ Auto Bevel is a live bevel that picks the edges for you. It bevels folds sharper
 - **Show Edges** highlights the picked edges even when the modifier isn't selected.
 - **Complete Corners** adds the loops that join folds meeting at an angle.
 
-**The bevel is narrower than Offset.** **Clamp** shrinks the whole bevel so no face runs out of room, and the modifier's status shows the offset it used. The picked edges are coloured by how much they limit it. Red edges set the offset and blue ones don't affect it. Remove the red edges with **Edit Edges**, or turn off **Clamp**.
+**The bevel is narrower than Offset.** **Clamp** shrinks the whole bevel so no face runs out of room, and the modifier's status shows the offset it used. Turn on **Show Limits** on the modifier to colour the picked edges by how much they limit it. Red edges set the offset and blue ones don't affect it. Remove the red edges with **Edit Edges**, or turn off **Clamp**.
 
 ![Auto Bevel: the input, the edges it picks, and the result](images/essentials/auto-bevel.png)
 
