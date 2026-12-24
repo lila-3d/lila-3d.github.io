@@ -4,7 +4,7 @@ The Channel Box works like Maya's, plus a filter, an object strip and a stripe o
 
 ## Get it working
 
-1. Select objects. With more than one, the strip at the top lists them in selection order. Click one to make it the lead, or drag to reorder.
+1. Select objects. With more than one, the strip at the top lists them in selection order. Click one to make it the lead, or drag to reorder. Double-click one to move it first, or right-click it for **Move to First** and **Move to Last**.
 2. Type in **Filter channels**, or click the filter icons under it. Click once to show only those channels, twice for all but those (the icon shows crossed out), and again to turn it off.
 3. Click a value and type. It goes to every selected object that has the channel. The values shown are the lead's.
 
