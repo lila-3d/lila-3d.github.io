@@ -2,6 +2,18 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.35.1 - 2026-12-25
+
+### Updates
+
+- The What's New card on the welcome screen uses the same colours as the Release Notes window
+
+### Fixes
+
+- Lila no longer crashes when a recent scene opens while its right-click menu is showing
+- Shift or Ctrl+double-click deselects a row or path of faces or vertices instead of the whole piece
+- Wires along the outline of a model no longer flicker when temporal anti-aliasing is on
+
 ## 0.35.0 - 2026-12-25
 
 ### Updates
