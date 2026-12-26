@@ -2,6 +2,19 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.36.0 - 2026-12-26
+
+### Updates
+
+- Separate cuts a mesh into objects along the edges, vertices or faces you have selected. With no components selected it still makes one object per loose piece
+- Split Edges in the Model menu opens a mesh along the selected edges, vertices or faces and leaves it as one object
+- Booleans work on open meshes. Holes are treated as closed for the cut, and the holes in the base mesh are open again afterwards
+- When a boolean can't use a mesh, the error tells you how many edges are causing the problem
+
+### Fixes
+
+- Paint Select no longer freezes on dense meshes
+
 ## 0.35.1 - 2026-12-25
 
 ### Updates
