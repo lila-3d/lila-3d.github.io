@@ -8940,7 +8940,7 @@ Set the bevel weight of the selected edges, read by Auto Bevel in weight mode (i
 
 ### polyBoolean
 
-Union, difference or intersection of meshes, with robust, watertight output from Manifold. The seam is cleaned up. Slivers are welded and the n-gons along the cut are split into quads that carry on the edge loops. It has an optional rounded fillet and weighted normals. The first object keeps the result, and the others are deleted unless keepCutters=True.
+Union, difference or intersection of meshes, with robust, watertight output from Manifold. The seam is cleaned up. Open meshes work too: their holes count as closed for the cut and are open again after. Slivers are welded and the n-gons along the cut are split into quads that carry on the edge loops. It has an optional rounded fillet and weighted normals. The first object keeps the result, and the others are deleted unless keepCutters=True.
 
 **Objects:** base cutters...
 
@@ -9458,9 +9458,22 @@ Reduce the polygon count of whole meshes while keeping their shape, silhouette, 
 
 ### polySeparate
 
-Split meshes into one object per connected part. Returns the new names.
+Split meshes into objects. With edges selected, cuts along them; with vertices, along the edges between them; with faces, cuts out each connected patch. Parts the selection doesn't cut out stay in the original object. With nothing selected on the meshes, or with objects named, one object per connected part. Returns the new names.
 
 **Objects:** objects
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `components` |  | bool | `True` | Cut along the selected edges, vertices or faces. Off splits whole meshes into their connected parts. |
+
+```python
+selectComponents("pTorus1", edges=[0, 1, 2])
+polySeparate()
+```
+
+```python
+polySeparate("pCube1")
+```
 
 ### polySlide
 
@@ -9524,6 +9537,10 @@ Push the selected components (whole meshes in object mode) onto a sphere fitted 
 ### polySpinEdge
 
 Turn each selected edge one step within its two faces.
+
+### polySplitEdges
+
+Open the mesh along the selected edges, keeping it one object. Selected vertices open the edges between them, and a vertex with no selected neighbour comes apart into one vertex per face. Selected faces come loose along their border.
 
 ### polySplitRings
 
