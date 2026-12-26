@@ -108,6 +108,8 @@ Lila saves its own `.lila` scenes and hosts USD as live stages, the way Maya and
 
 **File > Open** or **Import** on a USD file makes a live stage, a `usdStage` node that contains the composed stage. Lila doesn't flatten the stage, so its variants, payloads, references and sublayers remain live. Your edits are written as overs to an edit layer, and the source files are never changed.
 
+To bring in only part of a file, use **File > Import USD Prims...**. Uncheck the prims you don't want, pick the variants, and click **Import**. The materials and skeletons used by the prims you chose are imported with them. To add prims you left out, import the file again.
+
 - **Edits that are written:**
   - Moving objects, including animation.
   - Hiding objects.
@@ -235,6 +237,7 @@ Each format's options are on its import and export commands (`importGltf`, `expo
 | `exportUsd` | `materialX` | Also writes each material as a MaterialX network: `openPBR` or `standardSurface`. With `previewSurface=False`, only that network. |
 | `usdStageOpen` | `editLayer` | Where the stage's edits go: empty (inside the `.lila`), a `.usda` path, or one of its sublayers. |
 | `usdStageOpen` / `importUsd` | `variants` | Variant selections, as `{"set": "variant"}` or per prim path. |
+| `usdStageOpen` / `importUsd` | `prims` | Imports only these prim paths and what is under them. `usdFilePrims` lists the paths in a file. |
 | `usdStageOpen` / `importUsd` | `loadPayloads` | Off opens the file without its payloads. |
 | STL and PLY commands | `unit` | `mm`, `cm`, `m` or `in`. STL defaults to `mm`, PLY to `m`. |
 | STL and PLY commands | `upAxis` | `z` (default) or `y`. |
