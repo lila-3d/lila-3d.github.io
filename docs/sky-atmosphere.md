@@ -37,7 +37,7 @@ The sky's brightness follows the sun's **intensity**, so set exposure with the s
 
 ## Unreal
 
-**File > Send Sky to Unreal** sets the open level's SkyAtmosphere with unchanged settings and adds a SkyLight that captures the sky in real time. It also places the sun with **Atmosphere Sun Light** on, and sends the post process's height fog as an ExponentialHeightFog with volumetric fog. It only adds actors the level doesn't already have.
+**File > Send Other to Unreal > Send Sky to Unreal** sets the open level's SkyAtmosphere with unchanged settings and adds a SkyLight that captures the sky in real time. It also places the sun with **Atmosphere Sun Light** on, and sends the post process's height fog as an ExponentialHeightFog with volumetric fog. It only adds actors the level doesn't already have.
 
 ```python
 unrealSendSky()

@@ -32,7 +32,7 @@ For a grid from geometry nodes, put the nodes on a mesh with a volume material. 
 
 ## Unreal
 
-**File > Send Volumes to Unreal** writes each volume as OpenVDB, imports it as a Sparse Volume Texture and places a Heterogeneous Volume with a material instance of `M_LilaVolume`. Select volumes to send only those. It needs the NanoVDB extension.
+**File > Send Other to Unreal > Send Volumes to Unreal** writes each volume as OpenVDB, imports it as a Sparse Volume Texture and places a Heterogeneous Volume with a material instance of `M_LilaVolume`. Select volumes to send only those. It needs the NanoVDB extension.
 
 `M_LilaVolume` is built on the material function `MF_LilaVolume`, which turns density and colours into the Albedo, Extinction and Emissive a Volume-domain material takes. Use the function in your own Volume materials.
 

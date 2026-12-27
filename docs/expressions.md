@@ -79,7 +79,7 @@ Lila runs it like its other simulations. It starts at the start frame, caches ea
 
 ## In Unreal
 
-Send the character (**Send to Unreal**, kind skeletal), select its root and choose **File > Send Expression Rig to Unreal**. Lila makes `CR_<name>_Expressions`, a Control Rig with one **Lila Expression** node per expression, and `ABP_<name>_Expressions`, a post-process Anim Blueprint that runs it on the mesh. The expressions then run in game, in Sequencer and in the editor, with the same results as in Lila. Run it again after changing expressions.
+Send the character (**Send to Unreal**, kind skeletal), select its root and choose **File > Send Other to Unreal > Send Expression Rig to Unreal**. Lila makes `CR_<name>_Expressions`, a Control Rig with one **Lila Expression** node per expression, and `ABP_<name>_Expressions`, a post-process Anim Blueprint that runs it on the mesh. The expressions then run in game, in Sequencer and in the editor, with the same results as in Lila. Run it again after changing expressions.
 
 ```python
 unrealExpressionRig("Char")
