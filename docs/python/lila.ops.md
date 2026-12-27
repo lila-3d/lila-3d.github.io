@@ -19422,6 +19422,7 @@ Axes and units convert as FBX import does. A Z-up stage is read in Unreal's axes
 | --- | --- | --- | --- | --- |
 | `parent` | `p` | str |  | Parent the imported roots under this node. |
 | `prim` |  | str |  | Import only this prim and what is under it, by its path in the stage ("/World/Hero"). |
+| `prims` |  | Any |  | Import only these prims and what is under them, in their place in the hierarchy: a list of paths. The prims above them, and the materials and skeletons they use, come along. Example: `importUsd("set.usd", prims=["/World/Chair", "/World/Lamp"])` |
 | `skins` |  | bool | `True` | Rebuild skeleton bindings as skinClusters; False imports skinned meshes in their bind shape. |
 | `animation` | `anim` | bool | `True` | Turn time samples (transforms, joints, blend shape weights, camera lens) into keys. |
 | `setPlayback` |  | bool | `True` | Set the scene fps and playback range from the stage. |
@@ -19447,6 +19448,39 @@ importUsd("hero.usdz", report=True)
 importUsd("set.usd", loadPayloads=False, variants={"lod": "proxy"})
 ```
 
+### usdFilePrims
+
+List the prims of a USD file that an import would make objects from, without importing anything. Returns {prims, defaultPrim, warnings}. Each prim is {path, name, type} and has children and variants ([{set, selection, variants}]) when it has any. Instances, LOD groups and point instancers are listed without their children, because they are imported as one piece. Give the paths you want to usdStageOpen or importUsd as prims.
+
+**Objects:** path
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `variants` |  | Any |  | Variant selections to list the prims with, as usdStageOpen takes them. |
+| `loadPayloads` |  | bool | `True` | Load payloads, to list what is in them. |
+
+Not undoable.
+
+```python
+usdFilePrims("C:/assets/kitchen.usd")
+```
+
+### usdPrimPicker
+
+Open the Import USD Prims window for a file, to choose which prims and variants to import as a live stage. Asks for the file when none is given. Scripts can use usdFilePrims and usdStageOpen's prims flag instead.
+
+**Objects:** [path]
+
+Not undoable.
+
+```python
+usdPrimPicker()
+```
+
+```python
+usdPrimPicker("C:/assets/kitchen.usd")
+```
+
 ### usdStageAddLayer
 
 Add a layer to a stage, under its edits and over its source: a new .usda (with the stage's up axis and units) when the file doesn't exist, else that file. It is listed as a sublayer of the edit layer, so the source files stay unchanged, and usdStageWriteShot includes it. Other tools write into it and Lila picks up their changes. Returns the added layers, strongest first.
@@ -19469,7 +19503,7 @@ Turn stage objects into plain Lila objects. Each one moves out of its stage with
 
 ### usdStageInfo
 
-A stage's file, edit layer (mode embedded, file or sublayer, and path) and the layers it reads. Also its variant sets with their selections, its payloads and whether they are loaded, how many prims have objects, and the warnings of its last save. edits=True adds the edit layer's text.
+A stage's file, edit layer (mode embedded, file or sublayer, and path) and the layers it reads. Also its variant sets with their selections, its payloads and whether they are loaded, the prims it was opened without, how many prims have objects, and the warnings of its last save. edits=True adds the edit layer's text.
 
 **Objects:** stage (default the selected one)
 
@@ -19514,6 +19548,7 @@ You can move objects (with animation), hide them, delete them (the prim is deact
 | `loadPayloads` |  | bool | `True` | Load payloads; False leaves them unloaded (usdStageLoad loads them). |
 | `materialX` | `mx` | str |  | The MaterialX surface new and edited materials get beside their UsdPreviewSurface: openPBR, standardSurface or none. Empty follows the stage: OpenPBR when it already uses MaterialX. |
 | `variants` |  | Any |  | Variant selections, written to the edit layer: {'set': 'variant'} for every prim with that set, or {'/prim/path': {'set': 'variant'}} for one prim. Example: `usdStageOpen("chair.usd", variants={"modelingVariant": "Rocking"})` |
+| `prims` |  | Any |  | Open the stage with only these prims and what is under them: a list of paths. The rest is left out in Lila only, and the edit layer doesn't mention it. The prims above them, and the materials and skeletons they use, come along. Example: `usdStageOpen("set.usd", prims=["/World/Chair", "/World/Lamp"])` |
 | `setPlayback` |  | bool | `True` | Set the scene fps and playback range from the stage. |
 | `report` |  | bool | `False` | Return the report instead of just the stage node. |
 | `select` |  | bool | `True` | Select the stage node. |
