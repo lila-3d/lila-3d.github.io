@@ -2,6 +2,13 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.37.0 - 2026-12-27
+
+### Updates
+
+- Import USD Prims in the File menu brings in part of a USD file. Uncheck the prims you don't want, pick the variants and click Import
+- The File menu is shorter. The Unreal sends for skies, volumes, splats, grooms and other special cases are in a new Send Other to Unreal submenu
+
 ## 0.36.0 - 2026-12-26
 
 ### Updates
