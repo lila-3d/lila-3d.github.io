@@ -2,6 +2,22 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.38.0 - 2026-12-29
+
+### Updates
+
+- You can choose how much of a USD stage is loaded. Right-click its assets in the view or the outliner and pick from USD Loading to show them in full, as proxies or as bounding boxes. This replaces Import USD Prims
+- Large USD files open as proxies, with bounding boxes for the assets that have none. You can change the size limit in Preferences > Viewport > Large Scenes
+- When you open or import a USD file, the file dialog has a Load setting for how much of it to bring in
+- References can be shown as simplified copies or bounding boxes too. You can still move, hide and parent them, and the scene opens without reading their files
+- The outliner marks the USD assets and references that aren't fully loaded. Click the mark to load them or change how they are shown
+- Exporting, baking and sending to Unreal load any proxies and boxes they need in full first
+
+### Fixes
+
+- Animation and constraints on referenced objects are no longer lost when you reload the reference
+- Lila no longer crashes with some older AMD drivers when a view closes or a capture finishes
+
 ## 0.37.0 - 2026-12-27
 
 ### Updates
