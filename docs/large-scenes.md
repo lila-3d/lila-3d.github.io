@@ -18,6 +18,22 @@ When you save, Lila copies meshes it hasn't read straight from the old file. If 
 
 Turn on **Streaming Memory** in the view's HUD settings to see what the meshes and textures use.
 
+## Work on a few references at a time
+
+A set built from references (**File > Create Reference...**) doesn't need all of them loaded. Select some, right-click them in the view or the Outliner, and pick from **Reference Loading** or the reference's own menu:
+
+- **Load Full** loads the real objects.
+- **Show Proxy** shows a simplified copy. You can move, hide and parent it, and the objects are in the new place when you load them.
+- **Unload** shows a bounding box and uses the least memory.
+- **Load Only This** loads what you selected and shows every other loaded reference as a proxy.
+
+The scene saves these choices, and opens without reading the files of references that aren't loaded in full. Exports, bakes and Send to Unreal load the ones they need first. Changing how a reference is loaded clears the undo history.
+
+```python
+referenceState("rock_a", "rock_b", state="proxy")
+referenceState("hero", state="full", only=True)
+```
+
 ## Troubleshooting
 
 **The first open of an old scene is slower.** Scenes saved before Lila stored mesh bounds have their points read to measure each mesh. Save the scene once and later opens skip that. Saving also adds the simplified copies.
@@ -41,6 +57,7 @@ All in **Preferences > Viewport > Large Scenes**.
 | **Read meshes when shown** | On | Off reads all meshes when the scene opens. |
 | **Mesh memory (MB, 0 auto)** | 0 | How much meshes in memory may use before off-screen ones are dropped or written to the page file. 0 uses a quarter of the computer's memory. |
 | **Stand-in below (px)** | 250 | A mesh smaller than this on screen draws its simplified copy. 0 always draws the full mesh. |
+| **Load USD in full up to (million points)** | 5 | Larger USD files open as proxies, with boxes for assets that have none. See [USD stages](formats.md#usd-stages). |
 | **Stream textures** | On | Off keeps textures in memory at full size. |
 | **Compress streamed textures** | On | Colour and ORM maps use BC7, normal maps BC5 and greyscale maps BC4. 16-bit and EXR maps aren't compressed. Off streams them uncompressed. |
 | **Compress on the GPU** | On | About 20 times faster than the CPU. Off uses the CPU encoder, which is slower and a little sharper. |

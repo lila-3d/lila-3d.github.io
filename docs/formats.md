@@ -108,7 +108,18 @@ Lila saves its own `.lila` scenes and hosts USD as live stages, the way Maya and
 
 **File > Open** or **Import** on a USD file makes a live stage, a `usdStage` node that contains the composed stage. Lila doesn't flatten the stage, so its variants, payloads, references and sublayers remain live. Your edits are written as overs to an edit layer, and the source files are never changed.
 
-To bring in only part of a file, use **File > Import USD Prims...**. Uncheck the prims you don't want, pick the variants, and click **Import**. The materials and skeletons used by the prims you chose are imported with them. To add prims you left out, import the file again.
+You choose how much of the stage is loaded while you work. Select some assets, right-click them in the view or the outliner, and pick from **USD Loading**:
+
+- **Load Full** makes real objects that you can edit.
+- **Show Proxy** shows the file's proxy geometry, or a simplified copy when the file has none.
+- **Unload** shows a bounding box and frees the asset's memory.
+- **Load Only This** loads the selection in full and takes the rest of the stage down to proxies and boxes.
+
+An asset has the same object in all four, so you can move, hide or delete it without loading it. Selecting a group changes the assets under it. The outliner marks each one that is a proxy or unloaded, and a collapsed group shows how many it contains. Click the mark to change it.
+
+A small file opens in full. A large one opens as proxies, with boxes for the assets that have none. To choose for yourself, pick the file in **File > Open** or **Import** and set **Load** next to the **Open** button.
+
+Exporting, baking or sending to Unreal loads what it needs in full first. Those assets are still loaded in full afterwards.
 
 - **Edits that are written:**
   - Moving objects, including animation.
@@ -118,7 +129,7 @@ To bring in only part of a file, use **File > Import USD Prims...**. Uncheck the
   - Editing meshes, joints, skin weights and blend shapes.
   - Assigning and editing materials.
   - Adding new objects under the stage.
-  - Switching variants, and loading or unloading payloads.
+  - Switching variants, on the stage or on a selected object.
 - **LOD levels:** edits to objects inside an LOD level are written into that level's variant. Variants switched on prims inside a level that isn't selected are written there too, and the Attribute Editor lists those per level.
 - **Instances:** an edit inside an instance, or an object added under one, makes that instance non-instanceable in the edit layer, and the stage warns. Undo those edits and it is instanced again.
 - **Point instancers:** instances come in as transforms. Moving one moves it on the instancer, and deleting one hides it (`invisibleIds`). Editing or deleting part of a copy changes its prototype, so all instances of that prototype change. An object added under an instance takes that instance out of the instancer. The instance is hidden there and written beside it as an Xform that references its prototype and contains the new object. Once only its prototype is left, it goes back into the instancer.
@@ -178,7 +189,11 @@ addAttr("Crate", longName="health:max", attributeType="double", defaultValue=100
 
 **An edit written to a sublayer doesn't show.** With the Edit layer set to one of the stage's sublayers, the source file's own opinions are stronger than that sublayer's, so they win where both set the same property. The stage warns when it saves. For edits that must win, use a separate edit layer (empty, or a separate `.usda`).
 
-**A USD opens with the wrong variant, or without its payloads.** Select the stage and switch them in the Attribute Editor, or with `usdStageVariant` and `usdStageLoad`.
+**A USD opens with the wrong variant.** Select the object and switch it in the **USD Prim** section of the Attribute Editor, or run `usdStageVariant`.
+
+**A USD opens as boxes.** The file is large and has no proxies. Select the assets you need and use **Load Full**. To open larger files in full, raise **Load USD in full up to** in **Preferences > Viewport > Large Scenes**.
+
+**An asset shown as a proxy or box has no mesh to edit.** Proxies are only for display. Use **Load Full** first.
 
 **A USD export arrives in Unreal 5 rotated.** Leave the export's up axis on Z (the default). Unreal 5 reads Y-up USD files with +X forward.
 
@@ -236,6 +251,7 @@ Each format's options are on its import and export commands (`importGltf`, `expo
 | `exportUsd` / `exportFbx` | `takes` | Several takes in one file. USD writes them as a `take` variant set. |
 | `exportUsd` | `materialX` | Also writes each material as a MaterialX network: `openPBR` or `standardSurface`. With `previewSurface=False`, only that network. |
 | `usdStageOpen` | `editLayer` | Where the stage's edits go: empty (inside the `.lila`), a `.usda` path, or one of its sublayers. |
+| `usdStageOpen` | `state` | `full`, `proxy`, `unloaded` or `auto`, which is what **File > Open** uses. |
 | `usdStageOpen` / `importUsd` | `variants` | Variant selections, as `{"set": "variant"}` or per prim path. |
 | `usdStageOpen` / `importUsd` | `prims` | Imports only these prim paths and what is under them. `usdFilePrims` lists the paths in a file. |
 | `usdStageOpen` / `importUsd` | `loadPayloads` | Off opens the file without its payloads. |
