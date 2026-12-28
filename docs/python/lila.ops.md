@@ -1892,7 +1892,7 @@ Render several views offscreen and tile them into one PNG contact sheet (row by 
 | `samples` |  | int | `1` | Jittered frames averaged into the image: 16 or more gives a supersampled still. |
 | `label` |  | bool | `True` | Write the view's name in the top-left corner. |
 | `overlays` | `ov` | bool | `False` | Draw what the viewport draws over the scene too: locators, curves' draw overrides, Soft Net lines and knots, extension drawers. |
-| `hud` |  | bool | `False` | Draw the heads-up readouts the view shows (the cursor taken at the view's centre) and the Drone Camera banner. |
+| `hud` |  | bool | `False` | Draw the heads-up readouts the view shows (the cursor taken at the view's centre), what the active tool draws, and the Drone Camera banner. |
 | `path` | `p` | str |  | PNG file to write. |
 | `count` | `c` | int | `4` | Views around the up axis, starting at the front. |
 | `columns` |  | int | `0` | Tiles per row; 0 picks. |
@@ -1921,7 +1921,7 @@ Render the scene offscreen from a named view or angle and save a PNG. Never move
 | `samples` |  | int | `1` | Jittered frames averaged into the image: 16 or more gives a supersampled still. |
 | `label` |  | bool | `True` | Write the view's name in the top-left corner. |
 | `overlays` | `ov` | bool | `False` | Draw what the viewport draws over the scene too: locators, curves' draw overrides, Soft Net lines and knots, extension drawers. |
-| `hud` |  | bool | `False` | Draw the heads-up readouts the view shows (the cursor taken at the view's centre) and the Drone Camera banner. |
+| `hud` |  | bool | `False` | Draw the heads-up readouts the view shows (the cursor taken at the view's centre), what the active tool draws, and the Drone Camera banner. |
 | `path` | `p` | str |  | PNG file to write. |
 
 Not undoable.
@@ -7461,7 +7461,7 @@ Draw the scene offscreen several times like captureView and return the median GP
 | `samples` |  | int | `1` | Jittered frames averaged into the image: 16 or more gives a supersampled still. |
 | `label` |  | bool | `True` | Write the view's name in the top-left corner. |
 | `overlays` | `ov` | bool | `False` | Draw what the viewport draws over the scene too: locators, curves' draw overrides, Soft Net lines and knots, extension drawers. |
-| `hud` |  | bool | `False` | Draw the heads-up readouts the view shows (the cursor taken at the view's centre) and the Drone Camera banner. |
+| `hud` |  | bool | `False` | Draw the heads-up readouts the view shows (the cursor taken at the view's centre), what the active tool draws, and the Drone Camera banner. |
 | `frames` |  | int | `20` | Frames to draw. The result is their median. |
 | `ambientOcclusion` | `ao` | bool |  | Force ambient occlusion on or off instead of the viewport pref. |
 
@@ -9948,9 +9948,26 @@ Not undoable.
 
 ### references
 
-Every reference: namespace, path, loaded, and its local edits.
+Every reference: namespace, path, whether it is loaded, its state (see referenceState), and its local edits.
 
 Not undoable.
+
+### referenceState
+
+How much of references is loaded: full, proxy (a simplified copy of each top object, for display) or unloaded (its bounding box). A proxy or box can be moved, hidden and parented, and the objects follow when they load. The scene saves the states, and opens without reading files that aren't loaded in full. Exports, bakes and sends to Unreal load what they need first. Returns the state of each reference by namespace, so calling it without state reads them. Clears undo.
+
+**Objects:** namespaces, or objects in the references (default the selection)
+
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `state` | `s` | str |  | What to load. One of `full`, `proxy`, `unloaded`. |
+| `only` |  | bool | `False` | Show every other fully loaded reference as a proxy. |
+
+Not undoable.
+
+```python
+referenceState("hero", state="proxy")
+```
 
 ### refreshClay
 
@@ -15487,7 +15504,7 @@ Not undoable.
 
 ### unloadReference
 
-Take a reference's nodes out of the scene but remember it and its edits. Clears undo.
+Take a reference's nodes out of the scene, leaving nothing in their place, but remember it and its edits. referenceState shows a box or a proxy instead. Clears undo.
 
 **Objects:** namespace
 
@@ -19465,20 +19482,23 @@ Not undoable.
 usdFilePrims("C:/assets/kitchen.usd")
 ```
 
-### usdPrimPicker
+### usdLoadState
 
-Open the Import USD Prims window for a file, to choose which prims and variants to import as a live stage. Asks for the file when none is given. Scripts can use usdFilePrims and usdStageOpen's prims flag instead.
+Choose how much of a stage's assets to build. full makes real objects. proxy shows the file's proxy geometry, or a simplified copy when it has none, for display only. unloaded shows a bounding box and unloads payloads. An object stands for the asset it is in, a group for every asset under it, and the stage for all of them. Assets keep their node in every state, so you can still move, hide and delete them. Edits are written to the edit layer first. The states are saved with the scene and never written to USD. Returns {stage: {full, proxy, unloaded, changed}}, counting assets.
 
-**Objects:** [path]
+**Objects:** objects (default the selection)
 
-Not undoable.
+| Flag | Short | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `state` | `s` | str | `'full'` | full, proxy or unloaded. |
+| `only` |  | bool | `False` | Also take every other asset that is loaded in full down to its proxy, or to a box when the file has none for it. |
 
 ```python
-usdPrimPicker()
+usdLoadState("kitchen", state="proxy")
 ```
 
 ```python
-usdPrimPicker("C:/assets/kitchen.usd")
+usdLoadState("Chair", only=True)
 ```
 
 ### usdStageAddLayer
@@ -19503,7 +19523,7 @@ Turn stage objects into plain Lila objects. Each one moves out of its stage with
 
 ### usdStageInfo
 
-A stage's file, edit layer (mode embedded, file or sublayer, and path) and the layers it reads. Also its variant sets with their selections, its payloads and whether they are loaded, the prims it was opened without, how many prims have objects, and the warnings of its last save. edits=True adds the edit layer's text.
+A stage's file, edit layer (mode embedded, file or sublayer, and path) and the layers it reads. Also its variant sets with their selections, its payloads and whether they are loaded, how many assets are in each load state, the prims it was opened without, how many prims have objects, and the warnings of its last save. edits=True adds the edit layer's text.
 
 **Objects:** stage (default the selected one)
 
@@ -19546,6 +19566,7 @@ You can move objects (with animation), hide them, delete them (the prim is deact
 | `name` | `n` | str |  | The stage node's name. Defaults to the file's name. |
 | `editLayer` | `el` | str |  | Where edits go: empty keeps them inside the .lila, a .usda path writes them to that file, one of the stage's sublayers edits it directly. |
 | `loadPayloads` |  | bool | `True` | Load payloads; False leaves them unloaded (usdStageLoad loads them). |
+| `state` |  | str | `'full'` | How much of its assets to build: full, proxy or unloaded (see usdLoadState), or auto, which opens a small file in full and a large one as proxies, with boxes where it has none. File > Open uses auto. |
 | `materialX` | `mx` | str |  | The MaterialX surface new and edited materials get beside their UsdPreviewSurface: openPBR, standardSurface or none. Empty follows the stage: OpenPBR when it already uses MaterialX. |
 | `variants` |  | Any |  | Variant selections, written to the edit layer: {'set': 'variant'} for every prim with that set, or {'/prim/path': {'set': 'variant'}} for one prim. Example: `usdStageOpen("chair.usd", variants={"modelingVariant": "Rocking"})` |
 | `prims` |  | Any |  | Open the stage with only these prims and what is under them: a list of paths. The rest is left out in Lila only, and the edit layer doesn't mention it. The prims above them, and the materials and skeletons they use, come along. Example: `usdStageOpen("set.usd", prims=["/World/Chair", "/World/Lamp"])` |
