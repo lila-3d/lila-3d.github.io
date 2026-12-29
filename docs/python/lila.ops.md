@@ -8954,7 +8954,7 @@ Union, difference or intersection of meshes, with robust, watertight output from
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `operation` |  | str | `'difference'` | union, difference or intersection. |
+| `operation` |  | str | `'difference'` | union, difference (the first minus the rest), differenceReversed (the last minus the rest, and the last keeps the result) or intersection. |
 | `keepCutters` |  | bool | `False` | Keep the cutter objects (hidden). |
 | `live` |  | bool | `False` | Keep it live instead of baking. There is a boolean modifier per cutter, so moving or editing a cutter updates the cut. The cutters go in a template display layer (BooleanCutters). They show as grey wire you select from the outliner. |
 | `cleanup` |  | bool | `True` | Weld slivers and stray points along the seam. |
@@ -10318,7 +10318,8 @@ Render one frame of the scene through a camera, with the post process and lens, 
 | `scale` |  | float |  | Percent of the resolution (screen percentage); 100 by default. |
 | `samples` | `s` | int |  | Jittered frames averaged per picture: antialiasing, depth of field and motion blur; 64 by default. |
 | `motionBlur` | `mb` | bool |  | Blur what moves across the camera's shutter. |
-| `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, exr, psd). |
+| `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, tga, exr, psd, and a .mov video). |
+| `alpha` |  | str |  | With transparent: straight (default) keeps full colour at soft edges, premultiplied leaves it mixed with black. An exr is always premultiplied. |
 | `renderPass` | `rp` | str |  | beauty, wireframe (beauty with every edge drawn, for breakdowns), wireOnly (the edges alone, seen through), or id (each object a flat colour from its path, for compositing mattes). The Render panel's choice by default. |
 | `wireColor` | `wc` | list |  | Edge colour for wireframe and wireOnly, linear [r, g, b]. Near black by default. |
 | `passes` | `ps` | str |  | Compositing passes beside the beauty in a multilayer EXR, comma separated: depth, normal, motion, cryptoObject, cryptoMaterial, or all. |
@@ -10346,7 +10347,7 @@ Not undoable.
 
 ### renderSequence
 
-Render a frame range through a camera into an image sequence, an .mp4, or both. Returns {frames, path, video}.
+Render a frame range through a camera into an image sequence, a video, or both. Returns {frames, path, video}.
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -10356,15 +10357,16 @@ Render a frame range through a camera into an image sequence, an .mp4, or both. 
 | `scale` |  | float |  | Percent of the resolution (screen percentage); 100 by default. |
 | `samples` | `s` | int |  | Jittered frames averaged per picture: antialiasing, depth of field and motion blur; 64 by default. |
 | `motionBlur` | `mb` | bool |  | Blur what moves across the camera's shutter. |
-| `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, exr, psd). |
+| `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, tga, exr, psd, and a .mov video). |
+| `alpha` |  | str |  | With transparent: straight (default) keeps full colour at soft edges, premultiplied leaves it mixed with black. An exr is always premultiplied. |
 | `renderPass` | `rp` | str |  | beauty, wireframe (beauty with every edge drawn, for breakdowns), wireOnly (the edges alone, seen through), or id (each object a flat colour from its path, for compositing mattes). The Render panel's choice by default. |
 | `wireColor` | `wc` | list |  | Edge colour for wireframe and wireOnly, linear [r, g, b]. Near black by default. |
 | `passes` | `ps` | str |  | Compositing passes beside the beauty in a multilayer EXR, comma separated: depth, normal, motion, cryptoObject, cryptoMaterial, or all. |
 | `path` | `p` | str |  | Images to write, #### standing for the frame number (added when missing). |
-| `video` | `v` | str |  | An .mp4 to encode the frames into. |
+| `video` | `v` | str |  | An .mp4, .mkv or .mov to encode the frames into. A .mkv keeps its frames however the render ends; a .mov is ProRes 4444. |
 | `write` | `wr` | str |  | With path and video left out: images, video or both, at the Render panel's paths. The Render panel's choice by default, else video. |
-| `codec` |  | str |  | Video codec: h264 (default) or hevc. |
-| `quality` | `q` | float |  | Video quality, 0 to 1 (0.6 by default). |
+| `codec` |  | str |  | Video codec: h264 (default) or hevc; prores (4444, keeps transparency) is the default for a .mov. |
+| `quality` | `q` | float |  | H.264 and HEVC quality, 0 to 1 (0.6 by default). |
 | `start` | `st` | float |  | First frame. Default is the playback range's. |
 | `end` | `en` | float |  | Last frame. Default is the playback range's. |
 | `step` | `by` | float |  | Frames between renders (1 by default). |
@@ -10373,7 +10375,7 @@ Not undoable.
 
 ### renderTimelapse
 
-Render the scene's recorded undo history as a timelapse of the work, into images, an .mp4, or both, with the scene's lights, post process and render settings. Needs a recording (undoHistoryRecord). The scene is put back as it was afterwards. Steps that change nothing seen are left out. Returns {frames, rendered, states, steps, path, video}: states were recorded, steps of them are shown. rendered is lower than frames where the picture doesn't change.
+Render the scene's recorded undo history as a timelapse of the work, into images, a video, or both, with the scene's lights, post process and render settings. Needs a recording (undoHistoryRecord). The scene is put back as it was afterwards. Steps that change nothing seen are left out. Returns {frames, rendered, states, steps, path, video}: states were recorded, steps of them are shown. rendered is lower than frames where the picture doesn't change.
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -10383,15 +10385,16 @@ Render the scene's recorded undo history as a timelapse of the work, into images
 | `scale` |  | float |  | Percent of the resolution (screen percentage); 100 by default. |
 | `samples` | `s` | int |  | Jittered frames averaged per picture: antialiasing, depth of field and motion blur; 64 by default. |
 | `motionBlur` | `mb` | bool |  | Blur what moves across the camera's shutter. |
-| `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, exr, psd). |
+| `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, tga, exr, psd, and a .mov video). |
+| `alpha` |  | str |  | With transparent: straight (default) keeps full colour at soft edges, premultiplied leaves it mixed with black. An exr is always premultiplied. |
 | `renderPass` | `rp` | str |  | beauty, wireframe (beauty with every edge drawn, for breakdowns), wireOnly (the edges alone, seen through), or id (each object a flat colour from its path, for compositing mattes). The Render panel's choice by default. |
 | `wireColor` | `wc` | list |  | Edge colour for wireframe and wireOnly, linear [r, g, b]. Near black by default. |
 | `passes` | `ps` | str |  | Compositing passes beside the beauty in a multilayer EXR, comma separated: depth, normal, motion, cryptoObject, cryptoMaterial, or all. |
 | `path` | `p` | str |  | Images to write, #### standing for the frame number. |
-| `video` | `v` | str |  | An .mp4 to encode the timelapse into. |
+| `video` | `v` | str |  | An .mp4, .mkv or .mov (ProRes 4444) to encode the timelapse into. |
 | `write` | `wr` | str |  | With path and video left out: images, video or both, at the Render panel's paths. The Render panel's choice by default, else video. |
-| `codec` |  | str |  | Video codec: h264 (default) or hevc. |
-| `quality` | `q` | float |  | Video quality, 0 to 1 (0.6 by default). |
+| `codec` |  | str |  | Video codec: h264 (default) or hevc; prores (4444, keeps transparency) is the default for a .mov. |
+| `quality` | `q` | float |  | H.264 and HEVC quality, 0 to 1 (0.6 by default). |
 | `framesPerStep` | `fs` | int |  | Frames each recorded state shows for, 2 by default. Ignored with duration. |
 | `duration` | `du` | float |  | Seconds the build takes in the video, skipping or holding states to fit. 0 (the default) uses framesPerStep. |
 | `undone` |  | bool |  | Show work that was later undone too, as it happened. Off by default, so the video builds straight to the result. |
@@ -10409,7 +10412,7 @@ Not undoable.
 
 ### renderTurntable
 
-Render a loop turning around the selection (or everything shown), framed to fit, into images, an .mp4, or both. The last frame stops one step short of the first, so the video loops. Returns {frames, path, video}.
+Render a loop turning around the selection (or everything shown), framed to fit, into images, a video, or both. The last frame stops one step short of the first, so the video loops. Returns {frames, path, video}.
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -10419,15 +10422,16 @@ Render a loop turning around the selection (or everything shown), framed to fit,
 | `scale` |  | float |  | Percent of the resolution (screen percentage); 100 by default. |
 | `samples` | `s` | int |  | Jittered frames averaged per picture: antialiasing, depth of field and motion blur; 64 by default. |
 | `motionBlur` | `mb` | bool |  | Blur what moves across the camera's shutter. |
-| `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, exr, psd). |
+| `transparent` | `tr` | bool |  | No backdrop: alpha is coverage (png, tif, tga, exr, psd, and a .mov video). |
+| `alpha` |  | str |  | With transparent: straight (default) keeps full colour at soft edges, premultiplied leaves it mixed with black. An exr is always premultiplied. |
 | `renderPass` | `rp` | str |  | beauty, wireframe (beauty with every edge drawn, for breakdowns), wireOnly (the edges alone, seen through), or id (each object a flat colour from its path, for compositing mattes). The Render panel's choice by default. |
 | `wireColor` | `wc` | list |  | Edge colour for wireframe and wireOnly, linear [r, g, b]. Near black by default. |
 | `passes` | `ps` | str |  | Compositing passes beside the beauty in a multilayer EXR, comma separated: depth, normal, motion, cryptoObject, cryptoMaterial, or all. |
 | `path` | `p` | str |  | Images to write, #### standing for the frame number. |
-| `video` | `v` | str |  | An .mp4 to encode the turntable into. |
+| `video` | `v` | str |  | An .mp4, .mkv or .mov (ProRes 4444) to encode the turntable into. |
 | `write` | `wr` | str |  | With path and video left out: images, video or both, at the Render panel's paths. The Render panel's choice by default, else video. |
-| `codec` |  | str |  | Video codec: h264 (default) or hevc. |
-| `quality` | `q` | float |  | Video quality, 0 to 1 (0.6 by default). |
+| `codec` |  | str |  | Video codec: h264 (default) or hevc; prores (4444, keeps transparency) is the default for a .mov. |
+| `quality` | `q` | float |  | H.264 and HEVC quality, 0 to 1 (0.6 by default). |
 | `frames` | `fr` | int |  | Frames for the whole turn; 120 by default. |
 | `turns` |  | float |  | Turns over the frames; 1 by default. |
 | `spin` |  | str |  | object (the model turns in fixed light), camera (the camera circles, the light stays), lights, or turntable (a turntable node turns its members through the view's own camera). |

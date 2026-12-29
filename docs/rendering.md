@@ -21,8 +21,9 @@ renderTurntable(video="turntable.mp4", frames=120, spin="object")
 ```
 
 - **Images** take `####` for the frame number. `.exr` keeps the scene's light before tonemapping, for compositing.
-- **Transparent** gives PNG, TIFF and EXR an alpha channel.
-- **Video** is an `.mp4`, H.264 or HEVC, encoded on the GPU where it can be.
+- **Transparent** removes the background. For a transparent video, set **Video Format** to **MOV**, which is ProRes 4444. MP4 and MKV can't store transparency.
+- If a cutout has dark or bright edges in another app, change **Alpha** to match how that app reads the file.
+- **MP4** is encoded on the GPU where it can be. **MKV** is slower because it uses the CPU, but you can play the finished frames if a render stops early.
 - **Show** in the Render toolkit draws the edges over the model, or on their own. In a script that is `renderPass="wireframe"` or `renderPass="wireOnly"`. `renderPass="id"` gives each object a flat colour from its name, for mattes.
 - Settings save with the scene, but script flags override them for that call.
 - `passes="all"` writes depth, normals, motion and Cryptomatte beside the picture in one multilayer `.exr`. See [Compositing passes](compositing-passes.md).
@@ -92,6 +93,8 @@ On a camera, turn on **depth of field** and set **f-stop** and **focus distance*
 **Rendering needs a viewport.** Renders use the Lila window's view, so they don't run in lilabatch.
 
 **A render fails.** The viewport shows why in red, and the Script Editor logs it.
+
+**A crash or a failed render lost the video.** An MP4 or MOV can't be played until the render finishes. For long renders, set **Video Format** to **MKV**.
 
 **The render is noisy or the blur grainy.** Raise **samples**. Depth of field and motion blur need 64 or more.
 
