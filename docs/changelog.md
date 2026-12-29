@@ -2,6 +2,27 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.39.0 - 2026-12-29
+
+### Updates
+
+- You can key curve points directly. Select points on a curve in vertex mode and press S to key them. The Graph Editor and time slider then show the keys of the points you have selected
+- Sweep, Loft, Pipe, Stitches and Array Along Curve have Path Start and Path End settings. Key Path End from 0 to 1 to make the result grow along its curve
+- Curve Controls and Remove Curve Controls are in the Curves menu and the curve toolkit
+- The Spacing setting of Insert Loop goes from 0 to 1. The loops are evenly spaced at 0.5, and at 1 the outer loops reach the ends of the edge
+- The Deform menu is also in the Model menu set
+- Grow is on the right and Shrink is on the left in the Ctrl+right-click menu
+- Loft suggests using Sweep when you give it an open curve and a closed one
+- Timelapses skip steps that don't change anything you can see
+
+### Fixes
+
+- Moving an edit point on a NURBS curve no longer moves its other edit points or changes the number of control points
+- The speed and acceleration strips in the Graph Editor no longer undo changes you haven't keyed yet
+- Exporting a timelapse no longer loses changes you haven't keyed yet
+- Repeat Last works with Grow Selection and Shrink Selection
+- Closing a view no longer crashes Lila with some older AMD drivers. The fix in 0.38.0 didn't cover all of them
+
 ## 0.38.0 - 2026-12-29
 
 ### Updates
