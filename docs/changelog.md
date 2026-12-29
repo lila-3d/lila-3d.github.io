@@ -2,6 +2,23 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.40.0 - 2026-12-30
+
+### Updates
+
+- Mesh > Boolean opens one window for all the boolean operations. You pick Union, A - B, B - A or Intersection and see the result in the view before you apply it
+- You can render video as MKV or MOV as well as MP4. If a render stops early, the frames it finished are still playable in an MKV
+- MOV files are ProRes 4444 and can have a transparent background
+- The Render panel has menus for the image and video format. With Transparent on, you can choose straight or premultiplied alpha, and it warns you when the format can't store transparency
+- The render range has a Playback and Custom switch. Playback follows the timeline, and Custom uses the frames you type in
+- The time slider and Graph Editor also show keys on whatever is connected into the selected object, such as its modifiers, constraints or the sweep that made it. Copying, pasting and deleting keys works on them too
+
+### Fixes
+
+- Live booleans on dense meshes no longer freeze Lila
+- If the graphics driver resets during a render, Lila reports it instead of crashing
+- The arrow on a button with a menu opens that menu instead of the options for its main action
+
 ## 0.39.0 - 2026-12-29
 
 ### Updates
