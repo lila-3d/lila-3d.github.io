@@ -640,6 +640,8 @@ Repeat meshes along a curve. output=merged adds a live curveArray modifier to ea
 | `randomScale` |  | float |  | Random uniform scale per copy, plus or minus this fraction. |
 | `randomOffset` |  | tuple[float, float, float] |  | Random shift per copy along the piece's axes, plus or minus cm. |
 | `seed` |  | int |  | Random seed. |
+| `pathStart` |  | float |  | Where the built part of the run of copies starts, 0 to 1 of its length. Copies keep their places and appear whole, one at a time. |
+| `pathEnd` |  | float |  | Where the built part of the run of copies ends, 0 to 1 of its length. Key it from 0 to 1 to make it grow. Copies keep their places and appear whole, one at a time. |
 | `curve` | `c` | str |  | The curve to follow. Defaults to the selected curve. |
 | `aimCurve` |  | str |  | The curve up aims at (upMode aimCurve). Defaults to the second selected curve. |
 | `startMesh` |  | str |  | A mesh to use for the first copy. |
@@ -4424,6 +4426,8 @@ Sweep a profile along path curves into a quad mesh with live history: a circle o
 | `miter` |  | bool |  | At corners, set the profile in the bisector plane so walls keep their width. |
 | `splitEvery` |  | float |  | Split the body into parts (own UV island and part id) every this many cm. 0 is none. |
 | `flip` |  | bool |  | Flip the faces. |
+| `pathStart` |  | float |  | Where the built part of the path starts, 0 to 1 of its length. Twist, scale and UVs stay where they are along the whole path. |
+| `pathEnd` |  | float |  | Where the built part of the path ends, 0 to 1 of its length. Key it from 0 to 1 to make it grow. Twist, scale and UVs stay where they are along the whole path. |
 | `uvLayout` |  | str |  | around: U around the profile, V along the path. along: U along the path, V around it (a trim strip). |
 | `texelDensity` |  | float |  | UV units per cm along the path. 0 fits each part to the rectangle. |
 | `uMin` |  | float |  | Low U edge of the UV rectangle the swept surface's UVs land in. |
@@ -7163,6 +7167,8 @@ Loft a quad mesh through section curves, in order, with live history. Use rails=
 | `caps` |  | bool |  | Cap the ends of closed sections. |
 | `autoAlign` |  | bool |  | Line closed sections up by turning and reversing them. |
 | `flip` |  | bool |  | Flip the faces. |
+| `pathStart` |  | float |  | Where the built part of the loft, first section to last starts, 0 to 1 of its length. The shape and UVs stay where they are. |
+| `pathEnd` |  | float |  | Where the built part of the loft, first section to last ends, 0 to 1 of its length. Key it from 0 to 1 to make it grow. The shape and UVs stay where they are. |
 | `tessellation` |  | str |  | How curves become points: fixed segments per span, adaptive to the error and angle, or game (straight spans one segment, curved ones by angle, corners exact). |
 | `segments` |  | int |  | Segments per curved span (fixed). |
 | `chordError` |  | float |  | Largest gap from the true curve, cm (adaptive). |
@@ -8768,6 +8774,8 @@ Build a pipe or hose mesh along path curves with live history. You can set radiu
 | `innerVMin` |  | float |  | Low V edge of the UV rectangle a tube's inner surface land in. |
 | `innerUMax` |  | float |  | High U edge of the UV rectangle a tube's inner surface land in. |
 | `innerVMax` |  | float |  | High V edge of the UV rectangle a tube's inner surface land in. |
+| `pathStart` |  | float |  | Where the built part of the path starts, 0 to 1 of its length. Couplings and bolts appear as the pipe reaches them. |
+| `pathEnd` |  | float |  | Where the built part of the path ends, 0 to 1 of its length. Key it from 0 to 1 to make it grow. Couplings and bolts appear as the pipe reaches them. |
 | `preset` |  | str |  | Starting settings: pipe, hose, cable or conduit (flags given as well win). |
 | `points` | `p` | list |  | [[x, y, z], ...] world points of a new poly path curve, instead of path curves. |
 | `splines` |  | list |  | Whole path splines (curveData format), instead of path curves. |
@@ -9286,7 +9294,7 @@ Insert edge loops across the ring of the first selected edge. Several loops are 
 | `mode` |  | str | `'selected'` | selected adds count loops on the selected edge's ring. relative adds one loop at the same fraction of every ring edge. equalDistance adds one loop the same distance from one side on every ring edge. |
 | `fraction` |  | float | `0.5` | Where along the ring, 0 to 1. With several loops, where their middle goes. |
 | `count` |  | int | `1` | Number of loops. |
-| `spacing` |  | float | `1.0` | Several loops: gap between neighbours, 1 even spacing across the edge, smaller packs them together. |
+| `spacing` |  | float | `0.5` | Several loops: how far apart, 0 to 1. 0 packs them together, 0.5 spaces them evenly, 1 puts the outer loops at the edge's ends. |
 | `distance` |  | float | `1.0` | equalDistance: how far from the edge's first point, in cm. |
 | `fromEnd` |  | bool | `False` | equalDistance: measure from the edge's second point instead. |
 
@@ -10365,7 +10373,7 @@ Not undoable.
 
 ### renderTimelapse
 
-Render the scene's recorded undo history as a timelapse of the work, into images, an .mp4, or both, with the scene's lights, post process and render settings. Needs a recording (undoHistoryRecord). The scene is put back as it was afterwards. Returns {frames, rendered, states, path, video}. rendered is lower than frames where the picture doesn't change.
+Render the scene's recorded undo history as a timelapse of the work, into images, an .mp4, or both, with the scene's lights, post process and render settings. Needs a recording (undoHistoryRecord). The scene is put back as it was afterwards. Steps that change nothing seen are left out. Returns {frames, rendered, states, steps, path, video}: states were recorded, steps of them are shown. rendered is lower than frames where the picture doesn't change.
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -12102,7 +12110,7 @@ Curve behaviour outside its keys: constant, linear, cycle, cycleRelative (cycle 
 
 ### setKeyframe
 
-Key channels at a time. With no objects, keys every keyable channel of the selection at the current time (the S key). Objects may be nodes, plugs ('cube.ty') or curve nodes. Returns the number of keys set.
+Key channels at a time. With no objects, keys every keyable channel of the selection at the current time (the S key), or in vertex mode the selected curve points. Objects may be nodes, plugs ('cube.ty') or curve nodes. Returns the number of keys set.
 
 **Objects:** objects
 
@@ -13380,6 +13388,8 @@ Sew thread along curves in rows. The stitches are running (saddle with rotation)
 | `sides` |  | int |  | Sides round each ply. |
 | `segments` |  | int |  | Rings along each stitch. |
 | `up` |  | tuple[float, float, float] |  | With no surface mesh: which way is out of the surface along the curve. |
+| `pathStart` |  | float |  | Where the built part of the line starts, 0 to 1 of its length. Stitches appear whole, one at a time. |
+| `pathEnd` |  | float |  | Where the built part of the line ends, 0 to 1 of its length. Key it from 0 to 1 to make it grow. Stitches appear whole, one at a time. |
 | `preset` |  | str |  | Starting settings (flags given as well win). One of `running`, `topstitch`, `saddle`, `denim`, `heavyLeather`, `zigzag`, `cross`, `blanket`. |
 | `surfaces` | `srf` | list |  | The meshes the stitches are on, each point on the closest (default: the selected meshes). [] for none. |
 | `constructionHistory` | `ch` | bool | `True` | Keep the stitch node so editing the curve or settings updates the stitches. |
