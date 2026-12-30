@@ -238,7 +238,7 @@ Kinds:
 - proxyNormals: Proxy Normals: shading normals from a soft stand-in for the mesh (its blurred hull, a sphere, a capsule or another mesh), so stylized hair, faces and foliage shade as one simple volume. Live: follows the mesh and the source.
 - solidify: Gives a surface thickness: an inner shell offset along the normals, joined to the outer one at open borders. Use it to turn planes and open shells into solid panels.
 - splitRings: Subdivides one way as a live modifier. It adds loops across the rings of the edges or faces selected when it was added, curved to the surface. Without a selection it splits the whole mesh.
-- subdivision: Smooths the mesh with Catmull-Clark subdivision. Use it to turn a low-poly cage into a smooth high-poly surface.
+- subdivision: Smooths the mesh with Catmull-Clark subdivision. Use it to turn a low-poly cage into a smooth high-poly surface, or turn Smooth off to only add faces.
 - surfaceFlow: Flows the mesh onto a surface (FlowAlongSrf): its XZ footprint maps onto the surface's UV rectangle, or a rectangular patch of quads, and its height follows the surface normal. Editing or moving the surface updates it.
 - transferAttributes: Live Transfer Attributes. It copies UVs, normals, color sets, positions or named layers from a source mesh. Editing or moving the source updates this mesh without baking. Apply bakes the result.
 - triangulate: Splits every face into triangles. Use it to see, or lock in, the triangulation an engine will get.
@@ -7448,7 +7448,7 @@ Not undoable.
 
 ### measureView
 
-Draw the scene offscreen several times like captureView and return the median GPU time per frame in ms. It has the ambient occlusion and post pass shares, and the render thread's time recording it: {gpuMs, aoMs, cpuMs, aoCpuMs, reflectionMs, flareMs, dofMs, motionBlurMs, reflections (which ran), reflectionNote (why not what was asked), frames}. 0 where the GPU has no timestamps.
+Draw the scene offscreen several times like captureView and return the median GPU time per frame in ms. It has the ambient occlusion and post pass shares, and the render thread's time recording it: {gpuMs, aoMs, cpuMs, aoCpuMs, reflectionMs, flareMs, dofMs, motionBlurMs, reflections (which ran), reflectionNote (why not what was asked), linesNote (why some lines aren't drawn), frames}. 0 where the GPU has no timestamps.
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -9572,7 +9572,7 @@ Straighten the selected edge chains (or chains of selected vertices) into lines 
 
 ### polySubdivide
 
-Split the selected faces into quads, or Catmull-Clark subdivide whole meshes (crease-aware) when objects are given or no faces are selected. Selected faces keep the shape of the surface unless smooth is on, and the faces beside them gain points along the shared edges.
+Split the selected faces into quads, or subdivide whole meshes when objects are given or no faces are selected. Whole meshes are smoothed with Catmull-Clark (crease-aware) unless smoothMesh is off. Selected faces keep the shape of the surface unless smooth is on, and the faces beside them gain points along the shared edges.
 
 **Objects:** objects
 
@@ -9581,6 +9581,7 @@ Split the selected faces into quads, or Catmull-Clark subdivide whole meshes (cr
 | `levels` |  | int | `1` | Subdivision levels. |
 | `smooth` |  | bool | `False` | Selected faces: round the surface inside the selection. Its border stays in place. |
 | `wholeMesh` |  | bool | `False` | Subdivide the whole mesh even when faces are selected. |
+| `smoothMesh` |  | bool | `True` | Whole meshes: round the surface. Off splits every face and keeps the mesh's shape, uvs and hard edges. |
 | `keepHardEdges` |  | bool | `False` | Keep normals split along hard edges. Off smooths the shading across them. |
 | `uvs` |  | str | `'fitSurface'` | Island interior uvs: fitSurface spreads them evenly over the smoothed surface. blend smooths them like the points. |
 | `uvCorners` |  | str | `'keep'` | Island corner uvs: keep or smooth. |
@@ -16800,7 +16801,7 @@ Not undoable.
 
 ### viewportStats
 
-The active viewport's last finished frame as the GPU measured it: {frames, gpuMs, aoMs, cpuMs, meshDrawCalls, meshUploads, streamedTextures, streamedMB, pathSamples, renderer}. pathSamples is how many samples the path-traced view has added up (0 when it is off). The frames value counts frames drawn so far, so two calls apart give the frame rate. meshUploads counts GPU mesh copies the same way. Unlike measureView it times what the view really draws, components and highlights included. When an external renderer such as a Hydra delegate draws the view, rendererStats holds what it reports.
+The active viewport's last finished frame as the GPU measured it: {frames, gpuMs, aoMs, cpuMs, meshDrawCalls, meshUploads, streamedTextures, streamedMB, pathSamples, renderer, linesNote (why some lines aren't drawn)}. pathSamples is how many samples the path-traced view has added up (0 when it is off). The frames value counts frames drawn so far, so two calls apart give the frame rate. meshUploads counts GPU mesh copies the same way. Unlike measureView it times what the view really draws, components and highlights included. When an external renderer such as a Hydra delegate draws the view, rendererStats holds what it reports.
 
 Not undoable.
 
