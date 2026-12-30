@@ -2,6 +2,28 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.42.0 - 2026-12-31
+
+### Updates
+
+- You can move vertices, edges and faces along the mesh's edges or over its surface with the normal Move handles. Set Constrain in the Move section of the Modeling Toolkit, or hold W and the left mouse button to pick it from the marking menu
+- With the Joint Tool you can press and drag to position a joint before you place it, and each joint is aimed at the next one. Middle-drag moves the last joint and Backspace removes it
+- Joint Axes shows the local axes of your joints. It's in the viewport's Show menu, and its options set the length and thickness of the lines
+- Rotating several selected joints of a chain turns each of them, so the chain curls
+- Separate has a Keep Original option
+- Curves that have their own widths are shown as strands automatically
+- Lila checks for updates while it loads and can offer a new version before the window opens
+- Slide is next to the other edge tools in the Shift+right-click menu
+
+### Fixes
+
+- Slide works on a loop around a flat rim, and the loop follows the edge under the cursor
+- Orient Joint no longer moves the joints of a bent chain
+- Snapping to the grid with the centre handle uses the grid point under the cursor in perspective views
+- Values in the Attribute Editor update when you change the time
+- The popup for adjusting the last operation no longer opens empty
+- Moving the camera is faster in scenes with a lot of curves
+
 ## 0.41.0 - 2026-12-30
 
 ### Updates
