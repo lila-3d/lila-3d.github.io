@@ -226,6 +226,19 @@ In the popup, set **Mode** to:
 - **Pivot**: turn only the object's pivot.
 - **Manipulator**: pin the aim to the component manipulator and leave the object as it is.
 
+## Move along edges or the surface
+
+**Modeling Toolkit > Move > Constrain** or **W+LMB Marking Menu**
+
+Keeps vertices, edges and faces on the mesh while you move them with the normal Move handles:
+
+- **Edge**: each point slides along its own edges, and stops at the next vertex.
+- **Surface**: points move anywhere over the surface as it was before the drag.
+
+With **Edge**, a loop stays level when you drag one axis, even on a tapered shape. The setting stays on until you turn it off, and an icon beside the cursor shows when it's on.
+
+To slide a whole loop between its neighbours instead, use **Slide** (**Shift+RMB** in vertex or edge mode) and middle-drag.
+
 ## Pin the component pivot
 
 **Modify > Pin Component Pivot** or **W/E+LMB Marking Menu**
