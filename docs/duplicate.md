@@ -13,6 +13,20 @@ You can make copies that share their mesh, repeat a transform, or are part of an
 
 Shift+D measures the step from where the last copy is, so move, rotate or scale it first. It works after you select other things, as long as that copy exists.
 
+## Keys and connections
+
+A duplicate gets its own copy of the keys on the object and its modifiers. To change that, set these in the adjust popup, or in the options of **Edit > Duplicate**:
+
+| Option | Value | Does |
+| --- | --- | --- |
+| **Connections** | **Copy** | The copy has its own keys. Channels driven by a constraint, expression or driven key keep their current value |
+| | **Share** | The same keys, constraints and expressions drive the copy and the original |
+| | **None** | Every channel keeps its current value and has no keys |
+| **Links** | **Copies** | Objects duplicated together use each other. Duplicate a sweep with its path curve, and the new sweep follows the new curve |
+| | **Originals** | The new objects keep using what the originals use |
+
+If the copy is moved as you make it, its copied keys move with it.
+
 ## Instance or reference
 
 | | Shares | Own |
