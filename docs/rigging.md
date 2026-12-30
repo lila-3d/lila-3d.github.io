@@ -29,7 +29,7 @@ When the skeleton becomes a character, Lila looks for the template whose joint n
 
 You can build the skeleton as you would in Maya and still use Puppeteer.
 
-1. Place joints with **Rig > Joint Tool**, then orient them with **Rig > Orient Joint**.
+1. Place joints with **Rig > Joint Tool**. It aims each joint at the next. If you move joints afterwards, orient them again with **Rig > Orient Joint**.
 2. Bind with **Bind** in the Skin Toolkit.
 3. Bring it [into Puppeteer](#into-puppeteer).
 
