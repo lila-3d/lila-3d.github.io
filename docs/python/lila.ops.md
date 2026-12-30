@@ -3498,6 +3498,8 @@ Use count to make a run of copies. Copy i gets the translate/rotate/scale step a
 | `pivotPoint` |  | tuple[float, float, float] | `[0.0, 0.0, 0.0]` | World point rotated and scaled about when pivot is point, cm. |
 | `space` |  | str | `'world'` | Axes the step is measured along: the world's or each object's own. |
 | `mode` | `m` | str | `'copy'` | What a duplicated mesh shares with its source. With copy it shares nothing. With instance it shares the mesh and its modifier stack, so the copies look the same and export as one mesh. With reference it shares only the base mesh and has its own modifier stack (same shape, a different bevel). Component edits on a shared mesh reach every copy. |
+| `connections` |  | str | `'copy'` | What happens to keys and other connections. With copy the copy gets keys of its own, and a constraint, expression or driven key leaves its current value. With share it is driven by the same keys, constraints and expressions as its source. With none it keeps the current values and nothing drives it. |
+| `links` |  | str | `'copies'` | Where a link between two objects duplicated together goes, such as a sweep and its path curve. With copies the copied sweep follows the copied curve. With originals it follows the curve its source follows. |
 | `group` | `g` | bool | `False` | Put the copies under a new group. |
 
 ```python
