@@ -2,6 +2,23 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.41.0 - 2026-12-30
+
+### Updates
+
+- Curves can be shown as strands with real width and shading, like hair or yarn. Set Display As to Strands in the curve's attributes, then choose a colour and width
+- Curves with 100,000 points or more are shown as strands automatically
+- Importing and exporting USD includes the widths and colours of curves, and the Hydra renderers show them too
+- Subdivide and the Subdivision modifier have a Smooth option. Turn it off to add faces to the whole mesh without changing its shape
+- Smoothing a dense mesh with its UVs set to Fit Surface is about 15 times faster
+- Large curve sets are faster to display
+
+### Fixes
+
+- A very large curve set no longer hides the other lines in the view. If there are too many lines to draw, the HUD tells you
+- Exporting many NURBS curves to USD no longer takes a very long time
+- Changing the offset of an extrude that hasn't been pulled out yet no longer breaks the mesh or crashes Lila
+
 ## 0.40.0 - 2026-12-30
 
 ### Updates
