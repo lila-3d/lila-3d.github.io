@@ -7895,6 +7895,7 @@ Move the selected components by an offset in world space, or with normal= push e
 | `normal` |  | float |  | Distance along the vertex normals, cm. |
 | `uvn` |  | tuple[float, float, float] |  | Distances along each point's own U tangent, V tangent and normal, cm. |
 | `onto` |  | list |  | Meshes each moved point is then snapped to, at the closest point on their surface. |
+| `along` |  | str |  | With by=, hold each point to its own edges, up to the next vertex, or to the surface as it was. |
 
 ### moveFieldLayer
 
@@ -9466,13 +9467,14 @@ Reduce the polygon count of whole meshes while keeping their shape, silhouette, 
 
 ### polySeparate
 
-Split meshes into objects. With edges selected, cuts along them; with vertices, along the edges between them; with faces, cuts out each connected patch. Parts the selection doesn't cut out stay in the original object. With nothing selected on the meshes, or with objects named, one object per connected part. Returns the new names.
+Split meshes into objects. With edges selected, cuts along them; with vertices, along the edges between them; with faces, cuts out each connected patch. Parts the selection doesn't cut out stay in the original object. With nothing selected on the meshes, or with objects named, one object per connected part. keepOriginal leaves the original mesh as it was. Returns the new names.
 
 **Objects:** objects
 
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `components` |  | bool | `True` | Cut along the selected edges, vertices or faces. Off splits whole meshes into their connected parts. |
+| `keepOriginal` |  | bool | `False` | Leave the original mesh as it is and make the new objects from copies of its faces. |
 
 ```python
 selectComponents("pTorus1", edges=[0, 1, 2])
@@ -10925,6 +10927,7 @@ rotate(x=90) sets one local angle and leaves the others. With components selecte
 | `y` |  | float |  | Local Y rotation, degrees. |
 | `z` |  | float |  | Local Z rotation, degrees. |
 | `space` |  | str | `'world'` | 'world', 'object' or 'parent' for `by`, or 'gimbal' to add `by` to the rotate channels. |
+| `topOnly` |  | bool | `False` | With `by`, turn only the topmost of nested joints. Off, every joint turns, so a chain curls. |
 
 ### rotateComponents
 
