@@ -2,6 +2,19 @@
 
 What changed in each Lila release, newest first. The welcome screen shows the latest entry under **What's New**.
 
+## 0.43.0 - 2026-12-31
+
+### Updates
+
+- Duplicate copies the keys on an object and its modifiers. Set Connections in the options or the adjust popup to share the keys, constraints and expressions with the original, or to leave them out
+- When you duplicate objects that use each other, such as a sweep and its path curve, the new sweep follows the new curve. Set Links to Originals if it should follow the original curve
+- The Channel Box shows a camera's Orthographic switch next to Orthographic Width
+- Apply on a modifier is called Apply This and Above when it also applies the modifiers above it
+
+### Fixes
+
+- A floating panel is no longer invisible after you switch layouts
+
 ## 0.42.0 - 2026-12-31
 
 ### Updates
